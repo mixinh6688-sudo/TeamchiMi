@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học cùng chị Mimi — TOEIC ETS 2026 | Test 02 - Part 6 Interactive</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 80px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(29, 78, 216, 0.25);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(1.35rem, 3vw, 1.95rem); font-weight: 800; margin-bottom: 4px; }
+  .hero p { font-size: 0.94rem; opacity: 0.92; }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    padding: 10px 14px;
+  }
+  .toolbar-inner { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tb-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+  .tb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tb-btn.reset-btn:hover { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+  .score-box {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--primary-light); border: 1px solid var(--primary-border);
+    color: var(--primary-dark); padding: 5px 12px; border-radius: 999px;
+    font-weight: 700; font-size: 0.86rem;
+  }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 10px;
+    border-radius: 999px; font-size: 0.84rem; font-weight: 700; color: #334155;
+  }
+  .timer-btn {
+    border: none; background: var(--primary); color: #fff; border-radius: 999px;
+    padding: 2px 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  }
+  .timer-btn:hover { background: var(--primary-dark); }
+
+  .q-nav { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 2px; }
+  .p-jump {
+    text-decoration: none; font-size: 0.78rem; font-weight: 700;
+    background: #eff6ff; color: var(--primary-dark); border: 1px solid var(--primary-border);
+    padding: 3px 10px; border-radius: 999px; transition: all 0.15s;
+  }
+  .p-jump:hover { background: var(--primary); color: #fff; }
+  .q-dot {
+    width: 32px; height: 24px; border-radius: 6px; border: 1px solid #cbd5e1;
+    background: #fff; color: #334155; font-size: 0.74rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: all 0.15s;
+  }
+  .q-dot:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+  .q-dot.right { background: var(--success); color: #fff; border-color: var(--success); }
+  .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .container { max-width: 980px; margin: 22px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 26px; }
+  .hint-banner {
+    background: #fff; border-left: 4px solid var(--primary); padding: 11px 15px;
+    border-radius: 10px; font-size: 0.86rem; color: #334155; box-shadow: var(--shadow);
+  }
+
+  .passage-section {
+    background: #f8fbff;
+    border: 1.5px solid #cfe2f3;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 155px;
+  }
+  .passage-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #dbeafe;
+  }
+  .passage-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .passage-badge {
+    background: var(--primary); color: #fff; padding: 4px 14px; border-radius: 999px;
+    font-weight: 800; font-size: 0.9rem;
+  }
+  .passage-type {
+    background: #e0e7ff; color: #3730a3; padding: 3px 11px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .passage-doc {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .doc-meta {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.92rem; font-weight: 700; color: #1e3a8a;
+    background: #f1f5f9; padding: 10px 14px; border-radius: 8px;
+    margin-bottom: 14px; white-space: pre-line; border-left: 4px solid var(--primary);
+  }
+  .doc-para { font-size: 1.03rem; color: #0f172a; margin-bottom: 12px; line-height: 1.85; white-space: pre-line; }
+  .doc-para:last-child { margin-bottom: 0; }
+
+  .blank-slot {
+    display: inline-block; min-width: 72px; text-align: center;
+    border-bottom: 2.5px dashed var(--primary); background: #eff6ff;
+    color: var(--primary-dark); font-weight: 800; padding: 0 8px; margin: 0 2px;
+    border-radius: 6px; transition: all 0.25s; font-size: 0.96rem;
+  }
+  .blank-slot.filled { background: var(--success-bg); color: var(--success); border-bottom: 2.5px solid var(--success); }
+
+  .passage-vi {
+    display: none; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 16px; font-size: 0.92rem; color: #0c4a6e;
+  }
+  .passage-vi.show { display: block; }
+  .passage-vi p { margin-bottom: 8px; white-space: pre-line; }
+  .passage-vi p:last-child { margin-bottom: 0; }
+
+  .q-list { display: flex; flex-direction: column; gap: 16px; }
+  .q-card {
+    background: var(--card); border-radius: var(--radius); padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0;
+    scroll-margin-top: 165px;
+  }
+  .q-card.shake { animation: shake 0.36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .q-num { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.98rem; color: var(--primary-dark); }
+  .q-badge-num { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 0.84rem; }
+  .q-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  body.hide-tags .q-tag { display: none; }
+
+  .q-stem { font-size: 1.03rem; font-weight: 600; color: #0f172a; margin-bottom: 6px; line-height: 1.7; }
+  .w-click { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background 0.15s, color 0.15s; }
+  .w-click:hover { background: #dbeafe; color: var(--primary-dark); }
+
+  .ipa-line {
+    color: #607d8b; font-family: "Courier New", Courier, monospace; font-size: 0.86em;
+    background: #f8fafc; padding: 4px 10px; border-radius: 6px; display: inline-block;
+    border: 1px solid #edf2f7; margin-bottom: 10px; line-height: 1.5;
+  }
+
+  .audio-box {
+    display: flex; align-items: center; gap: 10px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 12px; margin-bottom: 12px;
+  }
+  .play-tts-btn {
+    border: none; background: var(--primary); color: #fff; padding: 6px 12px;
+    border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  }
+  .play-tts-btn:hover { background: var(--primary-dark); }
+  .play-tts-btn.playing { background: #dc2626; }
+  .wave-wrap { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .progress-track { flex: 1; height: 6px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+  .progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width 0.15s linear; }
+  .wave-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .wave-bars span { width: 3px; height: 4px; background: var(--primary); border-radius: 2px; }
+  .audio-box.playing .wave-bars span { animation: waveAnim 0.6s infinite ease-in-out alternate; }
+  .audio-box.playing .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+  .audio-box.playing .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+  .audio-box.playing .wave-bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes waveAnim { from { height: 4px; } to { height: 14px; } }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .options-grid.single-col { grid-template-columns: 1fr; }
+  @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 13px;
+    border: 1.5px solid #e2e8f0; border-radius: 10px; background: #f8fafc; transition: all 0.18s;
+  }
+  .opt-row:hover { border-color: #93c5fd; background: #eff6ff; }
+  .opt-row.correct { border-color: var(--success); background: var(--success-bg); }
+  .opt-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .opt-circle {
+    width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%;
+    border: 2px solid var(--primary); background: #fff; color: var(--primary);
+    font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+  }
+  .opt-circle:hover { background: var(--primary); color: #fff; transform: scale(1.06); }
+  .opt-row.correct .opt-circle { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt-row.wrong .opt-circle { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .opt-text { font-size: 0.96rem; font-weight: 600; color: #0f172a; }
+
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
+  .chk-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: #334155; cursor: pointer; user-select: none; }
+  .exp-toggle-btn {
+    border: 1px solid #fcd34d; background: #fffbeb; color: #92400e;
+    padding: 5px 12px; border-radius: 8px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+  }
+  .exp-toggle-btn:hover { background: #fef3c7; }
+  .exp-toggle-btn.open { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
+  .vi-box { display: none; margin-top: 12px; padding: 12px 14px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-size: 0.9rem; }
+  .vi-box.show { display: block; }
+  .vi-sentence { font-weight: 700; color: #0369a1; margin-bottom: 6px; }
+  .vi-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 0.84rem; color: #334155; }
+  .vi-opts.single-col { grid-template-columns: 1fr; }
+  @media (max-width: 600px) { .vi-opts { grid-template-columns: 1fr; } }
+
+  .exp-box { display: none; margin-top: 12px; padding: 14px 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; font-size: 0.9rem; }
+  .exp-box.show { display: block; }
+  .exp-item { margin-bottom: 8px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-title { font-weight: 800; color: #92400e; }
+  .exp-tip { background: #fff; border-left: 4px solid #f59e0b; padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+
+  .fb-toast {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+    background: #fff; padding: 18px 28px; border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25); text-align: center;
+    z-index: 9999; opacity: 0; pointer-events: none; transition: all 0.22s ease; border: 3px solid transparent;
+  }
+  .fb-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fb-toast.right { border-color: var(--success); }
+  .fb-toast.wrong { border-color: var(--danger); }
+  .fb-emoji { font-size: 2.5rem; line-height: 1.1; margin-bottom: 4px; }
+  .fb-msg { font-weight: 800; font-size: 1rem; color: #0f172a; }
+  .float-heart { position: fixed; font-size: 1.6rem; pointer-events: none; z-index: 9998; animation: floatUp 1.2s ease-out forwards; }
+  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-130px) scale(1.4); } }
+
+  .dict-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
+  .dict-backdrop.show { display: flex; }
+  .dict-card { background: #fff; width: 100%; max-width: 440px; border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; }
+  .dict-close { position: absolute; top: 12px; right: 14px; border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; font-weight: 700; }
+  .dict-word { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+  .dict-speak { border: none; background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+  .dict-meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 12px; }
+  .dict-vi { background: #f0f9ff; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+  .dict-extra { font-size: 0.86rem; color: #334155; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">HỌC CÙNG CHỊ MIMI • OFFLINE INTERACTIVE</div>
+  <h1>TOEIC ETS 2026 — TEST 02 | PART 6</h1>
+  <p>4 đoạn văn — 16 câu hoàn thành đoạn (131–146) kèm dịch song ngữ, UK IPA, giọng đọc US &amp; mẹo làm nhanh</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <span style="font-size:0.8rem;font-weight:700;color:#475569;">🔊 Tốc độ:</span>
+        <button class="tb-btn speed-btn" data-speed="0.75">0.75x</button>
+        <button class="tb-btn speed-btn" data-speed="0.88">0.88x</button>
+        <button class="tb-btn speed-btn active" data-speed="1.0">1.0x</button>
+      </div>
+      <div class="btn-group">
+        <span class="score-box">🎯 Đúng: <span id="scoreVal">0</span> / 16</span>
+        <span class="timer-box">⏱️ <span id="timerText">00:00</span> <button class="timer-btn" id="timerToggle">Bắt đầu</button></span>
+        <button class="tb-btn reset-btn" id="resetBtn">🔄 Làm lại</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button class="tb-btn" id="toggleAllAns">✅ Hiện tất cả đáp án</button>
+        <button class="tb-btn" id="toggleAllVi">📖 Hiện tất cả nghĩa</button>
+        <button class="tb-btn" id="toggleAllExp">💡 Hiện tất cả giải thích &amp; mẹo</button>
+        <button class="tb-btn active" id="toggleTags">🏷️ Nhãn dạng câu</button>
+      </div>
+    </div>
+
+    <div class="q-nav" id="qNav"></div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="hint-banner">
+    💡 <b>Mẹo tự học Part 6:</b> Khi em chọn đúng (hoặc bật <b>Hiện tất cả đáp án</b>), từ/câu đúng sẽ tự động điền thẳng vào chỗ trống trên đoạn văn để em đọc liền mạch! Bấm vào <b>bất kỳ từ tiếng Anh nào</b> để nghe phát âm &amp; tra từ điển TOEIC ngay lập tức.
+  </div>
+  <div id="passagesWrap" style="display:flex;flex-direction:column;gap:26px;"></div>
+</main>
+
+<div class="fb-toast" id="fbToast">
+  <div class="fb-emoji" id="fbEmoji">❤️</div>
+  <div class="fb-msg" id="fbMsg">Chính xác!</div>
+</div>
+
+<div class="dict-backdrop" id="dictModal">
+  <div class="dict-card">
+    <button class="dict-close" id="dictClose">✕</button>
+    <div class="dict-word">
+      <span id="dWord">word</span>
+      <button class="dict-speak" id="dSpeak">🔊 Phát âm</button>
+    </div>
+    <div class="dict-meta" id="dMeta">/ipa/ • (pos)</div>
+    <div class="dict-vi" id="dVi">Đang tra nghĩa...</div>
+    <div class="dict-extra" id="dExtra"></div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = [{"pid": 1, "title": "Đoạn 1: Câu 131–134", "type": "Advertisement (Quảng cáo thương hiệu bánh Muffin Lady Muffins)", "header_meta": "Muffin Lady Muffins — Authentic Homemade Tradition", "paragraphs": ["One day nearly 160 years ago, Arianna Sweeney brought some of her homemade muffins to the local town square to give to her friends. Everyone loved them! {{131}}, Ms. Sweeney started sharing muffins with anyone who wanted one. {{132}} After a few months, she became known around town as the Muffin Lady.", "Today, Muffin Lady Muffins are made by hand {{133}} the same original recipes developed by Arianna Sweeney. We are committed to baking Muffin Lady Muffins authentically with only the finest ingredients. We hope you enjoy our delicious {{134}}."], "vi_paragraphs": ["Bánh Muffin Lady Muffins — Truyền thống làm bánh thủ công nguyên bản", "Một ngày nọ cách đây gần 160 năm, Arianna Sweeney mang một ít bánh muffin tự làm ra quảng trường thị trấn để tặng bạn bè. Ai nấy đều mê mẩn! Chẳng bao lâu sau, cô Sweeney bắt đầu chia sẻ bánh muffin cho bất cứ ai muốn thưởng thức. Mỗi tuần, cô đều nướng một hương vị mới để mang tặng những người háo hức đón nhận. Sau vài tháng, cô trở nên nổi tiếng khắp thị trấn với biệt danh Quý bà Muffin (Muffin Lady).", "Ngày nay, bánh Muffin Lady Muffins vẫn được làm thủ công bằng chính những công thức nguyên bản do Arianna Sweeney sáng tạo nên. Chúng tôi cam kết nướng bánh Muffin Lady Muffins chuẩn vị chỉ với những nguyên liệu thượng hạng nhất. Chúng tôi hy vọng bạn sẽ thưởng thức những sáng tạo ẩm thực thơm ngon của chúng tôi."], "questions": [{"id": 131, "category": "Giới từ & Liên từ", "tag": "Cụm trạng từ chỉ thời gian (Before long)", "stem": "Everyone loved them! _______, Ms. Sweeney started sharing muffins with anyone who wanted one.", "options": {"A": "Now that", "B": "After all", "C": "Otherwise", "D": "Before long"}, "ans": "D", "ipa": "/bɪˈfɔː lɒŋ, mɪz ˈswiːni ˈstɑːtɪd ˈʃeərɪŋ ˈmʌfɪnz wɪð ˈeniwʌn huː ˈwɒntɪd wʌn/", "vi": "Chẳng bao lâu sau, cô Sweeney bắt đầu chia sẻ bánh muffin cho bất cứ ai muốn thưởng thức.", "opt_vi": {"A": "Now that (liên từ: bởi vì giờ đây + S + V — không đứng một mình trước dấu phẩy)", "B": "After all (trạng từ: rốt cuộc thì, sau tất cả)", "C": "Otherwise (trạng từ: nếu không thì)", "D": "Before long (cụm trạng từ: chẳng bao lâu sau = soon afterward)"}, "explain": {"correct": "Câu trước kể chuyện cô mang bánh tặng bạn bè và ai cũng thích; câu sau kể diễn biến tiếp theo ngay sau đó (cô bắt đầu chia bánh cho tất cả mọi người) → cụm trạng từ nối trình tự thời gian chuẩn nhất là <b>Before long</b> (Chẳng bao lâu sau).", "wrong": "<b>(A) Now that</b> là liên từ nối mệnh đề nên không đứng độc lập trước dấu phẩy; <b>(B) After all</b> và <b>(C) Otherwise</b> sai nghĩa.", "tip": "Mạch kể chuyện quá khứ: <b>Everyone loved them! Before long, [sự việc tiếp theo]...</b>!"}}, {"id": 132, "category": "Điền câu", "tag": "Điền câu bổ sung chi tiết quá khứ về nhân vật", "stem": "Chọn câu phù hợp nhất điền vào vị trí [132].", "options": {"A": "With many savory options, muffins are not just for breakfast anymore.", "B": "Every week, she baked a new variety to deliver to eager takers.", "C": "She would take daily walks with her friends.", "D": "Unfortunately, it took nearly three hours to prepare a batch."}, "ans": "B", "ipa": "/ˈevri wiːk, ʃiː beɪkt ə njuː vəˈraɪəti tə dɪˈlɪvə tuː ˈiːɡə ˈteɪkəz/", "vi": "Mỗi tuần, cô đều nướng một hương vị mới để mang tặng những người háo hức đón nhận.", "opt_vi": {"A": "Với nhiều lựa chọn vị mặn, bánh muffin không còn chỉ dành cho bữa sáng nữa.", "B": "Mỗi tuần, cô đều nướng một hương vị mới để mang tặng những người háo hức đón nhận.", "C": "Cô thường đi dạo hằng ngày cùng bạn bè.", "D": "Thật không may, phải mất gần ba giờ để chuẩn bị một mẻ bánh."}, "explain": {"correct": "Câu ngay trước nói <i>\"Ms. Sweeney started sharing muffins with <b>anyone who wanted one</b>\"</i> và câu sau nói <i>\"After a few months, she became known around town as the Muffin Lady\"</i>. Câu <b>(B)</b> dùng <b>she baked... to deliver to eager takers</b> (= anyone who wanted one) giải thích lý do chỉ sau vài tháng cả thị trấn đều biết đến cô!", "wrong": "<b>(A)</b> chia thì hiện tại (lạc khỏi câu chuyện 160 năm trước); <b>(C)</b> lạc đề đi dạo; <b>(D)</b> giọng điệu tiêu cực không hợp quảng cáo.", "tip": "Bắt cặp đồng nghĩa nối liền trước–sau: <b>anyone who wanted one ↔ eager takers → known as the Muffin Lady</b>!"}}, {"id": 133, "category": "Thì & Động từ", "tag": "Phân từ rút gọn chỉ cách thức (using)", "stem": "Today, Muffin Lady Muffins are made by hand _______ the same original recipes developed by Arianna Sweeney.", "options": {"A": "using", "B": "used", "C": "use", "D": "to use"}, "ans": "A", "ipa": "/təˈdeɪ, ˈmʌfɪn ˈleɪdi ˈmʌfɪnz ɑː meɪd baɪ hænd ˈjuːzɪŋ ðə seɪm əˈrɪdʒənəl ˈresɪpiz/", "vi": "Ngày nay, bánh Muffin Lady Muffins vẫn được làm thủ công bằng cách sử dụng chính những công thức nguyên bản...", "opt_vi": {"A": "using (V-ing / giới từ: sử dụng, dùng)", "B": "used (V-ed: bị động — sai vì phía sau có tân ngữ the same original recipes)", "C": "use (V nguyên mẫu — sai ngữ pháp)", "D": "to use (to-V chỉ mục đích — sai nghĩa)"}, "explain": {"correct": "Mệnh đề chính đã có động từ chia thì <i>are made</i>. Phía sau có cụm danh từ tân ngữ <i>the same original recipes</i> nên cần phân từ hiện tại mang nghĩa chủ động chỉ cách thức: <b>using</b> (sử dụng các công thức nguyên bản).", "wrong": "<b>(B) used</b> dùng cho bị động; <b>(C) use</b> và <b>(D) to use</b> sai cấu trúc.", "tip": "Thấy <b>S + be + V3/ed + _______ + Cụm danh từ</b> → chọn ngay <b>using</b>!"}}, {"id": 134, "category": "Từ loại", "tag": "Từ loại (Danh từ số nhiều sau tính từ)", "stem": "We hope you enjoy our delicious _______.", "options": {"A": "creates", "B": "created", "C": "creatively", "D": "creations"}, "ans": "D", "ipa": "/wiː həʊp juː ɪnˈdʒɔɪ ˈaʊə dɪˈlɪʃəs kriˈeɪʃənz/", "vi": "Chúng tôi hy vọng bạn sẽ thưởng thức những sáng tạo ẩm thực thơm ngon của chúng tôi.", "opt_vi": {"A": "creates (v-s): tạo ra", "B": "created (v-ed): đã tạo ra", "C": "creatively (adv): một cách sáng tạo", "D": "creations (n số nhiều): các tác phẩm/sáng tạo (ở đây là các loại bánh)"}, "explain": {"correct": "Sau tính từ sở hữu <i>our</i> và tính từ <i>delicious</i> cần một <b>danh từ (n)</b> đóng vai trò tân ngữ cho động từ <i>enjoy</i> → <b>creations</b> (những món bánh sáng tạo).", "wrong": "<b>(A) creates</b>, <b>(B) created</b> là động từ; <b>(C) creatively</b> là trạng từ.", "tip": "Vị trí cuối câu 2 giây: <b>our (tính từ sở hữu) + delicious (tính từ) + Danh từ (creations)</b>!"}}]}, {"pid": 2, "title": "Đoạn 2: Câu 135–138", "type": "Product Description (Mô tả sản phẩm xà phòng rửa tay thiên nhiên)", "header_meta": "Teksheen Supply >> Products >> Natural Hand Soap", "paragraphs": ["Many brands of hand soap contain unnecessary chemicals. For those who {{135}} a soap with no added artificial substances, Teksheen Supply's natural hand soap is the ideal choice. This unscented soap is packaged in a handy dispenser bottle. {{136}} patented formula is designed to keep your hands clean yet soft with a mix of natural vitamins and oils.", "{{137}} Do you operate a business and want a safe and effective hand soap manufactured through sustainable processes? If so, you may purchase this {{138}} in bulk at discounted prices. Visit our Ordering page for details."], "vi_paragraphs": ["Teksheen Supply >> Sản phẩm >> Xà phòng Rửa tay Tự nhiên", "Nhiều thương hiệu xà phòng rửa tay chứa các hóa chất không cần thiết. Đối với những ai ưa chuộng loại xà phòng không pha thêm chất nhân tạo, xà phòng rửa tay tự nhiên của Teksheen Supply là lựa chọn lý tưởng. Loại xà phòng không mùi này được đóng trong chai có vòi nhấn tiện dụng. Công thức độc quyền của nó được thiết kế để giữ cho đôi tay bạn sạch sẽ nhưng vẫn mềm mại nhờ sự kết hợp của các vitamin và tinh dầu tự nhiên.", "Việc rửa tay là điều thiết yếu đối với người lao động trong ngành thực phẩm. Bạn có đang điều hành một doanh nghiệp và muốn tìm loại xà phòng rửa tay an toàn, hiệu quả được sản xuất theo quy trình bền vững không? Nếu có, bạn có thể mua sản phẩm này với số lượng lớn ở mức giá chiết khấu. Hãy truy cập trang Đặt hàng của chúng tôi để biết thêm chi tiết."], "questions": [{"id": 135, "category": "Từ loại", "tag": "Từ loại (Động từ chia thì hiện tại đơn trong mệnh đề quan hệ)", "stem": "For those who _______ a soap with no added artificial substances, Teksheen Supply's natural hand soap is the ideal choice.", "options": {"A": "prefer", "B": "preferring", "C": "preferable", "D": "preference"}, "ans": "A", "ipa": "/fə ðəʊz huː prɪˈfɜːr ə səʊp wɪð nəʊ ˈædɪd ˌɑːtɪˈfɪʃəl ˈsʌbstənsɪz/", "vi": "Đối với những ai ưa chuộng loại xà phòng không pha thêm chất nhân tạo...", "opt_vi": {"A": "prefer (v nguyên mẫu / hiện tại đơn số nhiều): ưa chuộng, thích hơn", "B": "preferring (V-ing): thiếu trợ động từ", "C": "preferable (adj): đáng ưa thích hơn", "D": "preference (n): sự ưa thích"}, "explain": {"correct": "Đại từ quan hệ <i>who</i> thay cho chủ ngữ số nhiều <i>those</i> (những người mà), nên cần một <b>động từ chính</b> chia thì hiện tại đơn số nhiều → <b>prefer</b>.", "wrong": "<b>(B) preferring</b> không làm động từ chính; <b>(C) preferable</b> là tính từ; <b>(D) preference</b> là danh từ.", "tip": "Cấu trúc quảng cáo kinh điển: <b>For those who + V(số nhiều) (prefer / want / need)...</b>!"}}, {"id": 136, "category": "Đại từ & Lượng từ", "tag": "Tính từ sở hữu (Its)", "stem": "This unscented soap is packaged in a handy dispenser bottle. _______ patented formula is designed to keep your hands clean yet soft...", "options": {"A": "Its", "B": "Such", "C": "Some", "D": "None"}, "ans": "A", "ipa": "/ɪts ˈpætəntɪd ˈfɔːmjʊlə ɪz dɪˈzaɪnd tə kiːp jɔː hændz kliːn jet sɒft/", "vi": "Công thức được cấp bằng sáng chế của nó được thiết kế để giữ cho đôi tay bạn sạch sẽ nhưng vẫn mềm mại...", "opt_vi": {"A": "Its (tính từ sở hữu: của nó — quy chiếu về This unscented soap)", "B": "Such (such + a/an + N đếm được số ít — thiếu mạo từ a)", "C": "Some (một vài — không hợp nghĩa với 1 loại xà phòng cụ thể)", "D": "None (không cái nào — không đứng trực tiếp trước cụm danh từ)"}, "explain": {"correct": "Câu trước giới thiệu <b>This unscented soap</b> (danh từ số ít chỉ vật). Câu sau nói về công thức độc quyền của chính loại xà phòng đó → dùng tính từ sở hữu <b>Its</b> (<i>Its patented formula</i>).", "wrong": "<b>(B) Such</b> thiếu mạo từ <i>a</i>; <b>(C) Some</b> và <b>(D) None</b> sai nghĩa và ngữ pháp.", "tip": "Quy chiếu sở hữu cho sản phẩm số ít ở câu trước: <b>This soap → Its patented formula</b>!"}}, {"id": 137, "category": "Điền câu", "tag": "Điền câu dẫn nhập nhóm khách hàng doanh nghiệp", "stem": "Chọn câu phù hợp nhất điền vào vị trí [137].", "options": {"A": "Many soaps have a fragrance that is too strong for customers.", "B": "Handwashing is essential for workers in the food industry.", "C": "Several factors can influence the price of soap products.", "D": "All the ingredients are sourced from plants found in the wild."}, "ans": "B", "ipa": "/ˈhændˌwɒʃɪŋ ɪz ɪˈsenʃəl fə ˈwɜːkəz ɪn ðə fuːd ˈɪndəstri/", "vi": "Việc rửa tay là điều thiết yếu đối với người lao động trong ngành thực phẩm.", "opt_vi": {"A": "Nhiều loại xà phòng có mùi hương quá nồng đối với khách hàng.", "B": "Việc rửa tay là điều thiết yếu đối với người lao động trong ngành thực phẩm.", "C": "Một số yếu tố có thể ảnh hưởng đến giá sản phẩm xà phòng.", "D": "Tất cả nguyên liệu đều có nguồn gốc từ thực vật mọc hoang dã."}, "explain": {"correct": "Đoạn 1 hướng tới người dùng cá nhân (<i>keep your hands clean</i>), còn đoạn 2 chuyển sang đối tượng khách hàng doanh nghiệp mua sỉ (<i>Do you operate a business and want a safe and effective hand soap... purchase in bulk</i>). Câu <b>(B)</b> mở đầu đoạn 2 bằng ví dụ ngành thực phẩm cần rửa tay thường xuyên tạo bước chuyển sang khách hàng doanh nghiệp cực mượt!", "wrong": "<b>(A), (C), (D)</b> đều không kết nối với chủ đề bán buôn cho doanh nghiệp ở đoạn 2.", "tip": "Chuyển đoạn từ <b>cá nhân (Đoạn 1) → doanh nghiệp mua sỉ (Đoạn 2)</b>: chọn câu dẫn nhập về <b>workers in the food industry</b>!"}}, {"id": 138, "category": "Từ vựng", "tag": "Từ vựng (Danh từ chỉ mặt hàng sản phẩm: item)", "stem": "If so, you may purchase this _______ in bulk at discounted prices.", "options": {"A": "equipment", "B": "fabric", "C": "issue", "D": "item"}, "ans": "D", "ipa": "/ɪf səʊ, juː meɪ ˈpɜːtʃəs ðɪs ˈaɪtəm ɪn bʌlk æt ˌdɪsˈkaʊntɪd ˈpraɪsɪz/", "vi": "Nếu có, bạn có thể mua mặt hàng này với số lượng lớn ở mức giá chiết khấu.", "opt_vi": {"A": "equipment (n): trang thiết bị máy móc (không đếm được)", "B": "fabric (n): vải vóc", "C": "issue (n): vấn đề / số báo", "D": "item (n): mặt hàng, sản phẩm"}, "explain": {"correct": "Từ <i>this _______</i> quy chiếu lại sản phẩm xà phòng rửa tay đang bán trên trang web → danh từ thương mại chuẩn xác để chỉ một sản phẩm đang rao bán là <b>item</b> (<i>purchase this item in bulk</i>).", "wrong": "<b>(A) equipment</b> (thiết bị), <b>(B) fabric</b> (vải), <b>(C) issue</b> (vấn đề) đều sai loại sản phẩm.", "tip": "Từ đồng nghĩa bán lẻ/thương mại điện tử kinh điển: <b>this product = this item</b>!"}}]}, {"pid": 3, "title": "Đoạn 3: Câu 139–142", "type": "Article (Bài báo về nhà hàng sắp đóng cửa để nghỉ hưu)", "header_meta": "Moortap Bistro Plans to Close Its Doors", "paragraphs": ["When Rowena Ellison opened the Moortap Bistro in a remote village in the Downland Moors, she wanted to attract customers from larger towns. She {{139}} an unusual menu of local dishes prepared with less familiar ingredients, all in a beautiful setting. Her plan worked. The {{140}} became one of the area's most successful venues and remains so now. At this point, though, Ellison says she is ready to close the bistro and retire.", "\"I've loved every minute of this adventure,\" says Ellison. \"I've been in the restaurant business for almost 50 years. {{141}} It's such a {{142}} environment. I'm finally ready to slow down.\"", "Ellison intends to spend more time in her garden. She is searching for a buyer for the bistro."], "vi_paragraphs": ["Nhà hàng Moortap Bistro Lên kế hoạch Đóng cửa", "Khi Rowena Ellison mở nhà hàng Moortap Bistro tại một ngôi làng hẻo lánh ở vùng Downland Moors, bà muốn thu hút thực khách từ các thị trấn lớn hơn. Bà đã phục vụ một thực đơn độc đáo gồm các món ăn địa phương chế biến từ những nguyên liệu ít phổ biến, tất cả trong một khung cảnh tuyệt đẹp. Kế hoạch của bà đã thành công. Quán ăn này đã trở thành một trong những địa điểm thành công nhất khu vực và vẫn giữ vững phong độ đó đến nay. Tuy nhiên, ở thời điểm này, bà Ellison cho biết bà đã sẵn sàng đóng cửa nhà hàng và nghỉ hưu.", "\"Tôi yêu từng phút giây của hành trình này,\" bà Ellison chia sẻ. \"Tôi đã gắn bó với ngành nhà hàng gần 50 năm rồi. Nhưng đã đến lúc cho một khởi đầu mới. Đây là một môi trường làm việc quá đỗi hối hả. Cuối cùng thì tôi cũng sẵn sàng sống chậm lại rồi.\"", "Bà Ellison dự định dành nhiều thời gian hơn cho khu vườn của mình. Bà đang tìm kiếm người mua lại nhà hàng."], "questions": [{"id": 139, "category": "Thì & Động từ", "tag": "Thì Quá khứ đơn (offered)", "stem": "When Rowena Ellison opened the Moortap Bistro in a remote village in the Downland Moors, she wanted to attract customers from larger towns. She _______ an unusual menu of local dishes...", "options": {"A": "offers", "B": "offered", "C": "will offer", "D": "is offering"}, "ans": "B", "ipa": "/ʃiː ˈɒfəd ən ʌnˈjuːʒuəl ˈmenjuː əv ˈləʊkəl ˈdɪʃɪz/", "vi": "Bà đã phục vụ một thực đơn độc đáo gồm các món ăn địa phương...", "opt_vi": {"A": "offers (hiện tại đơn)", "B": "offered (quá khứ đơn: đã cung cấp/phục vụ)", "C": "will offer (tương lai đơn)", "D": "is offering (hiện tại tiếp diễn)"}, "explain": {"correct": "Đoạn văn đang kể lại thời điểm bà Ellison mới mở nhà hàng trong quá khứ (<i>opened... wanted... Her plan worked</i>) → chia động từ ở thì <b>Quá khứ đơn: offered</b>.", "wrong": "<b>(A), (C), (D)</b> đều không hòa hợp thì quá khứ với chuỗi động từ kể chuyện xung quanh.", "tip": "Đồng bộ thì với chuỗi động từ xung quanh: <b>opened → wanted → offered → worked</b>!"}}, {"id": 140, "category": "Từ vựng", "tag": "Từ vựng (Danh từ thay thế chỉ quán ăn/nhà hàng: eatery)", "stem": "The _______ became one of the area's most successful venues and remains so now.", "options": {"A": "field", "B": "clinic", "C": "eatery", "D": "theater"}, "ans": "C", "ipa": "/ði ˈiːtəri bɪˈkeɪm wʌn əv ði ˈeəriəz məʊst səkˈsesfəl ˈvenjuːz/", "vi": "Quán ăn này đã trở thành một trong những địa điểm thành công nhất khu vực...", "opt_vi": {"A": "field (n): cánh đồng / lĩnh vực", "B": "clinic (n): phòng khám", "C": "eatery (n): quán ăn, nhà hàng (= restaurant / bistro)", "D": "theater (n): nhà hát, rạp chiếu"}, "explain": {"correct": "Chủ thể đang được nhắc đến là <i>Moortap Bistro</i> (một nhà hàng/quán ăn). Danh từ đồng nghĩa thay thế chuẩn xác trong báo chí ẩm thực là <b>eatery</b> (quán ăn/nhà hàng).", "wrong": "<b>(A) field</b>, <b>(B) clinic</b>, <b>(D) theater</b> đều sai loại hình địa điểm.", "tip": "Từ đồng nghĩa báo chí ẩm thực siêu hay gặp: <b>restaurant / bistro = eatery</b>!"}}, {"id": 141, "category": "Điền câu", "tag": "Điền câu chuyển ý quyết định nghỉ hưu", "stem": "Chọn câu phù hợp nhất điền vào vị trí [141].", "options": {"A": "I update the menu quarterly based on diners' feedback.", "B": "Even so, business has not been good lately.", "C": "My parents managed the bistro before I was born.", "D": "But the time has come for something new."}, "ans": "D", "ipa": "/bʌt ðə taɪm hæz kʌm fə ˈsʌmθɪŋ njuː/", "vi": "Nhưng đã đến lúc cho một điều gì đó mới mẻ rồi.", "opt_vi": {"A": "Tôi cập nhật thực đơn hằng quý dựa trên phản hồi thực khách.", "B": "Dù vậy, việc kinh doanh gần đây không tốt (sai — đoạn 1 nói remains successful now).", "C": "Bố mẹ tôi quản lý quán này trước khi tôi sinh ra (sai — bà Ellison tự mở quán).", "D": "Nhưng đã đến lúc cho một điều gì đó mới mẻ rồi."}, "explain": {"correct": "Câu ngay trước bà nói đã yêu nghề nhà hàng suốt 50 năm (<i>loved every minute... for almost 50 years</i>), và câu sau nói bà muốn sống chậm lại để nghỉ hưu. Câu <b>(D)</b> dùng liên từ <b>But</b> chuyển hướng sang chương mới của cuộc đời cực tự nhiên!", "wrong": "<b>(B)</b> mâu thuẫn với <i>remains so now</i>; <b>(C)</b> mâu thuẫn với <i>When Rowena Ellison opened...</i>; <b>(A)</b> lạc mạch.", "tip": "Mạch tâm sự nghỉ hưu: <b>Gắn bó 50 năm → But the time has come for something new (D) → ready to slow down</b>!"}}, {"id": 142, "category": "Từ vựng", "tag": "Từ vựng (Tính từ miêu tả nhịp độ công việc: fast-paced)", "stem": "It's such a _______ environment. I'm finally ready to slow down.", "options": {"A": "fast-paced", "B": "comforting", "C": "widespread", "D": "family-oriented"}, "ans": "A", "ipa": "/ɪts sʌtʃ ə ˌfɑːstˈpeɪst ɪnˈvaɪrənmənt. aɪm ˈfaɪnəli ˈredi tə sləʊ daʊn/", "vi": "Đây là một môi trường làm việc quá đỗi hối hả. Cuối cùng thì tôi cũng sẵn sàng sống chậm lại rồi.", "opt_vi": {"A": "fast-paced (adj): nhịp độ nhanh, hối hả (tương phản trực tiếp với slow down)", "B": "comforting (adj): an ủi, dễ chịu", "C": "widespread (adj): lan rộng, phổ biến", "D": "family-oriented (adj): hướng về gia đình"}, "explain": {"correct": "Câu ngay sau giải thích lý do bà muốn nghỉ ngơi: <i>\"I'm finally ready to <b>slow down</b>\"</i> (sống chậm lại). Tính từ tương phản giải thích cho việc muốn <i>slow down</i> chính là môi trường ngành nhà hàng quá <b>nhanh, hối hả (fast-paced)</b>.", "wrong": "<b>(B) comforting</b>, <b>(C) widespread</b>, <b>(D) family-oriented</b> không tạo lý do đối lập với <i>slow down</i>.", "tip": "Bắt cặp từ trái nghĩa 2 giây ở 2 câu liền kề: <b>fast-paced environment ↔ ready to slow down</b>!"}}]}, {"pid": 4, "title": "Đoạn 4: Câu 143–146", "type": "E-mail (Tư vấn giải pháp sửa chữa lối đi ô tô)", "header_meta": "To: Amelia Sanchez <amelia.sanchez@silvermail.co.uk>\nFrom: Brooks Hunley <b.hunley@carltonamespaving.co.uk>\nDate: 10 October | Subject: Follow-up on our recent meeting", "paragraphs": ["Dear Ms. Sanchez,", "I am following up on our recent site visit with recommendations for repairing your business's driveway.", "As noted during the visit, the current driveway contains several low spots where water collects during heavy rains. We could address this drainage issue in {{143}} ways. The first would be to patch the low spots with filler. {{144}}, we could remove all of the old asphalt and replace it with a porous material such as crushed gravel. {{145}} A gravel bed allows rainwater to pass into the underlying soil and be reabsorbed.", "Please give me a call {{146}} it is convenient so that we can talk about next steps.\nBrooks Hunley\nCarlton Ames Paving"], "vi_paragraphs": ["Kính gửi cô Sanchez,", "Tôi viết thư này để tiếp nối buổi khảo sát thực địa gần đây kèm theo các đề xuất sửa chữa lối xe chạy của doanh nghiệp cô.", "Như đã ghi nhận trong buổi khảo sát, lối xe chạy hiện tại có một số chỗ trũng khiến nước đọng lại khi mưa lớn. Chúng ta có thể xử lý vấn đề thoát nước này theo một vài cách. Cách thứ nhất là trám các chỗ trũng bằng vật liệu lấp đầy. Cách khác, chúng ta có thể bóc bỏ toàn bộ lớp nhựa đường cũ và thay bằng vật liệu thấm nước như sỏi nghiền. Phương án này chính là giải pháp mà chúng tôi khuyên dùng. Một lớp nền sỏi cho phép nước mưa thấm xuống lớp đất bên dưới và được hấp thụ lại.", "Vui lòng gọi cho tôi bất cứ lúc nào thuận tiện để chúng ta trao đổi về các bước tiếp theo.\nBrooks Hunley\nCông ty Lát đường Carlton Ames"], "questions": [{"id": 143, "category": "Đại từ & Lượng từ", "tag": "Lượng từ đi với danh từ số nhiều khẳng định (several)", "stem": "We could address this drainage issue in _______ ways. The first would be to patch the low spots with filler.", "options": {"A": "any", "B": "several", "C": "much", "D": "enough"}, "ans": "B", "ipa": "/wiː kʊd əˈdres ðɪs ˈdreɪnɪdʒ ˈɪʃuː ɪn ˈsevrəl weɪz/", "vi": "Chúng ta có thể xử lý vấn đề thoát nước này theo một vài cách.", "opt_vi": {"A": "any (bất kỳ — thường dùng trong câu phủ định/nghi vấn)", "B": "several (một vài — đi với danh từ đếm được số nhiều trong câu khẳng định)", "C": "much (nhiều — chỉ đi với danh từ không đếm được)", "D": "enough (đủ — không hợp nghĩa liệt kê giải pháp)"}, "explain": {"correct": "Phía sau là danh từ đếm được số nhiều <i>ways</i> trong câu khẳng định, và các câu tiếp theo liệt kê từng phương án (<i>The first...</i>) → dùng lượng từ <b>several</b> (<i>in several ways</i>).", "wrong": "<b>(C) much</b> không đi với danh từ số nhiều <i>ways</i>; <b>(A) any</b> và <b>(D) enough</b> sai nghĩa.", "tip": "Cụm mở đầu liệt kê giải pháp quen thuộc: <b>in several ways / in two ways</b>!"}}, {"id": 144, "category": "Giới từ & Liên từ", "tag": "Trạng từ nối phương án lựa chọn (Alternatively)", "stem": "The first would be to patch the low spots with filler. _______, we could remove all of the old asphalt and replace it with a porous material...", "options": {"A": "Likewise", "B": "Therefore", "C": "Regardless", "D": "Alternatively"}, "ans": "D", "ipa": "/ɔːlˈtɜːnətɪvli, wiː kʊd rɪˈmuːv ɔːl əv ði əʊld ˈæsfælt/", "vi": "Cách khác, chúng ta có thể bóc bỏ toàn bộ lớp nhựa đường cũ và thay bằng vật liệu thấm nước...", "opt_vi": {"A": "Likewise: tương tự như vậy", "B": "Therefore: do đó", "C": "Regardless: bất kể, dù sao đi nữa", "D": "Alternatively: hoặc cách khác, như một phương án thay thế"}, "explain": {"correct": "Câu trước nêu phương án 1 (<i>The first would be...</i>), câu sau nêu phương án 2 thay thế (<i>remove all of the old asphalt...</i>) → dùng <b>Alternatively</b>.", "wrong": "<b>(A) Likewise</b>, <b>(B) Therefore</b>, <b>(C) Regardless</b> đều sai quan hệ liệt kê phương án thay thế.", "tip": "Thấy <b>The first would be [Phương án 1]. _______, we could [Phương án 2]</b> → khoanh thẳng <b>Alternatively</b>!"}}, {"id": 145, "category": "Điền câu", "tag": "Điền câu bày tỏ sự khuyến nghị phương án tối ưu", "stem": "Chọn câu phù hợp nhất điền vào vị trí [145].", "options": {"A": "We regularly repair both commercial and private driveways.", "B": "This approach is the one we would recommend.", "C": "Please consider posting a review on our Web site.", "D": "We will provide you with an itemized receipt."}, "ans": "B", "ipa": "/ðɪs əˈprəʊtʃ ɪz ðə wʌn wiː wʊd ˌrekəˈmend/", "vi": "Phương pháp này chính là giải pháp mà chúng tôi khuyên dùng.", "opt_vi": {"A": "Chúng tôi thường xuyên sửa chữa cả lối xe thương mại lẫn nhà riêng.", "B": "Phương pháp này chính là giải pháp mà chúng tôi khuyên dùng.", "C": "Vui lòng cân nhắc đăng đánh giá lên trang web của chúng tôi.", "D": "Chúng tôi sẽ cung cấp cho bạn hóa đơn chi tiết từng khoản."}, "explain": {"correct": "Câu 1 email nêu mục đích viết thư là đưa ra <i>recommendations</i> (đề xuất). Sau khi nêu phương án 2 (trải sỏi nghiền), câu <b>(B)</b> dùng <b>This approach</b> quy chiếu về phương án trải sỏi và khẳng định đây là giải pháp khuyên dùng, rồi câu sau giải thích ưu điểm của lớp sỏi (<i>A gravel bed allows rainwater to pass...</i>) cực kỳ ăn khớp!", "wrong": "<b>(A), (C), (D)</b> làm ngắt quãng phần giải thích ưu điểm của lớp sỏi (<i>gravel bed</i>).", "tip": "Bắt cụm quy chiếu <b>This approach = thay bằng sỏi nghiền (crushed gravel) → câu sau giải thích ưu điểm gravel bed</b>!"}}, {"id": 146, "category": "Giới từ & Liên từ", "tag": "Liên từ thời gian (whenever = bất cứ khi nào)", "stem": "Please give me a call _______ it is convenient so that we can talk about next steps.", "options": {"A": "yet", "B": "whenever", "C": "until", "D": "besides"}, "ans": "B", "ipa": "/pliːz ɡɪv miː ə kɔːl wenˈevər ɪt ɪz kənˈviːniənt/", "vi": "Vui lòng gọi cho tôi bất cứ khi nào thuận tiện để chúng ta trao đổi về các bước tiếp theo.", "opt_vi": {"A": "yet (nhưng / chưa)", "B": "whenever (liên từ: bất cứ khi nào)", "C": "until (cho đến khi)", "D": "besides (ngoài ra, bên cạnh đó)"}, "explain": {"correct": "Cụm giao tiếp lịch sự cuối email hẹn trao đổi công việc: <b>give me a call whenever it is convenient</b> (gọi cho tôi bất cứ lúc nào cô thấy tiện).", "wrong": "<b>(A) yet</b>, <b>(C) until</b>, <b>(D) besides</b> đều sai nghĩa.", "tip": "Mẫu câu chốt email kinh doanh quen thuộc: <b>give me a call whenever it is convenient</b>!"}}]}];
+const ALL_QUESTIONS = PASSAGES.flatMap(p => p.questions);
+const LOCAL_DICT = {"savory": {"ipa": "/ˈseɪvəri/", "pos": "adj", "vi": "có vị mặn, đậm đà (trái với ngọt)", "syn": "salty, spiced, flavorful", "ant": "sweet"}, "authentically": {"ipa": "/ɔːˈθentɪkli/", "pos": "adv", "vi": "một cách chuẩn vị, đích thực, nguyên bản", "syn": "genuinely, traditionally, truly", "ant": "artificially"}, "unscented": {"ipa": "/ʌnˈsentɪd/", "pos": "adj", "vi": "không mùi hương, không tẩm hương liệu", "syn": "fragrance-free, odorless", "ant": "scented, perfumed"}, "dispenser": {"ipa": "/dɪˈspensər/", "pos": "n", "vi": "bình/hộp có vòi nhấn lấy dung dịch", "syn": "pump bottle, container", "ant": "—"}, "patented": {"ipa": "/ˈpætəntɪd/", "pos": "adj", "vi": "đã được cấp bằng sáng chế độc quyền", "syn": "proprietary, copyrighted, registered", "ant": "generic"}, "sustainable": {"ipa": "/səˈsteɪnəbəl/", "pos": "adj", "vi": "bền vững, thân thiện với môi trường", "syn": "eco-friendly, green, viable", "ant": "unsustainable"}, "remote": {"ipa": "/rɪˈməʊt/", "pos": "adj", "vi": "xa xôi, hẻo lánh; làm việc từ xa", "syn": "isolated, distant, outlying", "ant": "central, urban"}, "eatery": {"ipa": "/ˈiːtəri/", "pos": "n", "vi": "quán ăn, nhà hàng", "syn": "restaurant, bistro, café, diner", "ant": "—"}, "fast-paced": {"ipa": "/ˌfɑːstˈpeɪst/", "pos": "adj", "vi": "có nhịp độ nhanh, hối hả, bận rộn", "syn": "hectic, brisk, rapid", "ant": "slow-paced, leisurely"}, "drainage": {"ipa": "/ˈdreɪnɪdʒ/", "pos": "n", "vi": "hệ thống / khả năng thoát nước", "syn": "water runoff, outflow", "ant": "—"}, "porous": {"ipa": "/ˈpɔːrəs/", "pos": "adj", "vi": "xốp, có lỗ nhỏ cho nước thấm qua được", "syn": "permeable, absorbent", "ant": "impermeable, waterproof"}, "reabsorbed": {"ipa": "/ˌriːəbˈzɔːbd/", "pos": "v", "vi": "được hấp thụ / thấm hút trở lại", "syn": "soaked up again, taken back in", "ant": "—"}};
+const PRAISES = ["Chị Mimi vỗ tay rần rần cho em luôn! Quá đỉnh! 🎉", "Xuất sắc quá em ơi, chị Mimi tự hào về em ghê! 💖", "Chuẩn không cần chỉnh! Chị Mimi chấm 100 điểm luôn! ✨", "Trời ơi giỏi quá trời! Chị Mimi thả nghìn tim cho em! ❤️", "Đúng phóc luôn! Học trò chị Mimi có khác! 🔥", "Quá mượt mà! Chị Mimi tin em sắp chạm mốc 900+ rồi! 🚀", "Bắt bài ETS gọn ơ! Chị Mimi khen em nức nở luôn! 🌟", "Chính xác 100%! Chị Mimi tặng em một tràng pháo tay! 👏", "Nhanh như chớp, chuẩn như máy! Chị Mimi phục sát đất! ⚡", "Ôi đỉnh của chóp! Chị Mimi cười tít mắt vì em đấy! 😍", "Tuyệt vời ông mặt trời! Chị Mimi cộng cho em 10 điểm phong độ! ☀️", "ETS cũng phải chào thua em thôi! Chị Mimi tự hào quá! 🏆", "Đúng rồi nha! Chị Mimi biết ngay em làm được mà! 💪", "Cú khoanh quá uy tín! Chị Mimi duyệt luôn! ✅", "Học đâu chắc đó, chị Mimi thích cái cách em làm bài ghê! 📘", "Quá xịn xò! Chị Mimi thả tim mỏi tay cho em luôn! 💗", "Chuẩn từng milimet! Chị Mimi phong em làm cao thủ đọc hiểu! 👑", "Giỏi dữ vậy trời! Chị Mimi phải học hỏi lại em mất thôi! 😆", "Ngầu quá em ơi! Chị Mimi cổ vũ hết mình cho câu tiếp theo! 🎯", "Đáp án chuẩn không lệch một ly! Chị Mimi mê quá! ✨", "Bẫy của ETS gặp em là tắt điện! Chị Mimi khen nhé! 💡", "Tốc độ và chính xác đều 10/10! Chị Mimi vỗ tay! 🙌", "Em làm bài đỉnh quá, chị Mimi vui nguyên ngày luôn! 🌈", "Đúng rồi nè! Chị Mimi gửi ngàn lời khen tới em! 💐", "Phong độ đỉnh cao! Chị Mimi thấy mùi điểm cao đâu đây rồi! 📈", "Chắc tay quá em ơi! Chị Mimi cực kỳ ấn tượng! 🌟", "Khoanh phát ăn ngay! Chị Mimi tặng em 5 sao chất lượng! ⭐⭐⭐⭐⭐", "Chị Mimi biết em có thực lực mà, chuẩn quá chuẩn! 💖", "Quá thông minh! Em vừa né bẫy ETS cực nghệ luôn! 😎", "Tuyệt cú mèo! Chị Mimi chấm em điểm A+ nha! 🏅"];
+const ENCOURAGES = ["Ôi suýt đúng rồi! Chị Mimi ở đây, mình thử chọn lại câu này nhé! 💪", "Không sao đâu em ơi, sai ở đây để đi thi không sai! Chị Mimi cổ vũ! 🌟", "Bẫy của ETS hơi tinh vi xíu, chị Mimi gợi ý em nhìn kỹ từ khóa quanh chỗ trống/câu hỏi nha! 👀", "Đừng buồn nha, chị Mimi tin lần chọn tiếp theo em sẽ đúng ngay! 💖", "Sai một câu là nhớ thêm một mẹo! Mở 💡 Giải thích của chị Mimi xem nhé! 💡", "Cố lên em ơi! Ai học TOEIC cũng từng dính bẫy này, chị Mimi cũng từng đó! 😄", "Chưa chuẩn lắm nè, hít thở sâu rồi đọc lại cả câu cùng chị Mimi nhé! 📘", "Suýt trúng rồi đó! Chị Mimi tin em chỉ cần soi kỹ dẫn chứng thêm 3 giây thôi! ⏱️", "Không có gì phải nản hết, chị Mimi luôn ở đây đồng hành cùng em! 🤗", "Bẫy ETS vừa gài em đó! Thử lại đáp án khác cho chị Mimi xem nào! 🎯", "Sai lúc luyện tập là điều tuyệt vời nhất để lên điểm thật — chị Mimi hứa luôn! 📈", "Chị Mimi nhắc nhỏ: coi chừng từ loại hoặc cụm paraphrase trong bài nha! 🔍", "Thất bại là mẹ thành công! Chị Mimi cổ vũ em chinh phục lại câu này! 🔥", "Chưa đúng rồi, nhưng đừng vội bỏ cuộc nhé — chị Mimi tin em làm được! 💪", "Một chút nhầm lẫn thôi, chị Mimi vẫn chấm em 10 điểm tinh thần cố gắng! ❤️", "Ôi tiếc quá! Em bấm xem nghĩa hoặc mẹo của chị Mimi rồi chọn lại nhé! 📖", "Cứ bình tĩnh em ơi, đọc chậm lại một nhịp là thấy ngay đáp án — chị Mimi đảm bảo! 🌿", "ETS thích đánh lừa chỗ này lắm, chị Mimi chỉ mẹo trong nút 💡 rồi đó, xem nha! 💡", "Chưa trúng đích, nhưng em đang rất gần rồi! Thử lại cùng chị Mimi nào! 🏹", "Đừng lo lắng nhé, mỗi lần sai là một lần não ghi nhớ sâu hơn — chị Mimi khẳng định! 🧠"];
+
+let currentSpeed = 1.0;
+let userAnswers = {};
+let showAllAns = false;
+let showAllVi = false;
+let showAllExp = false;
+let timerSec = 0;
+let timerInterval = null;
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playCorrectSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [587.33, 880].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      gain.gain.setValueAtTime(0.18, now + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.3);
+    });
+  } catch (e) {}
+}
+function playWrongSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [220, 185].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + i * 0.14);
+      gain.gain.setValueAtTime(0.12, now + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.22);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.24);
+    });
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function showFeedback(isRight) {
+  const toast = document.getElementById('fbToast');
+  document.getElementById('fbEmoji').textContent = isRight ? '❤️' : '🤡';
+  const arr = isRight ? PRAISES : ENCOURAGES;
+  document.getElementById('fbMsg').textContent = arr[Math.floor(Math.random() * arr.length)];
+  toast.className = 'fb-toast show ' + (isRight ? 'right' : 'wrong');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+  if (isRight) {
+    for (let i = 0; i < 6; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['❤️','💖','✨','💙'][i % 4];
+      h.style.left = (35 + Math.random() * 30) + 'vw';
+      h.style.top = (48 + Math.random() * 14) + 'vh';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1250);
+    }
+  }
+}
+
+function makeClickable(text) {
+  return text.replace(/([A-Za-z]+(?:'[A-Za-z]+)?)/g, '<span class="w-click" data-word="$1">$1</span>');
+}
+
+function renderPassagePara(para) {
+  const parts = para.split(/(\{\{\d+\}\})/g);
+  return parts.map(part => {
+    const m = part.match(/^\{\{(\d+)\}\}$/);
+    if (m) return `<span class="blank-slot" id="pblank-${m[1]}">[${m[1]}]</span>`;
+    return makeClickable(part);
+  }).join('');
+}
+
+let cachedUSVoice = null;
+function loadUSVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return;
+  const preferredNames = [
+    'Google US English', 'Microsoft Aria Online', 'Microsoft Jenny Online',
+    'Microsoft Guy Online', 'Samantha', 'Alex', 'Microsoft Zira', 'Microsoft David'
+  ];
+  for (const name of preferredNames) {
+    const found = voices.find(v => v.name.includes(name) && v.lang.toLowerCase().startsWith('en-us'));
+    if (found) { cachedUSVoice = found; return; }
+  }
+  cachedUSVoice = voices.find(v => v.lang.toLowerCase() === 'en-us')
+               || voices.find(v => v.lang.toLowerCase().startsWith('en-us'))
+               || voices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+}
+if ('speechSynthesis' in window) {
+  loadUSVoice();
+  window.speechSynthesis.onvoiceschanged = loadUSVoice;
+}
+
+let activeAudioBox = null;
+let progressTimer = null;
+
+function speakWordUS(text) {
+  if (!('speechSynthesis' in window)) return;
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = Math.min(currentSpeed, 0.9);
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function playTTSBox(boxId, text, defaultLabel) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ tính năng phát âm thanh.');
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const btn = box.querySelector('.play-tts-btn');
+  const fill = box.querySelector('.progress-fill');
+
+  if (activeAudioBox === box) {
+    window.speechSynthesis.cancel();
+    stopActiveAudio();
+    return;
+  }
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+
+  activeAudioBox = box;
+  box.dataset.defaultLabel = defaultLabel;
+  box.classList.add('playing');
+  btn.classList.add('playing');
+  btn.textContent = '⏹ Đang phát (US)...';
+  fill.style.width = '6%';
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = currentSpeed;
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+
+  const totalChars = Math.max(text.length, 1);
+  const estDurationMs = Math.max(1500, (text.split(/\s+/).length * 380) / currentSpeed);
+  const startTime = Date.now();
+
+  progressTimer = setInterval(() => {
+    if (activeAudioBox !== box) { clearInterval(progressTimer); return; }
+    const elapsed = Date.now() - startTime;
+    fill.style.width = Math.min(95, Math.max(8, (elapsed / estDurationMs) * 100)) + '%';
+  }, 80);
+
+  u.onboundary = function(ev) {
+    if (activeAudioBox === box && typeof ev.charIndex === 'number' && ev.charIndex > 0) {
+      fill.style.width = Math.min(98, Math.round((ev.charIndex / totalChars) * 100)) + '%';
+    }
+  };
+  u.onend = function() {
+    if (activeAudioBox === box) {
+      clearInterval(progressTimer);
+      fill.style.width = '100%';
+      setTimeout(() => { if (activeAudioBox === box) stopActiveAudio(); }, 220);
+    }
+  };
+  u.onerror = () => { if (activeAudioBox === box) stopActiveAudio(); };
+  window.speechSynthesis.speak(u);
+}
+
+function stopActiveAudio() {
+  clearInterval(progressTimer);
+  if (activeAudioBox) {
+    activeAudioBox.classList.remove('playing');
+    const btn = activeAudioBox.querySelector('.play-tts-btn');
+    btn.classList.remove('playing');
+    btn.textContent = activeAudioBox.dataset.defaultLabel || '▶ Nghe (Anh - Mỹ)';
+    activeAudioBox.querySelector('.progress-fill').style.width = '0%';
+    activeAudioBox = null;
+  }
+}
+
+function playPassageAudio(pid) {
+  const p = PASSAGES.find(x => x.pid === pid);
+  let fullText = p.paragraphs.join(' ');
+  p.questions.forEach(q => {
+    fullText = fullText.replace(`{{${q.id}}}`, q.options[q.ans]);
+  });
+  playTTSBox(`paudio-${pid}`, fullText, '▶ Nghe cả đoạn hoàn chỉnh (Anh - Mỹ)');
+}
+
+function playQuestionAudio(qId) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  const fullText = q.stem.includes('_______')
+    ? q.stem.replace('_______', q.options[q.ans])
+    : q.options[q.ans];
+  playTTSBox(`qaudio-${qId}`, fullText, '▶ Nghe câu hoàn chỉnh (Anh - Mỹ)');
+}
+
+function renderNav() {
+  const nav = document.getElementById('qNav');
+  let html = PASSAGES.map(p => `<a class="p-jump" href="#p-${p.pid}">Đoạn ${p.pid}</a>`).join('');
+  html += '<span style="color:#cbd5e1;margin:0 4px;">|</span>';
+  html += ALL_QUESTIONS.map(q => `<a class="q-dot" id="dot-${q.id}" href="#q-${q.id}">${q.id}</a>`).join('');
+  nav.innerHTML = html;
+}
+
+function renderPassages() {
+  const wrap = document.getElementById('passagesWrap');
+  wrap.innerHTML = PASSAGES.map(p => {
+    const docParas = p.paragraphs.map(para => `<div class="doc-para">${renderPassagePara(para)}</div>`).join('');
+    const viParas = p.vi_paragraphs.map(vp => `<p>${vp}</p>`).join('');
+
+    const qCards = p.questions.map(q => {
+      const isLongOpt = Object.values(q.options).some(v => v.length > 26);
+      const optsHtml = ['A','B','C','D'].map(l => `
+        <div class="opt-row" id="opt-${q.id}-${l}">
+          <button class="opt-circle" onclick="chooseOption(${q.id}, '${l}')">${l}</button>
+          <div class="opt-text">${makeClickable(q.options[l])}</div>
+        </div>
+      `).join('');
+      const optViHtml = ['A','B','C','D'].map(l => `<div><b>(${l})</b> ${q.opt_vi[l]}</div>`).join('');
+      const stemHtml = q.stem.includes('_______')
+        ? makeClickable(q.stem.split('_______')[0]) + `<span class="blank-slot" id="qblank-${q.id}">_______</span>` + makeClickable(q.stem.split('_______')[1])
+        : q.stem;
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-header">
+            <div class="q-num">
+              <span class="q-badge-num">Câu ${q.id}</span>
+              <span style="font-size:0.8rem;color:#64748b;font-weight:600;">${q.category}</span>
+            </div>
+            <span class="q-tag">🏷️ ${q.tag}</span>
+          </div>
+
+          <div class="q-stem">${stemHtml}</div>
+          <div class="ipa-line"><strong>UK IPA:</strong> ${q.ipa}</div>
+
+          <div class="audio-box" id="qaudio-${q.id}">
+            <button class="play-tts-btn" onclick="playQuestionAudio(${q.id})">▶ Nghe câu hoàn chỉnh (Anh - Mỹ)</button>
+            <div class="wave-wrap">
+              <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="options-grid ${isLongOpt ? 'single-col' : ''}">${optsHtml}</div>
+
+          <div class="card-actions">
+            <label class="chk-label">
+              <input type="checkbox" class="vi-chk" id="vichk-${q.id}" onchange="toggleVi(${q.id}, this.checked)">
+              📖 Hiện nghĩa
+            </label>
+            <button class="exp-toggle-btn" id="expbtn-${q.id}" onclick="toggleExp(${q.id})">💡 Giải thích &amp; Mẹo làm bài</button>
+          </div>
+
+          <div class="vi-box" id="vi-${q.id}">
+            <div class="vi-sentence">🇻🇳 ${q.vi}</div>
+            <div class="vi-opts ${isLongOpt ? 'single-col' : ''}">${optViHtml}</div>
+          </div>
+
+          <div class="exp-box" id="exp-${q.id}">
+            <div class="exp-item"><span class="exp-title">🏷️ Dạng câu hỏi:</span> ${q.tag} (${q.category})</div>
+            <div class="exp-item"><span class="exp-title">✅ Phân tích đáp án đúng (${q.ans} — ${q.options[q.ans]}):</span> ${q.explain.correct}</div>
+            <div class="exp-item"><span class="exp-title">❌ Loại trừ 3 đáp án sai:</span> ${q.explain.wrong}</div>
+            <div class="exp-tip"><span class="exp-title">🎯 Mẹo làm nhanh:</span> ${q.explain.tip}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <section class="passage-section" id="p-${p.pid}">
+        <div class="passage-top">
+          <div class="passage-title-wrap">
+            <span class="passage-badge">📄 ${p.title}</span>
+            <span class="passage-type">${p.type}</span>
+          </div>
+          <label class="chk-label">
+            <input type="checkbox" class="pvi-chk" id="pvichk-${p.pid}" onchange="togglePassageVi(${p.pid}, this.checked)">
+            📖 Dịch cả đoạn văn
+          </label>
+        </div>
+
+        <div class="audio-box" id="paudio-${p.pid}">
+          <button class="play-tts-btn" onclick="playPassageAudio(${p.pid})">▶ Nghe cả đoạn hoàn chỉnh (Anh - Mỹ)</button>
+          <div class="wave-wrap">
+            <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="passage-doc">
+          ${p.header_meta ? `<div class="doc-meta">${makeClickable(p.header_meta)}</div>` : ''}
+          ${docParas}
+        </div>
+
+        <div class="passage-vi" id="pvi-${p.pid}">
+          <div style="font-weight:800;margin-bottom:6px;color:#0369a1;">🇻🇳 Bản dịch tiếng Việt toàn đoạn:</div>
+          ${viParas}
+        </div>
+
+        <div class="q-list">${qCards}</div>
+      </section>
+    `;
+  }).join('');
+}
+
+function fillBlanks(qId, show) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  const pblank = document.getElementById(`pblank-${qId}`);
+  const qblank = document.getElementById(`qblank-${qId}`);
+  if (pblank) {
+    if (show) {
+      pblank.innerHTML = makeClickable(q.options[q.ans]);
+      pblank.classList.add('filled');
+    } else {
+      pblank.textContent = `[${qId}]`;
+      pblank.classList.remove('filled');
+    }
+  }
+  if (qblank) {
+    if (show) {
+      qblank.innerHTML = makeClickable(q.options[q.ans]);
+      qblank.classList.add('filled');
+    } else {
+      qblank.textContent = '_______';
+      qblank.classList.remove('filled');
+    }
+  }
+}
+
+function chooseOption(qId, letter) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  userAnswers[qId] = letter;
+  const isRight = (letter === q.ans);
+
+  ['A','B','C','D'].forEach(l => {
+    document.getElementById(`opt-${qId}-${l}`).classList.remove('correct', 'wrong');
+  });
+
+  const chosenRow = document.getElementById(`opt-${qId}-${letter}`);
+  const dot = document.getElementById(`dot-${qId}`);
+  const card = document.getElementById(`q-${qId}`);
+
+  if (isRight) {
+    chosenRow.classList.add('correct');
+    fillBlanks(qId, true);
+    dot.classList.remove('wrong');
+    dot.classList.add('right');
+    playCorrectSound();
+    showFeedback(true);
+  } else {
+    chosenRow.classList.add('wrong');
+    if (showAllAns) {
+      document.getElementById(`opt-${qId}-${q.ans}`).classList.add('correct');
+      fillBlanks(qId, true);
+    } else {
+      fillBlanks(qId, false);
+    }
+    dot.classList.remove('right');
+    dot.classList.add('wrong');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    playWrongSound();
+    showFeedback(false);
+  }
+  updateScore();
+}
+
+function updateScore() {
+  let c = 0;
+  ALL_QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.ans) c++; });
+  document.getElementById('scoreVal').textContent = c;
+}
+
+function togglePassageVi(pid, force) {
+  const box = document.getElementById(`pvi-${pid}`);
+  const chk = document.getElementById(`pvichk-${pid}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+
+function toggleVi(qId, force) {
+  const box = document.getElementById(`vi-${qId}`);
+  const chk = document.getElementById(`vichk-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+
+function toggleExp(qId, force) {
+  const box = document.getElementById(`exp-${qId}`);
+  const btn = document.getElementById(`expbtn-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  btn.classList.toggle('open', show);
+}
+
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSpeed = parseFloat(btn.dataset.speed);
+  });
+});
+
+document.getElementById('toggleAllAns').addEventListener('click', function() {
+  showAllAns = !showAllAns;
+  this.classList.toggle('active', showAllAns);
+  this.textContent = showAllAns ? '✅ Ẩn tất cả đáp án' : '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    const ansRow = document.getElementById(`opt-${q.id}-${q.ans}`);
+    if (showAllAns) {
+      ansRow.classList.add('correct');
+      fillBlanks(q.id, true);
+    } else if (userAnswers[q.id] !== q.ans) {
+      ansRow.classList.remove('correct');
+      fillBlanks(q.id, false);
+    }
+  });
+});
+
+document.getElementById('toggleAllVi').addEventListener('click', function() {
+  showAllVi = !showAllVi;
+  this.classList.toggle('active', showAllVi);
+  this.textContent = showAllVi ? '📖 Ẩn tất cả nghĩa' : '📖 Hiện tất cả nghĩa';
+  PASSAGES.forEach(p => togglePassageVi(p.pid, showAllVi));
+  ALL_QUESTIONS.forEach(q => toggleVi(q.id, showAllVi));
+});
+
+document.getElementById('toggleAllExp').addEventListener('click', function() {
+  showAllExp = !showAllExp;
+  this.classList.toggle('active', showAllExp);
+  this.textContent = showAllExp ? '💡 Ẩn tất cả giải thích & mẹo' : '💡 Hiện tất cả giải thích & mẹo';
+  ALL_QUESTIONS.forEach(q => toggleExp(q.id, showAllExp));
+});
+
+document.getElementById('toggleTags').addEventListener('click', function() {
+  const hidden = document.body.classList.toggle('hide-tags');
+  this.classList.toggle('active', !hidden);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  userAnswers = {};
+  showAllAns = false;
+  document.getElementById('toggleAllAns').classList.remove('active');
+  document.getElementById('toggleAllAns').textContent = '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    ['A','B','C','D'].forEach(l => document.getElementById(`opt-${q.id}-${l}`).classList.remove('correct', 'wrong'));
+    fillBlanks(q.id, false);
+    document.getElementById(`dot-${q.id}`).classList.remove('right', 'wrong');
+  });
+  updateScore();
+  clearInterval(timerInterval); timerInterval = null; timerSec = 0;
+  document.getElementById('timerText').textContent = '00:00';
+  document.getElementById('timerToggle').textContent = 'Bắt đầu';
+});
+
+document.getElementById('timerToggle').addEventListener('click', function() {
+  if (timerInterval) {
+    clearInterval(timerInterval); timerInterval = null; this.textContent = 'Tiếp tục';
+  } else {
+    this.textContent = 'Tạm dừng';
+    timerInterval = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerText').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+});
+
+let currentDictWord = "";
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('.w-click');
+  if (!el) return;
+  const raw = el.dataset.word || el.textContent.trim();
+  const key = raw.toLowerCase().replace(/[^a-z']/g, '');
+  if (!key) return;
+  currentDictWord = raw;
+  speakWordUS(raw);
+
+  const modal = document.getElementById('dictModal');
+  document.getElementById('dWord').textContent = raw;
+  const entry = LOCAL_DICT[key] || LOCAL_DICT[key.replace(/s$/, '')] || LOCAL_DICT[key.replace(/ed$/, '')] || LOCAL_DICT[key.replace(/ing$/, '')];
+
+  if (entry) {
+    document.getElementById('dMeta').textContent = `${entry.ipa}  •  (${entry.pos})`;
+    document.getElementById('dVi').textContent = `🇻🇳 ${entry.vi}`;
+    document.getElementById('dExtra').innerHTML = `<div><b>Đồng nghĩa (TOEIC):</b> ${entry.syn}</div><div><b>Trái nghĩa:</b> ${entry.ant}</div>`;
+    modal.classList.add('show');
+  } else {
+    document.getElementById('dMeta').textContent = 'Đang tra từ điển mở rộng...';
+    document.getElementById('dVi').textContent = '⏳ Đang tải nghĩa tiếng Việt...';
+    document.getElementById('dExtra').innerHTML = '';
+    modal.classList.add('show');
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(key)}&langpair=en|vi`);
+      const data = await res.json();
+      const trans = data?.responseData?.translatedText || 'Không tìm thấy nghĩa (chế độ ngoại tuyến).';
+      document.getElementById('dMeta').textContent = 'Tra tự động (Online Fallback)';
+      document.getElementById('dVi').textContent = `🇻🇳 ${trans}`;
+      document.getElementById('dExtra').innerHTML = `<div style="color:#64748b;">Mẹo: Bấm nút 🔊 Phát âm để nghe lại giọng đọc chuẩn.</div>`;
+    } catch {
+      document.getElementById('dMeta').textContent = 'Chế độ ngoại tuyến (Offline)';
+      document.getElementById('dVi').textContent = 'Từ chưa có trong từ điển nội bộ — em hãy bật 📖 Dịch cả đoạn văn để xem nghĩa ngữ cảnh nhé!';
+    }
+  }
+});
+
+document.getElementById('dSpeak').addEventListener('click', () => { if (currentDictWord) speakWordUS(currentDictWord); });
+document.getElementById('dictClose').addEventListener('click', () => { document.getElementById('dictModal').classList.remove('show'); });
+document.getElementById('dictModal').addEventListener('click', (e) => { if (e.target.id === 'dictModal') e.currentTarget.classList.remove('show'); });
+
+renderNav();
+renderPassages();
+</script>
+</body>
+</html>

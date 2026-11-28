@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học cùng chị Mimi — TOEIC ETS 2026 | Test 06 - Part 6 Interactive</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 80px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(29, 78, 216, 0.25);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(1.35rem, 3vw, 1.95rem); font-weight: 800; margin-bottom: 4px; }
+  .hero p { font-size: 0.94rem; opacity: 0.92; }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    padding: 10px 14px;
+  }
+  .toolbar-inner { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tb-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+  .tb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tb-btn.reset-btn:hover { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+  .score-box {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--primary-light); border: 1px solid var(--primary-border);
+    color: var(--primary-dark); padding: 5px 12px; border-radius: 999px;
+    font-weight: 700; font-size: 0.86rem;
+  }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 10px;
+    border-radius: 999px; font-size: 0.84rem; font-weight: 700; color: #334155;
+  }
+  .timer-btn {
+    border: none; background: var(--primary); color: #fff; border-radius: 999px;
+    padding: 2px 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  }
+  .timer-btn:hover { background: var(--primary-dark); }
+
+  .q-nav { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 2px; }
+  .p-jump {
+    text-decoration: none; font-size: 0.78rem; font-weight: 700;
+    background: #eff6ff; color: var(--primary-dark); border: 1px solid var(--primary-border);
+    padding: 3px 10px; border-radius: 999px; transition: all 0.15s;
+  }
+  .p-jump:hover { background: var(--primary); color: #fff; }
+  .q-dot {
+    width: 32px; height: 24px; border-radius: 6px; border: 1px solid #cbd5e1;
+    background: #fff; color: #334155; font-size: 0.74rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none; transition: all 0.15s;
+  }
+  .q-dot:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+  .q-dot.right { background: var(--success); color: #fff; border-color: var(--success); }
+  .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .container { max-width: 980px; margin: 22px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 26px; }
+  .hint-banner {
+    background: #fff; border-left: 4px solid var(--primary); padding: 11px 15px;
+    border-radius: 10px; font-size: 0.86rem; color: #334155; box-shadow: var(--shadow);
+  }
+
+  .passage-section {
+    background: #f8fbff;
+    border: 1.5px solid #cfe2f3;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 155px;
+  }
+  .passage-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #dbeafe;
+  }
+  .passage-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .passage-badge {
+    background: var(--primary); color: #fff; padding: 4px 14px; border-radius: 999px;
+    font-weight: 800; font-size: 0.9rem;
+  }
+  .passage-type {
+    background: #e0e7ff; color: #3730a3; padding: 3px 11px; border-radius: 999px;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .passage-doc {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .doc-meta {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 0.92rem; font-weight: 700; color: #1e3a8a;
+    background: #f1f5f9; padding: 10px 14px; border-radius: 8px;
+    margin-bottom: 14px; white-space: pre-line; border-left: 4px solid var(--primary);
+  }
+  .doc-para { font-size: 1.03rem; color: #0f172a; margin-bottom: 12px; line-height: 1.85; white-space: pre-line; }
+  .doc-para:last-child { margin-bottom: 0; }
+
+  .blank-slot {
+    display: inline-block; min-width: 72px; text-align: center;
+    border-bottom: 2.5px dashed var(--primary); background: #eff6ff;
+    color: var(--primary-dark); font-weight: 800; padding: 0 8px; margin: 0 2px;
+    border-radius: 6px; transition: all 0.25s; font-size: 0.96rem;
+  }
+  .blank-slot.filled { background: var(--success-bg); color: var(--success); border-bottom: 2.5px solid var(--success); }
+
+  .passage-vi {
+    display: none; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 16px; font-size: 0.92rem; color: #0c4a6e;
+  }
+  .passage-vi.show { display: block; }
+  .passage-vi p { margin-bottom: 8px; white-space: pre-line; }
+  .passage-vi p:last-child { margin-bottom: 0; }
+
+  .q-list { display: flex; flex-direction: column; gap: 16px; }
+  .q-card {
+    background: var(--card); border-radius: var(--radius); padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0;
+    scroll-margin-top: 165px;
+  }
+  .q-card.shake { animation: shake 0.36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .q-num { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.98rem; color: var(--primary-dark); }
+  .q-badge-num { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 0.84rem; }
+  .q-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+  body.hide-tags .q-tag { display: none; }
+
+  .q-stem { font-size: 1.03rem; font-weight: 600; color: #0f172a; margin-bottom: 6px; line-height: 1.7; }
+  .w-click { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background 0.15s, color 0.15s; }
+  .w-click:hover { background: #dbeafe; color: var(--primary-dark); }
+
+  .ipa-line {
+    color: #607d8b; font-family: "Courier New", Courier, monospace; font-size: 0.86em;
+    background: #f8fafc; padding: 4px 10px; border-radius: 6px; display: inline-block;
+    border: 1px solid #edf2f7; margin-bottom: 10px; line-height: 1.5;
+  }
+
+  .audio-box {
+    display: flex; align-items: center; gap: 10px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 12px; margin-bottom: 12px;
+  }
+  .play-tts-btn {
+    border: none; background: var(--primary); color: #fff; padding: 6px 12px;
+    border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  }
+  .play-tts-btn:hover { background: var(--primary-dark); }
+  .play-tts-btn.playing { background: #dc2626; }
+  .wave-wrap { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .progress-track { flex: 1; height: 6px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+  .progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width 0.15s linear; }
+  .wave-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .wave-bars span { width: 3px; height: 4px; background: var(--primary); border-radius: 2px; }
+  .audio-box.playing .wave-bars span { animation: waveAnim 0.6s infinite ease-in-out alternate; }
+  .audio-box.playing .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+  .audio-box.playing .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+  .audio-box.playing .wave-bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes waveAnim { from { height: 4px; } to { height: 14px; } }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .options-grid.single-col { grid-template-columns: 1fr; }
+  @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 13px;
+    border: 1.5px solid #e2e8f0; border-radius: 10px; background: #f8fafc; transition: all 0.18s;
+  }
+  .opt-row:hover { border-color: #93c5fd; background: #eff6ff; }
+  .opt-row.correct { border-color: var(--success); background: var(--success-bg); }
+  .opt-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .opt-circle {
+    width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%;
+    border: 2px solid var(--primary); background: #fff; color: var(--primary);
+    font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+  }
+  .opt-circle:hover { background: var(--primary); color: #fff; transform: scale(1.06); }
+  .opt-row.correct .opt-circle { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt-row.wrong .opt-circle { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .opt-text { font-size: 0.96rem; font-weight: 600; color: #0f172a; }
+
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
+  .chk-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 600; color: #334155; cursor: pointer; user-select: none; }
+  .exp-toggle-btn {
+    border: 1px solid #fcd34d; background: #fffbeb; color: #92400e;
+    padding: 5px 12px; border-radius: 8px; font-size: 0.83rem; font-weight: 700; cursor: pointer;
+  }
+  .exp-toggle-btn:hover { background: #fef3c7; }
+  .exp-toggle-btn.open { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
+  .vi-box { display: none; margin-top: 12px; padding: 12px 14px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-size: 0.9rem; }
+  .vi-box.show { display: block; }
+  .vi-sentence { font-weight: 700; color: #0369a1; margin-bottom: 6px; }
+  .vi-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; font-size: 0.84rem; color: #334155; }
+  .vi-opts.single-col { grid-template-columns: 1fr; }
+  @media (max-width: 600px) { .vi-opts { grid-template-columns: 1fr; } }
+
+  .exp-box { display: none; margin-top: 12px; padding: 14px 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; font-size: 0.9rem; }
+  .exp-box.show { display: block; }
+  .exp-item { margin-bottom: 8px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-title { font-weight: 800; color: #92400e; }
+  .exp-tip { background: #fff; border-left: 4px solid #f59e0b; padding: 8px 12px; border-radius: 6px; margin-top: 8px; }
+
+  .fb-toast {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+    background: #fff; padding: 18px 28px; border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25); text-align: center;
+    z-index: 9999; opacity: 0; pointer-events: none; transition: all 0.22s ease; border: 3px solid transparent;
+  }
+  .fb-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fb-toast.right { border-color: var(--success); }
+  .fb-toast.wrong { border-color: var(--danger); }
+  .fb-emoji { font-size: 2.5rem; line-height: 1.1; margin-bottom: 4px; }
+  .fb-msg { font-weight: 800; font-size: 1rem; color: #0f172a; }
+  .float-heart { position: fixed; font-size: 1.6rem; pointer-events: none; z-index: 9998; animation: floatUp 1.2s ease-out forwards; }
+  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-130px) scale(1.4); } }
+
+  .dict-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
+  .dict-backdrop.show { display: flex; }
+  .dict-card { background: #fff; width: 100%; max-width: 440px; border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; }
+  .dict-close { position: absolute; top: 12px; right: 14px; border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; font-weight: 700; }
+  .dict-word { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+  .dict-speak { border: none; background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+  .dict-meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 12px; }
+  .dict-vi { background: #f0f9ff; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+  .dict-extra { font-size: 0.86rem; color: #334155; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">HỌC CÙNG CHỊ MIMI • OFFLINE INTERACTIVE</div>
+  <h1>TOEIC ETS 2026 — TEST 06 | PART 6</h1>
+  <p>4 đoạn văn — 16 câu hoàn thành đoạn (131–146) kèm dịch song ngữ, UK IPA, giọng đọc US &amp; mẹo làm nhanh</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <span style="font-size:0.8rem;font-weight:700;color:#475569;">🔊 Tốc độ:</span>
+        <button class="tb-btn speed-btn" data-speed="0.75">0.75x</button>
+        <button class="tb-btn speed-btn" data-speed="0.88">0.88x</button>
+        <button class="tb-btn speed-btn active" data-speed="1.0">1.0x</button>
+      </div>
+      <div class="btn-group">
+        <span class="score-box">🎯 Đúng: <span id="scoreVal">0</span> / 16</span>
+        <span class="timer-box">⏱️ <span id="timerText">00:00</span> <button class="timer-btn" id="timerToggle">Bắt đầu</button></span>
+        <button class="tb-btn reset-btn" id="resetBtn">🔄 Làm lại</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button class="tb-btn" id="toggleAllAns">✅ Hiện tất cả đáp án</button>
+        <button class="tb-btn" id="toggleAllVi">📖 Hiện tất cả nghĩa</button>
+        <button class="tb-btn" id="toggleAllExp">💡 Hiện tất cả giải thích &amp; mẹo</button>
+        <button class="tb-btn active" id="toggleTags">🏷️ Nhãn dạng câu</button>
+      </div>
+    </div>
+
+    <div class="q-nav" id="qNav"></div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="hint-banner">
+    💡 <b>Mẹo tự học Part 6:</b> Khi em chọn đúng (hoặc bật <b>Hiện tất cả đáp án</b>), từ/câu đúng sẽ tự động điền thẳng vào chỗ trống trên đoạn văn để em đọc liền mạch! Bấm vào <b>bất kỳ từ tiếng Anh nào</b> để nghe phát âm &amp; tra từ điển TOEIC ngay lập tức.
+  </div>
+  <div id="passagesWrap" style="display:flex;flex-direction:column;gap:26px;"></div>
+</main>
+
+<div class="fb-toast" id="fbToast">
+  <div class="fb-emoji" id="fbEmoji">❤️</div>
+  <div class="fb-msg" id="fbMsg">Chính xác!</div>
+</div>
+
+<div class="dict-backdrop" id="dictModal">
+  <div class="dict-card">
+    <button class="dict-close" id="dictClose">✕</button>
+    <div class="dict-word">
+      <span id="dWord">word</span>
+      <button class="dict-speak" id="dSpeak">🔊 Phát âm</button>
+    </div>
+    <div class="dict-meta" id="dMeta">/ipa/ • (pos)</div>
+    <div class="dict-vi" id="dVi">Đang tra nghĩa...</div>
+    <div class="dict-extra" id="dExtra"></div>
+  </div>
+</div>
+
+<script>
+const PASSAGES = [{"pid": 1, "title": "Đoạn 1: Câu 131–134", "type": "Notice (Thông báo chương trình mang xe đạp lên xe buýt)", "header_meta": "Bicycles on Buses Program — Travelbee Transit", "paragraphs": ["All Travelbee buses are now outfitted with exterior bicycle racks. This {{131}} has been installed to encourage our passengers to incorporate bicycle riding into their lives for transportation, exercise, and pleasure. Please note, however, that electric bicycles are not {{132}}. {{133}} For more information on our complimentary Bicycles on Buses program, please visit www.travelbee.com/bicyclesonbuses. There you can also learn about great bicycle trails that {{134}} accessed from our bus routes."], "vi_paragraphs": ["Chương trình Mang Xe đạp lên Xe buýt — Travelbee", "Tất cả các xe buýt của Travelbee hiện đều được trang bị giá chở xe đạp gắn bên ngoài. Thiết bị này đã được lắp đặt nhằm khuyến khích hành khách kết hợp việc đạp xe vào cuộc sống để di chuyển, rèn luyện sức khỏe và giải trí. Tuy nhiên, xin lưu ý rằng xe đạp điện không được phép mang lên. Sẽ không thu thêm bất kỳ khoản phí nào khi mang theo xe đạp. Để biết thêm thông tin về chương trình Bicycles on Buses miễn phí của chúng tôi, vui lòng truy cập www.travelbee.com/bicyclesonbuses. Tại đó bạn cũng có thể tìm hiểu về những cung đường đạp xe tuyệt vời có thể tiếp cận từ các tuyến xe buýt của chúng tôi."], "questions": [{"id": 131, "category": "Từ vựng", "tag": "Từ vựng (Danh từ thay thế chỉ trang thiết bị)", "stem": "All Travelbee buses are now outfitted with exterior bicycle racks. This _______ has been installed to encourage our passengers...", "options": {"A": "furniture", "B": "exhibition", "C": "equipment", "D": "application"}, "ans": "C", "ipa": "/ðɪs ɪˈkwɪpmənt hæz biːn ɪnˈstɔːld tuː ɪnˈkʌrɪdʒ ˈaʊə ˈpæsɪndʒəz/", "vi": "Thiết bị này đã được lắp đặt nhằm khuyến khích hành khách của chúng tôi...", "opt_vi": {"A": "furniture (n): đồ nội thất", "B": "exhibition (n): cuộc triển lãm", "C": "equipment (n): trang thiết bị (danh từ không đếm được thay thế cho exterior bicycle racks)", "D": "application (n): đơn xin / ứng dụng"}, "explain": {"correct": "Câu 1 vừa nhắc đến <b>exterior bicycle racks</b> (giá chở xe đạp gắn bên ngoài xe buýt). Để quy chiếu lại vật thể này ở câu sau (<i>This _______ has been installed</i>), danh từ khái quát chuẩn xác nhất là <b>equipment</b> (trang thiết bị).", "wrong": "<b>(A) furniture</b> (đồ nội thất trong nhà), <b>(B) exhibition</b> (triển lãm), <b>(D) application</b> (đơn/ứng dụng) đều sai ngữ cảnh.", "tip": "Danh từ không đếm được cực hay dùng để tóm gọn máy móc/phụ kiện vừa nêu ở câu trước: <b>This equipment</b>!"}}, {"id": 132, "category": "Từ vựng", "tag": "Từ vựng (Tính từ/Phân từ chỉ quy định cho phép)", "stem": "Please note, however, that electric bicycles are not _______.", "options": {"A": "efficient", "B": "common", "C": "flexible", "D": "permitted"}, "ans": "D", "ipa": "/pliːz nəʊt, haʊˈevə, ðæt ɪˈlektrɪk ˈbaɪsɪkəlz ɑː nɒt pəˈmɪtɪd/", "vi": "Tuy nhiên, xin lưu ý rằng xe đạp điện không được phép mang lên.", "opt_vi": {"A": "efficient (adj): hiệu quả, năng suất", "B": "common (adj): phổ biến, thông thường", "C": "flexible (adj): linh hoạt", "D": "permitted (adj/V-ed): được cho phép (= allowed)"}, "explain": {"correct": "Thông báo đưa ra ngoại lệ (<i>Please note, however...</i>) về loại xe không được áp dụng trên giá chở xe đạp của xe buýt: xe đạp điện <b>không được phép (are not permitted)</b>.", "wrong": "<b>(A) efficient</b>, <b>(B) common</b>, <b>(C) flexible</b> không phải từ ngữ dùng để nêu quy định cấm/cho phép trong thông báo.", "tip": "Cụm quy định giao thông kinh điển: <b>[Items] are not permitted / allowed</b>!"}}, {"id": 133, "category": "Điền câu", "tag": "Điền câu bổ sung thông tin miễn phí dịch vụ", "stem": "Chọn câu phù hợp nhất điền vào vị trí [133].", "options": {"A": "No additional fee will be charged for bringing a bicycle.", "B": "Always make sure to exit at the correct bus stop.", "C": "Special lanes for bicycles are now found on most highways.", "D": "Some passengers qualify for reduced bus fare."}, "ans": "A", "ipa": "/nəʊ əˈdɪʃənəl fiː wɪl biː tʃɑːdʒd fə ˈbrɪŋɪŋ ə ˈbaɪsɪkəl/", "vi": "Sẽ không thu thêm bất kỳ khoản phí nào khi mang theo xe đạp.", "opt_vi": {"A": "Sẽ không thu thêm bất kỳ khoản phí nào khi mang theo xe đạp.", "B": "Hãy luôn đảm bảo xuống đúng trạm xe buýt.", "C": "Làn đường dành riêng cho xe đạp hiện có trên hầu hết các đường cao tốc.", "D": "Một số hành khách đủ điều kiện được giảm giá vé xe buýt."}, "explain": {"correct": "Câu ngay sau [133] gọi chương trình này là <i>\"our <b>complimentary</b> Bicycles on Buses program\"</i> (chương trình <b>miễn phí</b>). Câu <b>(A)</b> giải thích rõ chính sách miễn phí này (<i>No additional fee will be charged</i>) tạo cầu nối cực mượt!", "wrong": "<b>(B), (C), (D)</b> đều không kết nối với tính chất <i>complimentary</i> (miễn phí) của chương trình.", "tip": "Bắt cặp đồng nghĩa nối liền trước–sau: <b>No additional fee will be charged ↔ complimentary program</b>!"}}, {"id": 134, "category": "Thì & Động từ", "tag": "Động từ khuyết thiếu dạng bị động (can be accessed)", "stem": "There you can also learn about great bicycle trails that _______ accessed from our bus routes.", "options": {"A": "were", "B": "can be", "C": "had to be", "D": "will have been"}, "ans": "B", "ipa": "/ðeə juː kæn ˈɔːlsəʊ lɜːn əˈbaʊt ɡreɪt ˈbaɪsɪkəl treɪlz ðæt kæn biː ˈæksest frɒm ˈaʊə bʌs ruːts/", "vi": "Tại đó bạn cũng có thể tìm hiểu về những cung đường đạp xe tuyệt vời có thể tiếp cận từ các tuyến xe buýt của chúng tôi.", "opt_vi": {"A": "were (quá khứ đơn bị động)", "B": "can be (động từ khuyết thiếu bị động: có thể được)", "C": "had to be (đã phải được — quá khứ)", "D": "will have been (tương lai hoàn thành)"}, "explain": {"correct": "Thông báo đang giới thiệu tiện ích hiện tại cho hành khách (<i>you <b>can</b> also learn...</i>): những cung đường đạp xe <b>có thể được tiếp cận (can be accessed)</b> từ các tuyến xe buýt.", "wrong": "<b>(A) were</b> và <b>(C) had to be</b> sai thì quá khứ; <b>(D) will have been</b> sai ngữ cảnh mô tả tiện ích hiện hành.", "tip": "Vế chính dùng <b>can learn</b> ở hiện tại → mệnh đề quan hệ mô tả khả năng dùng <b>can be + V3/ed</b>!"}}]}, {"pid": 2, "title": "Đoạn 2: Câu 135–138", "type": "Article (Tin tức đào tạo doanh nghiệp)", "header_meta": "Corporate Training News", "paragraphs": ["Multinational appliance manufacturer Crystal Technologies recently {{135}} an innovative training program for workers. The program uses what are called \"escape rooms\" to build teamwork and creative problem-solving skills. A special facility has been built for this purpose within the company's headquarters in Inverness, Scotland. The facility consists of four rooms, {{136}} of which is designed to represent a different geographic area that is part of Crystal's global operations. Working in teams of five, employees must solve a business problem particular to that area to be able to unlock the door and enter the next room. {{137}}", "Crystal plans to install escape rooms in its main production facilities outside of Europe {{138}}."], "vi_paragraphs": ["Tin tức Đào tạo Doanh nghiệp", "Tập đoàn sản xuất thiết bị gia dụng đa quốc gia Crystal Technologies gần đây đã triển khai một chương trình đào tạo sáng tạo dành cho nhân viên. Chương trình sử dụng mô hình gọi là \"phòng thoát hiểm (escape rooms)\" để xây dựng tinh thần đồng đội và kỹ năng giải quyết vấn đề sáng tạo. Một khu chuyên biệt đã được xây dựng cho mục đích này ngay trong trụ sở chính của công ty tại Inverness, Scotland. Khu vực này gồm bốn phòng, mỗi phòng được thiết kế để đại diện cho một khu vực địa lý khác nhau thuộc hoạt động toàn cầu của Crystal. Làm việc theo nhóm năm người, nhân viên phải giải quyết một bài toán kinh doanh đặc thù của khu vực đó để mở khóa cửa và bước sang phòng tiếp theo. Khóa học phải được hoàn thành trong vòng nửa giờ.", "Crystal dự định cũng sẽ lắp đặt các phòng thoát hiểm tại các cơ sở sản xuất chính ngoài châu Âu."], "questions": [{"id": 135, "category": "Từ vựng", "tag": "Từ vựng (Động từ triển khai chương trình)", "stem": "Multinational appliance manufacturer Crystal Technologies recently _______ an innovative training program for workers.", "options": {"A": "exported", "B": "changed", "C": "considered", "D": "implemented"}, "ans": "D", "ipa": "/ˈmʌltiˈnæʃənəl əˈplaɪəns ˌmænjʊˈfæktʃərə ˈkrɪstəl tekˈnɒlədʒiz ˈriːsəntli ˈɪmplɪmentɪd ən ˈɪnəveɪtɪv ˈtreɪnɪŋ ˈprəʊɡræm/", "vi": "Tập đoàn sản xuất thiết bị gia dụng đa quốc gia Crystal Technologies gần đây đã triển khai một chương trình đào tạo sáng tạo dành cho nhân viên.", "opt_vi": {"A": "exported (v): xuất khẩu", "B": "changed (v): thay đổi", "C": "considered (v): cân nhắc (chưa thực hiện — mâu thuẫn với việc đã xây xong phòng)", "D": "implemented (v): triển khai, áp dụng vào thực tế"}, "explain": {"correct": "Các câu sau cho thấy chương trình đã được xây dựng cơ sở vật chất và đưa vào hoạt động thực tế → động từ đi với <i>an innovative training program</i> chuẩn nhất là <b>implemented</b> (triển khai/áp dụng).", "wrong": "<b>(A) exported</b> không đi với chương trình nội bộ; <b>(B) changed</b> và <b>(C) considered</b> sai thực tế vì chương trình mới được xây dựng và vận hành.", "tip": "Collocation doanh nghiệp tủ của ETS: <b>implement a training program / policy / system</b>!"}}, {"id": 136, "category": "Đại từ & Lượng từ", "tag": "Cấu trúc mệnh đề quan hệ với lượng từ (each of which + V số ít)", "stem": "The facility consists of four rooms, _______ of which is designed to represent a different geographic area...", "options": {"A": "each", "B": "either", "C": "theirs", "D": "another"}, "ans": "A", "ipa": "/ðə fəˈsɪləti kənˈsɪsts əv fɔː ruːmz, iːtʃ əv wɪtʃ ɪz dɪˈzaɪnd tə ˌreprɪˈzent ə ˈdɪfrənt ˌdʒiːəˈɡræfɪk ˈeəriə/", "vi": "Khu vực này gồm bốn phòng, mỗi phòng trong số đó được thiết kế để đại diện cho một khu vực địa lý khác nhau...", "opt_vi": {"A": "each (each of which + V số ít: mỗi cái trong số đó)", "B": "either (chỉ dùng cho 2 đối tượng — sai vì có four rooms)", "C": "theirs (đại từ sở hữu — không đứng trước of which)", "D": "another (không dùng cấu trúc another of which)"}, "explain": {"correct": "Phía trước có <b>four rooms</b> (4 phòng), phía sau động từ chia số ít <b>is designed</b> và mô tả từng phòng một (<i>a different geographic area</i>) → dùng <b>each of which</b>.", "wrong": "<b>(B) either</b> chỉ dùng cho 2 vật; <b>(C) theirs</b> và <b>(D) another</b> sai cấu trúc ngữ pháp.", "tip": "Thấy <b>Danh từ số nhiều (>=3) + dấu phẩy + _______ of which + V số ít</b> → khoanh ngay <b>each</b>!"}}, {"id": 137, "category": "Điền câu", "tag": "Điền câu bổ sung quy định thời gian của bài huấn luyện", "stem": "Chọn câu phù hợp nhất điền vào vị trí [137].", "options": {"A": "Constructing an escape room is surprisingly expensive.", "B": "Poor training can be a problem in manufacturing operations.", "C": "The course must be completed within a half hour.", "D": "The company produces electronics and major home appliances."}, "ans": "C", "ipa": "/ðə kɔːs mʌst biː kəmˈpliːtɪd wɪˈðɪn ə hɑːf aʊə/", "vi": "Khóa huấn luyện phải được hoàn thành trong vòng nửa giờ.", "opt_vi": {"A": "Việc xây dựng một phòng thoát hiểm tốn kém một cách đáng ngạc nhiên.", "B": "Đào tạo kém có thể là vấn đề trong hoạt động sản xuất.", "C": "Khóa huấn luyện phải được hoàn thành trong vòng nửa giờ.", "D": "Công ty sản xuất đồ điện tử và thiết bị gia dụng lớn."}, "explain": {"correct": "Câu ngay trước mô tả luật chơi của khóa huấn luyện (<i>Working in teams of five, employees must solve a business problem... to unlock the door</i>). Câu <b>(C)</b> bổ sung trực tiếp giới hạn thời gian của khóa huấn luyện đó (<i>must be completed within a half hour</i>) cực tự nhiên!", "wrong": "<b>(A), (B), (D)</b> đều làm đứt mạch mô tả quy tắc trải nghiệm của nhân viên trong phòng thoát hiểm.", "tip": "Mạch mô tả trò chơi/khóa huấn luyện: <b>Chia đội 5 người → Giải quyết vấn đề mở cửa → Hoàn thành trong 30 phút (C)</b>!"}}, {"id": 138, "category": "Giới từ & Liên từ", "tag": "Trạng từ bổ sung cuối câu (as well)", "stem": "Crystal plans to install escape rooms in its main production facilities outside of Europe _______.", "options": {"A": "as well", "B": "again", "C": "after all", "D": "at that time"}, "ans": "A", "ipa": "/ˈkrɪstəl plænz tuː ɪnˈstɔːl ɪˈskeɪp ruːmz ɪn ɪts meɪn prəˈdʌkʃən fəˈsɪlətiz ˌaʊtˈsaɪd əv ˈjʊərəp æz wel/", "vi": "Crystal dự định cũng sẽ lắp đặt các phòng thoát hiểm tại các cơ sở sản xuất chính ngoài châu Âu.", "opt_vi": {"A": "as well: cũng vậy, thêm vào đó (= too)", "B": "again: một lần nữa", "C": "after all: rốt cuộc thì, sau tất cả", "D": "at that time: vào thời điểm đó"}, "explain": {"correct": "Đoạn 1 nói công ty đã xây phòng thoát hiểm ở trụ sở Scotland (châu Âu). Đoạn 2 nói công ty dự định lắp đặt tại các nhà máy ngoài châu Âu <b>nữa / cũng vậy (as well)</b>.", "wrong": "<b>(B) again</b>, <b>(C) after all</b>, <b>(D) at that time</b> đều sai nghĩa bổ sung.", "tip": "Đứng cuối câu mang nghĩa <i>cũng / thêm nữa</i> → chọn ngay <b>as well</b>!"}}]}, {"pid": 3, "title": "Đoạn 3: Câu 139–142", "type": "E-mail (Thông báo đóng cửa bãi đỗ xe để sửa chữa)", "header_meta": "To: allclients@yardleyriverdentalgroup.com | From: tliu@yardleyriverdentalgroup.com\nDate: 7 January | Subject: Parking area", "paragraphs": ["Dear Clients,", "Yardley River Dental Group will be closing our client parking area next week in order to {{139}} some needed repairs. {{140}} During this time, we request that you park your vehicles in the staff parking area, which is to the left of your usual area. (Staff members will park at a specially arranged off-site location while the repairs are being conducted.) From the staff parking area, you will find a walkway that {{141}} around the side of the building to our front entrance. We apologize for the {{142}} and thank you for your patience.", "Tina Liu, Office Manager"], "vi_paragraphs": ["Kính gửi Quý khách hàng,", "Phòng khám Nha khoa Yardley River sẽ đóng cửa bãi đỗ xe dành cho khách hàng vào tuần tới để tiến hành một số hạng mục sửa chữa cần thiết. Bãi xe sẽ đóng cửa từ sáng thứ Ba đến hết thứ Sáu. Trong thời gian này, chúng tôi kính đề nghị quý khách đỗ xe tại khu vực đỗ xe của nhân viên, nằm bên trái khu vực đỗ xe thường lệ của quý khách. (Nhân viên sẽ đỗ xe tại một địa điểm bên ngoài được bố trí riêng trong khi việc sửa chữa được thực hiện.) Từ bãi đỗ xe của nhân viên, quý khách sẽ thấy một lối đi bộ dẫn vòng qua bên hông tòa nhà tới cửa chính của chúng tôi. Chúng tôi thành thật xin lỗi vì sự bất tiện này và cảm ơn sự kiên nhẫn của quý khách.", "Tina Liu, Quản lý Văn phòng"], "questions": [{"id": 139, "category": "Từ vựng", "tag": "Cụm động từ (carry out repairs)", "stem": "Yardley River Dental Group will be closing our client parking area next week in order to _______ some needed repairs.", "options": {"A": "carry out", "B": "communicate", "C": "bring up", "D": "label"}, "ans": "A", "ipa": "/ɪn ˈɔːdə tə ˈkæri aʊt sʌm ˈniːdɪd rɪˈpeəz/", "vi": "...để tiến hành một số hạng mục sửa chữa cần thiết.", "opt_vi": {"A": "carry out (phr.v): tiến hành, thực hiện (sửa chữa/nghiên cứu)", "B": "communicate (v): truyền đạt, giao tiếp", "C": "bring up (phr.v): đề cập đến / nuôi dưỡng", "D": "label (v): dán nhãn"}, "explain": {"correct": "Cụm động từ cố định đi với danh từ <i>repairs / maintenance / research</i> là <b>carry out</b> (tiến hành/thực hiện) → <b>carry out some needed repairs</b>.", "wrong": "<b>(B) communicate</b>, <b>(C) bring up</b>, <b>(D) label</b> đều không đi với <i>repairs</i>.", "tip": "Collocation bảo trì chuẩn TOEIC: <b>carry out / conduct repairs</b>!"}}, {"id": 140, "category": "Điền câu", "tag": "Điền câu nêu khung thời gian đóng cửa cụ thể", "stem": "Chọn câu phù hợp nhất điền vào vị trí [140].", "options": {"A": "Clients will comment on the uneven pavement in the parking area.", "B": "We are located along the bus 11 and bus 27 routes.", "C": "It will be closed from Tuesday morning through Friday.", "D": "The group recently welcomed new dentists and hygienists."}, "ans": "C", "ipa": "/ɪt wɪl biː kləʊzd frɒm ˈtjuːzdeɪ ˈmɔːnɪŋ θruː ˈfraɪdeɪ/", "vi": "Bãi đỗ xe sẽ đóng cửa từ sáng thứ Ba đến hết thứ Sáu.", "opt_vi": {"A": "Khách hàng sẽ nhận xét về mặt đường lồi lõm ở bãi đỗ xe.", "B": "Chúng tôi nằm dọc theo tuyến xe buýt số 11 và 27.", "C": "Bãi đỗ xe sẽ đóng cửa từ sáng thứ Ba đến hết thứ Sáu.", "D": "Nhóm phòng khám gần đây đã chào đón các nha sĩ và chuyên viên vệ sinh răng miệng mới."}, "explain": {"correct": "Câu 1 thông báo chung: <i>\"will be <b>closing our client parking area next week</b>\"</i>. Câu <b>(C)</b> dùng đại từ <b>It</b> (= client parking area) cụ thể hóa ngày đóng cửa trong tuần tới (<i>from Tuesday morning through Friday</i>), rồi câu sau nối tiếp bằng <i>\"During this time...\"</i> cực kỳ logic!", "wrong": "<b>(A)</b> sai thì; <b>(B)</b> tuyến xe buýt không liên quan hướng dẫn đỗ ô tô; <b>(D)</b> lạc đề.", "tip": "Bắt chuỗi liên kết 3 câu: <b>closing client parking area next week → It will be closed Tue–Fri → During this time...</b>!"}}, {"id": 141, "category": "Thì & Động từ", "tag": "Thì Hiện tại đơn hòa hợp chủ ngữ số ít (leads)", "stem": "From the staff parking area, you will find a walkway that _______ around the side of the building to our front entrance.", "options": {"A": "to lead", "B": "leads", "C": "leader", "D": "was leading"}, "ans": "B", "ipa": "/juː wɪl faɪnd ə ˈwɔːkweɪ ðæt liːdz əˈraʊnd ðə saɪd əv ðə ˈbɪldɪŋ/", "vi": "Từ bãi đỗ xe của nhân viên, quý khách sẽ thấy một lối đi bộ dẫn vòng qua bên hông tòa nhà tới cửa chính.", "opt_vi": {"A": "to lead (động từ nguyên mẫu có to)", "B": "leads (hiện tại đơn ngôi thứ 3 số ít: dẫn tới)", "C": "leader (danh từ: người lãnh đạo)", "D": "was leading (quá khứ tiếp diễn)"}, "explain": {"correct": "Trong mệnh đề quan hệ <i>that _______ around...</i>, đại từ <i>that</i> thay cho danh từ số ít <b>a walkway</b> (lối đi bộ), mô tả vị trí cố định ở hiện tại → chia động từ hiện tại đơn số ít: <b>leads</b>.", "wrong": "<b>(A) to lead</b> thiếu trợ động từ; <b>(C) leader</b> là danh từ; <b>(D) was leading</b> sai thì quá khứ.", "tip": "Chủ ngữ số ít <b>a walkway that + V-s (leads)</b> để chỉ đường dẫn cố định!"}}, {"id": 142, "category": "Từ vựng", "tag": "Cụm từ cố định xin lỗi khách hàng (apologize for the inconvenience)", "stem": "We apologize for the _______ and thank you for your patience.", "options": {"A": "inconvenience", "B": "addition", "C": "error", "D": "damage"}, "ans": "A", "ipa": "/wiː əˈpɒlədʒaɪz fə ði ˌɪnkənˈviːniəns ænd θæŋk juː fə jɔː ˈpeɪʃəns/", "vi": "Chúng tôi thành thật xin lỗi vì sự bất tiện này và cảm ơn sự kiên nhẫn của quý khách.", "opt_vi": {"A": "inconvenience (n): sự bất tiện", "B": "addition (n): sự bổ sung", "C": "error (n): lỗi sai", "D": "damage (n): sự hư hại"}, "explain": {"correct": "Mẫu câu xin lỗi kinh điển cuối thông báo bảo trì/sửa chữa: <b>We apologize for the inconvenience and thank you for your patience</b>.", "wrong": "<b>(B) addition</b>, <b>(C) error</b>, <b>(D) damage</b> đều không khớp ngữ cảnh xin lỗi vì phải đỗ xe tạm chỗ khác.", "tip": "Câu chốt thuộc lòng trong email thông báo: <b>apologize for the inconvenience</b>!"}}]}, {"pid": 4, "title": "Đoạn 4: Câu 143–146", "type": "Notice (Thông báo thay đổi quy trình phát thư nội bộ)", "header_meta": "Attention: All Randall-Humboldt Employees", "paragraphs": ["Randall-Humboldt recently experienced a reduction in mail-room staffing. {{143}}, starting on October 7, mail will no longer be delivered to employees' desks. Departments will be responsible for picking up and distributing their own mail. Each department {{144}} one employee to handle mail duties. It is up to the department head to determine how best to assign this responsibility. Mail will be available for pickup by 10:00 A.M. each morning.", "It is strongly recommended {{145}} employees contact senders of unwanted or junk mail and ask to be removed from those mailing lists. {{146}} It will also benefit the environment by reducing waste."], "vi_paragraphs": ["Lưu ý: Toàn thể Nhân viên Randall-Humboldt", "Randall-Humboldt gần đây đã cắt giảm nhân sự tại phòng văn thư. Do đó, bắt đầu từ ngày 7 tháng 10, thư từ sẽ không còn được giao tới tận bàn làm việc của nhân viên nữa. Các phòng ban sẽ tự chịu trách nhiệm nhận và phân phát thư của phòng mình. Mỗi phòng ban nên chỉ định một nhân viên phụ trách công việc thư từ. Trưởng phòng sẽ quyết định cách phân công trách nhiệm này sao cho phù hợp nhất. Thư sẽ sẵn sàng để nhận trước 10:00 sáng mỗi ngày.", "Công ty đặc biệt khuyến nghị rằng nhân viên nên liên hệ với người gửi thư rác hoặc thư không mong muốn và yêu cầu xóa tên khỏi danh sách gửi thư đó. Làm như vậy sẽ giúp tinh gọn quy trình phân phát thư từ. Việc này cũng sẽ có lợi cho môi trường nhờ giảm thiểu rác thải."], "questions": [{"id": 143, "category": "Giới từ & Liên từ", "tag": "Từ nối chỉ kết quả (As a result)", "stem": "Randall-Humboldt recently experienced a reduction in mail-room staffing. _______, starting on October 7, mail will no longer be delivered to employees' desks.", "options": {"A": "As a result", "B": "Instead", "C": "Nevertheless", "D": "If so"}, "ans": "A", "ipa": "/æz ə rɪˈzʌlt, ˈstɑːtɪŋ ɒn ɒkˈtəʊbə ˈsevənθ, meɪl wɪl nəʊ ˈlɒŋɡə biː dɪˈlɪvəd/", "vi": "Do đó, bắt đầu từ ngày 7 tháng 10, thư từ sẽ không còn được giao tới tận bàn làm việc của nhân viên nữa.", "opt_vi": {"A": "As a result: do đó, kết quả là (= Therefore)", "B": "Instead: thay vào đó", "C": "Nevertheless: tuy nhiên", "D": "If so: nếu vậy"}, "explain": {"correct": "Câu 1 nêu nguyên nhân (<i>giảm nhân sự phòng văn thư</i>) → Câu 2 nêu hệ quả tất yếu (<i>không còn người giao thư tới tận bàn</i>). Cụm nối quan hệ nguyên nhân – kết quả chuẩn nhất là <b>As a result</b>.", "wrong": "<b>(B) Instead</b>, <b>(C) Nevertheless</b>, <b>(D) If so</b> đều sai logic nguyên nhân – hệ quả.", "tip": "Cặp logic kinh điển: <b>Giảm nhân sự (Nguyên nhân) → As a result, cắt giảm dịch vụ giao tận bàn (Kết quả)</b>!"}}, {"id": 144, "category": "Thì & Động từ", "tag": "Động từ khuyết thiếu chỉ khuyến nghị/quy định (should designate)", "stem": "Each department _______ one employee to handle mail duties.", "options": {"A": "designated", "B": "would have designated", "C": "should designate", "D": "was to designate"}, "ans": "C", "ipa": "/iːtʃ dɪˈpɑːtmənt ʃʊd ˈdezɪɡneɪt wʌn ɪmˈplɔɪiː tə ˈhændəl meɪl ˈdjuːtiz/", "vi": "Mỗi phòng ban nên chỉ định một nhân viên phụ trách công việc thư từ.", "opt_vi": {"A": "designated (quá khứ đơn)", "B": "would have designated (giả định quá khứ)", "C": "should designate (nên chỉ định — hướng dẫn quy trình mới)", "D": "was to designate (quá khứ)"}, "explain": {"correct": "Thông báo đang hướng dẫn các phòng ban chuẩn bị cho quy trình mới áp dụng từ 7/10 (dùng thì tương lai/hiện tại xuyên suốt đoạn) → dùng <b>should designate</b> (nên chỉ định một nhân viên).", "wrong": "<b>(A), (B), (D)</b> đều chia ở thì quá khứ, sai với mốc thời gian sắp áp dụng.", "tip": "Thấy loạt động từ <b>will no longer be / will be responsible / will be available</b> → chọn động từ hướng dẫn hiện tại/tương lai <b>should designate</b>!"}}, {"id": 145, "category": "Liên từ & Cấu trúc", "tag": "Cấu trúc giả định với liên từ that (It is recommended that + S + V nguyên mẫu)", "stem": "It is strongly recommended _______ employees contact senders of unwanted or junk mail...", "options": {"A": "since", "B": "that", "C": "such as", "D": "whoever"}, "ans": "B", "ipa": "/ɪt ɪz ˈstrɒŋli ˌrekəˈmendɪd ðæt ɪmˈplɔɪiːz ˈkɒntækt ˈsendəz əv ʌnˈwɒntɪd meɪl/", "vi": "Công ty đặc biệt khuyến nghị rằng nhân viên nên liên hệ với người gửi thư rác...", "opt_vi": {"A": "since (bởi vì / kể từ khi)", "B": "that (rằng — cấu trúc giả định It is recommended that...)", "C": "such as (chẳng hạn như)", "D": "whoever (bất cứ ai)"}, "explain": {"correct": "Cấu trúc câu giả định chuẩn mực trong văn phong thông báo công sở: <b>It is (strongly) recommended that + Chủ ngữ + Động từ nguyên mẫu không to</b> → <b>It is strongly recommended that employees contact...</b>", "wrong": "<b>(A) since</b>, <b>(C) such as</b>, <b>(D) whoever</b> đều phá vỡ cấu trúc mệnh đề danh ngữ sau <i>recommended</i>.", "tip": "Công thức vàng TOEIC: <b>It is recommended / required / essential + that + S + V(bare)</b>!"}}, {"id": 146, "category": "Điền câu", "tag": "Điền câu nêu lợi ích đầu tiên (nối với It will also...)", "stem": "Chọn câu phù hợp nhất điền vào vị trí [146].", "options": {"A": "Doing so will help streamline mail distribution.", "B": "Mail is sometimes damaged while in transit.", "C": "The mail room can hold no more than four employees at one time.", "D": "Direct mail marketing can be an effective way to sell products."}, "ans": "A", "ipa": "/ˈduːɪŋ səʊ wɪl help ˈstriːmlaɪn meɪl ˌdɪstrɪˈbjuːʃən/", "vi": "Làm như vậy sẽ giúp tinh gọn quy trình phân phát thư từ.", "opt_vi": {"A": "Làm như vậy sẽ giúp tinh gọn quy trình phân phát thư từ.", "B": "Thư đôi khi bị hư hại trong quá trình vận chuyển.", "C": "Phòng văn thư chỉ chứa được tối đa bốn nhân viên cùng lúc.", "D": "Tiếp thị qua thư trực tiếp có thể là cách bán hàng hiệu quả."}, "explain": {"correct": "Câu ngay trước khuyên nhân viên hủy đăng ký thư rác. Câu ngay sau chốt bằng <i>\"It will <b>also</b> benefit the environment...\"</i> (Việc đó <b>cũng</b> sẽ có lợi cho môi trường). Vậy vị trí [146] bắt buộc phải nêu <b>lợi ích thứ nhất</b> của việc hủy thư rác, mở đầu bằng <b>Doing so</b> (= hủy thư rác) → <b>(A) Doing so will help streamline mail distribution</b>!", "wrong": "<b>(B), (C), (D)</b> không nêu lợi ích của việc hủy thư rác và không khớp với từ <i>also</i> ở câu cuối.", "tip": "Bắt cặp nối 3 bước cực kinh điển của ETS: <b>Khuyên làm X → Doing so will [lợi ích 1] → It will also [lợi ích 2]</b>!"}}]}];
+const ALL_QUESTIONS = PASSAGES.flatMap(p => p.questions);
+const LOCAL_DICT = {"outfitted": {"ipa": "/ˈaʊtfɪtɪd/", "pos": "v/adj", "vi": "được trang bị, lắp đặt đầy đủ thiết bị", "syn": "equipped, fitted, furnished", "ant": "—"}, "incorporate": {"ipa": "/ɪnˈkɔːpəreɪt/", "pos": "v", "vi": "kết hợp, đưa vào thành một phần", "syn": "integrate, include, combine", "ant": "exclude"}, "permitted": {"ipa": "/pəˈmɪtɪd/", "pos": "adj/v", "vi": "được cho phép, hợp lệ", "syn": "allowed, authorized, approved", "ant": "prohibited, forbidden"}, "complimentary": {"ipa": "/ˌkɒmplɪˈmentəri/", "pos": "adj", "vi": "miễn phí, biếu tặng", "syn": "free, at no charge, gratis", "ant": "paid"}, "implemented": {"ipa": "/ˈɪmplɪmentɪd/", "pos": "v", "vi": "triển khai, áp dụng, thực thi", "syn": "executed, launched, put into effect", "ant": "abandoned"}, "innovative": {"ipa": "/ˈɪnəveɪtɪv/", "pos": "adj", "vi": "sáng tạo, đổi mới", "syn": "creative, original, novel", "ant": "traditional"}, "geographic": {"ipa": "/ˌdʒiːəˈɡræfɪk/", "pos": "adj", "vi": "thuộc về địa lý, khu vực", "syn": "regional, territorial", "ant": "—"}, "particular": {"ipa": "/pəˈtɪkjʊlər/", "pos": "adj", "vi": "đặc thù, riêng biệt, cụ thể", "syn": "specific, distinct, characteristic", "ant": "general"}, "off-site": {"ipa": "/ˌɒfˈsaɪt/", "pos": "adj/adv", "vi": "bên ngoài khuôn viên cơ quan/công ty", "syn": "external, away from the premises", "ant": "on-site"}, "inconvenience": {"ipa": "/ˌɪnkənˈviːniəns/", "pos": "n", "vi": "sự bất tiện, phiền hà", "syn": "trouble, disruption, nuisance", "ant": "convenience"}, "designate": {"ipa": "/ˈdezɪɡneɪt/", "pos": "v", "vi": "chỉ định, bổ nhiệm phụ trách", "syn": "appoint, assign, nominate", "ant": "—"}, "streamline": {"ipa": "/ˈstriːmlaɪn/", "pos": "v", "vi": "tinh gọn, làm cho trôi chảy và hiệu quả hơn", "syn": "simplify, optimize, speed up", "ant": "complicate"}};
+const PRAISES = ["Chị Mimi vỗ tay rần rần cho em luôn! Quá đỉnh! 🎉", "Xuất sắc quá em ơi, chị Mimi tự hào về em ghê! 💖", "Chuẩn không cần chỉnh! Chị Mimi chấm 100 điểm luôn! ✨", "Trời ơi giỏi quá trời! Chị Mimi thả nghìn tim cho em! ❤️", "Đúng phóc luôn! Học trò chị Mimi có khác! 🔥", "Quá mượt mà! Chị Mimi tin em sắp chạm mốc 900+ rồi! 🚀", "Bắt bài ETS gọn ơ! Chị Mimi khen em nức nở luôn! 🌟", "Chính xác 100%! Chị Mimi tặng em một tràng pháo tay! 👏", "Nhanh như chớp, chuẩn như máy! Chị Mimi phục sát đất! ⚡", "Ôi đỉnh của chóp! Chị Mimi cười tít mắt vì em đấy! 😍", "Tuyệt vời ông mặt trời! Chị Mimi cộng cho em 10 điểm phong độ! ☀️", "ETS cũng phải chào thua em thôi! Chị Mimi tự hào quá! 🏆", "Đúng rồi nha! Chị Mimi biết ngay em làm được mà! 💪", "Cú khoanh quá uy tín! Chị Mimi duyệt luôn! ✅", "Học đâu chắc đó, chị Mimi thích cái cách em làm bài ghê! 📘", "Quá xịn xò! Chị Mimi thả tim mỏi tay cho em luôn! 💗", "Chuẩn từng milimet! Chị Mimi phong em làm cao thủ đọc hiểu! 👑", "Giỏi dữ vậy trời! Chị Mimi phải học hỏi lại em mất thôi! 😆", "Ngầu quá em ơi! Chị Mimi cổ vũ hết mình cho câu tiếp theo! 🎯", "Đáp án chuẩn không lệch một ly! Chị Mimi mê quá! ✨", "Bẫy của ETS gặp em là tắt điện! Chị Mimi khen nhé! 💡", "Tốc độ và chính xác đều 10/10! Chị Mimi vỗ tay! 🙌", "Em làm bài đỉnh quá, chị Mimi vui nguyên ngày luôn! 🌈", "Đúng rồi nè! Chị Mimi gửi ngàn lời khen tới em! 💐", "Phong độ đỉnh cao! Chị Mimi thấy mùi điểm cao đâu đây rồi! 📈", "Chắc tay quá em ơi! Chị Mimi cực kỳ ấn tượng! 🌟", "Khoanh phát ăn ngay! Chị Mimi tặng em 5 sao chất lượng! ⭐⭐⭐⭐⭐", "Chị Mimi biết em có thực lực mà, chuẩn quá chuẩn! 💖", "Quá thông minh! Em vừa né bẫy ETS cực nghệ luôn! 😎", "Tuyệt cú mèo! Chị Mimi chấm em điểm A+ nha! 🏅"];
+const ENCOURAGES = ["Ôi suýt đúng rồi! Chị Mimi ở đây, mình thử chọn lại câu này nhé! 💪", "Không sao đâu em ơi, sai ở đây để đi thi không sai! Chị Mimi cổ vũ! 🌟", "Bẫy của ETS hơi tinh vi xíu, chị Mimi gợi ý em nhìn kỹ từ khóa quanh chỗ trống/câu hỏi nha! 👀", "Đừng buồn nha, chị Mimi tin lần chọn tiếp theo em sẽ đúng ngay! 💖", "Sai một câu là nhớ thêm một mẹo! Mở 💡 Giải thích của chị Mimi xem nhé! 💡", "Cố lên em ơi! Ai học TOEIC cũng từng dính bẫy này, chị Mimi cũng từng đó! 😄", "Chưa chuẩn lắm nè, hít thở sâu rồi đọc lại cả câu cùng chị Mimi nhé! 📘", "Suýt trúng rồi đó! Chị Mimi tin em chỉ cần soi kỹ dẫn chứng thêm 3 giây thôi! ⏱️", "Không có gì phải nản hết, chị Mimi luôn ở đây đồng hành cùng em! 🤗", "Bẫy ETS vừa gài em đó! Thử lại đáp án khác cho chị Mimi xem nào! 🎯", "Sai lúc luyện tập là điều tuyệt vời nhất để lên điểm thật — chị Mimi hứa luôn! 📈", "Chị Mimi nhắc nhỏ: coi chừng từ loại hoặc cụm paraphrase trong bài nha! 🔍", "Thất bại là mẹ thành công! Chị Mimi cổ vũ em chinh phục lại câu này! 🔥", "Chưa đúng rồi, nhưng đừng vội bỏ cuộc nhé — chị Mimi tin em làm được! 💪", "Một chút nhầm lẫn thôi, chị Mimi vẫn chấm em 10 điểm tinh thần cố gắng! ❤️", "Ôi tiếc quá! Em bấm xem nghĩa hoặc mẹo của chị Mimi rồi chọn lại nhé! 📖", "Cứ bình tĩnh em ơi, đọc chậm lại một nhịp là thấy ngay đáp án — chị Mimi đảm bảo! 🌿", "ETS thích đánh lừa chỗ này lắm, chị Mimi chỉ mẹo trong nút 💡 rồi đó, xem nha! 💡", "Chưa trúng đích, nhưng em đang rất gần rồi! Thử lại cùng chị Mimi nào! 🏹", "Đừng lo lắng nhé, mỗi lần sai là một lần não ghi nhớ sâu hơn — chị Mimi khẳng định! 🧠"];
+
+let currentSpeed = 1.0;
+let userAnswers = {};
+let showAllAns = false;
+let showAllVi = false;
+let showAllExp = false;
+let timerSec = 0;
+let timerInterval = null;
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playCorrectSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [587.33, 880].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      gain.gain.setValueAtTime(0.18, now + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.3);
+    });
+  } catch (e) {}
+}
+function playWrongSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [220, 185].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + i * 0.14);
+      gain.gain.setValueAtTime(0.12, now + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.22);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.24);
+    });
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function showFeedback(isRight) {
+  const toast = document.getElementById('fbToast');
+  document.getElementById('fbEmoji').textContent = isRight ? '❤️' : '🤡';
+  const arr = isRight ? PRAISES : ENCOURAGES;
+  document.getElementById('fbMsg').textContent = arr[Math.floor(Math.random() * arr.length)];
+  toast.className = 'fb-toast show ' + (isRight ? 'right' : 'wrong');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+  if (isRight) {
+    for (let i = 0; i < 6; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['❤️','💖','✨','💙'][i % 4];
+      h.style.left = (35 + Math.random() * 30) + 'vw';
+      h.style.top = (48 + Math.random() * 14) + 'vh';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1250);
+    }
+  }
+}
+
+function makeClickable(text) {
+  return text.replace(/([A-Za-z]+(?:'[A-Za-z]+)?)/g, '<span class="w-click" data-word="$1">$1</span>');
+}
+
+function renderPassagePara(para) {
+  const parts = para.split(/(\{\{\d+\}\})/g);
+  return parts.map(part => {
+    const m = part.match(/^\{\{(\d+)\}\}$/);
+    if (m) return `<span class="blank-slot" id="pblank-${m[1]}">[${m[1]}]</span>`;
+    return makeClickable(part);
+  }).join('');
+}
+
+let cachedUSVoice = null;
+function loadUSVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return;
+  const preferredNames = [
+    'Google US English', 'Microsoft Aria Online', 'Microsoft Jenny Online',
+    'Microsoft Guy Online', 'Samantha', 'Alex', 'Microsoft Zira', 'Microsoft David'
+  ];
+  for (const name of preferredNames) {
+    const found = voices.find(v => v.name.includes(name) && v.lang.toLowerCase().startsWith('en-us'));
+    if (found) { cachedUSVoice = found; return; }
+  }
+  cachedUSVoice = voices.find(v => v.lang.toLowerCase() === 'en-us')
+               || voices.find(v => v.lang.toLowerCase().startsWith('en-us'))
+               || voices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+}
+if ('speechSynthesis' in window) {
+  loadUSVoice();
+  window.speechSynthesis.onvoiceschanged = loadUSVoice;
+}
+
+let activeAudioBox = null;
+let progressTimer = null;
+
+function speakWordUS(text) {
+  if (!('speechSynthesis' in window)) return;
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = Math.min(currentSpeed, 0.9);
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function playTTSBox(boxId, text, defaultLabel) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ tính năng phát âm thanh.');
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const btn = box.querySelector('.play-tts-btn');
+  const fill = box.querySelector('.progress-fill');
+
+  if (activeAudioBox === box) {
+    window.speechSynthesis.cancel();
+    stopActiveAudio();
+    return;
+  }
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+
+  activeAudioBox = box;
+  box.dataset.defaultLabel = defaultLabel;
+  box.classList.add('playing');
+  btn.classList.add('playing');
+  btn.textContent = '⏹ Đang phát (US)...';
+  fill.style.width = '6%';
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = currentSpeed;
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+
+  const totalChars = Math.max(text.length, 1);
+  const estDurationMs = Math.max(1500, (text.split(/\s+/).length * 380) / currentSpeed);
+  const startTime = Date.now();
+
+  progressTimer = setInterval(() => {
+    if (activeAudioBox !== box) { clearInterval(progressTimer); return; }
+    const elapsed = Date.now() - startTime;
+    const pct = Math.min(95, Math.max(8, (elapsed / estDurationMs) * 100));
+    fill.style.width = pct + '%';
+  }, 80);
+
+  u.onboundary = function(ev) {
+    if (activeAudioBox === box && typeof ev.charIndex === 'number' && ev.charIndex > 0) {
+      fill.style.width = Math.min(98, Math.round((ev.charIndex / totalChars) * 100)) + '%';
+    }
+  };
+  u.onend = function() {
+    if (activeAudioBox === box) {
+      clearInterval(progressTimer);
+      fill.style.width = '100%';
+      setTimeout(() => { if (activeAudioBox === box) stopActiveAudio(); }, 220);
+    }
+  };
+  u.onerror = () => { if (activeAudioBox === box) stopActiveAudio(); };
+  window.speechSynthesis.speak(u);
+}
+
+function stopActiveAudio() {
+  clearInterval(progressTimer);
+  if (activeAudioBox) {
+    activeAudioBox.classList.remove('playing');
+    const btn = activeAudioBox.querySelector('.play-tts-btn');
+    btn.classList.remove('playing');
+    btn.textContent = activeAudioBox.dataset.defaultLabel || '▶ Nghe (Anh - Mỹ)';
+    activeAudioBox.querySelector('.progress-fill').style.width = '0%';
+    activeAudioBox = null;
+  }
+}
+
+function playPassageAudio(pid) {
+  const p = PASSAGES.find(x => x.pid === pid);
+  let fullText = p.paragraphs.join(' ');
+  p.questions.forEach(q => {
+    fullText = fullText.replace(`{{${q.id}}}`, q.options[q.ans]);
+  });
+  playTTSBox(`paudio-${pid}`, fullText, '▶ Nghe cả đoạn hoàn chỉnh (Anh - Mỹ)');
+}
+
+function playQuestionAudio(qId) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  const fullText = q.stem.includes('_______')
+    ? q.stem.replace('_______', q.options[q.ans])
+    : q.options[q.ans];
+  playTTSBox(`qaudio-${qId}`, fullText, '▶ Nghe câu hoàn chỉnh (Anh - Mỹ)');
+}
+
+function renderNav() {
+  const nav = document.getElementById('qNav');
+  let html = PASSAGES.map(p => `<a class="p-jump" href="#p-${p.pid}">Đoạn ${p.pid}</a>`).join('');
+  html += '<span style="color:#cbd5e1;margin:0 4px;">|</span>';
+  html += ALL_QUESTIONS.map(q => `<a class="q-dot" id="dot-${q.id}" href="#q-${q.id}">${q.id}</a>`).join('');
+  nav.innerHTML = html;
+}
+
+function renderPassages() {
+  const wrap = document.getElementById('passagesWrap');
+  wrap.innerHTML = PASSAGES.map(p => {
+    const docParas = p.paragraphs.map(para => `<div class="doc-para">${renderPassagePara(para)}</div>`).join('');
+    const viParas = p.vi_paragraphs.map(vp => `<p>${vp}</p>`).join('');
+
+    const qCards = p.questions.map(q => {
+      const isLongOpt = Object.values(q.options).some(v => v.length > 26);
+      const optsHtml = ['A','B','C','D'].map(l => `
+        <div class="opt-row" id="opt-${q.id}-${l}">
+          <button class="opt-circle" onclick="chooseOption(${q.id}, '${l}')">${l}</button>
+          <div class="opt-text">${makeClickable(q.options[l])}</div>
+        </div>
+      `).join('');
+      const optViHtml = ['A','B','C','D'].map(l => `<div><b>(${l})</b> ${q.opt_vi[l]}</div>`).join('');
+      const stemHtml = q.stem.includes('_______')
+        ? makeClickable(q.stem.split('_______')[0]) + `<span class="blank-slot" id="qblank-${q.id}">_______</span>` + makeClickable(q.stem.split('_______')[1])
+        : q.stem;
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-header">
+            <div class="q-num">
+              <span class="q-badge-num">Câu ${q.id}</span>
+              <span style="font-size:0.8rem;color:#64748b;font-weight:600;">${q.category}</span>
+            </div>
+            <span class="q-tag">🏷️ ${q.tag}</span>
+          </div>
+
+          <div class="q-stem">${stemHtml}</div>
+          <div class="ipa-line"><strong>UK IPA:</strong> ${q.ipa}</div>
+
+          <div class="audio-box" id="qaudio-${q.id}">
+            <button class="play-tts-btn" onclick="playQuestionAudio(${q.id})">▶ Nghe câu hoàn chỉnh (Anh - Mỹ)</button>
+            <div class="wave-wrap">
+              <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="options-grid ${isLongOpt ? 'single-col' : ''}">${optsHtml}</div>
+
+          <div class="card-actions">
+            <label class="chk-label">
+              <input type="checkbox" class="vi-chk" id="vichk-${q.id}" onchange="toggleVi(${q.id}, this.checked)">
+              📖 Hiện nghĩa
+            </label>
+            <button class="exp-toggle-btn" id="expbtn-${q.id}" onclick="toggleExp(${q.id})">💡 Giải thích &amp; Mẹo làm bài</button>
+          </div>
+
+          <div class="vi-box" id="vi-${q.id}">
+            <div class="vi-sentence">🇻🇳 ${q.vi}</div>
+            <div class="vi-opts ${isLongOpt ? 'single-col' : ''}">${optViHtml}</div>
+          </div>
+
+          <div class="exp-box" id="exp-${q.id}">
+            <div class="exp-item"><span class="exp-title">🏷️ Dạng câu hỏi:</span> ${q.tag} (${q.category})</div>
+            <div class="exp-item"><span class="exp-title">✅ Phân tích đáp án đúng (${q.ans} — ${q.options[q.ans]}):</span> ${q.explain.correct}</div>
+            <div class="exp-item"><span class="exp-title">❌ Loại trừ 3 đáp án sai:</span> ${q.explain.wrong}</div>
+            <div class="exp-tip"><span class="exp-title">🎯 Mẹo làm nhanh:</span> ${q.explain.tip}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <section class="passage-section" id="p-${p.pid}">
+        <div class="passage-top">
+          <div class="passage-title-wrap">
+            <span class="passage-badge">📄 ${p.title}</span>
+            <span class="passage-type">${p.type}</span>
+          </div>
+          <label class="chk-label">
+            <input type="checkbox" class="pvi-chk" id="pvichk-${p.pid}" onchange="togglePassageVi(${p.pid}, this.checked)">
+            📖 Dịch cả đoạn văn
+          </label>
+        </div>
+
+        <div class="audio-box" id="paudio-${p.pid}">
+          <button class="play-tts-btn" onclick="playPassageAudio(${p.pid})">▶ Nghe cả đoạn hoàn chỉnh (Anh - Mỹ)</button>
+          <div class="wave-wrap">
+            <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="passage-doc">
+          ${p.header_meta ? `<div class="doc-meta">${makeClickable(p.header_meta)}</div>` : ''}
+          ${docParas}
+        </div>
+
+        <div class="passage-vi" id="pvi-${p.pid}">
+          <div style="font-weight:800;margin-bottom:6px;color:#0369a1;">🇻🇳 Bản dịch tiếng Việt toàn đoạn:</div>
+          ${viParas}
+        </div>
+
+        <div class="q-list">${qCards}</div>
+      </section>
+    `;
+  }).join('');
+}
+
+function fillBlanks(qId, show) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  const pblank = document.getElementById(`pblank-${qId}`);
+  const qblank = document.getElementById(`qblank-${qId}`);
+  if (pblank) {
+    if (show) {
+      pblank.innerHTML = makeClickable(q.options[q.ans]);
+      pblank.classList.add('filled');
+    } else {
+      pblank.textContent = `[${qId}]`;
+      pblank.classList.remove('filled');
+    }
+  }
+  if (qblank) {
+    if (show) {
+      qblank.innerHTML = makeClickable(q.options[q.ans]);
+      qblank.classList.add('filled');
+    } else {
+      qblank.textContent = '_______';
+      qblank.classList.remove('filled');
+    }
+  }
+}
+
+function chooseOption(qId, letter) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  userAnswers[qId] = letter;
+  const isRight = (letter === q.ans);
+
+  ['A','B','C','D'].forEach(l => {
+    document.getElementById(`opt-${qId}-${l}`).classList.remove('correct', 'wrong');
+  });
+
+  const chosenRow = document.getElementById(`opt-${qId}-${letter}`);
+  const dot = document.getElementById(`dot-${qId}`);
+  const card = document.getElementById(`q-${qId}`);
+
+  if (isRight) {
+    chosenRow.classList.add('correct');
+    fillBlanks(qId, true);
+    dot.classList.remove('wrong');
+    dot.classList.add('right');
+    playCorrectSound();
+    showFeedback(true);
+  } else {
+    chosenRow.classList.add('wrong');
+    if (showAllAns) {
+      document.getElementById(`opt-${qId}-${q.ans}`).classList.add('correct');
+      fillBlanks(qId, true);
+    } else {
+      fillBlanks(qId, false);
+    }
+    dot.classList.remove('right');
+    dot.classList.add('wrong');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    playWrongSound();
+    showFeedback(false);
+  }
+  updateScore();
+}
+
+function updateScore() {
+  let c = 0;
+  ALL_QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.ans) c++; });
+  document.getElementById('scoreVal').textContent = c;
+}
+
+function togglePassageVi(pid, force) {
+  const box = document.getElementById(`pvi-${pid}`);
+  const chk = document.getElementById(`pvichk-${pid}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+
+function toggleVi(qId, force) {
+  const box = document.getElementById(`vi-${qId}`);
+  const chk = document.getElementById(`vichk-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+
+function toggleExp(qId, force) {
+  const box = document.getElementById(`exp-${qId}`);
+  const btn = document.getElementById(`expbtn-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  btn.classList.toggle('open', show);
+}
+
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSpeed = parseFloat(btn.dataset.speed);
+  });
+});
+
+document.getElementById('toggleAllAns').addEventListener('click', function() {
+  showAllAns = !showAllAns;
+  this.classList.toggle('active', showAllAns);
+  this.textContent = showAllAns ? '✅ Ẩn tất cả đáp án' : '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    const ansRow = document.getElementById(`opt-${q.id}-${q.ans}`);
+    if (showAllAns) {
+      ansRow.classList.add('correct');
+      fillBlanks(q.id, true);
+    } else if (userAnswers[q.id] !== q.ans) {
+      ansRow.classList.remove('correct');
+      fillBlanks(q.id, false);
+    }
+  });
+});
+
+document.getElementById('toggleAllVi').addEventListener('click', function() {
+  showAllVi = !showAllVi;
+  this.classList.toggle('active', showAllVi);
+  this.textContent = showAllVi ? '📖 Ẩn tất cả nghĩa' : '📖 Hiện tất cả nghĩa';
+  PASSAGES.forEach(p => togglePassageVi(p.pid, showAllVi));
+  ALL_QUESTIONS.forEach(q => toggleVi(q.id, showAllVi));
+});
+
+document.getElementById('toggleAllExp').addEventListener('click', function() {
+  showAllExp = !showAllExp;
+  this.classList.toggle('active', showAllExp);
+  this.textContent = showAllExp ? '💡 Ẩn tất cả giải thích & mẹo' : '💡 Hiện tất cả giải thích & mẹo';
+  ALL_QUESTIONS.forEach(q => toggleExp(q.id, showAllExp));
+});
+
+document.getElementById('toggleTags').addEventListener('click', function() {
+  const hidden = document.body.classList.toggle('hide-tags');
+  this.classList.toggle('active', !hidden);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  userAnswers = {};
+  showAllAns = false;
+  document.getElementById('toggleAllAns').classList.remove('active');
+  document.getElementById('toggleAllAns').textContent = '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    ['A','B','C','D'].forEach(l => document.getElementById(`opt-${q.id}-${l}`).classList.remove('correct', 'wrong'));
+    fillBlanks(q.id, false);
+    document.getElementById(`dot-${q.id}`).classList.remove('right', 'wrong');
+  });
+  updateScore();
+  clearInterval(timerInterval); timerInterval = null; timerSec = 0;
+  document.getElementById('timerText').textContent = '00:00';
+  document.getElementById('timerToggle').textContent = 'Bắt đầu';
+});
+
+document.getElementById('timerToggle').addEventListener('click', function() {
+  if (timerInterval) {
+    clearInterval(timerInterval); timerInterval = null; this.textContent = 'Tiếp tục';
+  } else {
+    this.textContent = 'Tạm dừng';
+    timerInterval = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerText').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+});
+
+let currentDictWord = "";
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('.w-click');
+  if (!el) return;
+  const raw = el.dataset.word || el.textContent.trim();
+  const key = raw.toLowerCase().replace(/[^a-z']/g, '');
+  if (!key) return;
+  currentDictWord = raw;
+  speakWordUS(raw);
+
+  const modal = document.getElementById('dictModal');
+  document.getElementById('dWord').textContent = raw;
+  const entry = LOCAL_DICT[key] || LOCAL_DICT[key.replace(/s$/, '')] || LOCAL_DICT[key.replace(/ed$/, '')] || LOCAL_DICT[key.replace(/ing$/, '')];
+
+  if (entry) {
+    document.getElementById('dMeta').textContent = `${entry.ipa}  •  (${entry.pos})`;
+    document.getElementById('dVi').textContent = `🇻🇳 ${entry.vi}`;
+    document.getElementById('dExtra').innerHTML = `<div><b>Đồng nghĩa (TOEIC):</b> ${entry.syn}</div><div><b>Trái nghĩa:</b> ${entry.ant}</div>`;
+    modal.classList.add('show');
+  } else {
+    document.getElementById('dMeta').textContent = 'Đang tra từ điển mở rộng...';
+    document.getElementById('dVi').textContent = '⏳ Đang tải nghĩa tiếng Việt...';
+    document.getElementById('dExtra').innerHTML = '';
+    modal.classList.add('show');
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(key)}&langpair=en|vi`);
+      const data = await res.json();
+      const trans = data?.responseData?.translatedText || 'Không tìm thấy nghĩa (chế độ ngoại tuyến).';
+      document.getElementById('dMeta').textContent = 'Tra tự động (Online Fallback)';
+      document.getElementById('dVi').textContent = `🇻🇳 ${trans}`;
+      document.getElementById('dExtra').innerHTML = `<div style="color:#64748b;">Mẹo: Bấm nút 🔊 Phát âm để nghe lại giọng đọc chuẩn.</div>`;
+    } catch {
+      document.getElementById('dMeta').textContent = 'Chế độ ngoại tuyến (Offline)';
+      document.getElementById('dVi').textContent = 'Từ chưa có trong từ điển nội bộ — em hãy bật 📖 Dịch cả đoạn văn để xem nghĩa ngữ cảnh nhé!';
+    }
+  }
+});
+
+document.getElementById('dSpeak').addEventListener('click', () => { if (currentDictWord) speakWordUS(currentDictWord); });
+document.getElementById('dictClose').addEventListener('click', () => { document.getElementById('dictModal').classList.remove('show'); });
+document.getElementById('dictModal').addEventListener('click', (e) => { if (e.target.id === 'dictModal') e.currentTarget.classList.remove('show'); });
+
+renderNav();
+renderPassages();
+</script>
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học cùng chị Mimi — TOEIC ETS 2026 | Test 04 - Part 7 Interactive</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 80px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    color: #fff; padding: 26px 20px 22px; text-align: center;
+    box-shadow: 0 4px 20px rgba(29, 78, 216, 0.25);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(1.35rem, 3vw, 1.95rem); font-weight: 800; margin-bottom: 4px; }
+  .hero p { font-size: 0.94rem; opacity: 0.92; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); padding: 10px 14px;
+  }
+  .toolbar-inner { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--text); padding: 5px 10px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    transition: all 0.18s; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tb-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+  .tb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tb-btn.reset-btn:hover { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .score-box {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--primary-light);
+    border: 1px solid var(--primary-border); color: var(--primary-dark); padding: 4px 12px;
+    border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+  }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 6px; background: #f8fafc;
+    border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #334155;
+  }
+  .timer-btn {
+    border: none; background: var(--primary); color: #fff; border-radius: 999px;
+    padding: 2px 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-pill {
+    border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; padding: 3px 10px;
+    border-radius: 999px; font-size: 0.77rem; font-weight: 600; cursor: pointer;
+  }
+  .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-pill.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+  .q-nav { display: flex; flex-wrap: wrap; gap: 3px; max-height: 58px; overflow-y: auto; padding-top: 2px; }
+  .q-dot {
+    width: 29px; height: 22px; border-radius: 5px; border: 1px solid #cbd5e1; background: #fff;
+    color: #334155; font-size: 0.71rem; font-weight: 700; display: inline-flex;
+    align-items: center; justify-content: center; text-decoration: none; transition: all 0.15s;
+  }
+  .q-dot:hover { border-color: var(--primary); color: var(--primary); }
+  .q-dot.right { background: var(--success); color: #fff; border-color: var(--success); }
+  .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .container { max-width: 1000px; margin: 20px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 28px; }
+  .hint-banner {
+    background: #fff; border-left: 4px solid var(--primary); padding: 11px 15px;
+    border-radius: 10px; font-size: 0.86rem; color: #334155; box-shadow: var(--shadow);
+  }
+
+  .set-section {
+    background: #f8fbff; border: 1.5px solid #cfe2f3; border-radius: 16px;
+    padding: 20px; box-shadow: var(--shadow); scroll-margin-top: 175px;
+  }
+  .set-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #dbeafe;
+  }
+  .set-badge { background: var(--primary); color: #fff; padding: 4px 14px; border-radius: 999px; font-weight: 800; font-size: 0.92rem; }
+  .set-group-tag { background: #e0e7ff; color: #3730a3; padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+
+  .doc-box {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .doc-label {
+    font-weight: 800; font-size: 0.9rem; color: #0f172a; margin-bottom: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .doc-meta {
+    font-size: 0.88rem; font-weight: 700; color: #1e3a8a; background: #f1f5f9;
+    padding: 9px 13px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid var(--primary);
+  }
+  .doc-content p { font-size: 0.98rem; color: #0f172a; margin-bottom: 10px; line-height: 1.75; }
+  .doc-content p:last-child { margin-bottom: 0; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 8px 0; }
+  .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; vertical-align: top; }
+  .doc-table th { background: #eff6ff; color: #1e3a8a; }
+
+  .chat-box { display: flex; flex-direction: column; gap: 8px; }
+  .chat-msg { padding: 10px 14px; border-radius: 12px; font-size: 0.94rem; border: 1px solid #e2e8f0; max-width: 92%; }
+  .chat-msg.left { background: #f8fafc; align-self: flex-start; }
+  .chat-msg.right { background: #eff6ff; border-color: #bfdbfe; align-self: flex-end; }
+  .chat-who { font-weight: 800; font-size: 0.82rem; color: var(--primary-dark); margin-bottom: 2px; }
+
+  .doc-vi {
+    display: none; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
+    padding: 12px 14px; margin-top: 10px; font-size: 0.89rem; color: #0c4a6e; line-height: 1.65;
+  }
+  .doc-vi.show { display: block; }
+
+  .audio-box {
+    display: flex; align-items: center; gap: 10px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 11px; margin-bottom: 10px;
+  }
+  .play-tts-btn {
+    border: none; background: var(--primary); color: #fff; padding: 5px 11px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  }
+  .play-tts-btn:hover { background: var(--primary-dark); }
+  .play-tts-btn.playing { background: #dc2626; }
+  .wave-wrap { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .progress-track { flex: 1; height: 6px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+  .progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width 0.15s linear; }
+  .wave-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .wave-bars span { width: 3px; height: 4px; background: var(--primary); border-radius: 2px; }
+  .audio-box.playing .wave-bars span { animation: waveAnim 0.6s infinite ease-in-out alternate; }
+  .audio-box.playing .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+  .audio-box.playing .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+  .audio-box.playing .wave-bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes waveAnim { from { height: 4px; } to { height: 14px; } }
+
+  .q-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .q-card {
+    background: var(--card); border-radius: var(--radius); padding: 17px 19px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0; scroll-margin-top: 185px;
+  }
+  .q-card.shake { animation: shake 0.36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .q-badge-num { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; }
+  .q-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  body.hide-tags .q-tag { display: none; }
+
+  .q-stem { font-size: 1.02rem; font-weight: 700; color: #0f172a; margin-bottom: 5px; line-height: 1.65; }
+  .w-click { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background 0.15s, color 0.15s; }
+  .w-click:hover { background: #dbeafe; color: var(--primary-dark); }
+  .ipa-line {
+    color: #607d8b; font-family: "Courier New", Courier, monospace; font-size: 0.84em;
+    background: #f8fafc; padding: 3px 9px; border-radius: 6px; display: inline-block;
+    border: 1px solid #edf2f7; margin-bottom: 9px;
+  }
+
+  .options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+  .options-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .options-grid.two-col { grid-template-columns: 1fr; } }
+  .opt-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border: 1.5px solid #e2e8f0; border-radius: 10px; background: #f8fafc; transition: all 0.18s;
+  }
+  .opt-row:hover { border-color: #93c5fd; background: #eff6ff; }
+  .opt-row.correct { border-color: var(--success); background: var(--success-bg); }
+  .opt-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .opt-circle {
+    width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%;
+    border: 2px solid var(--primary); background: #fff; color: var(--primary);
+    font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opt-circle:hover { background: var(--primary); color: #fff; transform: scale(1.06); }
+  .opt-row.correct .opt-circle { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt-row.wrong .opt-circle { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .opt-text { font-size: 0.94rem; font-weight: 600; color: #0f172a; }
+
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
+  .chk-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.83rem; font-weight: 600; color: #334155; cursor: pointer; user-select: none; }
+  .exp-toggle-btn {
+    border: 1px solid #fcd34d; background: #fffbeb; color: #92400e;
+    padding: 5px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .exp-toggle-btn:hover { background: #fef3c7; }
+  .exp-toggle-btn.open { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
+  .vi-box { display: none; margin-top: 10px; padding: 11px 13px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-size: 0.88rem; }
+  .vi-box.show { display: block; }
+  .vi-sentence { font-weight: 700; color: #0369a1; margin-bottom: 5px; }
+  .vi-opts { display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 0.83rem; color: #334155; }
+
+  .exp-box { display: none; margin-top: 10px; padding: 13px 15px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; font-size: 0.89rem; }
+  .exp-box.show { display: block; }
+  .exp-item { margin-bottom: 7px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-title { font-weight: 800; color: #92400e; }
+  .exp-tip { background: #fff; border-left: 4px solid #f59e0b; padding: 7px 11px; border-radius: 6px; margin-top: 7px; }
+
+  .fb-toast {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+    background: #fff; padding: 18px 28px; border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25); text-align: center;
+    z-index: 9999; opacity: 0; pointer-events: none; transition: all 0.22s ease; border: 3px solid transparent;
+  }
+  .fb-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fb-toast.right { border-color: var(--success); }
+  .fb-toast.wrong { border-color: var(--danger); }
+  .fb-emoji { font-size: 2.5rem; line-height: 1.1; margin-bottom: 4px; }
+  .fb-msg { font-weight: 800; font-size: 1rem; color: #0f172a; }
+  .float-heart { position: fixed; font-size: 1.6rem; pointer-events: none; z-index: 9998; animation: floatUp 1.2s ease-out forwards; }
+  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-130px) scale(1.4); } }
+
+  .dict-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
+  .dict-backdrop.show { display: flex; }
+  .dict-card { background: #fff; width: 100%; max-width: 440px; border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; }
+  .dict-close { position: absolute; top: 12px; right: 14px; border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; font-weight: 700; }
+  .dict-word { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+  .dict-speak { border: none; background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+  .dict-meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 12px; }
+  .dict-vi { background: #f0f9ff; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+  .dict-extra { font-size: 0.86rem; color: #334155; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">HỌC CÙNG CHỊ MIMI • OFFLINE INTERACTIVE</div>
+  <h1>TOEIC ETS 2026 — TEST 04 | PART 7</h1>
+  <p>15 bài đọc hiểu — 54 câu (147–200: Đoạn đơn, Đoạn kép &amp; Đoạn ba) kèm dịch song ngữ, UK IPA, US TTS &amp; mẹo tìm dẫn chứng</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <span style="font-size:0.78rem;font-weight:700;color:#475569;">🔊 Tốc độ:</span>
+        <button class="tb-btn speed-btn" data-speed="0.75">0.75x</button>
+        <button class="tb-btn speed-btn" data-speed="0.88">0.88x</button>
+        <button class="tb-btn speed-btn active" data-speed="1.0">1.0x</button>
+      </div>
+      <div class="btn-group">
+        <span class="score-box">🎯 Đúng: <span id="scoreVal">0</span> / 54</span>
+        <span class="timer-box">⏱️ <span id="timerText">00:00</span> <button class="timer-btn" id="timerToggle">Bắt đầu</button></span>
+        <button class="tb-btn reset-btn" id="resetBtn">🔄 Làm lại</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button class="tb-btn" id="toggleAllAns">✅ Hiện tất cả đáp án</button>
+        <button class="tb-btn" id="toggleAllVi">📖 Hiện tất cả nghĩa</button>
+        <button class="tb-btn" id="toggleAllExp">💡 Hiện tất cả giải thích &amp; mẹo</button>
+        <button class="tb-btn active" id="toggleTags">🏷️ Nhãn dạng câu</button>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="q-nav" id="qNav"></div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="hint-banner">
+    💡 <b>Mẹo tự học Part 7:</b> Dùng bộ lọc phía trên để luyện riêng <b>Đoạn đơn (147–175)</b>, <b>Đoạn kép (176–185)</b> hoặc <b>Đoạn ba (186–200)</b>. Bấm vào <b>bất kỳ từ tiếng Anh nào</b> trong bài đọc hoặc câu hỏi để nghe phát âm &amp; tra từ điển TOEIC ngay lập tức!
+  </div>
+  <div id="setsWrap" style="display:flex;flex-direction:column;gap:26px;"></div>
+</main>
+
+<div class="fb-toast" id="fbToast">
+  <div class="fb-emoji" id="fbEmoji">❤️</div>
+  <div class="fb-msg" id="fbMsg">Chính xác!</div>
+</div>
+
+<div class="dict-backdrop" id="dictModal">
+  <div class="dict-card">
+    <button class="dict-close" id="dictClose">✕</button>
+    <div class="dict-word">
+      <span id="dWord">word</span>
+      <button class="dict-speak" id="dSpeak">🔊 Phát âm</button>
+    </div>
+    <div class="dict-meta" id="dMeta">/ipa/ • (pos)</div>
+    <div class="dict-vi" id="dVi">Đang tra nghĩa...</div>
+    <div class="dict-extra" id="dExtra"></div>
+  </div>
+</div>
+
+<script>
+const SETS = [{"sid": 1, "group": "Đoạn đơn", "range": "147–148", "title": "Bài 1: Câu 147–148 (Đoạn đơn)", "docs": [{"label": "📋 Job Posting — Help Wanted (Zestful Cuisine)", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>Help Wanted — Zestful Cuisine</b></div>\n<p>Zestful Cuisine is looking for a server to join our restaurant's team! We specialize in French and Spanish food.</p>\n<p>This is a <b>full-time or part-time position. Days and nights are available.</b></p>\n<p>Candidate must have a positive attitude, <b>excellent customer service skills</b>, and the ability to multitask in a fast-paced environment.</p>\n<p>Zestful Cuisine offers competitive pay rates based on job experience. All servers receive one meal during each shift. We provide a career path with promotion and increased pay.</p>\n<p>Applications are available on our Web site, www.zestfulcuisine.com.</p>", "tts": "Help Wanted. Zestful Cuisine is looking for a server to join our restaurant's team! We specialize in French and Spanish food. This is a full-time or part-time position. Days and nights are available. Candidate must have a positive attitude, excellent customer service skills, and the ability to multitask in a fast-paced environment. Zestful Cuisine offers competitive pay rates based on job experience.", "vi": "<b>Tin tuyển dụng — Nhà hàng Zestful Cuisine</b><br>Tuyển nhân viên phục vụ (chuyên món Pháp và Tây Ban Nha). Vị trí <b>toàn thời gian hoặc bán thời gian, có cả ca ngày và ca tối (Days and nights are available)</b>. Ứng viên cần thái độ tích cực, <b>kỹ năng chăm sóc khách hàng xuất sắc</b> và khả năng làm nhiều việc cùng lúc. Mức lương cạnh tranh dựa trên kinh nghiệm làm việc."}], "questions": [{"id": 147, "tag": "Suy luận từ chi tiết (Inference)", "q": "What is suggested about Zestful Cuisine?", "ipa": "/wɒt ɪz səˈdʒestɪd əˈbaʊt ˈzestfəl kwɪˈziːn/", "options": {"A": "It offers shift flexibility to employees.", "B": "It pays all employees the same base salary.", "C": "It offers promotions after six months.", "D": "It requires staff to attend a training session."}, "ans": "A", "vi": "Điều gì được gợi ý về nhà hàng Zestful Cuisine?", "opt_vi": {"A": "Nhà hàng mang lại sự linh hoạt về ca làm việc cho nhân viên.", "B": "Trả cho tất cả nhân viên mức lương cơ bản như nhau.", "C": "Cung cấp cơ hội thăng tiến sau sáu tháng.", "D": "Yêu cầu nhân viên tham gia buổi đào tạo."}, "explain": {"correct": "Đoạn 2 nêu rõ: <i>\"This is a <b>full-time or part-time</b> position. <b>Days and nights are available.</b>\"</i> → Cho phép chọn ca ngày/tối và làm full-time/part-time chính là <b>sự linh hoạt ca làm (shift flexibility)</b> → <b>(A)</b>.", "wrong": "<b>(B)</b> sai vì lương <i>based on job experience</i>; <b>(C)</b> không nhắc mốc 6 tháng; <b>(D)</b> không có.", "tip": "Paraphrase kinh điển của tin tuyển dụng: <b>full-time or part-time + days and nights available = shift flexibility</b>!"}}, {"id": 148, "tag": "Thông tin chi tiết (Yêu cầu ứng viên)", "q": "According to the job posting, what is an essential quality for a candidate?", "ipa": "/əˈkɔːdɪŋ tə ðə dʒɒb ˈpəʊstɪŋ, wɒt ɪz ən ɪˈsenʃəl ˈkwɒləti fər ə ˈkændɪdət/", "options": {"A": "Knowledge of food safety regulations", "B": "Fluency in several languages", "C": "Previous experience at a restaurant", "D": "Ability to communicate with customers"}, "ans": "D", "vi": "Theo thông báo tuyển dụng, phẩm chất thiết yếu đối với ứng viên là gì?", "opt_vi": {"A": "Kiến thức về quy định an toàn thực phẩm", "B": "Thông thạo nhiều ngôn ngữ", "C": "Kinh nghiệm làm việc tại nhà hàng trước đó", "D": "Khả năng giao tiếp tốt với khách hàng"}, "explain": {"correct": "Đoạn 3 nêu yêu cầu bắt buộc (<i>Candidate must have...</i>): <i>\"a positive attitude, <b>excellent customer service skills</b>, and the ability to multitask\"</i> → Paraphrase: <b>excellent customer service skills = Ability to communicate with customers (D)</b>.", "wrong": "<b>(B)</b> bẫy từ <i>French and Spanish food</i> (món ăn, không yêu cầu nói tiếng Pháp/Tây Ban Nha); <b>(C)</b> kinh nghiệm chỉ quyết định mức lương, không bắt buộc; <b>(A)</b> không có.", "tip": "Paraphrase nhân sự quen thuộc: <b>customer service skills = ability to communicate with customers</b>!"}}]}, {"sid": 2, "group": "Đoạn đơn", "range": "149–151", "title": "Bài 2: Câu 149–151 (Đoạn đơn)", "docs": [{"label": "📰 Article — Alita Technology Airborne Sensing Grant (Winnipeg)", "html": "<div class=\"doc-meta\">WINNIPEG (10 May) — Climate Data Sensing Initiative</div>\n<p>Manitoba-based satellite manufacturer <b>Alita Technology</b> has been awarded a $9 million grant to develop an airborne sensing instrument to be used in the collection of climate data. <b>The device will be engineered to calculate the density and depth of snowpack throughout Canada.</b></p>\n<p>Alita Technology is collaborating with the Microwave Engineering Lab at the University of Southam on the <u>initiative</u>. <b>Dr. Hugh Jaris, director of the lab's Remote Sensing Unit</b>, will lead the effort to test one or more prototypes by collecting and analysing data next winter.</p>\n<p>Snowpack data is used to measure year-to-year snow trends and fluctuations as well as to help determine how much water from snowmelt will be available in key areas of the country.</p>", "tts": "Winnipeg, 10 May. Manitoba-based satellite manufacturer Alita Technology has been awarded a 9 million dollar grant to develop an airborne sensing instrument. The device will be engineered to calculate the density and depth of snowpack throughout Canada. Alita Technology is collaborating with the Microwave Engineering Lab at the University of Southam on the initiative. Dr. Hugh Jaris, director of the lab's Remote Sensing Unit, will lead the effort to test prototypes.", "vi": "<b>Tin công nghệ — Winnipeg (10/5)</b><br>Hãng sản xuất vệ tinh <b>Alita Technology</b> nhận khoản tài trợ 9 triệu đô để phát triển thiết bị cảm biến trên không; thiết bị này sẽ được <b>Alita Technology thiết kế/chế tạo (engineered)</b> để đo mật độ và độ dày lớp tuyết tại Canada. Alita hợp tác cùng Phòng Kỹ thuật Vi sóng thuộc <b>Đại học Southam</b> trong <b>dự án/sáng kiến (initiative)</b> này; <b>Tiến sĩ Hugh Jaris</b> (giám đốc bộ phận của phòng lab trường đại học) sẽ phụ trách thử nghiệm nguyên mẫu."}], "questions": [{"id": 149, "tag": "Thông tin chi tiết (Trách nhiệm)", "q": "According to the article, who is responsible for engineering the device?", "ipa": "/huː ɪz rɪˈspɒnsəbəl fər ˌendʒɪˈnɪərɪŋ ðə dɪˈvaɪs/", "options": {"A": "Dr. Jaris", "B": "Alita Technology", "C": "The University of Southam's Microwave Engineering Lab", "D": "The government of Winnipeg"}, "ans": "B", "vi": "Theo bài báo, đơn vị nào chịu trách nhiệm thiết kế chế tạo thiết bị này?", "opt_vi": {"A": "Tiến sĩ Jaris (người thử nghiệm nguyên mẫu)", "B": "Công ty Alita Technology", "C": "Phòng Kỹ thuật Vi sóng Đại học Southam", "D": "Chính quyền Winnipeg"}, "explain": {"correct": "Đoạn 1 nêu rõ <b>Alita Technology</b> được cấp vốn để phát triển thiết bị và <i>\"The device will be <b>engineered</b> to calculate...\"</i> → Đơn vị chịu trách nhiệm chế tạo thiết bị là <b>(B) Alita Technology</b> (còn phía đại học phụ trách thử nghiệm nguyên mẫu ở đoạn 2).", "wrong": "<b>(A)</b> và <b>(C)</b> chịu trách nhiệm <i>test prototypes and analyse data</i>, không phải chế tạo thiết bị; <b>(D)</b> sai.", "tip": "Tách rõ vai trò 2 bên hợp tác: <b>Alita Technology</b> = phát triển/chế tạo (develop/engineer); <b>University Lab / Dr. Jaris</b> = thử nghiệm (test prototypes)!"}}, {"id": 150, "tag": "Từ vựng đồng nghĩa trong ngữ cảnh", "q": "The word \"initiative\" in paragraph 2, line 3, is closest in meaning to", "ipa": "/ðə wɜːd ɪˈnɪʃətɪv ɪn ˈpærəɡrɑːf tuː ɪz ˈkləʊsɪst ɪn ˈmiːnɪŋ tuː/", "options": {"A": "motivation", "B": "technique", "C": "advantage", "D": "project"}, "ans": "D", "vi": "Từ \"initiative\" trong đoạn 2, dòng 3 gần nghĩa nhất với từ nào?", "opt_vi": {"A": "động lực", "B": "kỹ thuật", "C": "lợi thế", "D": "dự án, chương trình"}, "explain": {"correct": "Trong ngữ cảnh hai tổ chức hợp tác phát triển và thử nghiệm thiết bị mới (<i>collaborating... on the <b>initiative</b></i>), <b>initiative = project / program (D)</b>.", "wrong": "<b>(A) motivation</b>, <b>(B) technique</b>, <b>(C) advantage</b> đều sai nghĩa trong cụm <i>collaborate on the initiative</i>.", "tip": "Từ đồng nghĩa kinh doanh chuẩn TOEIC: <b>initiative = project / program</b>!"}}, {"id": 151, "tag": "Thông tin chi tiết (Nhân vật)", "q": "What is indicated about Dr. Jaris?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ˈdɒktə ˈdʒærɪs/", "options": {"A": "He is employed by a university laboratory.", "B": "He has published a book on device design and development.", "C": "He assembles prototypes of sensing instruments.", "D": "He works as an engineer at Alita Technology."}, "ans": "A", "vi": "Điều gì được nêu về Tiến sĩ Jaris?", "opt_vi": {"A": "Ông làm việc tại một phòng thí nghiệm của trường đại học.", "B": "Ông đã xuất bản sách về thiết kế thiết bị.", "C": "Ông lắp ráp nguyên mẫu thiết bị cảm biến.", "D": "Ông là kỹ sư tại Alita Technology."}, "explain": {"correct": "Đoạn 2 giới thiệu: <i>\"Microwave Engineering Lab at the <b>University of Southam</b>... <b>Dr. Hugh Jaris, director of the lab's Remote Sensing Unit</b>\"</i> → Ông làm việc tại phòng lab của trường đại học → <b>(A) He is employed by a university laboratory</b>.", "wrong": "<b>(D)</b> bẫy nhầm công ty đối tác; <b>(B), (C)</b> không có thông tin.", "tip": "Bắt cụm đồng vị ngữ ngay sau tên nhân vật: <b>director of the lab's Remote Sensing Unit (at University of Southam) = employed by a university laboratory</b>!"}}]}, {"sid": 3, "group": "Đoạn đơn", "range": "152–153", "title": "Bài 3: Câu 152–153 (Đoạn đơn)", "docs": [{"label": "🎟️ Receipt — Stub Master Mobile Ticket Confirmation", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>Stub Master — Your Ticket Source for Concerts, Sports, and Theater</b></div>\n<p>Hello, Mr. Sato,<br>Thanks for your purchase! <b>Your mobile ticket is ready and available in the Stub Master account you created online.</b> All Stub Master tickets contain a unique barcode and may not be printed, copied, or shared. Please use the Stub Master app on your phone to access your ticket so that it can be scanned electronically for entry to the event.</p>\n<table class=\"doc-table\">\n<tbody>\n<tr><td><b>Confirmation #:</b></td><td>9035768</td></tr>\n<tr><td><b>Date &amp; Time:</b></td><td>Saturday, June 25 | 7 P.M.</td></tr>\n<tr><td><b>Event:</b></td><td>Monterrey Medallions at Mayville Dodgers</td></tr>\n<tr><td><b>Venue:</b></td><td>Alonso Reyes Stadium</td></tr>\n<tr><td><b>Order:</b></td><td>1 ticket; <b>bleachers - uncovered; regular season baseball</b></td></tr>\n<tr><td><b>Total:</b></td><td>$25 (price includes a $3 building fee)</td></tr>\n<tr><td><b>Notes:</b></td><td>Participate in the burger and hot dog buffet for $15 on-site.</td></tr>\n</tbody>\n</table>", "tts": "Stub Master. Hello Mr. Sato, thanks for your purchase! Your mobile ticket is ready and available in the Stub Master account you created online. Use the Stub Master app on your phone so it can be scanned electronically. Date: Saturday, June 25, 7 P.M. Event: Monterrey Medallions at Mayville Dodgers. Order: 1 ticket, bleachers uncovered, regular season baseball.", "vi": "<b>Biên nhận vé điện tử — Stub Master</b><br>• Vé di động của ông Sato đã có sẵn trong tài khoản Stub Master trực tuyến, không được in/sao chép mà quét mã điện tử trên ứng dụng điện thoại.<br>• Sự kiện: Trận đấu giữa Monterrey Medallions và Mayville Dodgers vào Thứ Bảy, 25/6 lúc 7 giờ tối.<br>• Chi tiết vé: 1 vé khán đài không mái che, <b>giải bóng chày mùa chính thức (regular season baseball)</b>. Tiệc buffet tính riêng $15 tại sân."}], "questions": [{"id": 152, "tag": "Thông tin chi tiết (Vé điện tử)", "q": "What is mentioned about Stub Master tickets?", "ipa": "/wɒt ɪz ˈmenʃənd əˈbaʊt stʌb ˈmɑːstə ˈtɪkɪts/", "options": {"A": "They are mailed to customers.", "B": "They include parking fees in the price.", "C": "They are discounted for corporate purchases.", "D": "They are saved electronically."}, "ans": "D", "vi": "Điều gì được đề cập về vé của Stub Master?", "opt_vi": {"A": "Được gửi qua đường bưu điện cho khách hàng.", "B": "Giá vé đã bao gồm phí đỗ xe.", "C": "Được giảm giá khi mua theo doanh nghiệp.", "D": "Được lưu trữ dưới dạng điện tử."}, "explain": {"correct": "Đoạn 1 nêu rõ: <i>\"<b>Your mobile ticket is ready and available in the Stub Master account you created online</b>... use the Stub Master app on your phone... scanned electronically\"</i> → Vé được lưu trữ điện tử trên tài khoản/ứng dụng → <b>(D) They are saved electronically</b>.", "wrong": "<b>(A)</b> không in hay gửi bưu điện; <b>(B)</b> bao gồm $3 <i>building fee</i>, không phải parking; <b>(C)</b> không nhắc giảm giá.", "tip": "Paraphrase 2 giây: <b>mobile ticket in online account / phone app = saved electronically</b>!"}}, {"id": 153, "tag": "Đọc bảng chi tiết đơn hàng", "q": "What is true about the event Mr. Sato will attend?", "ipa": "/wɒt ɪz truː əˈbaʊt ði ɪˈvent ˈmɪstə ˈsɑːtəʊ wɪl əˈtend/", "options": {"A": "It will take place on June 7.", "B": "It is a baseball game.", "C": "It will take place indoors.", "D": "It includes a free buffet."}, "ans": "B", "vi": "Điều gì đúng về sự kiện mà ông Sato sẽ tham dự?", "opt_vi": {"A": "Diễn ra vào ngày 7 tháng 6.", "B": "Đó là một trận đấu bóng chày.", "C": "Diễn ra trong nhà.", "D": "Bao gồm tiệc buffet miễn phí."}, "explain": {"correct": "Dòng <b>Order</b> ghi rõ: <i>\"1 ticket; bleachers - uncovered; <b>regular season baseball</b>\"</i> → <b>(B) It is a baseball game</b>.", "wrong": "<b>(A)</b> bẫy số giờ <i>7 P.M.</i> thành ngày 7/6 (ngày đúng là 25/6); <b>(C)</b> sai vì <i>uncovered</i> (ngoài trời, không mái che); <b>(D)</b> buffet mất thêm $15.", "tip": "Quét nhanh dòng <b>Order</b> thấy ngay từ khóa <b>regular season baseball</b>!"}}]}, {"sid": 4, "group": "Đoạn đơn", "range": "154–156", "title": "Bài 4: Câu 154–156 (Đoạn đơn)", "docs": [{"label": "📢 Press Release — Gulfbrook Creations Appoints New CDO", "html": "<div class=\"doc-meta\">FOR IMMEDIATE RELEASE — CAPE TOWN (20 August)<br>Contact: Nadia Khumalo, nadia_khumalo@gulfbrookcreations.co.za</div>\n<p>Gulfbrook Creations today announced the appointment of Ms. Candace Masondo as the company's chief design officer (CDO), effective 1 September. <b>— [1] —</b>. Most recently, Ms. Masondo headed the materials development division at Deavora Dynamix, based in Durban. <b>— [2] —</b>. She was the driving force behind that company's mission to <b>develop accessibility products to enhance independent living</b> in South Africa's domestic market.</p>\n<p>Mr. Jonathan Ngobeni, Gulfbrook's president, acknowledges Ms. Masondo's skills and resourcefulness. \"In her <b>three-decades-long design career</b>, Ms. Masondo has designed numerous products that reflect inclusiveness and self-sufficiency. Throughout those years, she has emphasized and demonstrated the importance of collaboration between engineers, designers, and consumers. She has won several prestigious awards for her work. Her achievements demonstrate her commitment to colleagues and product users. We are excited that she will be joining our team.\" <b>— [3] —</b>.</p>\n<p>\"It is a tremendous honour and privilege to be appointed Gulfbrook's CDO,\" Ms. Masondo said. \"I will do my best to advance the company's mission and strengthen its industry presence.\" <b>— [4] —</b>.</p>\n<p>Gulfbrook Creations is headquartered in Johannesburg. For 45 years, the company has been <b>manufacturing equipment that facilitates independent living</b>, including ergonomic furniture, audio and visual-enhancement devices, and motorized mobility aids. Its products are marketed mainly in Africa.</p>", "tts": "Cape Town, 20 August. Gulfbrook Creations announced the appointment of Ms. Candace Masondo as chief design officer, effective 1 September. Most recently, Ms. Masondo headed the materials development division at Deavora Dynamix, developing accessibility products to enhance independent living. In her three-decades-long design career, Ms. Masondo has designed numerous products. Gulfbrook Creations manufactures equipment that facilitates independent living.", "vi": "<b>Thông cáo báo chí — Gulfbrook Creations bổ nhiệm Giám đốc Thiết kế (20/8)</b><br>• Cô Candace Masondo được bổ nhiệm làm CDO của Gulfbrook Creations từ 1/9. Gần đây nhất cô đứng đầu bộ phận phát triển vật liệu tại Deavora Dynamix <i>[Cô đảm nhiệm cương vị đó trong 10 năm, sau khi gia nhập Deavora Dynamix hai năm kể từ lúc công ty này bắt đầu hoạt động]</i>, chuyên phát triển <b>sản phẩm hỗ trợ giúp nâng cao khả năng sống độc lập</b>.<br>• Chủ tịch ngài Ngobeni khen ngợi <b>sự nghiệp thiết kế kéo dài ba thập kỷ (30 năm)</b> của cô.<br>• Gulfbrook Creations (trụ sở Johannesburg, hoạt động 45 năm) cũng chuyên <b>sản xuất thiết bị hỗ trợ cuộc sống độc lập</b>."}], "questions": [{"id": 154, "tag": "Thông tin chi tiết (Quy đổi thời gian)", "q": "What is mentioned about Ms. Masondo?", "ipa": "/wɒt ɪz ˈmenʃənd əˈbaʊt mɪz məˈsɒndəʊ/", "options": {"A": "She received some awards in August.", "B": "She regularly meets with consumers.", "C": "She frequently travels abroad for business.", "D": "She has been a product designer for 30 years."}, "ans": "D", "vi": "Điều gì được đề cập về cô Masondo?", "opt_vi": {"A": "Cô nhận một số giải thưởng vào tháng Tám.", "B": "Cô thường xuyên gặp gỡ người tiêu dùng.", "C": "Cô thường xuyên đi công tác nước ngoài.", "D": "Cô đã là nhà thiết kế sản phẩm được 30 năm."}, "explain": {"correct": "Đoạn 2 dẫn lời chủ tịch công ty: <i>\"In her <b>three-decades-long design career</b>, Ms. Masondo has designed numerous products...\"</i> → 3 thập kỷ = 30 năm → <b>(D) She has been a product designer for 30 years</b>.", "wrong": "<b>(A)</b> tháng 8 là ngày công bố bổ nhiệm, không phải ngày nhận giải; <b>(B), (C)</b> sai.", "tip": "Quy đổi mốc thời gian quen thuộc: <b>three-decades-long design career = product designer for 30 years</b>!"}}, {"id": 155, "tag": "So sánh điểm chung 2 công ty", "q": "What do Gulfbrook Creations and Deavora Dynamix have in common?", "ipa": "/wɒt duː ˈɡʌlfbrʊk kriˈeɪʃənz ænd dɪˈvɔːrə daɪˈnæmɪks hæv ɪn ˈkɒmən/", "options": {"A": "Their export markets", "B": "Their types of products", "C": "Their years of operation", "D": "Their headquarters location"}, "ans": "B", "vi": "Gulfbrook Creations và Deavora Dynamix có điểm gì chung?", "opt_vi": {"A": "Thị trường xuất khẩu của họ", "B": "Loại sản phẩm của họ", "C": "Số năm hoạt động của họ", "D": "Vị trí trụ sở chính của họ"}, "explain": {"correct": "• <b>Deavora Dynamix (đoạn 1):</b> <i>develop accessibility products to <b>enhance independent living</b></i>.<br>• <b>Gulfbrook Creations (đoạn 4):</b> <i>manufacturing equipment that <b>facilitates independent living</b></i>.<br>→ Cả hai đều sản xuất thiết bị hỗ trợ cuộc sống độc lập → <b>(B) Their types of products</b>.", "wrong": "<b>(A)</b> Deavora bán nội địa Nam Phi; <b>(C)</b> Gulfbrook 45 năm, Deavora 12 năm; <b>(D)</b> Durban vs Johannesburg.", "tip": "Khớp 2 cụm đồng nghĩa từ đoạn 1 và đoạn 4: <b>enhance independent living = facilitates independent living</b>!"}}, {"id": 156, "tag": "Chèn câu vào đoạn văn", "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"She served in that capacity for ten years, having joined Deavora Dynamix two years after it began operations.\"", "ipa": "/ʃiː sɜːvd ɪn ðæt kəˈpæsəti fə ten jɪəz, ˈhævɪŋ dʒɔɪnd dɪˈvɔːrə daɪˈnæmɪks/", "options": {"A": "[1]", "B": "[2]", "C": "[3]", "D": "[4]"}, "ans": "B", "vi": "Câu \"Cô đảm nhiệm cương vị đó trong mười năm, sau khi gia nhập Deavora Dynamix hai năm kể từ khi công ty bắt đầu hoạt động.\" hợp nhất ở vị trí nào?", "opt_vi": {"A": "Vị trí [1]", "B": "Vị trí [2]", "C": "Vị trí [3]", "D": "Vị trí [4]"}, "explain": {"correct": "Cụm <b>in that capacity</b> (ở cương vị/chức vụ đó) + tên công ty <b>Deavora Dynamix</b> bắt buộc phải đứng ngay sau câu giới thiệu chức vụ của cô tại Deavora Dynamix (<i>headed the materials development division at Deavora Dynamix</i>) → đặt tại vị trí <b>(B) [2]</b>!", "wrong": "<b>[1]</b> chưa nhắc tới Deavora Dynamix; <b>[3], [4]</b> nằm ở đoạn 2 & 3 nói về Gulfbrook Creations.", "tip": "Bắt cặp từ khóa nối trực tiếp trước <b>[2]</b>: <b>headed the division at Deavora Dynamix ↔ served in that capacity... joined Deavora Dynamix</b>!"}}]}, {"sid": 5, "group": "Đoạn đơn", "range": "157–158", "title": "Bài 5: Câu 157–158 (Đoạn đơn)", "docs": [{"label": "💬 Text-message chain — Priya Gao & Luis Fuentes", "html": "<div class=\"chat-box\">\n<div class=\"chat-msg left\"><div class=\"chat-who\">Priya Gao (7:52 A.M.)</div>Hi, Luis. Are you working in the office today?</div>\n<div class=\"chat-msg right\"><div class=\"chat-who\">Luis Fuentes (7:53 A.M.)</div>I'm leaving the house now.</div>\n<div class=\"chat-msg left\"><div class=\"chat-who\">Priya Gao (7:54 A.M.)</div>Perfect! I'm wondering if you can do me a big favor.</div>\n<div class=\"chat-msg right\"><div class=\"chat-who\">Luis Fuentes (7:55 A.M.)</div>Absolutely! What do you need?</div>\n<div class=\"chat-msg left\"><div class=\"chat-who\">Priya Gao (7:56 A.M.)</div><b>I'm working from home today and have a call with the regional managers at 9 A.M. But the notes I need for the call are on my desk. They're in a red folder next to my computer.</b> I was hoping you could scan them and e-mail them to me since you usually get to the office early.</div>\n<div class=\"chat-msg right\"><div class=\"chat-who\">Luis Fuentes (7:58 A.M.)</div>I should be there by 8:30. I'll do it first thing.</div>\n<div class=\"chat-msg left\"><div class=\"chat-who\">Priya Gao (7:59 A.M.)</div>Thank you so much! I'll buy you lunch next time we're in the office together.</div>\n</div>", "tts": "Priya Gao: Hi Luis, are you working in the office today? Luis Fuentes: I'm leaving the house now. Priya: I'm working from home today and have a call with the regional managers at 9 A.M. But the notes I need for the call are on my desk in a red folder. Could you scan and e-mail them to me? Luis: I should be there by 8:30. I'll do it first thing.", "vi": "<b>Chuỗi tin nhắn — Priya Gao & Luis Fuentes</b><br>• 7:52: Priya hỏi hôm nay Luis có làm việc tại văn phòng không.<br>• 7:53: Luis đáp <i>\"Tôi đang rời khỏi nhà ngay bây giờ\"</i> (hàm ý đang trên đường tới văn phòng).<br>• 7:56: Priya đang làm việc tại nhà (WFH), có cuộc họp lúc 9h sáng nhưng <b>tài liệu ghi chú cần dùng lại để quên trên bàn làm việc ở văn phòng</b> nên nhờ Luis scan gửi email giúp."}], "questions": [{"id": 157, "tag": "Câu hỏi hàm ý (Implied meaning)", "q": "At 7:53 A.M., what does Mr. Fuentes imply when he writes, \"I'm leaving the house now\"?", "ipa": "/æt ˈsevən ˈfɪfti θriː eɪ em, wɒt dʌz ˈmɪstə ˈfwentes ɪmˈplaɪ/", "options": {"A": "He is late for work.", "B": "He will be home in time for lunch.", "C": "He is on his way to the office.", "D": "He already scanned a document."}, "ans": "C", "vi": "Lúc 7:53 sáng, ông Fuentes ngụ ý điều gì khi viết \"Tôi đang rời khỏi nhà ngay bây giờ\"?", "opt_vi": {"A": "Ông đang bị trễ giờ làm.", "B": "Ông sẽ về nhà kịp bữa trưa.", "C": "Ông đang trên đường tới văn phòng.", "D": "Ông đã scan tài liệu rồi."}, "explain": {"correct": "Câu hỏi ngay trước (7:52 A.M.) Priya hỏi: <i>\"Are you working in the office today?\"</i> → Luis trả lời <i>\"I'm leaving the house now\"</i> (= Có, tôi đang trên đường đến văn phòng) → <b>(C) He is on his way to the office</b>.", "wrong": "<b>(A)</b> ông đến văn phòng sớm từ 8:30; <b>(B), (D)</b> sai ngữ cảnh.", "tip": "Đọc liền cặp hỏi–đáp 7:52 & 7:53: <b>Working in the office today? → Leaving the house now = on his way to the office</b>!"}}, {"id": 158, "tag": "Thông tin chi tiết (Vấn đề gặp phải)", "q": "What problem does Ms. Gao have?", "ipa": "/wɒt ˈprɒbləm dʌz mɪz ɡaʊ hæv/", "options": {"A": "She mislabeled a folder.", "B": "She left important information in her office.", "C": "She needs help fixing her computer.", "D": "She forgot the number for a conference call."}, "ans": "B", "vi": "Cô Gao đang gặp phải vấn đề gì?", "opt_vi": {"A": "Cô dán nhầm nhãn bìa hồ sơ.", "B": "Cô đã để quên thông tin quan trọng tại văn phòng.", "C": "Cô cần giúp sửa máy tính.", "D": "Cô quên số điện thoại cuộc gọi hội nghị."}, "explain": {"correct": "Tin nhắn lúc 7:56 A.M. nêu rõ: <i>\"I'm working from home today and have a call... at 9 A.M. But <b>the notes I need for the call are on my desk</b>.\"</i> → Paraphrase: <b>notes I need are on my desk (while WFH) = left important information in her office (B)</b>.", "wrong": "<b>(A), (C), (D)</b> đều không có trong đoạn chat.", "tip": "Paraphrase 2 giây: <b>the notes I need are on my desk = left important information in her office</b>!"}}]}, {"sid": 6, "group": "Đoạn đơn", "range": "159–161", "title": "Bài 6: Câu 159–161 (Đoạn đơn)", "docs": [{"label": "🌐 Web page — Requesting a Building Permit (Morrisville)", "html": "<div class=\"doc-meta\">https://www.morrisville.gov.za/cityplanning/buildingpermits<br><b>Requesting a Building Permit</b></div>\n<p>A city-issued building permit may be required before initiating construction work within Morrisville city limits. No city permit is required for work on a building's interior systems, such as plumbing, electrical, or heating and cooling. <b>A permit will be needed for adding to or expanding the size of a building, for changing the exterior appearance of a building, or for any brand-new construction project.</b></p>\n<p>Below are the steps for obtaining a permit and for ensuring full compliance with city policies.<br>\n1. Check that the building is appropriately registered. See the Registration and Land Use page for more information.<br>\n2. Submit an application for a building permit. <b>Please contact Ronald Abioye at the City Planning Office if you need assistance completing this application.</b><br>\n3. You will receive a letter, and if your application is approved, your official building permit will be enclosed. <b>Work may commence once the permit is received and then posted in an easily visible location at the main entrance of the construction site.</b></p>", "tts": "Requesting a Building Permit. No city permit is required for interior systems such as plumbing, electrical, or heating and cooling. A permit will be needed for adding to or expanding the size of a building, changing exterior appearance, or brand-new construction. Contact Ronald Abioye if you need assistance completing this application. Work may commence once the permit is received and posted at the main entrance.", "vi": "<b>Trang web thành phố Morrisville — Xin Giấy phép Xây dựng</b><br>• Không cần giấy phép cho hệ thống bên trong (ống nước, điện, điều hòa). <b>Cần giấy phép khi mở rộng diện tích tòa nhà (expanding the size of a building)</b>, đổi diện mạo bên ngoài hoặc xây mới.<br>• Bước 2: Nộp đơn xin phép — liên hệ <b>Ronald Abioye</b> nếu cần hỗ trợ điền đơn.<br>• Bước 3: Công việc chỉ được bắt đầu sau khi nhận giấy phép và <b>niêm yết/dán giấy phép ở vị trí dễ thấy tại lối vào chính của công trường</b>."}], "questions": [{"id": 159, "tag": "Thông tin chi tiết (Điều kiện cấp phép)", "q": "What type of project would require a permit?", "ipa": "/wɒt taɪp əv ˈprɒdʒekt wʊd rɪˈkwaɪər ə ˈpɜːmɪt/", "options": {"A": "Improving a building's plumbing system", "B": "Installing an air-conditioning system", "C": "Upgrading the wiring in a residence", "D": "Enlarging an office building"}, "ans": "D", "vi": "Loại dự án nào sẽ cần có giấy phép xây dựng?", "opt_vi": {"A": "Cải thiện hệ thống ống nước của tòa nhà (không cần phép)", "B": "Lắp đặt hệ thống điều hòa không khí (không cần phép)", "C": "Nâng cấp hệ thống dây điện trong nhà ở (không cần phép)", "D": "Mở rộng quy mô một tòa nhà văn phòng"}, "explain": {"correct": "Đoạn 1 nêu rõ: <i>\"A permit will be needed for <b>adding to or expanding the size of a building</b>...\"</i> → Paraphrase: <b>expanding the size of a building = Enlarging an office building (D)</b>.", "wrong": "<b>(A) plumbing</b>, <b>(B) cooling</b>, <b>(C) electrical</b> đều nằm trong danh sách <i>No city permit is required</i>.", "tip": "Paraphrase cực chuẩn: <b>expanding the size of a building = enlarging an office building</b>!"}}, {"id": 160, "tag": "Thông tin chi tiết (Liên hệ)", "q": "According to the Web page, why should someone contact Mr. Abioye?", "ipa": "/waɪ ʃʊd ˈsʌmwʌn ˈkɒntækt ˈmɪstər əˈbjɔɪ/", "options": {"A": "To make changes to a plan", "B": "To schedule building maintenance", "C": "To receive help when filling out a form", "D": "To check on the status of an application"}, "ans": "C", "vi": "Theo trang web, tại sao một người nên liên hệ với ông Abioye?", "opt_vi": {"A": "Để chỉnh sửa bản vẽ kế hoạch", "B": "Để lên lịch bảo trì tòa nhà", "C": "Để nhận sự trợ giúp khi điền đơn đăng ký", "D": "Để kiểm tra tình trạng hồ sơ"}, "explain": {"correct": "Bước 2 nêu rõ: <i>\"Please contact Ronald Abioye at the City Planning Office if you <b>need assistance completing this application</b>.\"</i> → Paraphrase: <b>assistance completing this application = help when filling out a form (C)</b>.", "wrong": "<b>(A), (B), (D)</b> không có trong bài.", "tip": "Paraphrase 2 giây: <b>assistance completing this application = help when filling out a form</b>!"}}, {"id": 161, "tag": "Thông tin chi tiết (Quy trình trước thi công)", "q": "What is indicated on the Web page as a step in the preconstruction process?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd ɒn ðə ˈwebsaɪt æz ə step ɪn ðə ˌpriːkənˈstrʌkʃən ˈprəʊses/", "options": {"A": "A document is displayed.", "B": "The worksite is inspected.", "C": "A plan is signed by an engineer.", "D": "The building owner receives an e-mail."}, "ans": "A", "vi": "Điều gì được nêu trên trang web như một bước trong quy trình trước khi khởi công?", "opt_vi": {"A": "Một giấy tờ được niêm yết công khai.", "B": "Công trường được thanh tra kiểm định.", "C": "Bản vẽ được kỹ sư ký duyệt.", "D": "Chủ tòa nhà nhận được một email."}, "explain": {"correct": "Bước 3 nêu điều kiện trước khi bắt đầu thi công (<i>Work may commence once...</i>): <i>\"the permit is received and then <b>posted in an easily visible location at the main entrance</b>\"</i> → Paraphrase: <b>permit is posted in a visible location = A document is displayed (A)</b>.", "wrong": "<b>(D)</b> bẫy — nhận <i>letter</i> qua thư chứ không phải email; <b>(B), (C)</b> không có.", "tip": "Paraphrase hành chính: <b>permit is posted in a visible location = document is displayed</b>!"}}]}, {"sid": 7, "group": "Đoạn đơn", "range": "162–163", "title": "Bài 7: Câu 162–163 (Đoạn đơn)", "docs": [{"label": "📅 Schedule — Millsberg Summer Festival", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>Millsberg Summer Festival</b><br>Millsberg's annual Summer Festival returns this June for its sixtieth year!</div>\n<p><b>Opening Parade (June 20, 10:00 A.M.):</b> This is the Summer Festival's oldest and best-known event. The parade marks the official start of the festival and features elaborate floats and marching bands.</p>\n<p><b>Children's Fun Fair (June 20–26, noon–8:00 P.M.):</b> Carnival rides and entertainment at...</p>\n<p><b>Outdoor Concert Series (June 20–26, 7:00 P.M.):</b> Live music, including folk, jazz, and classical, at Greenrow Park. <b>Wood-fired pizza and other snacks will be available for purchase.</b></p>\n<p><b>Open-Air Art Studio (June 26, 3:00 P.M.–9:00 P.M.):</b> On the final day of the festival, local painters, photographers, and potters welcome the public to view their works at the park in front of the Riverside Art Complex.</p>", "tts": "Millsberg Summer Festival returns this June for its sixtieth year! Opening Parade on June 20. Children's Fun Fair from June 20 to 26. Outdoor Concert Series at Greenrow Park: wood-fired pizza and other snacks will be available for purchase. Open-Air Art Studio on June 26 in front of the Riverside Art Complex.", "vi": "<b>Lịch trình — Lễ hội Mùa hè Millsberg (thường niên lần thứ 60)</b><br>• Diễu hành Khai mạc (20/6): xe hoa diễu hành và ban nhạc diễu binh.<br>• Hội chợ Vui chơi Thiếu nhi (20–26/6): trò chơi giải trí cho trẻ em.<br>• Chuỗi Hòa nhạc Ngoài trời (20–26/6, Greenrow Park): nhạc sống folk, jazz, cổ điển; <b>có bán pizza nướng củi và đồ ăn nhẹ (available for purchase)</b>.<br>• Xưởng Nghệ thuật Ngoài trời (26/6, trước Riverside Art Complex)."}], "questions": [{"id": 162, "tag": "Tổng hợp thông tin (Đặc điểm lễ hội)", "q": "What is indicated about the festival?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ðə ˈfestɪvəl/", "options": {"A": "It takes place several times a year.", "B": "It has activities for all ages.", "C": "Its events are held indoors.", "D": "Its events are held at a single location."}, "ans": "B", "vi": "Điều gì được nêu về lễ hội này?", "opt_vi": {"A": "Diễn ra nhiều lần mỗi năm (sai — annual = mỗi năm 1 lần).", "B": "Có các hoạt động dành cho mọi lứa tuổi.", "C": "Các sự kiện tổ chức trong nhà (sai — Outdoor / Open-Air).", "D": "Tổ chức tại một địa điểm duy nhất (sai — Greenrow Park, Riverside Art Complex...)."}, "explain": {"correct": "Lễ hội vừa có khu vui chơi riêng cho trẻ em (<i>Children's Fun Fair</i>), vừa có diễu hành, hòa nhạc jazz/cổ điển và triển lãm nghệ thuật cho người lớn và công chúng (<i>welcome the public</i>) → phục vụ <b>mọi lứa tuổi (activities for all ages)</b> → <b>(B)</b>.", "wrong": "<b>(A)</b> <i>annual</i> là hằng năm; <b>(C)</b> toàn sự kiện ngoài trời; <b>(D)</b> nhiều địa điểm khác nhau.", "tip": "Loại trừ siêu nhanh 3 đáp án sai rành rành (<i>annual ≠ several times; Outdoor ≠ indoors; nhiều công viên ≠ single location</i>) → chốt ngay <b>(B)</b>!"}}, {"id": 163, "tag": "Thông tin chi tiết (Dịch vụ ăn uống)", "q": "At what event can visitors purchase food?", "ipa": "/æt wɒt ɪˈvent kæn ˈvɪzɪtəz ˈpɜːtʃəs fuːd/", "options": {"A": "Opening Parade", "B": "Children's Fun Fair", "C": "Outdoor Concert Series", "D": "Open-Air Art Studio"}, "ans": "C", "vi": "Khách tham quan có thể mua đồ ăn tại sự kiện nào?", "opt_vi": {"A": "Lễ diễu hành khai mạc", "B": "Hội chợ vui chơi thiếu nhi", "C": "Chuỗi hòa nhạc ngoài trời", "D": "Xưởng nghệ thuật ngoài trời"}, "explain": {"correct": "Mục <b>Outdoor Concert Series</b> nêu trực tiếp: <i>\"Wood-fired <b>pizza and other snacks will be available for purchase</b>.\"</i> → <b>(C) Outdoor Concert Series</b>.", "wrong": "<b>(A), (B), (D)</b> không nhắc tới việc bán đồ ăn.", "tip": "Quét cụm từ khóa <b>available for purchase</b> → khớp ngay dòng <i>pizza and other snacks</i> ở mục 3!"}}]}, {"sid": 8, "group": "Đoạn đơn", "range": "164–167", "title": "Bài 8: Câu 164–167 (Đoạn đơn)", "docs": [{"label": "📺 Information — Total Basketball Channel (TBC) Subscription Plans", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>Watch the game you love for the price that's right!</b><br>Stream exciting, insightful content from the Total Basketball Channel (TBC)</div>\n<table class=\"doc-table\">\n<thead><tr><th>TBC Platinum Plan</th><th>TBC Gold Plan</th><th>TBC Silver Plan</th><th>TBC Copper Plan</th></tr></thead>\n<tbody>\n<tr>\n<td>• All live games, commercial-free<br>• Stream all games and commentary<br>• Watch on up to 3 devices<br>• <b>Includes nationally televised games</b><br>• $29/month or $149/year</td>\n<td>• Most live games, commercial-free<br>• Stream games for any team<br>• Watch on up to 3 devices<br>• Excludes nationally televised games<br>• <b>$19/month</b> or $99/year</td>\n<td>• <b>Most live games played by a team of your choice</b><br>• <b>Stream games played by your favorite TBC team</b><br>• Watch on up to 2 devices<br>• Includes commercials<br>• $9/month or $49/year</td>\n<td>• TBC game highlights<br>• Weekly replays of game highlights<br>• Watch or download commentary shows<br>• Includes commercials<br>• Watch on 1 device<br>• $5/month or $29/year</td>\n</tr>\n</tbody>\n</table>", "tts": "Total Basketball Channel subscription plans. TBC Platinum Plan: all live games, commercial-free, includes nationally televised games, 29 dollars per month. TBC Gold Plan: most live games, any team, 19 dollars per month or 99 dollars per year. TBC Silver Plan: stream games played by your favorite TBC team, 9 dollars per month. TBC Copper Plan: weekly replays of game highlights, 5 dollars per month.", "vi": "<b>Bảng gói cước truyền hình thể thao — Total Basketball Channel (TBC)</b><br>• <b>Platinum ($29/tháng):</b> Gói duy nhất <b>bao gồm các trận phát sóng truyền hình toàn quốc (Includes nationally televised games)</b>.<br>• <b>Gold ($19/tháng hoặc $99/năm):</b> Hầu hết trận trực tiếp của mọi đội, không quảng cáo.<br>• <b>Silver ($9/tháng):</b> Chỉ phát trực tuyến các trận của <b>một đội bóng yêu thích do bạn chọn (a team of your choice / favorite TBC team)</b>.<br>• <b>Copper ($5/tháng):</b> Chỉ xem tóm tắt các pha bóng hay (highlights)."}], "questions": [{"id": 164, "tag": "Suy luận nguồn văn bản", "q": "Where would the information most likely be found?", "ipa": "/weə wʊd ði ˌɪnfəˈmeɪʃən məʊst ˈlaɪkli biː faʊnd/", "options": {"A": "In a journal for sports psychologists", "B": "In a manual of basketball rules", "C": "In a sports magazine", "D": "In a basketball player's biography"}, "ans": "C", "vi": "Thông tin quảng cáo này rất có thể được tìm thấy ở đâu?", "opt_vi": {"A": "Trong tập san dành cho nhà tâm lý học thể thao", "B": "Trong sách hướng dẫn luật chơi bóng rổ", "C": "Trong một tạp chí thể thao", "D": "Trong tiểu sử của một cầu thủ bóng rổ"}, "explain": {"correct": "Đây là mẫu quảng cáo gói xem trực tuyến các giải bóng rổ dành cho người hâm mộ phổ thông (<i>Watch the game you love...</i>) → nơi đăng hợp lý nhất là <b>(C) In a sports magazine</b>.", "wrong": "<b>(A)</b> tạp chí hàn lâm tâm lý học; <b>(B)</b> sách luật; <b>(D)</b> sách tiểu sử cá nhân — đều không đăng quảng cáo bán gói truyền hình.", "tip": "Quảng cáo dịch vụ xem thể thao hướng tới khán giả đại chúng → chọn ngay <b>sports magazine</b>!"}}, {"id": 165, "tag": "So sánh bảng gói cước (Điểm độc nhất)", "q": "What is unique about the TBC Platinum Plan?", "ipa": "/wɒt ɪz juːˈniːk əˈbaʊt ðə tiː biː siː ˈplætɪnəm plæn/", "options": {"A": "It has no advertisements.", "B": "It does not have a monthly payment option.", "C": "It allows streaming on up to three devices.", "D": "It includes nationally televised games."}, "ans": "D", "vi": "Điểm độc nhất chỉ có ở gói TBC Platinum Plan là gì?", "opt_vi": {"A": "Không có quảng cáo (gói Gold cũng không quảng cáo).", "B": "Không có tùy chọn thanh toán theo tháng (có giá $29/month).", "C": "Cho phép xem trên tối đa 3 thiết bị (gói Gold cũng 3 thiết bị).", "D": "Bao gồm các trận đấu phát sóng truyền hình toàn quốc."}, "explain": {"correct": "So sánh 4 cột: Platinum ghi <b>Includes nationally televised games</b>, trong khi Gold và Silver đều ghi <i>Excludes nationally televised games</i> (và Copper chỉ có highlights) → Điểm duy nhất chỉ Platinum có là <b>(D) It includes nationally televised games</b>.", "wrong": "<b>(A)</b> và <b>(C)</b> trùng với gói Gold nên không phải <i>unique</i> (độc nhất); <b>(B)</b> sai thông tin.", "tip": "Câu hỏi <b>What is unique about X?</b> luôn tìm tính năng mà X ghi <i>Includes...</i> còn các cột khác ghi <i>Excludes...</i>!"}}, {"id": 166, "tag": "Đọc bảng đối chiếu nhu cầu", "q": "What plan is designed for a subscriber who is only interested in a single team?", "ipa": "/wɒt plæn ɪz dɪˈzaɪnd fər ə səbˈskraɪbə huː ɪz ˈəʊnli ˈɪntrəstɪd ɪn ə ˈsɪŋɡəl tiːm/", "options": {"A": "The TBC Platinum Plan", "B": "The TBC Gold Plan", "C": "The TBC Silver Plan", "D": "The TBC Copper Plan"}, "ans": "C", "vi": "Gói cước nào được thiết kế cho người đăng ký chỉ quan tâm đến một đội bóng duy nhất?", "opt_vi": {"A": "Gói TBC Platinum", "B": "Gói TBC Gold", "C": "Gói TBC Silver", "D": "Gói TBC Copper"}, "explain": {"correct": "Cột <b>TBC Silver Plan</b> nêu rõ: <i>\"Most live games played by <b>a team of your choice</b> — Stream games played by <b>your favorite TBC team</b>\"</i> (số ít: 1 đội bạn chọn) → <b>(C) The TBC Silver Plan</b>.", "wrong": "<b>(A)</b> tất cả các đội; <b>(B)</b> bất kỳ đội nào (<i>any team</i>); <b>(D)</b> chỉ xem highlights.", "tip": "Paraphrase 2 giây: <b>a team of your choice / favorite team = a single team → Silver Plan</b>!"}}, {"id": 167, "tag": "Đọc bảng giá", "q": "How much is the TBC Gold Plan?", "ipa": "/haʊ mʌtʃ ɪz ðə tiː biː siː ɡəʊld plæn/", "options": {"A": "$9 per month", "B": "$19 per month", "C": "$29 per year", "D": "$49 per year"}, "ans": "B", "vi": "Gói TBC Gold Plan có giá bao nhiêu?", "opt_vi": {"A": "$9 mỗi tháng (giá gói Silver)", "B": "$19 mỗi tháng", "C": "$29 mỗi năm (giá năm gói Copper)", "D": "$49 mỗi năm (giá năm gói Silver)"}, "explain": {"correct": "Dòng giá cuối cột <b>TBC Gold Plan</b> ghi rõ: <b>$19/month or $99/year</b> → <b>(B) $19 per month</b>.", "wrong": "<b>(A), (C), (D)</b> đều là giá của gói Silver và Copper.", "tip": "Quét thẳng xuống đáy cột thứ 2 (<b>TBC Gold Plan</b>) lấy ngay con số <b>$19/month</b>!"}}]}, {"sid": 9, "group": "Đoạn đơn", "range": "168–171", "title": "Bài 9: Câu 168–171 (Đoạn đơn)", "docs": [{"label": "✍️ Blog Post — Regina's Art World Blog (May 2)", "html": "<div class=\"doc-meta\">Regina's Art World Blog &nbsp;|&nbsp; Regina Nguyen, May 2</div>\n<p>As regular readers of my blog know, over the past few weeks, I have concentrated on the <b>revitalization of the Brentler Heights waterfront district</b> by developer and former architect David Greeley. <b>— [1] —</b>. By far, the most impressive result of this program is the <b>renovation of a former industrial building on Paxton Street</b>. The building's first floor now houses a popular coffee shop and bookstore, and its beautifully landscaped gardens include creative metal sculptures. <b>— [2] —</b>. I am pleased to report that the second floor will be occupied by the Brentler Heights Gallery.</p>\n<p>The gallery will be run by Francine Skandar, a Brentler Heights artist I met years ago at a jewelry-making workshop. I always admired her work, and <b>I obtained many of her creations to sell at my shop.</b> I was delighted to learn that she will be managing this high-profile gallery. On a media tour, Ms. Skandar highlighted how <b>Mr. Greeley retained nearly all of the Paxton Street building's original features to give it a vintage character.</b> <b>— [3] —</b>. This makes it an ideal backdrop for all types of art.</p>\n<p>The gallery's inaugural exhibit will showcase Ms. Skandar's work. <b>— [4] —</b>. The grand opening will occur on June 8 and 9 from 2:00 P.M. to 7:00 P.M. For more information, visit www.brentlerheightsgallery.org.</p>", "tts": "Regina's Art World Blog, May 2. Over the past few weeks, I have concentrated on the revitalization of the Brentler Heights waterfront district by David Greeley. The most impressive result is the renovation of a former industrial building on Paxton Street. The second floor will be occupied by the Brentler Heights Gallery, run by Francine Skandar. I obtained many of her creations to sell at my shop. The gallery's inaugural exhibit will showcase Ms. Skandar's work.", "vi": "<b>Bài đăng Blog — Thế giới Nghệ thuật của Regina (2/5)</b><br>• Đoạn 1: Viết về dự án <b>tái thiết khu bờ sông Brentler Heights (transformation of a city district)</b> của nhà phát triển David Greeley, nổi bật là việc <b>cải tạo tòa nhà công nghiệp cũ trên phố Paxton</b> (tầng 2 là phòng trưng bày Brentler Heights Gallery).<br>• Đoạn 2: Phòng trưng bày do nghệ sĩ Francine Skandar điều hành — người mà tác giả blog từng <b>nhập nhiều tác phẩm trang sức của cô về bán tại cửa hàng của mình (supplier for Ms. Nguyen's business)</b>.<br>• Đoạn 3: Triển lãm khai trương sẽ trưng bày tác phẩm của cô Skandar. <i>[Trong tương lai, cô Skandar dự định trưng bày các bộ sưu tập của những nghệ sĩ địa phương khác.]</i>"}], "questions": [{"id": 168, "tag": "Chủ đề chính bài viết (Main topic)", "q": "What topic is reported on in the blog post?", "ipa": "/wɒt ˈtɒpɪk ɪz rɪˈpɔːtɪd ɒn ɪn ðə blɒɡ pəʊst/", "options": {"A": "The transformation of a city district", "B": "The new publication released by a local architect", "C": "An art class given at the Brentler Heights Gallery", "D": "A grant given to Brentler Heights artists"}, "ans": "A", "vi": "Chủ đề nào được tường thuật trong bài đăng blog?", "opt_vi": {"A": "Sự chuyển mình / tái thiết của một khu vực thành phố", "B": "Ấn phẩm mới của một kiến trúc sư địa phương", "C": "Một lớp học nghệ thuật tại phòng trưng bày", "D": "Khoản tài trợ dành cho các nghệ sĩ Brentler Heights"}, "explain": {"correct": "Câu mở đầu nêu rõ chủ đề xuyên suốt bài: <i>\"concentrated on the <b>revitalization of the Brentler Heights waterfront district</b>\"</i> → Paraphrase: <b>revitalization of the waterfront district = transformation of a city district (A)</b>.", "wrong": "<b>(B), (C), (D)</b> đều sai thông tin.", "tip": "Paraphrase từ vựng đô thị cực chuẩn: <b>revitalization of a district = transformation of a city district</b>!"}}, {"id": 169, "tag": "Thông tin chi tiết (Nhân vật)", "q": "What is indicated about Ms. Skandar?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt mɪz ˈskændɑː/", "options": {"A": "She teaches jewelry-making classes at a university.", "B": "She was a supplier for Ms. Nguyen's business.", "C": "She has lived in Brentler Heights for most of her life.", "D": "She creates large metal sculptures for gardens."}, "ans": "B", "vi": "Điều gì được nêu về cô Skandar?", "opt_vi": {"A": "Cô dạy lớp làm trang sức ở trường đại học.", "B": "Cô từng là nhà cung cấp hàng cho cửa hàng của cô Nguyen.", "C": "Cô sống ở Brentler Heights gần như cả đời.", "D": "Cô tạo ra các tác phẩm điêu khắc kim loại lớn cho sân vườn."}, "explain": {"correct": "Đoạn 2 tác giả Regina Nguyen viết: <i>\"I always admired her work, and <b>I obtained many of her creations to sell at my shop</b>.\"</i> → Cô Skandar cung cấp tác phẩm cho cửa hàng của cô Nguyen bán → <b>(B) She was a supplier for Ms. Nguyen's business</b>.", "wrong": "<b>(A)</b> họ gặp nhau tại một <i>workshop</i>, không phải đại học; <b>(C), (D)</b> không có căn cứ.", "tip": "Paraphrase kinh doanh: <b>obtained her creations to sell at my shop = supplier for Ms. Nguyen's business</b>!"}}, {"id": 170, "tag": "Thông tin chi tiết (Địa điểm)", "q": "What is true about the Brentler Heights Gallery?", "ipa": "/wɒt ɪz truː əˈbaʊt ðə ˈbrentlə haɪts ˈɡæləri/", "options": {"A": "It opened five years ago in another location.", "B": "It is located in an older, refurbished space.", "C": "It occupies two floors of a building.", "D": "It will be managed by Mr. Greeley."}, "ans": "B", "vi": "Điều gì đúng về Phòng trưng bày Brentler Heights?", "opt_vi": {"A": "Mở cửa cách đây 5 năm ở địa điểm khác.", "B": "Nằm trong một không gian cũ đã được tân trang lại.", "C": "Chiếm trọn hai tầng của tòa nhà.", "D": "Sẽ do ông Greeley trực tiếp quản lý."}, "explain": {"correct": "Đoạn 1 & 2 mô tả tòa nhà đặt phòng trưng bày: <i>\"<b>renovation of a former industrial building</b>... retained nearly all of the... building's <b>original features to give it a vintage character</b>\"</i> → Paraphrase: <b>renovation of a former industrial building (vintage) = located in an older, refurbished space (B)</b>.", "wrong": "<b>(C)</b> chỉ ở tầng 2 (tầng 1 là quán cà phê & hiệu sách); <b>(D)</b> do cô Skandar quản lý.", "tip": "Paraphrase kiến trúc quen thuộc: <b>renovation of a former building = older, refurbished space</b>!"}}, {"id": 171, "tag": "Chèn câu vào đoạn văn", "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"In the future, Ms. Skandar plans to feature collections from other local artists.\"", "ipa": "/ɪn ðə ˈfjuːtʃə, mɪz ˈskændɑː plænz tə ˈfiːtʃə kəˈlekʃənz frɒm ˈʌðə ˈləʊkəl ˈɑːtɪsts/", "options": {"A": "[1]", "B": "[2]", "C": "[3]", "D": "[4]"}, "ans": "D", "vi": "Câu \"Trong tương lai, cô Skandar dự định trưng bày các bộ sưu tập từ những nghệ sĩ địa phương khác.\" hợp nhất ở vị trí nào?", "opt_vi": {"A": "Vị trí [1]", "B": "Vị trí [2]", "C": "Vị trí [3]", "D": "Vị trí [4]"}, "explain": {"correct": "Câu ngay trước <b>[4]</b> nói về triển lãm khai trương ban đầu: <i>\"The gallery's <b>inaugural exhibit will showcase Ms. Skandar's work</b>.\"</i> Câu cần chèn tạo cặp tương phản thời gian và đối tượng trưng bày cực mượt: ban đầu (<i>inaugural</i>) trưng bày tác phẩm của riêng cô Skandar → tương lai (<i>In the future</i>) trưng bày tác phẩm của <b>các nghệ sĩ địa phương khác (other local artists)</b> → chọn <b>(D) [4]</b>!", "wrong": "<b>[1], [2], [3]</b> đang nói về kiến trúc cải tạo tòa nhà, chưa nói tới nội dung triển lãm.", "tip": "Bắt cặp đối xứng cực đẹp ở đoạn 3: <b>inaugural exhibit (Ms. Skandar's work) ↔ In the future (other local artists)</b>!"}}]}, {"sid": 10, "group": "Đoạn đơn", "range": "172–175", "title": "Bài 10: Câu 172–175 (Đoạn đơn)", "docs": [{"label": "💬 Online Chat Discussion — Liz Yuen, Helen Black & Jeff Spina", "html": "<div class=\"chat-box\">\n<div class=\"chat-msg left\"><div class=\"chat-who\">Liz Yuen (8:58 A.M.)</div>Hi, all. Thank you for your prompt feedback on the <b>Web site content</b> I sent out in the group e-mail. Everyone agrees that the photos and the accompanying content do not seem to market the calendars strongly enough.</div>\n<div class=\"chat-msg right\"><div class=\"chat-who\">Helen Black (8:59 A.M.)</div>Right. But, to confirm that we're looking at the same material—there are several photos showing our desktop calendar each with the caption \"The promise of a new year with a calendar from Stenmex Stationery.\"</div>\n<div class=\"chat-msg left\"><div class=\"chat-who\">Liz Yuen (9:01 A.M.)</div>That's correct. But the main problem is that the photos and the content that accompanies them need to be more engaging and interactive.</div>\n<div class=\"chat-msg left\" style=\"background:#fef3c7;border-color:#fde68a;\"><div class=\"chat-who\">Jeff Spina (9:02 A.M.)</div>I agree. What if we ask customers to send us their written comments on how they use our calendars to help them organize their home offices? They could also send us a picture of their home office with our calendar in the image.</div>\n<div class=\"chat-msg right\"><div class=\"chat-who\">Helen Black (9:04 A.M.)</div><b>I'd be happy to share a photo of my own setup—from one of the days that I'm working from home.</b> And I could write an explanation of how using the calendar helps me keep track of things. We could use that as an example for customers to follow.</div>\n<div class=\"chat-msg left\"><div class=\"chat-who\">Liz Yuen (9:05 A.M.)</div>That would be great, Helen.</div>\n<div class=\"chat-msg left\" style=\"background:#fef3c7;border-color:#fde68a;\"><div class=\"chat-who\">Jeff Spina (9:06 A.M.)</div>Great idea. And <b>what about the problems with the functionality of the Web site?</b></div>\n<div class=\"chat-msg right\"><div class=\"chat-who\">Helen Black (9:07 A.M.)</div><b>I saw those.</b></div>\n<div class=\"chat-msg left\" style=\"background:#fef3c7;border-color:#fde68a;\"><div class=\"chat-who\">Jeff Spina (9:08 A.M.)</div><b>I'll speak with Ryeo Jee about that.</b> Her team should be able to get the pop-up window and social media links working again soon.</div>\n<div class=\"chat-msg left\"><div class=\"chat-who\">Liz Yuen (9:09 A.M.)</div><b>Thanks, Jeff.</b> Once the site is functional and we have our content finalized, her team can update the home page with what we have decided.</div>\n</div>", "tts": "Liz Yuen: Thank you for your prompt feedback on the Web site content. The photos and content need to be more engaging and interactive. Jeff Spina: What if we ask customers to send comments and pictures of their home offices? Helen Black: I'd be happy to share a photo of my own setup from one of the days I'm working from home. Jeff: What about the problems with the functionality of the Web site? Helen at 9:07: I saw those. Jeff: I'll speak with Ryeo Jee about that. Liz at 9:09: Thanks, Jeff.", "vi": "<b>Thảo luận trực tuyến — Cải thiện nội dung và tính năng trang web Stenmex Stationery</b><br>• Nhóm bàn cách làm mới <b>nội dung trang web (changes to a Web site)</b> để quảng bá lịch để bàn sinh động hơn.<br>• 9:04: Helen tình nguyện chụp ảnh bàn làm việc của mình vào <b>một trong những ngày cô làm việc tại nhà (working from home)</b>.<br>• 9:06–9:07: Jeff hỏi về các lỗi chức năng trang web (<i>problems with the functionality of the Web site</i>) và Helen đáp <i>\"Tôi có thấy những lỗi đó\"</i>.<br>• 9:08–9:09: Jeff nhận lời <b>sẽ trao đổi với Ryeo Jee</b> để sửa lỗi và Liz cảm ơn Jeff vì việc đó."}], "questions": [{"id": 172, "tag": "Chủ đề cuộc thảo luận", "q": "What are the chat participants discussing?", "ipa": "/wɒt ɑː ðə tʃæt pɑːˈtɪsɪpənts dɪˈskʌsɪŋ/", "options": {"A": "Changes to a Web site", "B": "Feedback from customers", "C": "How to order new stationery", "D": "What marketing firm to select"}, "ans": "A", "vi": "Những người tham gia cuộc trò chuyện đang thảo luận về vấn đề gì?", "opt_vi": {"A": "Những thay đổi đối với một trang web", "B": "Phản hồi từ khách hàng", "C": "Cách đặt mua văn phòng phẩm mới", "D": "Lựa chọn công ty tiếp thị nào"}, "explain": {"correct": "Từ đầu đến cuối cuộc trò chuyện, cả nhóm bàn về việc làm mới ảnh/nội dung trang web (<i>Web site content... more engaging</i>) và sửa lỗi kỹ thuật để <i>update the home page</i> → <b>(A) Changes to a Web site</b>.", "wrong": "<b>(B)</b> mới chỉ là ý tưởng kêu gọi khách gửi nhận xét, chưa có phản hồi khách hàng; <b>(C), (D)</b> sai.", "tip": "Từ khóa lặp lại xuyên suốt từ 8:58 đến 9:09: <b>Web site content + functionality of the Web site + update the home page = Changes to a Web site</b>!"}}, {"id": 173, "tag": "Thông tin chi tiết (Nhân vật)", "q": "What is indicated about Ms. Black?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt mɪz blæk/", "options": {"A": "She is a freelance photographer.", "B": "She sometimes works from home.", "C": "She designed a popular office calendar.", "D": "She bought new office furniture recently."}, "ans": "B", "vi": "Điều gì được nêu về cô Black?", "opt_vi": {"A": "Cô là nhiếp ảnh gia tự do.", "B": "Cô thỉnh thoảng làm việc tại nhà.", "C": "Cô đã thiết kế một mẫu lịch văn phòng nổi tiếng.", "D": "Cô vừa mua nội thất văn phòng mới."}, "explain": {"correct": "Tin nhắn lúc 9:04 A.M., Helen Black viết: <i>\"share a photo of my own setup—from <b>one of the days that I'm working from home</b>.\"</i> → <b>(B) She sometimes works from home</b>.", "wrong": "<b>(A), (C), (D)</b> không có trong bài.", "tip": "Bắt trực tiếp cụm <b>from one of the days that I'm working from home = sometimes works from home</b>!"}}, {"id": 174, "tag": "Câu hỏi hàm ý (Implied meaning)", "q": "At 9:07 A.M., what does Ms. Black imply when she writes, \"I saw those\"?", "ipa": "/æt naɪn əʊ ˈsevən eɪ em, wɒt dʌz mɪz blæk ɪmˈplaɪ/", "options": {"A": "She has selected some photographs.", "B": "She accepted Ms. Yuen's meeting request.", "C": "She received several e-mails from Mr. Spina.", "D": "She knows that a Web site is not working correctly."}, "ans": "D", "vi": "Lúc 9:07 sáng, cô Black ngụ ý điều gì khi viết \"Tôi có thấy những cái đó\"?", "opt_vi": {"A": "Cô đã chọn một vài bức ảnh.", "B": "Cô đã đồng ý yêu cầu họp của cô Yuen.", "C": "Cô nhận được vài email từ ông Spina.", "D": "Cô biết rằng trang web đang hoạt động không bình thường."}, "explain": {"correct": "Tin nhắn ngay trước (9:06 A.M.) Jeff hỏi: <i>\"what about the <b>problems with the functionality of the Web site</b>?\"</i> → Từ <b>those</b> trong câu đáp <i>\"I saw those\"</i> của Helen chính là <i>problems with the functionality of the Web site</i> (cửa sổ pop-up và liên kết mạng xã hội bị lỗi) → <b>(D) She knows that a Web site is not working correctly</b>.", "wrong": "<b>(A)</b> bẫy danh từ số nhiều <i>photos</i> ở đầu đoạn; <b>(B), (C)</b> sai.", "tip": "Cẩn thận đại từ <b>those</b> quy chiếu câu hỏi ngay sát trước (9:06): <b>problems with the functionality = Web site is not working correctly</b>!"}}, {"id": 175, "tag": "Thông tin chi tiết (Hành động cảm ơn)", "q": "What does Ms. Yuen thank Mr. Spina for?", "ipa": "/wɒt dʌz mɪz juːən θæŋk ˈmɪstə ˈspiːnə fɔː/", "options": {"A": "Offering to contact a colleague", "B": "Finalizing an employee contract", "C": "Reviewing Ms. Jee's performance", "D": "Taking photographs of a workspace"}, "ans": "A", "vi": "Cô Yuen cảm ơn ông Spina vì điều gì?", "opt_vi": {"A": "Đề nghị sẽ liên hệ với một đồng nghiệp", "B": "Hoàn tất hợp đồng nhân viên", "C": "Đánh giá hiệu suất của cô Jee", "D": "Chụp ảnh góc làm việc"}, "explain": {"correct": "Lúc 9:08 A.M., Jeff Spina nói: <i>\"<b>I'll speak with Ryeo Jee about that.</b>\"</i> Ngay lập tức lúc 9:09 A.M., Liz Yuen đáp: <i>\"<b>Thanks, Jeff.</b>\"</i> → Paraphrase: <b>speak with Ryeo Jee = Offering to contact a colleague (A)</b>.", "wrong": "<b>(D)</b> việc chụp ảnh bàn làm việc là của Helen; <b>(B), (C)</b> không có.", "tip": "Đọc cặp 9:08 → 9:09: <b>I'll speak with Ryeo Jee → Thanks, Jeff = Offering to contact a colleague</b>!"}}]}, {"sid": 11, "group": "Đoạn kép", "range": "176–180", "title": "Bài 11: Câu 176–180 (Đoạn kép)", "docs": [{"label": "📰 Article — Hillside House Is Ready for Business (Auckland, 2 April)", "html": "<div class=\"doc-meta\">Hillside House Is Ready for Business &nbsp;|&nbsp; AUCKLAND (2 April)</div>\n<p>Hillside House, Auckland's newest and most spectacular event space, is now open. This unique venue is a secluded haven only minutes away from the city centre. <b>Its glass walls give guests an enchanted view of green gardens and bright flowers, while multiple windows in the ceiling make the sky part of the interior decoration.</b></p>\n<p>Hillside House is the perfect setting for weddings and other social gatherings, as well as corporate events. <b>The kitchen is under the direction of Chef Bashu Malik, a two-time Franklin Heard Foundation winner. Chef Malik oversees Hillside House's menus</b>, whether the event hosts choose eclectic small plates, a family-style dinner, or a buffet brunch.</p>\n<p>\"Choosing the right venue is the key to success,\" says Hillside House Managing Director Russell Isley. \"We offer everything—a beautiful setting, an experienced staff, and great food. Our events coordinator will work with you to make your wedding or corporate <u>function</u> an occasion to remember.\"</p>", "tts": "Hillside House Is Ready for Business, Auckland, 2 April. Hillside House is a secluded haven only minutes away from the city centre. Its glass walls give guests an enchanted view of green gardens and bright flowers. The kitchen is under the direction of Chef Bashu Malik, a two-time Franklin Heard Foundation winner, who oversees the menus. Our events coordinator will work with you to make your wedding or corporate function an occasion to remember.", "vi": "<b>Bài báo — Không gian sự kiện Hillside House khai trương (Auckland, 2/4)</b><br>• Chỉ cách trung tâm thành phố vài phút, các bức tường kính và cửa sổ trần mang lại <b>tầm nhìn ra khu vườn xanh, hoa rực rỡ và bầu trời bên ngoài (view of the outdoors)</b>.<br>• Bếp do <b>Đầu bếp Bashu Malik — người 2 lần giành giải thưởng của Quỹ Franklin Heard</b> — phụ trách toàn bộ thực đơn.<br>• Phù hợp cho tiệc cưới và <b>các buổi họp mặt/sự kiện doanh nghiệp (corporate function)</b>."}, {"label": "📧 E-mail — Reka Taimona (Hillside House) → Hayley Colling (10 May)", "html": "<div class=\"doc-meta\">To: Hayley Colling &lt;hcolling@kitchendesigns.co.nz&gt; &nbsp;|&nbsp; From: Reka Taimona &lt;rtaimona@hillsidehouse.co.nz&gt;<br>Date: 10 May &nbsp;|&nbsp; Subject: Information &nbsp;|&nbsp; Attachment: <b>Hillside House options</b></div>\n<p>Dear Ms. Colling:</p>\n<p>Thank you for reaching out to Hillside House about your upcoming product launch! <b>Yes, 16 June is available; your Kitchen Designs corporate celebration is now on our schedule.</b></p>\n<p>In preparation for the event, please note that we offer several unique branding opportunities. For example, we can display your company's logo in neon lights and hang up banners. <b>Chef Malik and his staff can also work with you to include logos on food items or a cake. I am attaching information about the menu options and pricing.</b> We have a state-of-the-art sound system and audiovisual equipment for speeches and presentations. If you would like entertainment for your event, I can also supply you with a list of bands and musicians.</p>\n<p>Please let me know if you have any other questions. We at Hillside House look forward to hosting your event.<br>Sincerely,<br><b>Reka Taimona</b>, Events Coordinator, Hillside House</p>", "tts": "From Reka Taimona, Events Coordinator at Hillside House, to Hayley Colling, 10 May. Yes, 16 June is available; your Kitchen Designs corporate celebration is now on our schedule. Chef Malik and his staff can work with you to include logos on food items or a cake. I am attaching information about the menu options and pricing.", "vi": "<b>Email — Điều phối viên sự kiện Reka Taimona gửi Hayley Colling (10/5)</b><br>• Xác nhận <b>ngày 16/6 còn trống và đã xếp lịch tiệc ra mắt sản phẩm của công ty Kitchen Designs</b>.<br>• Đính kèm tệp <i>Hillside House options</i> chứa <b>thông tin về các lựa chọn thực đơn và bảng giá (menu options and pricing)</b>.<br>• Nhắc tới việc <b>Đầu bếp Malik và đội ngũ sẽ phối hợp chuẩn bị đồ ăn/bánh</b> cho sự kiện này."}], "questions": [{"id": 176, "tag": "Thông tin chi tiết (Đặc điểm địa điểm)", "q": "What is indicated in the article about Hillside House?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd ɪn ði ˈɑːtɪkəl əˈbaʊt ˈhɪlsaɪd haʊs/", "options": {"A": "It is far from downtown Auckland.", "B": "It is located in a recently renovated building.", "C": "It features a view of the outdoors.", "D": "It will be purchased by Mr. Isley."}, "ans": "C", "vi": "Bài báo cho biết điều gì về Hillside House?", "opt_vi": {"A": "Nằm xa trung tâm Auckland (sai — only minutes away).", "B": "Nằm trong tòa nhà mới cải tạo.", "C": "Có tầm nhìn hướng ra khung cảnh ngoài trời.", "D": "Sẽ được ông Isley mua lại."}, "explain": {"correct": "Đoạn 1 bài báo mô tả: <i>\"Its glass walls give guests an <b>enchanted view of green gardens and bright flowers</b>, while multiple windows in the ceiling make <b>the sky</b> part of the interior decoration.\"</i> → <b>(C) It features a view of the outdoors</b>.", "wrong": "<b>(A)</b> ngược với <i>only minutes away from the city centre</i>; <b>(B), (D)</b> không có.", "tip": "Paraphrase mô tả không gian: <b>view of green gardens, flowers, and the sky = view of the outdoors</b>!"}}, {"id": 177, "tag": "Từ vựng đồng nghĩa trong ngữ cảnh", "q": "In the article, the word \"function\" in paragraph 3, line 7, is closest in meaning to", "ipa": "/ðə wɜːd ˈfʌŋkʃən ɪn ˈpærəɡrɑːf θriː ɪz ˈkləʊsɪst ɪn ˈmiːnɪŋ tuː/", "options": {"A": "occupation", "B": "use", "C": "organization", "D": "gathering"}, "ans": "D", "vi": "Trong bài báo, từ \"function\" ở đoạn 3, dòng 7 gần nghĩa nhất với từ nào?", "opt_vi": {"A": "nghề nghiệp", "B": "công dụng, chức năng", "C": "tổ chức", "D": "buổi họp mặt, sự kiện"}, "explain": {"correct": "Trong cụm <i>\"make your wedding or corporate <b>function</b> an occasion to remember\"</i> (và đoạn 2 cũng dùng <i>weddings and other social gatherings</i>), danh từ <b>function</b> mang nghĩa trang trọng là <b>buổi lễ / sự kiện / buổi họp mặt (gathering / event)</b> → <b>(D)</b>.", "wrong": "<b>(B) use</b> là nghĩa thông thường của <i>function</i>, không hợp ngữ cảnh tiệc cưới/sự kiện công ty; <b>(A), (C)</b> sai.", "tip": "Nghĩa nâng cao cực hay gặp trong TOEIC Part 7: <b>corporate / social function = event / gathering</b>!"}}, {"id": 178, "tag": "Mục đích email (Purpose)", "q": "What is one purpose of the e-mail?", "ipa": "/wɒt ɪz wʌn ˈpɜːpəs əv ði ˈiːmeɪl/", "options": {"A": "To offer a discount on a service", "B": "To request feedback on a menu", "C": "To provide a reminder about a deadline", "D": "To confirm a reservation for a party"}, "ans": "D", "vi": "Một mục đích của bức email là gì?", "opt_vi": {"A": "Đề nghị giảm giá dịch vụ", "B": "Yêu cầu phản hồi về thực đơn", "C": "Nhắc nhở về hạn chót", "D": "Xác nhận đặt chỗ cho một buổi tiệc sự kiện"}, "explain": {"correct": "Đoạn 1 email viết: <i>\"<b>Yes, 16 June is available; your Kitchen Designs corporate celebration is now on our schedule.</b>\"</i> → <b>(D) To confirm a reservation for a party</b>.", "wrong": "<b>(A), (B), (C)</b> không có trong email.", "tip": "Paraphrase 2 giây: <b>16 June is available; your celebration is now on our schedule = confirm a reservation</b>!"}}, {"id": 179, "tag": "Thông tin chi tiết (Tệp đính kèm)", "q": "What did Ms. Taimona send with the e-mail?", "ipa": "/wɒt dɪd mɪz taɪˈməʊnə send wɪð ði ˈiːmeɪl/", "options": {"A": "Images of decorations", "B": "A list of musicians", "C": "Details about food and costs", "D": "Designs for a corporate logo"}, "ans": "C", "vi": "Cô Taimona đã gửi kèm gì trong email?", "opt_vi": {"A": "Hình ảnh đồ trang trí", "B": "Danh sách nhạc công (mới chỉ đề nghị gửi nếu cần)", "C": "Thông tin chi tiết về đồ ăn và chi phí", "D": "Các mẫu thiết kế logo công ty"}, "explain": {"correct": "Đoạn 2 email viết: <i>\"<b>I am attaching information about the menu options and pricing.</b>\"</i> → Paraphrase: <b>menu options and pricing = Details about food and costs (C)</b>.", "wrong": "<b>(B)</b> bẫy — cô mới nói <i>If you would like entertainment... I can also supply you with a list</i> (chưa gửi); <b>(A), (D)</b> sai.", "tip": "Bắt ngay từ khóa <b>attaching</b> + paraphrase: <b>menu options and pricing = food and costs</b>!"}}, {"id": 180, "tag": "Liên kết 2 văn bản (Suy luận)", "q": "What can be concluded about Ms. Colling's corporate event?", "ipa": "/wɒt kæn biː kənˈkluːdɪd əˈbaʊt mɪz ˈkɒlɪŋz ˈkɔːpərət ɪˈvent/", "options": {"A": "It will feature food prepared by an award-winning chef.", "B": "It will be attended by more than 100 people.", "C": "It will conclude with a presentation of awards to Kitchen Designs staff.", "D": "It will include music performed by a live band."}, "ans": "A", "vi": "Có thể kết luận điều gì về sự kiện doanh nghiệp của cô Colling?", "opt_vi": {"A": "Sự kiện sẽ có món ăn do một đầu bếp từng đoạt giải thưởng chuẩn bị.", "B": "Có hơn 100 người tham dự.", "C": "Kết thúc bằng lễ trao giải cho nhân viên Kitchen Designs.", "D": "Có nhạc sống do ban nhạc biểu diễn."}, "explain": {"correct": "<b>Email 2:</b> Sự kiện của cô Colling được tổ chức tại Hillside House và <i>\"<b>Chef Malik</b> and his staff can also work with you to include logos on food items or a cake.\"</i><br><b>Bài báo 1:</b> <i>\"The kitchen is under the direction of <b>Chef Bashu Malik, a two-time Franklin Heard Foundation winner</b>.\"</i><br>→ Kết hợp 2 bài: sự kiện sẽ phục vụ món ăn của đầu bếp từng đoạt giải thưởng → <b>(A)</b>.", "wrong": "<b>(B)</b> không nhắc số khách; <b>(C)</b> là lễ ra mắt sản phẩm (<i>product launch</i>), không phải trao giải; <b>(D)</b> ban nhạc mới chỉ là gợi ý tùy chọn.", "tip": "Nối tên nhân vật <b>Chef Malik</b> (Email 2) về mô tả danh hiệu <b>two-time Foundation winner</b> (Bài báo 1)!"}}]}, {"sid": 12, "group": "Đoạn kép", "range": "181–185", "title": "Bài 12: Câu 181–185 (Đoạn kép)", "docs": [{"label": "📧 E-mail 1 — Bella Meyers → Takem Boot Company (15 August)", "html": "<div class=\"doc-meta\">To: Customer Service &lt;customerservice@takembootcompany.com&gt;<br>From: Bella Meyers &lt;b.meyers@leadmail.com&gt;<br>Date: 15 August &nbsp;|&nbsp; Subject: Order 13783</div>\n<p>Hello,</p>\n<p>I recently ordered a pair of your Western boots in <b>style Erin, size 40, in the chocolate colour</b>. The boots arrived yesterday, but unfortunately, <b>their actual colour is different from the colour pictured on your Web site.</b> I had been hoping to wear the boots to a special event next month, but they are much darker than expected and do not match my planned outfit.</p>\n<p>I would like to exchange the boots for another pair of the same style and size but in the <b>terracotta colour</b>. Please let me know how to proceed. <b>I have purchased several pairs of boots from your company in the past</b> and have always been pleased with their durability and comfort.<br><b>Bella Meyers</b></p>", "tts": "From Bella Meyers, 15 August, Order 13783. I ordered Western boots in style Erin, size 40, in chocolate colour. Their actual colour is different from the colour pictured on your Web site. I would like to exchange them for the same style and size in terracotta colour. I have purchased several pairs of boots from your company in the past.", "vi": "<b>Email 1 — Khách hàng Bella Meyers gửi Takem Boot Company (15/8)</b><br>• Tôi đặt đôi bốt kiểu <b>Erin, cỡ 40, màu nâu sô-cô-la (chocolate)</b>, nhưng <b>màu thực tế khác với màu đăng trên trang web</b> (sẫm hơn nhiều).<br>• Tôi muốn đổi sang đôi cùng kiểu Erin, cỡ 40 nhưng <b>màu đất nung (terracotta)</b>. Tôi từng <b>mua nhiều đôi bốt của công ty trong quá khứ (purchased several pairs in the past)</b>."}, {"label": "📧 E-mail 2 — Brendan Stephens → Bella Meyers (16 August)", "html": "<div class=\"doc-meta\">To: Bella Meyers &lt;b.meyers@leadmail.com&gt;<br>From: Customer Service &lt;customerservice@takembootcompany.com&gt;<br>Date: 16 August &nbsp;|&nbsp; Subject: RE: Order 13783</div>\n<p>Dear Ms. Meyers,</p>\n<p>Thank you for your e-mail. I am sorry you were disappointed with your order. We are happy to arrange an exchange as long as the boots you wish to return have not been worn.</p>\n<p><b>At the moment, boots in the size, style, and colour you are requesting are out of stock.</b> Because we are a small company, our inventory is not always fully available. Other than what you have purchased, we currently have the Erin boots of your size in the following colours: <b>sand and forest</b>. Since you are interested in a paler colour, I recommend sand. It is a warm shade and very versatile. Additionally, we have other styles available in your preferred colour, including <b>Viola boots, our most popular style</b>.</p>\n<p>Please let me know if you would like to exchange your boots for any of the above options. <b>If so, I can send you a postage-paid return label via e-mail for you to print at home.</b><br>Sincerely,<br><b>Brendan Stephens</b>, Customer Service Representative, Takem Boot Company</p>", "tts": "From Brendan Stephens, Customer Service Representative, 16 August. At the moment, boots in the size, style, and colour you are requesting are out of stock. We currently have the Erin boots of your size in sand and forest. Additionally, we have Viola boots, our most popular style. If you would like to exchange, I can send you a postage-paid return label via e-mail for you to print at home.", "vi": "<b>Email 2 — Nhân viên CSKH Brendan Stephens phản hồi (16/8)</b><br>• Hiện tại kiểu Erin cỡ 40 <b>màu cô yêu cầu (terracotta) đang hết hàng (out of stock)</b>; chỉ còn màu cát (sand) và xanh rừng (forest).<br>• Ngoài ra có mẫu bốt <b>Viola — kiểu dáng bán chạy/phổ biến nhất của hãng (our most popular style)</b>.<br>• Nếu đổi hàng, tôi có thể <b>gửi nhãn trả hàng đã trả trước cước phí qua email (send a postage-paid return label via e-mail)</b> để cô tự in tại nhà."}], "questions": [{"id": 181, "tag": "Thông tin chi tiết (Vấn đề khiếu nại)", "q": "What problem is explained in the first e-mail?", "ipa": "/wɒt ˈprɒbləm ɪz ɪkˈspleɪnd ɪn ðə fɜːst ˈiːmeɪl/", "options": {"A": "An order was received later than expected.", "B": "A product's color on a Web site is inaccurate.", "C": "Some boots were not as comfortable as previous pairs were.", "D": "An item was accidentally ordered in the wrong size."}, "ans": "B", "vi": "Vấn đề nào được giải thích trong email đầu tiên?", "opt_vi": {"A": "Đơn hàng nhận được trễ hơn dự kiến.", "B": "Màu sắc của sản phẩm trên trang web không chính xác.", "C": "Đôi bốt không êm bằng các đôi trước đó.", "D": "Đặt nhầm kích cỡ sản phẩm."}, "explain": {"correct": "Đoạn 1 email 1 nêu rõ: <i>\"unfortunately, <b>their actual colour is different from the colour pictured on your Web site</b>... much darker than expected\"</i> → <b>(B) A product's color on a Web site is inaccurate</b>.", "wrong": "<b>(A), (C), (D)</b> đều sai lý do đổi hàng.", "tip": "Paraphrase trực tiếp: <b>actual colour is different from the colour pictured on Web site = color on a Web site is inaccurate</b>!"}}, {"id": 182, "tag": "Thông tin chi tiết (Khách hàng)", "q": "What does Ms. Meyers indicate?", "ipa": "/wɒt dʌz mɪz ˈmaɪəz ˈɪndɪkeɪt/", "options": {"A": "She has been a frequent customer of Takem Boot Company.", "B": "She still needs to buy an outfit for an event.", "C": "She had difficulty navigating a Web site.", "D": "She prefers dark-colored boots."}, "ans": "A", "vi": "Cô Meyers cho biết điều gì?", "opt_vi": {"A": "Cô từng là khách hàng thường xuyên của Takem Boot Company.", "B": "Cô vẫn cần mua trang phục cho sự kiện (sai — đã có <i>planned outfit</i>).", "C": "Cô gặp khó khăn khi thao tác trên trang web.", "D": "Cô thích bốt màu tối (sai — muốn đổi sang màu sáng hơn)."}, "explain": {"correct": "Cuối email 1 cô viết: <i>\"<b>I have purchased several pairs of boots from your company in the past</b>\"</i> → Paraphrase: <b>purchased several pairs in the past = frequent customer (A)</b>.", "wrong": "<b>(B)</b> đã chọn sẵn trang phục (<i>planned outfit</i>); <b>(D)</b> ngược hoàn toàn.", "tip": "Paraphrase quen thuộc: <b>purchased several pairs in the past = frequent customer</b>!"}}, {"id": 183, "tag": "Liên kết 2 văn bản (Thông tin phủ định NOT)", "q": "What color is currently NOT available for boots in the Erin style?", "ipa": "/wɒt ˈkʌlə ɪz ˈkʌrəntli nɒt əˈveɪləbəl fə buːts ɪn ði ˈerɪn staɪl/", "options": {"A": "Sand", "B": "Forest", "C": "Chocolate", "D": "Terracotta"}, "ans": "D", "vi": "Màu nào hiện KHÔNG có sẵn cho mẫu bốt kiểu Erin (cỡ 40)?", "opt_vi": {"A": "Màu cát (còn hàng)", "B": "Màu xanh rừng (còn hàng)", "C": "Màu nâu sô-cô-la (còn hàng — cô mới mua)", "D": "Màu đất nung (đang hết hàng)"}, "explain": {"correct": "<b>Email 1:</b> Cô Meyers yêu cầu đổi sang kiểu Erin màu <b>terracotta</b>.<br><b>Email 2:</b> Ông Stephens trả lời: <i>\"At the moment, boots in the size, style, and <b>colour you are requesting are out of stock</b>.\"</i> (Còn lại vẫn có <i>chocolate, sand, forest</i>) → Màu đang hết hàng là <b>(D) Terracotta</b>.", "wrong": "<b>(A) sand</b>, <b>(B) forest</b>, <b>(C) chocolate</b> đều đang có sẵn.", "tip": "Nối <b>terracotta colour</b> (Email 1) với cụm <b>colour you are requesting are out of stock</b> (Email 2)!"}}, {"id": 184, "tag": "Suy luận từ chi tiết", "q": "What does the second e-mail suggest about Takem Boot Company?", "ipa": "/wɒt dʌz ðə ˈsekənd ˈiːmeɪl səˈdʒest əˈbaʊt ˈtɑːkem buːt ˈkʌmpəni/", "options": {"A": "It has stores in several locations.", "B": "It charges a shipping fee for returns.", "C": "It sells a lot of Viola boots.", "D": "It is the most popular boot company in the region."}, "ans": "C", "vi": "Email thứ hai gợi ý điều gì về Takem Boot Company?", "opt_vi": {"A": "Có cửa hàng ở nhiều địa điểm.", "B": "Thu phí vận chuyển khi trả hàng (sai — postage-paid = miễn phí cước).", "C": "Công ty bán được rất nhiều bốt mẫu Viola.", "D": "Là công ty giày bốt nổi tiếng nhất khu vực."}, "explain": {"correct": "Đoạn 2 email 2 nêu: <i>\"including <b>Viola boots, our most popular style</b>\"</i> → Kiểu dáng phổ biến/ưa chuộng nhất của công ty đồng nghĩa với việc <b>bán được rất nhiều mẫu bốt Viola (sells a lot of Viola boots)</b> → <b>(C)</b>.", "wrong": "<b>(B)</b> ngược với <i>postage-paid return label</i> (hãng trả trước cước phí); <b>(A), (D)</b> không có căn cứ.", "tip": "Paraphrase sản phẩm bán chạy: <b>our most popular style = sells a lot of [product]</b>!"}}, {"id": 185, "tag": "Thông tin chi tiết (Đề nghị hỗ trợ)", "q": "What does Mr. Stephens offer to do?", "ipa": "/wɒt dʌz ˈmɪstə ˈstiːvənz ˈɒfə tə duː/", "options": {"A": "Print a document", "B": "E-mail a shipping label", "C": "Send a product catalog", "D": "Give a discount on new-style boots"}, "ans": "B", "vi": "Ông Stephens đề nghị sẽ làm gì?", "opt_vi": {"A": "In một tài liệu (khách tự in tại nhà)", "B": "Gửi nhãn vận chuyển qua email", "C": "Gửi danh mục sản phẩm", "D": "Giảm giá cho các mẫu bốt mới (giảm giá chỉ áp dụng cho <i>discontinued styles</i>)"}, "explain": {"correct": "Đoạn 3 email 2 nêu rõ: <i>\"I can <b>send you a postage-paid return label via e-mail</b> for you to print at home.\"</i> → <b>(B) E-mail a shipping label</b>.", "wrong": "<b>(A)</b> bẫy chủ thể — <i>for you to print</i> (khách tự in); <b>(D)</b> giảm giá áp dụng cho <i>discontinued styles</i> (mẫu ngừng sản xuất), không phải mẫu mới.", "tip": "Bắt trực tiếp cụm <b>send you a return label via e-mail = E-mail a shipping label</b>!"}}]}, {"sid": 13, "group": "Đoạn ba", "range": "186–190", "title": "Bài 13: Câu 186–190 (Đoạn ba)", "docs": [{"label": "📧 E-mail — Greg Tanner → Jessica Marpone (July 1)", "html": "<div class=\"doc-meta\">To: Jessica Marpone &lt;jmarpone@halecityca.gov&gt; &nbsp;|&nbsp; From: Greg Tanner &lt;gtanner@halecitynews.com&gt;<br>Date: July 1 &nbsp;|&nbsp; Subject: Community comments</div>\n<p>Dear Ms. Marpone,</p>\n<p>My last article about East Core Park attracted quite a few online comments. The comments were from residents complaining about overgrown weeds and fallen branches on the Blue Trail. They say the Red Trail is in good condition, but maintenance issues have persisted on the Blue Trail for quite some time.</p>\n<p>As the newest member of the city council, you might not have heard many complaints yet. <b>However, if you do get briefings regarding the situation, I would be grateful for any updates you can pass along.</b> I reached out to <b>parks commissioner Oscar Lunes</b> for comments about this, but he hasn't responded. Someone mentioned <b>he might be busy preparing for retirement.</b><br>Sincerely,<br><b>Greg Tanner</b></p>", "tts": "From Greg Tanner to Jessica Marpone, July 1. Residents complained about overgrown weeds and fallen branches on the Blue Trail at East Core Park. If you get briefings regarding the situation, I would be grateful for any updates you can pass along. I reached out to parks commissioner Oscar Lunes, who might be busy preparing for retirement.", "vi": "<b>Email — Phóng viên Greg Tanner gửi Ủy viên Hội đồng Thành phố Jessica Marpone (1/7)</b><br>• Cư dân phàn nàn đường mòn Blue Trail ở công viên East Core mọc đầy cỏ dại và cành cây gãy. Tôi viết thư nhờ cô <b>cập nhật thông tin nếu nắm được tình hình bảo trì (ask for information about trail maintenance)</b>.<br>• Tôi đã liên hệ <b>ủy viên công viên Oscar Lunes</b> nhưng ông chưa phản hồi — có người nói ông ấy <b>đang chuẩn bị nghỉ hưu (preparing for retirement)</b>."}, {"label": "📰 Article — City Parks Department Launches Volunteer Initiative (July 12)", "html": "<div class=\"doc-meta\">Hale City News — By Greg Tanner &nbsp;|&nbsp; Hale City (July 12)</div>\n<p>In response to residents' concerns about conditions on the hiking paths at East Core Park, the Hale City Parks Department offers an explanation and an outline of its plans for trail upkeep.</p>\n<p>\"<b>Trail maintenance is transitioning from being performed by city employees to an all-volunteer model</b>,\" said <b>newly appointed parks commissioner Helen Yancey. \"Before my predecessor stepped down after twenty years of service to the city, he began this shift. The result was a temporary suspension of maintenance on the Blue Trail.\"</b></p>\n<p>Ms. Yancey added that the volunteer model will save money and allow residents greater involvement with the park system. Accordingly, the Hale City Parks Department has scheduled its first volunteer cleanup event, <b>Trail Cleanup Day, on August 12</b>, from 9:00 A.M. to 2:00 P.M. Those interested in volunteering may register online at www.halecityparks.org/events.</p>", "tts": "City Parks Department Launches Volunteer Initiative, by Greg Tanner, July 12. Trail maintenance is transitioning from city employees to an all-volunteer model, said newly appointed parks commissioner Helen Yancey. Before my predecessor stepped down, he began this shift, resulting in a temporary suspension of maintenance on the Blue Trail. Trail Cleanup Day is scheduled on August 12.", "vi": "<b>Bài báo — Sở Công viên Phát động Sáng kiến Tình nguyện (12/7)</b><br>• <b>Tân ủy viên công viên Helen Yancey</b> (kế nhiệm người tiền nhiệm vừa nghỉ hưu sau 20 năm công tác — chính là ông Oscar Lunes) giải thích: việc bảo trì đường mòn đang <b>chuyển đổi từ nhân viên thành phố sang mô hình hoàn toàn tình nguyện (thay đổi chính sách/cơ chế bộ phận)</b>, dẫn đến việc tạm gián đoạn bảo trì trên Blue Trail.<br>• Sự kiện <i>Trail Cleanup Day</i> ban đầu được lên lịch vào <b>ngày 12 tháng 8 (August 12)</b>."}, {"label": "🌐 Web page — Hale City Parks Department: August Announcements", "html": "<div class=\"doc-meta\">Hale City Parks Department — August Announcements</div>\n<p>The Hale City Parks Department's inaugural <b>Trail Cleanup Day, held on August 8</b>, was a great success. An enthusiastic group of volunteers cleared debris and weeds from the Blue Trail at East Core Park and had the path clean and usable just before noon on the bright, warm day.</p>\n<p>Special thanks go to the following participants:<br>\n• Amy Harris, for coordinating volunteer efforts and bringing beverages<br>\n• <b>Jason Skoda, resident of the adjacent East Heights neighborhood, for lending his power trimmer, pruning shears, and rakes to our crew of volunteers</b></p>", "tts": "Hale City Parks Department, August Announcements. The inaugural Trail Cleanup Day, held on August 8, was a great success. Special thanks to Jason Skoda, resident of the adjacent East Heights neighborhood, for lending his power trimmer, pruning shears, and rakes to our crew of volunteers.", "vi": "<b>Trang web Sở Công viên — Thông báo Tháng 8</b><br>• Ngày hội <i>Trail Cleanup Day</i> đầu tiên đã <b>diễn ra thành công vào ngày 8 tháng 8 (August 8 — sớm hơn lịch 12/8 ban đầu, tức ngày tổ chức đã được thay đổi)</b>.<br>• Cảm ơn <b>Jason Skoda (cư dân khu phố East Heights liền kề)</b> đã cho nhóm tình nguyện mượn <b>máy tỉa cỏ chạy điện, kéo cắt tỉa và cào lá (dụng cụ làm vườn/cảnh quan)</b>."}], "questions": [{"id": 186, "tag": "Mục đích email (Purpose)", "q": "Why did Mr. Tanner write the e-mail?", "ipa": "/waɪ dɪd ˈmɪstə ˈtænə raɪt ði ˈiːmeɪl/", "options": {"A": "To inform his supervisor of an upcoming event", "B": "To ask for information about trail maintenance", "C": "To discuss enlarging a city park", "D": "To congratulate a new city council member"}, "ans": "B", "vi": "Tại sao ông Tanner lại viết email đầu tiên?", "opt_vi": {"A": "Thông báo cho cấp trên về sự kiện sắp tới", "B": "Hỏi thông tin về việc bảo trì đường mòn", "C": "Bàn việc mở rộng công viên thành phố", "D": "Chúc mừng thành viên mới của hội đồng thành phố"}, "explain": {"correct": "Đoạn 2 email 1 viết: <i>\"maintenance issues have persisted on the Blue Trail... if you do get briefings regarding the situation, <b>I would be grateful for any updates you can pass along</b>.\"</i> → <b>(B) To ask for information about trail maintenance</b>.", "wrong": "<b>(A)</b> bà Marpone là ủy viên hội đồng thành phố, không phải sếp của phóng viên Tanner; <b>(C), (D)</b> sai.", "tip": "Paraphrase 2 giây: <b>grateful for any updates you can pass along (about maintenance) = ask for information about trail maintenance</b>!"}}, {"id": 187, "tag": "Liên kết 2 văn bản (Kế nhiệm chức vụ)", "q": "What is suggested about Ms. Yancey?", "ipa": "/wɒt ɪz səˈdʒestɪd əˈbaʊt mɪz ˈjænsi/", "options": {"A": "She is a replacement for Mr. Lunes.", "B": "She lives near East Core Park.", "C": "She trains new park volunteers.", "D": "She is a fund-raising specialist."}, "ans": "A", "vi": "Điều gì được gợi ý về bà Yancey?", "opt_vi": {"A": "Bà là người thay thế vị trí của ông Lunes.", "B": "Bà sống gần công viên East Core.", "C": "Bà đào tạo các tình nguyện viên mới.", "D": "Bà là chuyên gia gây quỹ."}, "explain": {"correct": "<b>Email 1 (1/7):</b> <i>parks commissioner <b>Oscar Lunes</b>... might be busy <b>preparing for retirement</b></i>.<br><b>Bài báo 2 (12/7):</b> <i><b>newly appointed parks commissioner Helen Yancey</b>. \"Before my <b>predecessor stepped down</b>...\"</i><br>→ Bà Yancey chính là tân ủy viên công viên thay thế ông Lunes vừa nghỉ hưu → <b>(A) She is a replacement for Mr. Lunes</b>.", "wrong": "<b>(B), (C), (D)</b> không có thông tin trong bài.", "tip": "Khớp 2 chức danh: <b>parks commissioner Oscar Lunes (preparing for retirement) → newly appointed parks commissioner Helen Yancey (my predecessor stepped down)</b>!"}}, {"id": 188, "tag": "Thông tin chi tiết (Nguyên nhân gián đoạn)", "q": "What interrupted the maintenance of the Blue Trail?", "ipa": "/wɒt ˌɪntəˈrʌptɪd ðə ˈmeɪntənəns əv ðə bluː treɪl/", "options": {"A": "An expansion of the Red Trail", "B": "A departmental policy change", "C": "A large gathering held at a park", "D": "An extended period of wet weather"}, "ans": "B", "vi": "Điều gì đã làm gián đoạn việc bảo trì đường mòn Blue Trail?", "opt_vi": {"A": "Việc mở rộng đường mòn Red Trail", "B": "Một sự thay đổi chính sách/mô hình hoạt động của sở", "C": "Một buổi tụ họp lớn tại công viên", "D": "Thời tiết ẩm ướt kéo dài"}, "explain": {"correct": "Đoạn 2 bài báo 2 giải thích rõ nguyên nhân: <i>\"<b>Trail maintenance is transitioning from being performed by city employees to an all-volunteer model</b>... The result was a <b>temporary suspension of maintenance on the Blue Trail</b>.\"</i> → Việc chuyển đổi cơ chế hoạt động của Sở Công viên chính là <b>(B) A departmental policy change</b>.", "wrong": "<b>(A), (C), (D)</b> đều không có trong bài.", "tip": "Paraphrase hành chính: <b>transitioning from city employees to an all-volunteer model = departmental policy change</b>!"}}, {"id": 189, "tag": "Liên kết 2 văn bản (Đối chiếu ngày tháng)", "q": "What most likely is true about Trail Cleanup Day?", "ipa": "/wɒt məʊst ˈlaɪkli ɪz truː əˈbaʊt treɪl ˈkliːnʌp deɪ/", "options": {"A": "Mr. Tanner initially planned it.", "B": "The work took two days to complete.", "C": "Volunteers attended a training session before the event.", "D": "The date of the trail cleanup was changed."}, "ans": "D", "vi": "Điều nào rất có thể đúng về Ngày hội Dọn dẹp Đường mòn (Trail Cleanup Day)?", "opt_vi": {"A": "Ông Tanner là người lên kế hoạch ban đầu.", "B": "Công việc mất hai ngày để hoàn thành (sai — xong trước trưa cùng ngày).", "C": "Tình nguyện viên dự buổi tập huấn trước sự kiện.", "D": "Ngày tổ chức buổi dọn dẹp đường mòn đã được thay đổi."}, "explain": {"correct": "<b>Bài báo 2:</b> Sự kiện được lên lịch vào <b>August 12</b> (<i>scheduled... on August 12</i>).<br><b>Trang web 3:</b> Thực tế sự kiện đã diễn ra vào <b>August 8</b> (<i>held on August 8</i>).<br>→ Ngày tổ chức đã được dời từ 12/8 sang 8/8 → <b>(D) The date of the trail cleanup was changed</b>.", "wrong": "<b>(B)</b> hoàn thành trước trưa trong 1 ngày (<i>just before noon</i>); <b>(A), (C)</b> sai.", "tip": "So sánh 2 mốc ngày giữa Bài 2 và Bài 3: <b>scheduled on August 12 ≠ held on August 8 → date was changed</b>!"}}, {"id": 190, "tag": "Thông tin chi tiết (Đóng góp của cư dân)", "q": "According to the Web page, what did one nearby resident provide volunteers with?", "ipa": "/wɒt dɪd wʌn ˈnɪəbaɪ ˈrezɪdənt prəˈvaɪd ˌvɒlənˈtɪəz wɪð/", "options": {"A": "Breakfast foods", "B": "Advice on hiking for health", "C": "Landscaping tools", "D": "Transportation to a park"}, "ans": "C", "vi": "Theo trang web, một cư dân sống gần đó đã cung cấp gì cho các tình nguyện viên?", "opt_vi": {"A": "Đồ ăn sáng (Amy Harris mang đồ uống — beverages)", "B": "Lời khuyên đi bộ đường dài", "C": "Dụng cụ làm vườn / chăm sóc cảnh quan", "D": "Phương tiện di chuyển tới công viên"}, "explain": {"correct": "Gạch đầu dòng thứ 2 trang web 3 nêu: <i>\"Jason Skoda, <b>resident of the adjacent East Heights neighborhood</b>, for lending his <b>power trimmer, pruning shears, and rakes</b>\"</i> → Máy tỉa cỏ, kéo cắt tỉa và cào lá chính là <b>(C) Landscaping tools</b>.", "wrong": "<b>(A)</b> Amy Harris mang <i>beverages</i> (đồ uống), không phải đồ ăn sáng; <b>(B), (D)</b> sai.", "tip": "Nhóm từ bao quát: <b>power trimmer, pruning shears, and rakes = landscaping tools</b> (và <i>adjacent neighborhood = nearby resident</i>)!"}}]}, {"sid": 14, "group": "Đoạn ba", "range": "191–195", "title": "Bài 14: Câu 191–195 (Đoạn ba)", "docs": [{"label": "📧 E-mail 1 — Miranda Noonan → All Staff (June 26)", "html": "<div class=\"doc-meta\">To: All Staff &nbsp;|&nbsp; From: Miranda Noonan (Auction Chairperson)<br>Date: June 26 &nbsp;|&nbsp; Subject: Art auction &nbsp;|&nbsp; Attachment: Donations</div>\n<p>Dear Employees,</p>\n<p>Ogunsanya and Bolden Law Firm is hosting our annual art auction, with all proceeds going to building a community garden. Many local artists plan to donate pieces for our auction, and as always, we encourage all amateur artists in our firm to donate work as well. Get out those paintbrushes and pencils and unleash your creativity. It is always a treat to see our colleagues' art hanging alongside pieces by professional artists!</p>\n<p>This year's auction will be at Seven Gates Hotel and Restaurant on Friday, July 27, at 7:00 P.M. <b>Our event will be held in the hotel restaurant, which has excellent lighting for our purposes.</b></p>\n<p>I have attached a chart listing the professional art that has been donated so far. If you are interested in contributing this year, please e-mail me the details about your submission. Keep in mind that photographs, paintings, and drawings are the most popular mediums. <b>However, one local artist donated a large sculpture, which will be the auction's centerpiece. Apart from that piece, we will only accept sculptures under 50 centimeters tall.</b><br>Best regards,<br><b>Miranda Noonan</b>, Auction Chairperson</p>", "tts": "From Miranda Noonan, Auction Chairperson, to All Staff, June 26. Ogunsanya and Bolden Law Firm is hosting our annual art auction on Friday, July 27, at 7:00 P.M. in the Seven Gates Hotel restaurant, which has excellent lighting for our purposes. One local artist donated a large sculpture, which will be the auction's centerpiece. Apart from that piece, we will only accept sculptures under 50 centimeters tall.", "vi": "<b>Email 1 — Trưởng ban Đấu giá Miranda Noonan gửi Toàn thể Nhân viên (26/6)</b><br>• Thông báo về <b>buổi đấu giá nghệ thuật thường niên sắp tới (inform employees about an upcoming event)</b> vào 27/7.<br>• Địa điểm: nhà hàng khách sạn Seven Gates vì <b>có hệ thống ánh sáng tuyệt vời phù hợp mục đích trưng bày (explain why the location is appropriate)</b>.<br>• Quy định điêu khắc: chỉ nhận tượng cao dưới 50 cm, ngoại trừ <b>một bức tượng điêu khắc lớn do nghệ sĩ địa phương tặng làm tác phẩm tâm điểm (centerpiece)</b>."}, {"label": "📊 Chart — Ogunsanya and Bolden Art Auction: Local Artist Donations", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>Ogunsanya and Bolden Art Auction: Local Artist Donations</b></div>\n<table class=\"doc-table\">\n<thead><tr><th>Name</th><th>Name of piece and medium</th><th>Dimensions</th></tr></thead>\n<tbody>\n<tr><td>Brian Healey</td><td>Surface of the Moon (photograph)</td><td>45 cm × 76 cm</td></tr>\n<tr><td><b>Michaela Green</b></td><td><b>Streetlight (sculpture)</b></td><td><b>90 cm</b></td></tr>\n<tr><td>Shinji Hasegawa</td><td>Shuki—Artist's Dog (drawing)</td><td>30 cm × 45 cm</td></tr>\n<tr><td><b>Kim Cheung</b></td><td><b>Cornfield Sunrise (painting)</b></td><td>40 cm × 70 cm</td></tr>\n</tbody>\n</table>", "tts": "Ogunsanya and Bolden Art Auction: Local Artist Donations. Brian Healey: Surface of the Moon, photograph. Michaela Green: Streetlight, sculpture, 90 centimeters. Shinji Hasegawa: Shuki, Artist's Dog, drawing. Kim Cheung: Cornfield Sunrise, painting.", "vi": "<b>Bảng danh sách tác phẩm nghệ sĩ địa phương quyên góp</b><br>• Brian Healey: <i>Surface of the Moon</i> (nhiếp ảnh)<br>• <b>Michaela Green: <i>Streetlight</i> (điêu khắc — sculpture, cao 90 cm > 50 cm)</b><br>• Shinji Hasegawa: <i>Shuki—Artist's Dog</i> (tranh vẽ chì)<br>• <b>Kim Cheung: <i>Cornfield Sunrise</i> (tranh sơn dầu — cảnh bình minh trên cánh đồng ngô)</b>"}, {"label": "📧 E-mail 2 — Omonuwa Orou → Miranda Noonan (June 29)", "html": "<div class=\"doc-meta\">To: Miranda Noonan &nbsp;|&nbsp; From: Omonuwa Orou<br>Date: June 29 &nbsp;|&nbsp; Subject: Re: Art auction</div>\n<p>Hello, Ms. Noonan,</p>\n<p><b>I am planning to contribute a piece of art again this year</b>, but I've noticed its subject is very similar to that of another piece listed in your e-mail attachment. <b>I've painted an orchard near my parents' house as it looks just when the sun is rising above it.</b> Could I ask that my painting be placed away from the similar artwork?<br>Thanks,<br><b>Omonuwa Orou</b></p>", "tts": "From Omonuwa Orou to Miranda Noonan, June 29. I am planning to contribute a piece of art again this year, but I've noticed its subject is very similar to that of another piece listed in your e-mail attachment. I've painted an orchard near my parents' house as it looks just when the sun is rising above it.", "vi": "<b>Email 2 — Nhân viên Omonuwa Orou gửi Miranda Noonan (29/6)</b><br>• Tôi dự định <b>quyên góp tác phẩm nghệ thuật một lần nữa trong năm nay (contribute... again this year = đã từng quyên góp trước đây)</b>.<br>• Bức tranh của tôi vẽ <b>vườn cây ăn quả lúc mặt trời vừa mọc (sun is rising above it = cảnh bình minh)</b> nên nhờ treo cách xa tác phẩm có chủ đề tương tự (<i>Cornfield Sunrise</i>)."}], "questions": [{"id": 191, "tag": "Mục đích email (Purpose)", "q": "What is the purpose of the first e-mail?", "ipa": "/wɒt ɪz ðə ˈpɜːpəs əv ðə fɜːst ˈiːmeɪl/", "options": {"A": "To commission a work of art", "B": "To stress the importance of community gardens", "C": "To inform employees about an upcoming event", "D": "To share information about local artists"}, "ans": "C", "vi": "Mục đích của email đầu tiên là gì?", "opt_vi": {"A": "Đặt hàng sáng tác một tác phẩm nghệ thuật", "B": "Nhấn mạnh tầm quan trọng của vườn cộng đồng", "C": "Thông báo cho nhân viên về một sự kiện sắp diễn ra", "D": "Chia sẻ thông tin tiểu sử các nghệ sĩ địa phương"}, "explain": {"correct": "Email gửi <i>All Staff</i> thông báo chi tiết thời gian, địa điểm, mục đích và cách tham gia buổi đấu giá nghệ thuật thường niên vào ngày 27/7 → <b>(C) To inform employees about an upcoming event</b>.", "wrong": "<b>(A), (B), (D)</b> đều không phải mục đích chính của email.", "tip": "Email gửi <b>All Staff</b> báo ngày giờ, địa điểm tổ chức chương trình sắp tới = <b>inform employees about an upcoming event</b>!"}}, {"id": 192, "tag": "Thông tin chi tiết (Lý do chọn địa điểm)", "q": "Why does Ms. Noonan comment on the event venue?", "ipa": "/waɪ dʌz mɪz ˈnuːnən ˈkɒment ɒn ði ɪˈvent ˈvenjuː/", "options": {"A": "To reassure employees that the space will not be too crowded", "B": "To explain why the location is appropriate for the event", "C": "To ensure guests dress accordingly", "D": "To explain why the firm is donating money"}, "ans": "B", "vi": "Tại sao cô Noonan lại nhận xét về địa điểm tổ chức sự kiện?", "opt_vi": {"A": "Trấn an nhân viên rằng không gian sẽ không quá đông", "B": "Giải thích lý do địa điểm đó phù hợp với sự kiện", "C": "Đảm bảo khách mặc trang phục phù hợp", "D": "Giải thích lý do công ty quyên góp tiền"}, "explain": {"correct": "Đoạn 2 email 1 nêu: <i>\"Our event will be held in the hotel restaurant, <b>which has excellent lighting for our purposes</b>.\"</i> → Giải thích lý do nơi này thích hợp để trưng bày tranh ảnh → <b>(B) To explain why the location is appropriate for the event</b>.", "wrong": "<b>(A), (C), (D)</b> không có trong đoạn 2.", "tip": "Paraphrase 2 giây: <b>has excellent lighting for our purposes = why the location is appropriate</b>!"}}, {"id": 193, "tag": "Liên kết 2 văn bản (Tác phẩm tâm điểm)", "q": "What artist donated the centerpiece of the auction?", "ipa": "/wɒt ˈɑːtɪst dəʊˈneɪtɪd ðə ˈsentəpiːs əv ði ˈɔːkʃən/", "options": {"A": "Brian Healey", "B": "Michaela Green", "C": "Shinji Hasegawa", "D": "Kim Cheung"}, "ans": "B", "vi": "Nghệ sĩ nào đã quyên góp tác phẩm tâm điểm của buổi đấu giá?", "opt_vi": {"A": "Brian Healey (nhiếp ảnh)", "B": "Michaela Green (điêu khắc cao 90 cm)", "C": "Shinji Hasegawa (tranh vẽ chì)", "D": "Kim Cheung (tranh sơn dầu)"}, "explain": {"correct": "<b>Email 1:</b> <i>\"one local artist donated a <b>large sculpture, which will be the auction's centerpiece</b>. Apart from that piece, we will only accept sculptures under 50 centimeters tall.\"</i><br><b>Bảng 2:</b> Nghệ sĩ duy nhất tặng <b>sculpture</b> (và cao 90 cm > 50 cm) là <b>Michaela Green</b> → <b>(B)</b>.", "wrong": "<b>(A), (C), (D)</b> tặng ảnh và tranh vẽ, không phải tượng điêu khắc.", "tip": "Nối từ khóa <b>large sculpture (centerpiece)</b> ở Email 1 sang cột <b>Medium & Dimensions (sculpture, 90 cm)</b> ở Bảng 2!"}}, {"id": 194, "tag": "Thông tin chi tiết (Người gửi email 2)", "q": "What is indicated about Mr. Orou?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ˈmɪstər ɔːˈruː/", "options": {"A": "He has donated art in the past.", "B": "He wants his art to be hung near the entrance.", "C": "He usually paints every morning.", "D": "He has invited his parents to the event."}, "ans": "A", "vi": "Điều gì được nêu về anh Orou?", "opt_vi": {"A": "Anh đã từng quyên góp tác phẩm nghệ thuật trong quá khứ.", "B": "Anh muốn tranh mình treo gần lối vào.", "C": "Anh thường vẽ tranh mỗi buổi sáng.", "D": "Anh đã mời bố mẹ tới dự sự kiện."}, "explain": {"correct": "Câu 1 email 2 anh Orou viết: <i>\"I am planning to <b>contribute a piece of art again this year</b>\"</i> → Từ <b>again</b> (một lần nữa) khẳng định anh đã từng quyên góp vào các năm trước → <b>(A) He has donated art in the past</b>.", "wrong": "<b>(B), (C), (D)</b> đều sai chi tiết.", "tip": "Bắt từ khóa 1 chữ cực đắt giá của ETS: <b>contribute a piece of art again this year = donated art in the past</b>!"}}, {"id": 195, "tag": "Liên kết 2 văn bản (Chủ đề tác phẩm)", "q": "What piece of art is similar in subject to Mr. Orou's painting?", "ipa": "/wɒt piːs əv ɑːt ɪz ˈsɪmələr ɪn ˈsʌbdʒɪkt tə ˈmɪstər ɔːˈruːz ˈpeɪntɪŋ/", "options": {"A": "Surface of the Moon", "B": "Streetlight", "C": "Shuki—Artist's Dog", "D": "Cornfield Sunrise"}, "ans": "D", "vi": "Tác phẩm nghệ thuật nào có chủ đề tương tự với bức tranh của anh Orou?", "opt_vi": {"A": "Bề mặt Mặt Trăng", "B": "Đèn đường", "C": "Shuki — Chú chó của họa sĩ", "D": "Bình minh trên cánh đồng ngô (Cornfield Sunrise)"}, "explain": {"correct": "<b>Email 2:</b> Anh Orou vẽ cảnh vườn cây <i>\"<b>just when the sun is rising above it</b>\"</i> (lúc mặt trời mọc = bình minh / sunrise).<br><b>Bảng 2:</b> Tác phẩm có chủ đề bình minh tương tự là <b>Cornfield Sunrise</b> của Kim Cheung → <b>(D)</b>.", "wrong": "<b>(A)</b> mặt trăng, <b>(B)</b> đèn đường, <b>(C)</b> chú chó đều khác chủ đề bình minh.", "tip": "Nối hình ảnh <b>when the sun is rising</b> (Email 2) với tên tranh <b>Cornfield Sunrise</b> (Bảng 2)!"}}]}, {"sid": 15, "group": "Đoạn ba", "range": "196–200", "title": "Bài 15: Câu 196–200 (Đoạn ba)", "docs": [{"label": "📧 E-mail 1 — Jerome Lennox → Haruka Maeda (7 May)", "html": "<div class=\"doc-meta\">To: Haruka Maeda &lt;hmaeda@frantaexports.co.uk&gt; &nbsp;|&nbsp; From: Jerome Lennox &lt;j.lennox@silkmail.co.uk&gt;<br>Date: 7 May &nbsp;|&nbsp; Subject: Job 3723 &nbsp;|&nbsp; Attachment: lennox_résumé</div>\n<p>Dear Ms. Maeda,</p>\n<p><b>I am writing regarding the open office manager position (job 3723) at Franta Exports here in my hometown of Liverpool.</b> With eight years of experience in office management and administration, I am confident that I have the skills and expertise required to excel in this role. In my current position as office manager at Wyler International, I am responsible for managing all aspects of office operations, including budgeting, scheduling, and staff management. My résumé is attached.</p>\n<p>I am excited about the possibility of bringing my skills and experience to Franta Exports. I look forward to hearing from you soon.<br>Sincerely,<br><b>Jerome Lennox</b></p>", "tts": "From Jerome Lennox to Haruka Maeda, 7 May, Subject: Job 3723. I am writing regarding the open office manager position at Franta Exports here in my hometown of Liverpool. With eight years of experience, my résumé is attached.", "vi": "<b>Email 1 — Ứng viên Jerome Lennox gửi Haruka Maeda (7/5)</b><br>• Ứng tuyển vị trí <b>quản lý văn phòng (mã tuyển dụng 3723) tại Franta Exports ở quê nhà Liverpool của anh (hometown of Liverpool)</b>, kèm CV đính kèm."}, {"label": "📧 E-mail 2 — Haruka Maeda → Jerome Lennox (23 May)", "html": "<div class=\"doc-meta\">To: Jerome Lennox &lt;j.lennox@silkmail.co.uk&gt; &nbsp;|&nbsp; From: Haruka Maeda &lt;hmaeda@frantaexports.co.uk&gt;<br>Date: 23 May &nbsp;|&nbsp; Subject: Upcoming interview</div>\n<p>Dear Mr. Lennox,</p>\n<p><b>Please respond to this e-mail to verify your intention to participate in a telephone interview with Franta Exports.</b> You are scheduled for an interview with Alisha Scott at 11 A.M. on 28 May for the office manager position.</p>\n<p>Your initial interview is scheduled as an online telephone appointment. You may call from a smartphone or a computer. However, please ensure that you have a stable Internet connection. We will send you a text message 30 minutes before your scheduled interview with further instructions.</p>\n<p>Within two days following your online interview, we will inform you whether we would like to schedule a <b>follow-up in-person appointment at our headquarters in Portsmouth</b>.<br>Sincerely,<br><b>Haruka Maeda</b>, Human Resources Associate</p>", "tts": "From Haruka Maeda, Human Resources Associate, 23 May. Please respond to this e-mail to verify your intention to participate in a telephone interview with Franta Exports on 28 May. Within two days following your online interview, we will inform you whether we would like to schedule a follow-up in-person appointment at our headquarters in Portsmouth.", "vi": "<b>Email 2 — Nhân sự Haruka Maeda phản hồi Jerome Lennox (23/5)</b><br>• Yêu cầu anh <b>phản hồi email để xác nhận tham gia buổi phỏng vấn qua điện thoại (verify intention to participate = confirm an interview appointment)</b>.<br>• Nếu qua vòng đầu, buổi <b>phỏng vấn trực tiếp tiếp theo (follow-up in-person appointment) sẽ diễn ra tại trụ sở chính ở Portsmouth</b>."}, {"label": "🏢 Sign — Welcome to the Franta Exports Liverpool Office!", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>Welcome to the Franta Exports Liverpool Office!</b></div>\n<p><b>Office hours:</b> Monday to Saturday from 8 A.M. to 4 P.M.<br>\n<b>Office manager: Jerome Lennox</b></p>\n<p><b>Franta Exports has eighteen offices worldwide, including five in the United Kingdom</b> at the following convenient locations:<br>\n• <b>732 Park Avenue, Portsmouth PO5 3QQ (U.K. Headquarters)</b><br>\n• 10 Donegal Lane, Belfast BT1 3JF<br>\n• 660 Richmond Avenue, Cardiff CF24 2PX<br>\n• 42 Church Road, Edinburgh EH4 6DU<br>\n• 9233 Victoria Street, Liverpool CH44 6PX</p>", "tts": "Welcome to the Franta Exports Liverpool Office! Office hours: Monday to Saturday from 8 A.M. to 4 P.M. Office manager: Jerome Lennox. Franta Exports has eighteen offices worldwide, including five in the United Kingdom: 732 Park Avenue, Portsmouth, U.K. Headquarters.", "vi": "<b>Biển hiệu chào mừng — Văn phòng Franta Exports tại Liverpool</b><br>• Giờ làm việc: Thứ Hai đến Thứ Bảy, 8:00–16:00.<br>• <b>Quản lý văn phòng: Jerome Lennox</b> (chứng tỏ anh đã trúng tuyển và đang làm việc tại chi nhánh quê nhà Liverpool!).<br>• Franta Exports có <b>18 văn phòng trên toàn thế giới (multiple countries)</b>, trong đó có 5 văn phòng tại Anh — <b>Trụ sở chính (U.K. Headquarters) đặt tại 732 Park Avenue, Portsmouth</b>."}], "questions": [{"id": 196, "tag": "Mục đích email (Purpose)", "q": "What is the purpose of the first e-mail?", "ipa": "/wɒt ɪz ðə ˈpɜːpəs əv ðə fɜːst ˈiːmeɪl/", "options": {"A": "To express interest in an open position", "B": "To answer a question about an office job", "C": "To provide notice of a planned meeting", "D": "To request a transfer to another office"}, "ans": "A", "vi": "Mục đích của email đầu tiên là gì?", "opt_vi": {"A": "Bày tỏ sự quan tâm ứng tuyển một vị trí đang mở", "B": "Trả lời câu hỏi về công việc văn phòng", "C": "Thông báo về cuộc họp đã lên kế hoạch", "D": "Yêu cầu thuyên chuyển sang văn phòng khác"}, "explain": {"correct": "Câu 1 email 1 nêu rõ: <i>\"I am writing regarding the <b>open office manager position (job 3723)</b>... My résumé is attached.\"</i> → Email gửi hồ sơ xin việc → <b>(A) To express interest in an open position</b>.", "wrong": "<b>(B), (C), (D)</b> đều sai mục đích ứng tuyển.", "tip": "Thấy cụm <b>regarding the open position + résumé is attached = express interest in an open position</b>!"}}, {"id": 197, "tag": "Thông tin chi tiết (Yêu cầu xác nhận)", "q": "In the second e-mail, what does Ms. Maeda request of Mr. Lennox?", "ipa": "/ɪn ðə ˈsekənd ˈiːmeɪl, wɒt dʌz mɪz mɑːˈeɪdə rɪˈkwest əv ˈmɪstə ˈlenəks/", "options": {"A": "That he travel to Ms. Scott's office", "B": "That he reschedule a telephone conference call", "C": "That he complete an online survey", "D": "That he confirm an interview appointment"}, "ans": "D", "vi": "Trong email thứ hai, cô Maeda yêu cầu ông Lennox làm gì?", "opt_vi": {"A": "Đến văn phòng của cô Scott (sai — phỏng vấn qua điện thoại trực tuyến)", "B": "Dời lịch cuộc gọi hội nghị", "C": "Hoàn thành khảo sát trực tuyến", "D": "Xác nhận lịch hẹn phỏng vấn"}, "explain": {"correct": "Câu 1 email 2 viết: <i>\"<b>Please respond to this e-mail to verify your intention to participate in a telephone interview</b>...\"</i> → Paraphrase: <b>verify intention to participate in an interview = confirm an interview appointment (D)</b>.", "wrong": "<b>(A), (B), (C)</b> đều không có trong email 2.", "tip": "Paraphrase tuyển dụng quen thuộc: <b>verify your intention to participate in an interview = confirm an interview appointment</b>!"}}, {"id": 198, "tag": "Đọc biển hiệu thông báo", "q": "What is indicated on the sign?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd ɒn ðə saɪn/", "options": {"A": "The Franta Exports Liverpool office is open on Sundays until 4 P.M.", "B": "Franta Exports is currently hiring an office manager.", "C": "Franta Exports has offices in multiple countries.", "D": "Franta Exports has eighteen offices in the United Kingdom."}, "ans": "C", "vi": "Biển hiệu cho biết điều gì?", "opt_vi": {"A": "Văn phòng Liverpool mở cửa Chủ Nhật (sai — Monday to Saturday).", "B": "Franta Exports hiện đang tuyển quản lý văn phòng (sai — đã có Jerome Lennox).", "C": "Franta Exports có văn phòng tại nhiều quốc gia.", "D": "Có 18 văn phòng tại Vương quốc Anh (sai — 18 văn phòng toàn cầu, 5 văn phòng tại Anh)."}, "explain": {"correct": "Biển hiệu ghi: <i>\"<b>Franta Exports has eighteen offices worldwide, including five in the United Kingdom</b>\"</i> → Có 18 văn phòng trên toàn thế giới (5 tại Anh và 13 ở các nước khác) = <b>offices in multiple countries (C)</b>.", "wrong": "<b>(A)</b> nghỉ Chủ Nhật; <b>(B)</b> đã tuyển xong Jerome Lennox; <b>(D)</b> bẫy đảo số 18 toàn cầu vs 5 ở Anh.", "tip": "Paraphrase 2 giây: <b>eighteen offices worldwide, including five in the U.K. = offices in multiple countries</b>!"}}, {"id": 199, "tag": "Liên kết 2 văn bản (Kết quả tuyển dụng)", "q": "What can be concluded about Mr. Lennox?", "ipa": "/wɒt kæn biː kənˈkluːdɪd əˈbaʊt ˈmɪstə ˈlenəks/", "options": {"A": "He interviewed for a managerial position in Cardiff.", "B": "He was hired to work at an office in his hometown.", "C": "He is required to travel throughout the United Kingdom.", "D": "He works at the same location as Ms. Scott does."}, "ans": "B", "vi": "Có thể kết luận điều gì về ông Lennox?", "opt_vi": {"A": "Ông phỏng vấn vị trí quản lý ở Cardiff.", "B": "Ông đã được nhận vào làm việc tại văn phòng ở quê nhà.", "C": "Ông bắt buộc phải đi công tác khắp Vương quốc Anh.", "D": "Ông làm việc cùng địa điểm với cô Scott."}, "explain": {"correct": "<b>Email 1:</b> Ông nộp đơn xin làm quản lý tại văn phòng Franta Exports ở <b>quê nhà Liverpool (my hometown of Liverpool)</b>.<br><b>Biển hiệu 3:</b> Tại văn phòng <b>Liverpool</b>, dòng chức danh ghi <b>Office manager: Jerome Lennox</b>.<br>→ Ông đã trúng tuyển và đang làm tại chi nhánh quê nhà → <b>(B) He was hired to work at an office in his hometown</b>.", "wrong": "<b>(A)</b> ứng tuyển ở Liverpool, không phải Cardiff; <b>(C), (D)</b> không có căn cứ.", "tip": "Nối <b>hometown of Liverpool</b> (Email 1) với biển tên <b>Liverpool Office — Office manager: Jerome Lennox</b> (Biển 3)!"}}, {"id": 200, "tag": "Liên kết 3 văn bản (Địa chỉ trụ sở chính)", "q": "Where was Mr. Lennox's follow-up meeting held?", "ipa": "/weə wɒz ˈmɪstə ˈlenəksɪz ˈfɒləʊ ʌp ˈmiːtɪŋ held/", "options": {"A": "At 732 Park Avenue", "B": "At 10 Donegal Lane", "C": "At 660 Richmond Avenue", "D": "At 42 Church Road"}, "ans": "A", "vi": "Buổi gặp mặt phỏng vấn vòng tiếp theo của ông Lennox đã được tổ chức ở đâu?", "opt_vi": {"A": "Tại số 732 Park Avenue (Portsmouth — Trụ sở chính)", "B": "Tại số 10 Donegal Lane (Belfast)", "C": "Tại số 660 Richmond Avenue (Cardiff)", "D": "Tại số 42 Church Road (Edinburgh)"}, "explain": {"correct": "<b>Email 2:</b> Cuộc phỏng vấn trực tiếp vòng tiếp theo (<i>follow-up in-person appointment</i>) diễn ra tại <b>trụ sở chính ở Portsmouth (headquarters in Portsmouth)</b>.<br><b>Biển hiệu 3:</b> Vì ông Lennox đã trúng tuyển (biển tên ở Liverpool), ông chắc chắn đã dự vòng này tại địa chỉ trụ sở chính ghi trên biển hiệu: <b>732 Park Avenue, Portsmouth (U.K. Headquarters)</b> → <b>(A)</b>.", "wrong": "<b>(B), (C), (D)</b> là địa chỉ các chi nhánh ở Belfast, Cardiff và Edinburgh.", "tip": "Nối 3 bước cực mượt: <b>Đã trúng tuyển (Biển 3) → đã dự follow-up ở headquarters in Portsmouth (Email 2) → 732 Park Avenue (Biển 3)</b>!"}}]}];
+const ALL_QUESTIONS = SETS.flatMap(s => s.questions);
+const LOCAL_DICT = {"multitask": {"ipa": "/ˌmʌltiˈtɑːsk/", "pos": "v", "vi": "làm nhiều việc cùng một lúc (đa nhiệm)", "syn": "juggle tasks, handle multiple duties", "ant": "—"}, "airborne": {"ipa": "/ˈeəbɔːn/", "pos": "adj", "vi": "trên không, gắn trên máy bay / thiết bị bay", "syn": "aerial, flying, in-flight", "ant": "ground-based"}, "snowpack": {"ipa": "/ˈsnəʊpæk/", "pos": "n", "vi": "lớp tuyết dày tích tụ trên mặt đất", "syn": "snow layer, snow cover", "ant": "—"}, "fluctuations": {"ipa": "/ˌflʌktʃuˈeɪʃənz/", "pos": "n", "vi": "sự biến động, dao động lên xuống", "syn": "variations, changes, shifts", "ant": "stability"}, "initiative": {"ipa": "/ɪˈnɪʃətɪv/", "pos": "n", "vi": "dự án, sáng kiến, chương trình hành động", "syn": "project, program, plan", "ant": "—"}, "bleachers": {"ipa": "/ˈbliːtʃəz/", "pos": "n", "vi": "hàng ghế khán đài ngoài trời (thường không mái che)", "syn": "stands, stadium seating", "ant": "—"}, "accessibility": {"ipa": "/əkˌsesəˈbɪləti/", "pos": "n", "vi": "khả năng tiếp cận, tính dễ sử dụng (cho người khuyết tật/cao tuổi)", "syn": "usability, ease of access", "ant": "inaccessibility"}, "inclusiveness": {"ipa": "/ɪnˈkluːsɪvnəs/", "pos": "n", "vi": "tính hòa nhập, bao trùm cho mọi đối tượng", "syn": "inclusion, openness", "ant": "exclusivity"}, "commence": {"ipa": "/kəˈmens/", "pos": "v", "vi": "bắt đầu, khởi công", "syn": "begin, start, initiate", "ant": "conclude, finish"}, "revitalization": {"ipa": "/ˌriːˌvaɪtəlaɪˈzeɪʃən/", "pos": "n", "vi": "sự tái thiết, làm hồi sinh, đổi mới", "syn": "renewal, transformation, restoration", "ant": "decline"}, "inaugural": {"ipa": "/ɪˈnɔːɡjərəl/", "pos": "adj", "vi": "khai trương, mở đầu, đầu tiên", "syn": "opening, first, initial", "ant": "final, closing"}, "secluded": {"ipa": "/sɪˈkluːdɪd/", "pos": "adj", "vi": "yên tĩnh, tách biệt khỏi sự ồn ào", "syn": "private, quiet, sheltered", "ant": "crowded, public"}, "eclectic": {"ipa": "/ɪˈklektɪk/", "pos": "adj", "vi": "đa dạng, phong phú từ nhiều phong cách", "syn": "diverse, varied, wide-ranging", "ant": "uniform"}, "function": {"ipa": "/ˈfʌŋkʃən/", "pos": "n", "vi": "buổi lễ, sự kiện, buổi họp mặt trang trọng", "syn": "event, gathering, reception", "ant": "—"}, "versatile": {"ipa": "/ˈvɜːsətaɪl/", "pos": "adj", "vi": "linh hoạt, đa năng, dễ phối hợp", "syn": "adaptable, flexible, all-purpose", "ant": "inflexible"}, "discontinued": {"ipa": "/ˌdɪskənˈtɪnjuːd/", "pos": "adj", "vi": "ngừng sản xuất, không còn bán mẫu mới", "syn": "phased out, halted, ended", "ant": "ongoing, current"}, "predecessor": {"ipa": "/ˈpriːdɪsesər/", "pos": "n", "vi": "người tiền nhiệm (người giữ chức vụ trước đó)", "syn": "forerunner, previous holder", "ant": "successor"}, "adjacent": {"ipa": "/əˈdʒeɪsənt/", "pos": "adj", "vi": "liền kề, ngay sát bên cạnh", "syn": "neighboring, next-door, adjoining", "ant": "distant"}, "proceeds": {"ipa": "/ˈprəʊsiːdz/", "pos": "n", "vi": "toàn bộ tiền thu được (từ sự kiện/bán đấu giá)", "syn": "earnings, revenue, funds raised", "ant": "expenses"}, "centerpiece": {"ipa": "/ˈsentəpiːs/", "pos": "n", "vi": "tác phẩm tâm điểm, điểm nhấn trung tâm", "syn": "highlight, focal point, main attraction", "ant": "—"}};
+const PRAISES = ["Chị Mimi vỗ tay rần rần cho em luôn! Quá đỉnh! 🎉", "Xuất sắc quá em ơi, chị Mimi tự hào về em ghê! 💖", "Chuẩn không cần chỉnh! Chị Mimi chấm 100 điểm luôn! ✨", "Trời ơi giỏi quá trời! Chị Mimi thả nghìn tim cho em! ❤️", "Đúng phóc luôn! Học trò chị Mimi có khác! 🔥", "Quá mượt mà! Chị Mimi tin em sắp chạm mốc 900+ rồi! 🚀", "Bắt bài ETS gọn ơ! Chị Mimi khen em nức nở luôn! 🌟", "Chính xác 100%! Chị Mimi tặng em một tràng pháo tay! 👏", "Nhanh như chớp, chuẩn như máy! Chị Mimi phục sát đất! ⚡", "Ôi đỉnh của chóp! Chị Mimi cười tít mắt vì em đấy! 😍", "Tuyệt vời ông mặt trời! Chị Mimi cộng cho em 10 điểm phong độ! ☀️", "ETS cũng phải chào thua em thôi! Chị Mimi tự hào quá! 🏆", "Đúng rồi nha! Chị Mimi biết ngay em làm được mà! 💪", "Cú khoanh quá uy tín! Chị Mimi duyệt luôn! ✅", "Học đâu chắc đó, chị Mimi thích cái cách em làm bài ghê! 📘", "Quá xịn xò! Chị Mimi thả tim mỏi tay cho em luôn! 💗", "Chuẩn từng milimet! Chị Mimi phong em làm cao thủ đọc hiểu! 👑", "Giỏi dữ vậy trời! Chị Mimi phải học hỏi lại em mất thôi! 😆", "Ngầu quá em ơi! Chị Mimi cổ vũ hết mình cho câu tiếp theo! 🎯", "Đáp án chuẩn không lệch một ly! Chị Mimi mê quá! ✨", "Bẫy của ETS gặp em là tắt điện! Chị Mimi khen nhé! 💡", "Tốc độ và chính xác đều 10/10! Chị Mimi vỗ tay! 🙌", "Em làm bài đỉnh quá, chị Mimi vui nguyên ngày luôn! 🌈", "Đúng rồi nè! Chị Mimi gửi ngàn lời khen tới em! 💐", "Phong độ đỉnh cao! Chị Mimi thấy mùi điểm cao đâu đây rồi! 📈", "Chắc tay quá em ơi! Chị Mimi cực kỳ ấn tượng! 🌟", "Khoanh phát ăn ngay! Chị Mimi tặng em 5 sao chất lượng! ⭐⭐⭐⭐⭐", "Chị Mimi biết em có thực lực mà, chuẩn quá chuẩn! 💖", "Quá thông minh! Em vừa né bẫy ETS cực nghệ luôn! 😎", "Tuyệt cú mèo! Chị Mimi chấm em điểm A+ nha! 🏅"];
+const ENCOURAGES = ["Ôi suýt đúng rồi! Chị Mimi ở đây, mình thử chọn lại câu này nhé! 💪", "Không sao đâu em ơi, sai ở đây để đi thi không sai! Chị Mimi cổ vũ! 🌟", "Bẫy của ETS hơi tinh vi xíu, chị Mimi gợi ý em nhìn kỹ từ khóa quanh chỗ trống/câu hỏi nha! 👀", "Đừng buồn nha, chị Mimi tin lần chọn tiếp theo em sẽ đúng ngay! 💖", "Sai một câu là nhớ thêm một mẹo! Mở 💡 Giải thích của chị Mimi xem nhé! 💡", "Cố lên em ơi! Ai học TOEIC cũng từng dính bẫy này, chị Mimi cũng từng đó! 😄", "Chưa chuẩn lắm nè, hít thở sâu rồi đọc lại cả câu cùng chị Mimi nhé! 📘", "Suýt trúng rồi đó! Chị Mimi tin em chỉ cần soi kỹ dẫn chứng thêm 3 giây thôi! ⏱️", "Không có gì phải nản hết, chị Mimi luôn ở đây đồng hành cùng em! 🤗", "Bẫy ETS vừa gài em đó! Thử lại đáp án khác cho chị Mimi xem nào! 🎯", "Sai lúc luyện tập là điều tuyệt vời nhất để lên điểm thật — chị Mimi hứa luôn! 📈", "Chị Mimi nhắc nhỏ: coi chừng từ loại hoặc cụm paraphrase trong bài nha! 🔍", "Thất bại là mẹ thành công! Chị Mimi cổ vũ em chinh phục lại câu này! 🔥", "Chưa đúng rồi, nhưng đừng vội bỏ cuộc nhé — chị Mimi tin em làm được! 💪", "Một chút nhầm lẫn thôi, chị Mimi vẫn chấm em 10 điểm tinh thần cố gắng! ❤️", "Ôi tiếc quá! Em bấm xem nghĩa hoặc mẹo của chị Mimi rồi chọn lại nhé! 📖", "Cứ bình tĩnh em ơi, đọc chậm lại một nhịp là thấy ngay đáp án — chị Mimi đảm bảo! 🌿", "ETS thích đánh lừa chỗ này lắm, chị Mimi chỉ mẹo trong nút 💡 rồi đó, xem nha! 💡", "Chưa trúng đích, nhưng em đang rất gần rồi! Thử lại cùng chị Mimi nào! 🏹", "Đừng lo lắng nhé, mỗi lần sai là một lần não ghi nhớ sâu hơn — chị Mimi khẳng định! 🧠"];
+
+let currentSpeed = 1.0;
+let userAnswers = {};
+let showAllAns = false;
+let showAllVi = false;
+let showAllExp = false;
+let activeGroup = "Tất cả";
+let timerSec = 0;
+let timerInterval = null;
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playCorrectSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [587.33, 880].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      gain.gain.setValueAtTime(0.18, now + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.3);
+    });
+  } catch (e) {}
+}
+function playWrongSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [220, 185].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + i * 0.14);
+      gain.gain.setValueAtTime(0.12, now + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.22);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.24);
+    });
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function showFeedback(isRight) {
+  const toast = document.getElementById('fbToast');
+  document.getElementById('fbEmoji').textContent = isRight ? '❤️' : '🤡';
+  const arr = isRight ? PRAISES : ENCOURAGES;
+  document.getElementById('fbMsg').textContent = arr[Math.floor(Math.random() * arr.length)];
+  toast.className = 'fb-toast show ' + (isRight ? 'right' : 'wrong');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+  if (isRight) {
+    for (let i = 0; i < 6; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['❤️','💖','✨','💙'][i % 4];
+      h.style.left = (35 + Math.random() * 30) + 'vw';
+      h.style.top = (48 + Math.random() * 14) + 'vh';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1250);
+    }
+  }
+}
+
+function makeClickable(text) {
+  return text.replace(/([A-Za-z]+(?:'[A-Za-z]+)?)/g, '<span class="w-click" data-word="$1">$1</span>');
+}
+
+function makeHtmlClickable(htmlStr) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = htmlStr;
+  const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(node => {
+    if (!/[A-Za-z]/.test(node.nodeValue)) return;
+    const span = document.createElement('span');
+    span.innerHTML = makeClickable(node.nodeValue);
+    node.parentNode.replaceChild(span, node);
+  });
+  return tmp.innerHTML;
+}
+
+let cachedUSVoice = null;
+function loadUSVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return;
+  const preferredNames = [
+    'Google US English', 'Microsoft Aria Online', 'Microsoft Jenny Online',
+    'Microsoft Guy Online', 'Samantha', 'Alex', 'Microsoft Zira', 'Microsoft David'
+  ];
+  for (const name of preferredNames) {
+    const found = voices.find(v => v.name.includes(name) && v.lang.toLowerCase().startsWith('en-us'));
+    if (found) { cachedUSVoice = found; return; }
+  }
+  cachedUSVoice = voices.find(v => v.lang.toLowerCase() === 'en-us')
+               || voices.find(v => v.lang.toLowerCase().startsWith('en-us'))
+               || voices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+}
+if ('speechSynthesis' in window) {
+  loadUSVoice();
+  window.speechSynthesis.onvoiceschanged = loadUSVoice;
+}
+
+let activeAudioBox = null;
+let progressTimer = null;
+
+function speakWordUS(text) {
+  if (!('speechSynthesis' in window)) return;
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = Math.min(currentSpeed, 0.9);
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function playTTSBox(boxId, text, defaultLabel) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ tính năng phát âm thanh.');
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const btn = box.querySelector('.play-tts-btn');
+  const fill = box.querySelector('.progress-fill');
+
+  if (activeAudioBox === box) {
+    window.speechSynthesis.cancel();
+    stopActiveAudio();
+    return;
+  }
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+
+  activeAudioBox = box;
+  box.dataset.defaultLabel = defaultLabel;
+  box.classList.add('playing');
+  btn.classList.add('playing');
+  btn.textContent = '⏹ Đang phát (US)...';
+  fill.style.width = '5%';
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = currentSpeed;
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+
+  const totalChars = Math.max(text.length, 1);
+  const estDurationMs = Math.max(1500, (text.split(/\s+/).length * 380) / currentSpeed);
+  const startTime = Date.now();
+
+  progressTimer = setInterval(() => {
+    if (activeAudioBox !== box) { clearInterval(progressTimer); return; }
+    const elapsed = Date.now() - startTime;
+    fill.style.width = Math.min(95, Math.max(6, (elapsed / estDurationMs) * 100)) + '%';
+  }, 80);
+
+  u.onboundary = function(ev) {
+    if (activeAudioBox === box && typeof ev.charIndex === 'number' && ev.charIndex > 0) {
+      fill.style.width = Math.min(98, Math.round((ev.charIndex / totalChars) * 100)) + '%';
+    }
+  };
+  u.onend = function() {
+    if (activeAudioBox === box) {
+      clearInterval(progressTimer);
+      fill.style.width = '100%';
+      setTimeout(() => { if (activeAudioBox === box) stopActiveAudio(); }, 220);
+    }
+  };
+  u.onerror = () => { if (activeAudioBox === box) stopActiveAudio(); };
+  window.speechSynthesis.speak(u);
+}
+
+function stopActiveAudio() {
+  clearInterval(progressTimer);
+  if (activeAudioBox) {
+    activeAudioBox.classList.remove('playing');
+    const btn = activeAudioBox.querySelector('.play-tts-btn');
+    btn.classList.remove('playing');
+    btn.textContent = activeAudioBox.dataset.defaultLabel || '▶ Nghe (Anh - Mỹ)';
+    activeAudioBox.querySelector('.progress-fill').style.width = '0%';
+    activeAudioBox = null;
+  }
+}
+
+function playDocAudio(sid, docIdx) {
+  const s = SETS.find(x => x.sid === sid);
+  playTTSBox(`daudio-${sid}-${docIdx}`, s.docs[docIdx].tts, '▶ Nghe bài đọc (Anh - Mỹ)');
+}
+
+function playQuestionAudio(qId) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  playTTSBox(`qaudio-${qId}`, q.q, '▶ Nghe câu hỏi (Anh - Mỹ)');
+}
+
+function renderFilters() {
+  const groups = ["Tất cả", "Đoạn đơn", "Đoạn kép", "Đoạn ba"];
+  const bar = document.getElementById('filterBar');
+  bar.innerHTML = groups.map(g => {
+    const cnt = g === "Tất cả" ? SETS.length : SETS.filter(s => s.group === g).length;
+    return `<button class="filter-pill ${g === activeGroup ? 'active' : ''}" data-grp="${g}">${g} (${cnt} bài)</button>`;
+  }).join('');
+  bar.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGroup = btn.dataset.grp;
+      renderFilters();
+      SETS.forEach(s => {
+        const el = document.getElementById(`set-${s.sid}`);
+        if (el) el.style.display = (activeGroup === "Tất cả" || s.group === activeGroup) ? 'block' : 'none';
+      });
+    });
+  });
+}
+
+function renderNav() {
+  document.getElementById('qNav').innerHTML = ALL_QUESTIONS.map(q => `<a class="q-dot" id="dot-${q.id}" href="#q-${q.id}">${q.id}</a>`).join('');
+}
+
+function renderSets() {
+  const wrap = document.getElementById('setsWrap');
+  wrap.innerHTML = SETS.map(s => {
+    const docsHtml = s.docs.map((d, idx) => `
+      <div class="doc-box">
+        <div class="doc-label">
+          <span>${d.label}</span>
+          <label class="chk-label">
+            <input type="checkbox" class="dvi-chk" id="dvichk-${s.sid}-${idx}" onchange="toggleDocVi(${s.sid}, ${idx}, this.checked)">
+            📖 Dịch tóm tắt văn bản
+          </label>
+        </div>
+        <div class="audio-box" id="daudio-${s.sid}-${idx}">
+          <button class="play-tts-btn" onclick="playDocAudio(${s.sid}, ${idx})">▶ Nghe bài đọc (Anh - Mỹ)</button>
+          <div class="wave-wrap">
+            <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+          </div>
+        </div>
+        <div class="doc-content">${makeHtmlClickable(d.html)}</div>
+        <div class="doc-vi" id="dvi-${s.sid}-${idx}">${d.vi}</div>
+      </div>
+    `).join('');
+
+    const qCards = s.questions.map(q => {
+      const isShort = Object.values(q.options).every(v => v.length <= 26);
+      const optsHtml = ['A','B','C','D'].map(l => `
+        <div class="opt-row" id="opt-${q.id}-${l}">
+          <button class="opt-circle" onclick="chooseOption(${q.id}, '${l}')">${l}</button>
+          <div class="opt-text">${makeClickable(q.options[l])}</div>
+        </div>
+      `).join('');
+      const optViHtml = ['A','B','C','D'].map(l => `<div><b>(${l})</b> ${q.opt_vi[l]}</div>`).join('');
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-header">
+            <span class="q-badge-num">Câu ${q.id}</span>
+            <span class="q-tag">🏷️ ${q.tag}</span>
+          </div>
+
+          <div class="q-stem">${makeClickable(q.q)}</div>
+          <div class="ipa-line"><strong>UK IPA:</strong> ${q.ipa}</div>
+
+          <div class="audio-box" id="qaudio-${q.id}">
+            <button class="play-tts-btn" onclick="playQuestionAudio(${q.id})">▶ Nghe câu hỏi (Anh - Mỹ)</button>
+            <div class="wave-wrap">
+              <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="options-grid ${isShort ? 'two-col' : ''}">${optsHtml}</div>
+
+          <div class="card-actions">
+            <label class="chk-label">
+              <input type="checkbox" class="vi-chk" id="vichk-${q.id}" onchange="toggleVi(${q.id}, this.checked)">
+              📖 Hiện nghĩa câu hỏi
+            </label>
+            <button class="exp-toggle-btn" id="expbtn-${q.id}" onclick="toggleExp(${q.id})">💡 Giải thích &amp; Mẹo làm bài</button>
+          </div>
+
+          <div class="vi-box" id="vi-${q.id}">
+            <div class="vi-sentence">🇻🇳 ${q.vi}</div>
+            <div class="vi-opts">${optViHtml}</div>
+          </div>
+
+          <div class="exp-box" id="exp-${q.id}">
+            <div class="exp-item"><span class="exp-title">🏷️ Dạng câu hỏi:</span> ${q.tag}</div>
+            <div class="exp-item"><span class="exp-title">✅ Phân tích đáp án đúng (${q.ans}):</span> ${q.explain.correct}</div>
+            <div class="exp-item"><span class="exp-title">❌ Loại trừ 3 đáp án sai:</span> ${q.explain.wrong}</div>
+            <div class="exp-tip"><span class="exp-title">🎯 Mẹo làm nhanh:</span> ${q.explain.tip}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <section class="set-section" id="set-${s.sid}">
+        <div class="set-header">
+          <span class="set-badge">📚 ${s.title}</span>
+          <span class="set-group-tag">${s.group} • ${s.docs.length} văn bản</span>
+        </div>
+        ${docsHtml}
+        <div class="q-list">${qCards}</div>
+      </section>
+    `;
+  }).join('');
+}
+
+function chooseOption(qId, letter) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  userAnswers[qId] = letter;
+  const isRight = (letter === q.ans);
+
+  ['A','B','C','D'].forEach(l => document.getElementById(`opt-${qId}-${l}`).classList.remove('correct', 'wrong'));
+  const chosenRow = document.getElementById(`opt-${qId}-${letter}`);
+  const dot = document.getElementById(`dot-${qId}`);
+  const card = document.getElementById(`q-${qId}`);
+
+  if (isRight) {
+    chosenRow.classList.add('correct');
+    dot.classList.remove('wrong'); dot.classList.add('right');
+    playCorrectSound(); showFeedback(true);
+  } else {
+    chosenRow.classList.add('wrong');
+    if (showAllAns) document.getElementById(`opt-${qId}-${q.ans}`).classList.add('correct');
+    dot.classList.remove('right'); dot.classList.add('wrong');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    playWrongSound(); showFeedback(false);
+  }
+  updateScore();
+}
+
+function updateScore() {
+  let c = 0;
+  ALL_QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.ans) c++; });
+  document.getElementById('scoreVal').textContent = c;
+}
+
+function toggleDocVi(sid, idx, force) {
+  const box = document.getElementById(`dvi-${sid}-${idx}`);
+  const chk = document.getElementById(`dvichk-${sid}-${idx}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+function toggleVi(qId, force) {
+  const box = document.getElementById(`vi-${qId}`);
+  const chk = document.getElementById(`vichk-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+function toggleExp(qId, force) {
+  const box = document.getElementById(`exp-${qId}`);
+  const btn = document.getElementById(`expbtn-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  btn.classList.toggle('open', show);
+}
+
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSpeed = parseFloat(btn.dataset.speed);
+  });
+});
+
+document.getElementById('toggleAllAns').addEventListener('click', function() {
+  showAllAns = !showAllAns;
+  this.classList.toggle('active', showAllAns);
+  this.textContent = showAllAns ? '✅ Ẩn tất cả đáp án' : '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    const ansRow = document.getElementById(`opt-${q.id}-${q.ans}`);
+    if (showAllAns) ansRow.classList.add('correct');
+    else if (userAnswers[q.id] !== q.ans) ansRow.classList.remove('correct');
+  });
+});
+
+document.getElementById('toggleAllVi').addEventListener('click', function() {
+  showAllVi = !showAllVi;
+  this.classList.toggle('active', showAllVi);
+  this.textContent = showAllVi ? '📖 Ẩn tất cả nghĩa' : '📖 Hiện tất cả nghĩa';
+  SETS.forEach(s => s.docs.forEach((_, idx) => toggleDocVi(s.sid, idx, showAllVi)));
+  ALL_QUESTIONS.forEach(q => toggleVi(q.id, showAllVi));
+});
+
+document.getElementById('toggleAllExp').addEventListener('click', function() {
+  showAllExp = !showAllExp;
+  this.classList.toggle('active', showAllExp);
+  this.textContent = showAllExp ? '💡 Ẩn tất cả giải thích & mẹo' : '💡 Hiện tất cả giải thích & mẹo';
+  ALL_QUESTIONS.forEach(q => toggleExp(q.id, showAllExp));
+});
+
+document.getElementById('toggleTags').addEventListener('click', function() {
+  const hidden = document.body.classList.toggle('hide-tags');
+  this.classList.toggle('active', !hidden);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  userAnswers = {}; showAllAns = false;
+  document.getElementById('toggleAllAns').classList.remove('active');
+  document.getElementById('toggleAllAns').textContent = '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    ['A','B','C','D'].forEach(l => document.getElementById(`opt-${q.id}-${l}`).classList.remove('correct', 'wrong'));
+    document.getElementById(`dot-${q.id}`).classList.remove('right', 'wrong');
+  });
+  updateScore();
+  clearInterval(timerInterval); timerInterval = null; timerSec = 0;
+  document.getElementById('timerText').textContent = '00:00';
+  document.getElementById('timerToggle').textContent = 'Bắt đầu';
+});
+
+document.getElementById('timerToggle').addEventListener('click', function() {
+  if (timerInterval) {
+    clearInterval(timerInterval); timerInterval = null; this.textContent = 'Tiếp tục';
+  } else {
+    this.textContent = 'Tạm dừng';
+    timerInterval = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerText').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+});
+
+let currentDictWord = "";
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('.w-click');
+  if (!el) return;
+  const raw = el.dataset.word || el.textContent.trim();
+  const key = raw.toLowerCase().replace(/[^a-z']/g, '');
+  if (!key) return;
+  currentDictWord = raw;
+  speakWordUS(raw);
+
+  const modal = document.getElementById('dictModal');
+  document.getElementById('dWord').textContent = raw;
+  const entry = LOCAL_DICT[key] || LOCAL_DICT[key.replace(/s$/, '')] || LOCAL_DICT[key.replace(/ed$/, '')] || LOCAL_DICT[key.replace(/ing$/, '')];
+
+  if (entry) {
+    document.getElementById('dMeta').textContent = `${entry.ipa}  •  (${entry.pos})`;
+    document.getElementById('dVi').textContent = `🇻🇳 ${entry.vi}`;
+    document.getElementById('dExtra').innerHTML = `<div><b>Đồng nghĩa (TOEIC):</b> ${entry.syn}</div><div><b>Trái nghĩa:</b> ${entry.ant}</div>`;
+    modal.classList.add('show');
+  } else {
+    document.getElementById('dMeta').textContent = 'Đang tra từ điển mở rộng...';
+    document.getElementById('dVi').textContent = '⏳ Đang tải nghĩa tiếng Việt...';
+    document.getElementById('dExtra').innerHTML = '';
+    modal.classList.add('show');
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(key)}&langpair=en|vi`);
+      const data = await res.json();
+      const trans = data?.responseData?.translatedText || 'Không tìm thấy nghĩa (chế độ ngoại tuyến).';
+      document.getElementById('dMeta').textContent = 'Tra tự động (Online Fallback)';
+      document.getElementById('dVi').textContent = `🇻🇳 ${trans}`;
+      document.getElementById('dExtra').innerHTML = `<div style="color:#64748b;">Mẹo: Bấm nút 🔊 Phát âm để nghe lại giọng đọc chuẩn.</div>`;
+    } catch {
+      document.getElementById('dMeta').textContent = 'Chế độ ngoại tuyến (Offline)';
+      document.getElementById('dVi').textContent = 'Từ chưa có trong từ điển nội bộ — em hãy bật 📖 Dịch tóm tắt văn bản để xem nghĩa ngữ cảnh nhé!';
+    }
+  }
+});
+
+document.getElementById('dSpeak').addEventListener('click', () => { if (currentDictWord) speakWordUS(currentDictWord); });
+document.getElementById('dictClose').addEventListener('click', () => { document.getElementById('dictModal').classList.remove('show'); });
+document.getElementById('dictModal').addEventListener('click', (e) => { if (e.target.id === 'dictModal') e.currentTarget.classList.remove('show'); });
+
+renderFilters();
+renderNav();
+renderSets();
+</script>
+</body>
+</html>

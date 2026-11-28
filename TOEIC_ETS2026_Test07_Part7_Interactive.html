@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học cùng chị Mimi — TOEIC ETS 2026 | Test 07 - Part 7 Interactive</title>
+<style>
+  :root {
+    --primary: #1a56db;
+    --primary-dark: #1e40af;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding-bottom: 80px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+    color: #fff; padding: 26px 20px 22px; text-align: center;
+    box-shadow: 0 4px 20px rgba(29, 78, 216, 0.25);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+    padding: 4px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(1.35rem, 3vw, 1.95rem); font-weight: 800; margin-bottom: 4px; }
+  .hero p { font-size: 0.94rem; opacity: 0.92; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); padding: 10px 14px;
+  }
+  .toolbar-inner { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 7px; }
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-btn {
+    border: 1px solid #cbd5e1; background: #fff; color: var(--text); padding: 5px 10px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    transition: all 0.18s; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .tb-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+  .tb-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tb-btn.reset-btn:hover { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+  .score-box {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--primary-light);
+    border: 1px solid var(--primary-border); color: var(--primary-dark); padding: 4px 12px;
+    border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+  }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 6px; background: #f8fafc;
+    border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; color: #334155;
+  }
+  .timer-btn {
+    border: none; background: var(--primary); color: #fff; border-radius: 999px;
+    padding: 2px 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-pill {
+    border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; padding: 3px 10px;
+    border-radius: 999px; font-size: 0.77rem; font-weight: 600; cursor: pointer;
+  }
+  .filter-pill:hover { border-color: var(--primary); color: var(--primary); }
+  .filter-pill.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+  .q-nav { display: flex; flex-wrap: wrap; gap: 3px; max-height: 58px; overflow-y: auto; padding-top: 2px; }
+  .q-dot {
+    width: 29px; height: 22px; border-radius: 5px; border: 1px solid #cbd5e1; background: #fff;
+    color: #334155; font-size: 0.71rem; font-weight: 700; display: inline-flex;
+    align-items: center; justify-content: center; text-decoration: none; transition: all 0.15s;
+  }
+  .q-dot:hover { border-color: var(--primary); color: var(--primary); }
+  .q-dot.right { background: var(--success); color: #fff; border-color: var(--success); }
+  .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  .container { max-width: 1000px; margin: 20px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 28px; }
+  .hint-banner {
+    background: #fff; border-left: 4px solid var(--primary); padding: 11px 15px;
+    border-radius: 10px; font-size: 0.86rem; color: #334155; box-shadow: var(--shadow);
+  }
+
+  /* Reading Set */
+  .set-section {
+    background: #f8fbff; border: 1.5px solid #cfe2f3; border-radius: 16px;
+    padding: 20px; box-shadow: var(--shadow); scroll-margin-top: 175px;
+  }
+  .set-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #dbeafe;
+  }
+  .set-badge { background: var(--primary); color: #fff; padding: 4px 14px; border-radius: 999px; font-weight: 800; font-size: 0.92rem; }
+  .set-group-tag { background: #e0e7ff; color: #3730a3; padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+
+  .doc-box {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .doc-label {
+    font-weight: 800; font-size: 0.9rem; color: #0f172a; margin-bottom: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .doc-meta {
+    font-size: 0.88rem; font-weight: 700; color: #1e3a8a; background: #f1f5f9;
+    padding: 9px 13px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid var(--primary);
+  }
+  .doc-content p { font-size: 0.98rem; color: #0f172a; margin-bottom: 10px; line-height: 1.75; }
+  .doc-content p:last-child { margin-bottom: 0; }
+  .doc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 8px 0; }
+  .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+  .doc-table th { background: #eff6ff; color: #1e3a8a; }
+  .two-col-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+  @media (max-width: 640px) { .two-col-cards { grid-template-columns: 1fr; } }
+  .mini-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; font-size: 0.88rem; line-height: 1.55; }
+
+  .chat-box { display: flex; flex-direction: column; gap: 8px; }
+  .chat-msg { padding: 10px 14px; border-radius: 12px; font-size: 0.94rem; border: 1px solid #e2e8f0; max-width: 92%; }
+  .chat-msg.left { background: #f8fafc; align-self: flex-start; }
+  .chat-msg.right { background: #eff6ff; border-color: #bfdbfe; align-self: flex-end; }
+  .chat-who { font-weight: 800; font-size: 0.82rem; color: var(--primary-dark); margin-bottom: 2px; }
+
+  .doc-vi {
+    display: none; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
+    padding: 12px 14px; margin-top: 10px; font-size: 0.89rem; color: #0c4a6e; line-height: 1.65;
+  }
+  .doc-vi.show { display: block; }
+
+  /* Audio Bar */
+  .audio-box {
+    display: flex; align-items: center; gap: 10px; background: #f8fafc;
+    border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 11px; margin-bottom: 10px;
+  }
+  .play-tts-btn {
+    border: none; background: var(--primary); color: #fff; padding: 5px 11px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  }
+  .play-tts-btn:hover { background: var(--primary-dark); }
+  .play-tts-btn.playing { background: #dc2626; }
+  .wave-wrap { flex: 1; display: flex; align-items: center; gap: 8px; }
+  .progress-track { flex: 1; height: 6px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+  .progress-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #2563eb, #60a5fa); transition: width 0.15s linear; }
+  .wave-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .wave-bars span { width: 3px; height: 4px; background: var(--primary); border-radius: 2px; }
+  .audio-box.playing .wave-bars span { animation: waveAnim 0.6s infinite ease-in-out alternate; }
+  .audio-box.playing .wave-bars span:nth-child(2) { animation-delay: 0.15s; }
+  .audio-box.playing .wave-bars span:nth-child(3) { animation-delay: 0.3s; }
+  .audio-box.playing .wave-bars span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes waveAnim { from { height: 4px; } to { height: 14px; } }
+
+  /* Questions */
+  .q-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+  .q-card {
+    background: var(--card); border-radius: var(--radius); padding: 17px 19px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); border: 1px solid #e2e8f0; scroll-margin-top: 185px;
+  }
+  .q-card.shake { animation: shake 0.36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .q-badge-num { background: var(--primary); color: #fff; padding: 2px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; }
+  .q-tag { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  body.hide-tags .q-tag { display: none; }
+
+  .q-stem { font-size: 1.02rem; font-weight: 700; color: #0f172a; margin-bottom: 5px; line-height: 1.65; }
+  .w-click { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background 0.15s, color 0.15s; }
+  .w-click:hover { background: #dbeafe; color: var(--primary-dark); }
+  .ipa-line {
+    color: #607d8b; font-family: "Courier New", Courier, monospace; font-size: 0.84em;
+    background: #f8fafc; padding: 3px 9px; border-radius: 6px; display: inline-block;
+    border: 1px solid #edf2f7; margin-bottom: 9px;
+  }
+
+  .options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+  .options-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .options-grid.two-col { grid-template-columns: 1fr; } }
+  .opt-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    border: 1.5px solid #e2e8f0; border-radius: 10px; background: #f8fafc; transition: all 0.18s;
+  }
+  .opt-row:hover { border-color: #93c5fd; background: #eff6ff; }
+  .opt-row.correct { border-color: var(--success); background: var(--success-bg); }
+  .opt-row.wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .opt-circle {
+    width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%;
+    border: 2px solid var(--primary); background: #fff; color: var(--primary);
+    font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opt-circle:hover { background: var(--primary); color: #fff; transform: scale(1.06); }
+  .opt-row.correct .opt-circle { background: var(--success); border-color: var(--success); color: #fff; }
+  .opt-row.wrong .opt-circle { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .opt-text { font-size: 0.94rem; font-weight: 600; color: #0f172a; }
+
+  .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; }
+  .chk-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.83rem; font-weight: 600; color: #334155; cursor: pointer; user-select: none; }
+  .exp-toggle-btn {
+    border: 1px solid #fcd34d; background: #fffbeb; color: #92400e;
+    padding: 5px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .exp-toggle-btn:hover { background: #fef3c7; }
+  .exp-toggle-btn.open { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+
+  .vi-box { display: none; margin-top: 10px; padding: 11px 13px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-size: 0.88rem; }
+  .vi-box.show { display: block; }
+  .vi-sentence { font-weight: 700; color: #0369a1; margin-bottom: 5px; }
+  .vi-opts { display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 0.83rem; color: #334155; }
+
+  .exp-box { display: none; margin-top: 10px; padding: 13px 15px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; font-size: 0.89rem; }
+  .exp-box.show { display: block; }
+  .exp-item { margin-bottom: 7px; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-title { font-weight: 800; color: #92400e; }
+  .exp-tip { background: #fff; border-left: 4px solid #f59e0b; padding: 7px 11px; border-radius: 6px; margin-top: 7px; }
+
+  /* Toast & Hearts */
+  .fb-toast {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+    background: #fff; padding: 18px 28px; border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25); text-align: center;
+    z-index: 9999; opacity: 0; pointer-events: none; transition: all 0.22s ease; border: 3px solid transparent;
+  }
+  .fb-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fb-toast.right { border-color: var(--success); }
+  .fb-toast.wrong { border-color: var(--danger); }
+  .fb-emoji { font-size: 2.5rem; line-height: 1.1; margin-bottom: 4px; }
+  .fb-msg { font-weight: 800; font-size: 1rem; color: #0f172a; }
+  .float-heart { position: fixed; font-size: 1.6rem; pointer-events: none; z-index: 9998; animation: floatUp 1.2s ease-out forwards; }
+  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-130px) scale(1.4); } }
+
+  /* Dictionary Modal */
+  .dict-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 16px; }
+  .dict-backdrop.show { display: flex; }
+  .dict-card { background: #fff; width: 100%; max-width: 440px; border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; }
+  .dict-close { position: absolute; top: 12px; right: 14px; border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 50%; font-size: 1rem; cursor: pointer; font-weight: 700; }
+  .dict-word { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+  .dict-speak { border: none; background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+  .dict-meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 12px; }
+  .dict-vi { background: #f0f9ff; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }
+  .dict-extra { font-size: 0.86rem; color: #334155; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">HỌC CÙNG CHỊ MIMI • OFFLINE INTERACTIVE</div>
+  <h1>TOEIC ETS 2026 — TEST 07 | PART 7</h1>
+  <p>15 bài đọc hiểu — 54 câu (147–200: Đoạn đơn, Đoạn kép &amp; Đoạn ba) kèm dịch song ngữ, UK IPA, US TTS &amp; mẹo tìm dẫn chứng</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <span style="font-size:0.78rem;font-weight:700;color:#475569;">🔊 Tốc độ:</span>
+        <button class="tb-btn speed-btn" data-speed="0.75">0.75x</button>
+        <button class="tb-btn speed-btn" data-speed="0.88">0.88x</button>
+        <button class="tb-btn speed-btn active" data-speed="1.0">1.0x</button>
+      </div>
+      <div class="btn-group">
+        <span class="score-box">🎯 Đúng: <span id="scoreVal">0</span> / 54</span>
+        <span class="timer-box">⏱️ <span id="timerText">00:00</span> <button class="timer-btn" id="timerToggle">Bắt đầu</button></span>
+        <button class="tb-btn reset-btn" id="resetBtn">🔄 Làm lại</button>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button class="tb-btn" id="toggleAllAns">✅ Hiện tất cả đáp án</button>
+        <button class="tb-btn" id="toggleAllVi">📖 Hiện tất cả nghĩa</button>
+        <button class="tb-btn" id="toggleAllExp">💡 Hiện tất cả giải thích &amp; mẹo</button>
+        <button class="tb-btn active" id="toggleTags">🏷️ Nhãn dạng câu</button>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="q-nav" id="qNav"></div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="hint-banner">
+    💡 <b>Mẹo tự học Part 7:</b> Dùng bộ lọc phía trên để luyện riêng <b>Đoạn đơn (147–175)</b>, <b>Đoạn kép (176–185)</b> hoặc <b>Đoạn ba (186–200)</b>. Bấm vào <b>bất kỳ từ tiếng Anh nào</b> trong bài đọc hoặc câu hỏi để nghe phát âm &amp; tra từ điển TOEIC ngay lập tức!
+  </div>
+  <div id="setsWrap" style="display:flex;flex-direction:column;gap:26px;"></div>
+</main>
+
+<div class="fb-toast" id="fbToast">
+  <div class="fb-emoji" id="fbEmoji">❤️</div>
+  <div class="fb-msg" id="fbMsg">Chính xác!</div>
+</div>
+
+<div class="dict-backdrop" id="dictModal">
+  <div class="dict-card">
+    <button class="dict-close" id="dictClose">✕</button>
+    <div class="dict-word">
+      <span id="dWord">word</span>
+      <button class="dict-speak" id="dSpeak">🔊 Phát âm</button>
+    </div>
+    <div class="dict-meta" id="dMeta">/ipa/ • (pos)</div>
+    <div class="dict-vi" id="dVi">Đang tra nghĩa...</div>
+    <div class="dict-extra" id="dExtra"></div>
+  </div>
+</div>
+
+<script>
+const SETS = [{"sid": 1, "group": "Đoạn đơn", "range": "147–148", "title": "Bài 1: Câu 147–148 (Đoạn đơn)", "docs": [{"label": "🎟️ Coupon — Truli Cafés", "html": "<div class=\"doc-meta\" style=\"text-align:center;\"><b>COUPON — Truli Cafés</b></div>\n                <p>If you love the delicious cheese and crackers served at Truli Cafés, you can now enjoy this popular snack at home! Truli crackers and cheese are now available at major supermarkets.</p>\n                <p><b>Save $2.00</b> on the purchase of <b>ONE box of Truli crackers (any size)</b> when you buy any <b>TWO packages of Truli cheese</b>.</p>\n                <p>Limit one coupon per customer. This coupon may not be combined with other special offers.<br><b>Expires July 31.</b></p>", "tts": "Coupon from Truli Cafes. Truli crackers and cheese are now available at major supermarkets. Save 2 dollars on the purchase of one box of Truli crackers of any size when you buy any two packages of Truli cheese. Limit one coupon per customer. Expires July 31.", "vi": "<b>Phiếu Giảm Giá — Truli Cafés</b><br>Bánh quy giòn (crackers) và phô mai Truli nay đã bán tại các siêu thị lớn. <b>Giảm $2.00</b> khi mua 1 hộp bánh quy Truli (<b>mọi kích cỡ — any size</b>) kèm <b>2 gói phô mai Truli</b>. Giới hạn 1 phiếu/khách, hết hạn ngày 31/7."}], "questions": [{"id": 147, "tag": "Thông tin chi tiết", "q": "What is indicated about boxes of Truli crackers?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ˈbɒksɪz əv ˈtruːli ˈkrækəz/", "options": {"A": "They come in various sizes.", "B": "They are available in several flavors.", "C": "They are sold exclusively at Truli Cafés.", "D": "They cost $2.00 more than a package of Truli cheese."}, "ans": "A", "vi": "Điều gì được nêu về các hộp bánh quy giòn Truli?", "opt_vi": {"A": "Chúng có nhiều kích cỡ khác nhau.", "B": "Có nhiều hương vị.", "C": "Chỉ bán độc quyền tại Truli Cafés.", "D": "Đắt hơn $2.00 so với phô mai."}, "explain": {"correct": "Phiếu ghi rõ: <i>\"ONE box of Truli crackers (<b>any size</b>)\"</i> → Suy ra hộp bánh có nhiều kích cỡ khác nhau (<b>come in various sizes</b>).", "wrong": "<b>(C)</b> sai vì đã bán ở <i>major supermarkets</i>; <b>(B), (D)</b> sai.", "tip": "Chú ý chi tiết trong ngoặc đơn <b>(any size) = various sizes</b>!"}}, {"id": 148, "tag": "Điều kiện áp dụng", "q": "What is indicated about the coupon?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ðə ˈkuːpɒn/", "options": {"A": "It can be used more than once.", "B": "It requires the purchase of another product.", "C": "It can be used for buying hot drinks.", "D": "It must be used before July 1."}, "ans": "B", "vi": "Điều gì được nêu về phiếu giảm giá?", "opt_vi": {"A": "Có thể dùng nhiều hơn một lần.", "B": "Yêu cầu mua kèm một sản phẩm khác.", "C": "Dùng để mua đồ uống nóng.", "D": "Phải dùng trước ngày 1/7."}, "explain": {"correct": "Điều kiện giảm $2 khi mua bánh quy là: <i>\"<b>when you buy any TWO packages of Truli cheese</b>\"</i> → <b>(B) It requires the purchase of another product</b>.", "wrong": "<b>(A)</b> sai (<i>Limit one coupon per customer</i>); <b>(D)</b> sai (hết hạn 31/7); <b>(C)</b> không có.", "tip": "Gặp coupon giảm giá → kiểm tra ngay mệnh đề điều kiện sau chữ <b>when you buy...</b>!"}}]}, {"sid": 2, "group": "Đoạn đơn", "range": "149–150", "title": "Bài 2: Câu 149–150 (Đoạn đơn)", "docs": [{"label": "📱 Text message — Brice's Ice Creamery", "html": "<div class=\"doc-meta\">Brice's Ice Creamery &nbsp;|&nbsp; June 29, 2:02 P.M.</div>\n                <p>Thank you, Nathan Thielen, for joining Brice's Ice Creamery's rewards program. You have earned your first points just by signing up for our program.</p>\n                <p>For every $1.00 you spend in one of our ice cream shops, you earn 1 point. Every 100 points you earn can be redeemed for $5.00 off your purchase of ice cream or store merchandise, including T-shirts and tote bags. You are even entitled to a free scoop at any Brice's Ice Creamery on your birthday.</p>\n                <p><b>You have earned: 20 points.</b> You are 80 points away from earning your next reward.</p>", "tts": "Brice's Ice Creamery. Thank you, Nathan Thielen, for joining our rewards program. You have earned your first points just by signing up. For every 1 dollar you spend in one of our ice cream shops, you earn 1 point. You are entitled to a free scoop at any Brice's Ice Creamery on your birthday. You have earned 20 points.", "vi": "<b>Tin nhắn — Cửa hàng kem Brice's Ice Creamery (29/6)</b><br>Cảm ơn Nathan Thielen đã tham gia chương trình tích điểm! Bạn đã nhận những điểm đầu tiên chỉ bằng việc đăng ký. Mỗi $1 chi tiêu tại <b>một trong các cửa hàng kem của chúng tôi (one of our ice cream shops / any Brice's Ice Creamery)</b> được 1 điểm; 100 điểm đổi giảm $5.<br>• <b>Bạn đã tích được: 20 điểm</b> (còn thiếu 80 điểm để đổi quà tiếp theo)."}], "questions": [{"id": 149, "tag": "Suy luận (Inference)", "q": "What does the text message indicate about Brice's Ice Creamery?", "ipa": "/wɒt dʌz ðə tekst ˈmesɪdʒ ˈɪndɪkeɪt əˈbaʊt ˈbraɪsɪz aɪs ˈkriːməri/", "options": {"A": "It has more than one location.", "B": "It rents space for birthday parties.", "C": "It sells ice cream cones for $5.00 each.", "D": "It rewards customers for referring friends."}, "ans": "A", "vi": "Tin nhắn cho biết điều gì về Brice's Ice Creamery?", "opt_vi": {"A": "Nó có nhiều hơn một địa điểm/chi nhánh.", "B": "Cho thuê chỗ tổ chức sinh nhật.", "C": "Bán kem ốc quế $5 mỗi cây.", "D": "Thưởng điểm khi giới thiệu bạn bè."}, "explain": {"correct": "Tin nhắn dùng cụm <i>\"in <b>one of our ice cream shops</b>\"</i> và <i>\"at <b>any</b> Brice's Ice Creamery\"</i> → Chứng tỏ có nhiều chi nhánh (<b>has more than one location</b>).", "wrong": "<b>(B)</b> chỉ tặng 1 viên kem miễn phí ngày sinh nhật; <b>(C)</b> $5 là mức giảm giá; <b>(D)</b> không có.", "tip": "Mẹo siêu quen của Part 7: Thấy <b>one of our shops / any [Tên cửa hàng]</b> → 100% là <b>has more than one location</b>!"}}, {"id": 150, "tag": "Thông tin chi tiết (Con số)", "q": "What did Mr. Thielen receive for signing up for the rewards program?", "ipa": "/wɒt dɪd ˈmɪstə ˈtiːlən rɪˈsiːv fə ˈsaɪnɪŋ ʌp/", "options": {"A": "1 point", "B": "20 points", "C": "80 points", "D": "100 points"}, "ans": "B", "vi": "Ông Thielen đã nhận được gì khi đăng ký chương trình tích điểm?", "opt_vi": {"A": "1 điểm", "B": "20 điểm", "C": "80 điểm", "D": "100 điểm"}, "explain": {"correct": "Đoạn 1: <i>\"earned your first points just by signing up\"</i> + Dòng cuối: <b>\"You have earned: 20 points.\"</b> → <b>(B) 20 points</b>.", "wrong": "<b>(A)</b> 1 điểm là cho mỗi $1 chi tiêu; <b>(C)</b> 80 điểm là số điểm còn thiếu; <b>(D)</b> 100 điểm là mốc đổi quà.", "tip": "Nối <b>earned your first points</b> ở đầu tin với <b>You have earned: 20 points</b> ở cuối tin!"}}]}, {"sid": 3, "group": "Đoạn đơn", "range": "151–152", "title": "Bài 3: Câu 151–152 (Đoạn đơn)", "docs": [{"label": "📧 E-mail — Hopper's Medical Center (Missed appointment)", "html": "<div class=\"doc-meta\">To: Charlie Tran &lt;Charlie.Tran@mailcrate.com&gt;<br>From: Grace Drance &lt;GDrance@hoppersmedicalcenter.org&gt;<br>Date: January 10 &nbsp;|&nbsp; Subject: Missed appointment</div>\n                <p>Dear Mr. Tran,</p>\n                <p>I am contacting you because you did not appear for your 1:00 P.M. appointment for your annual physical exam at Hopper's Medical Center (HMC) today. As you know, it is our policy to charge the full appointment fee for missed appointments unless the patient notifies us at least 24 hours in advance of the scheduled visit.</p>\n                <p>However, we are waiving the fee because this is your first missed appointment in fifteen years of being a patient at the center. Please contact the office as soon as possible to reschedule your appointment. Your physician, Dr. Ramanathan, has created additional appointment times this month because he will be on vacation in February.</p>\n                <p>Sincerely,<br><b>Grace Drance</b>, Scheduling Assistant</p>", "tts": "Dear Mr. Tran, You did not appear for your 1 P.M. appointment today. However, we are waiving the fee because this is your first missed appointment in fifteen years. Please contact the office as soon as possible to reschedule your appointment. Your physician, Dr. Ramanathan, has created additional appointment times this month because he will be on vacation in February.", "vi": "<b>Email — Trung tâm Y tế Hopper's (Bỏ lỡ lịch hẹn, 10/1)</b><br>Chào ông Tran, hôm nay ông đã không đến buổi khám sức khỏe định kỳ lúc 13:00. Tuy quy định là thu đủ phí nếu báo muộn dưới 24 giờ, nhưng chúng tôi <b>miễn khoản phí này</b> vì đây là lần lỡ hẹn đầu tiên của ông trong 15 năm. Vui lòng liên hệ sớm để <b>đặt lại lịch hẹn (reschedule)</b>. Bác sĩ Ramanathan đã mở thêm lịch khám tháng này vì <b>tháng 2 ông sẽ đi nghỉ phép</b>."}], "questions": [{"id": 151, "tag": "Mục đích văn bản (Purpose)", "q": "What is one purpose of the e-mail?", "ipa": "/wɒt ɪz wʌn ˈpɜːpəs əv ði ˈiːmeɪl/", "options": {"A": "To remind a patient of an upcoming appointment", "B": "To recommend that an appointment be rescheduled", "C": "To inform a patient that a fee has been charged", "D": "To provide a patient with the results of a recent physical exam"}, "ans": "B", "vi": "Một mục đích của email này là gì?", "opt_vi": {"A": "Nhắc lịch hẹn sắp tới", "B": "Đề nghị đặt lại lịch hẹn khám", "C": "Báo bệnh nhân đã bị tính phí", "D": "Cung cấp kết quả khám sức khỏe"}, "explain": {"correct": "Đoạn 2 nêu rõ: <i>\"Please contact the office as soon as possible to <b>reschedule your appointment</b>.\"</i> → <b>(B) To recommend that an appointment be rescheduled</b>.", "wrong": "<b>(A)</b> lịch hẹn đã qua hôm nay; <b>(C)</b> bẫy — phòng khám đã miễn phí (<i>waiving the fee</i>); <b>(D)</b> ông chưa đi khám.", "tip": "Từ vựng tủ cực hay gặp: <b>waive a fee</b> = miễn phí (dùng để loại ngay bẫy C)!"}}, {"id": 152, "tag": "Thông tin chi tiết", "q": "What is indicated about Dr. Ramanathan?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ˈdɒktə ˌrɑːməˈnɑːθən/", "options": {"A": "He will be taking time off soon.", "B": "He is a longtime friend of Mr. Tran.", "C": "He earned his medical degree 24 years ago.", "D": "He is relocating his practice in February."}, "ans": "A", "vi": "Điều gì được nêu về Bác sĩ Ramanathan?", "opt_vi": {"A": "Ông sắp có kỳ nghỉ phép.", "B": "Ông là bạn lâu năm của ông Tran.", "C": "Ông lấy bằng y khoa 24 năm trước.", "D": "Ông sẽ chuyển phòng khám vào tháng 2."}, "explain": {"correct": "Email gửi tháng 1 (<i>January 10</i>) và câu cuối nói: <i>\"he will be <b>on vacation in February</b>\"</i> → Paraphrase: <b>taking time off soon (A)</b>.", "wrong": "<b>(B), (C), (D)</b> đều suy diễn sai hoặc đánh tráo con số (24 giờ).", "tip": "Paraphrase tủ: <b>on vacation = taking time off</b>!"}}]}, {"sid": 4, "group": "Đoạn đơn", "range": "153–154", "title": "Bài 4: Câu 153–154 (Đoạn đơn)", "docs": [{"label": "💬 Text-message chain — Kanae Ikeda & Anders Lorck", "html": "<div class=\"chat-box\">\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Kanae Ikeda (5:46 P.M.)</div>Hi, Anders. Are you still in the office by any chance?</div>\n                  <div class=\"chat-msg right\"><div class=\"chat-who\">Anders Lorck (5:48 P.M.)</div>I was just packing up.</div>\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Kanae Ikeda (5:50 P.M.)</div>Thank goodness! Could you do me a favour and adjust the temperature setting on the office thermostat down to 20° on your way out? The custodian is out today, and I was supposed to do it. Unfortunately, I'm on a train to Melbourne for the weekend.</div>\n                  <div class=\"chat-msg right\"><div class=\"chat-who\">Anders Lorck (5:51 P.M.)</div>I'll take care of it right now. Enjoy your time in Melbourne!</div>\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Kanae Ikeda (5:52 P.M.)</div>Thanks. I definitely will.</div>\n                </div>", "tts": "Kanae Ikeda: Hi Anders, are you still in the office by any chance? Anders Lorck at 5:48 P.M.: I was just packing up. Kanae Ikeda: Thank goodness! Could you adjust the temperature setting on the office thermostat down to 20 degrees on your way out? The custodian is out today, and I was supposed to do it. Unfortunately, I'm on a train to Melbourne for the weekend. Anders Lorck: I'll take care of it right now.", "vi": "<b>Chuỗi tin nhắn — Kanae Ikeda & Anders Lorck</b><br>• Kanae hỏi Anders có còn ở văn phòng không; Anders đáp: \"Tôi vừa mới dọn đồ chuẩn bị về (I was just packing up).\"<br>• Kanae mừng rỡ nhờ Anders chỉnh nhiệt kế văn phòng xuống 20° trên đường ra về, vì nhân viên bảo trì nghỉ hôm nay và <b>cô lẽ ra phải làm việc đó</b> nhưng giờ cô đã lên tàu đi Melbourne cuối tuần rồi."}], "questions": [{"id": 153, "tag": "Câu hỏi hàm ý (Implied meaning)", "q": "At 5:48 P.M., what does Mr. Lorck imply when he writes, \"I was just packing up\"?", "ipa": "/æt faɪv ˈfɔːti eɪt piː em, wɒt dʌz ˈmɪstə lɔːk ɪmˈplaɪ/", "options": {"A": "He is preparing for a trip.", "B": "He has not yet left the office.", "C": "He must return some important documents.", "D": "He plans to work late this evening."}, "ans": "B", "vi": "Lúc 5:48 chiều, ông Lorck ngụ ý gì khi viết \"Tôi vừa mới dọn đồ chuẩn bị về\"?", "opt_vi": {"A": "Ông đang chuẩn bị đi du lịch.", "B": "Ông vẫn chưa rời khỏi văn phòng.", "C": "Ông phải trả tài liệu quan trọng.", "D": "Ông định làm muộn tối nay."}, "explain": {"correct": "Kanae hỏi <i>\"Are you still in the office?\"</i> và anh đáp <i>\"I was just packing up\"</i> (đang thu dọn đồ đạc chuẩn bị về) → Tức anh <b>vẫn còn ở văn phòng, chưa đi về (has not yet left the office)</b>.", "wrong": "<b>(A)</b> bẫy từ <i>packing up</i> (thu dọn bàn làm việc ≠ xếp vali du lịch); <b>(C), (D)</b> sai.", "tip": "Trong ngữ cảnh văn phòng lúc tan tầm (5:48 P.M.), <b>packing up = thu dọn đồ đạc chuẩn bị ra về</b>!"}}, {"id": 154, "tag": "Suy luận (Inference)", "q": "What is most likely true about Ms. Ikeda?", "ipa": "/wɒt ɪz məʊst ˈlaɪkli truː əˈbaʊt mɪz ɪˈkeɪdə/", "options": {"A": "She forgot to perform a task.", "B": "She usually works from home.", "C": "She regularly travels to Melbourne.", "D": "She thinks the office is too cold."}, "ans": "A", "vi": "Điều nào rất có thể đúng về cô Ikeda?", "opt_vi": {"A": "Cô đã quên thực hiện một nhiệm vụ.", "B": "Cô thường làm việc ở nhà.", "C": "Cô thường xuyên đi Melbourne.", "D": "Cô nghĩ văn phòng quá lạnh."}, "explain": {"correct": "Cô viết: <i>\"The custodian is out today, and <b>I was supposed to do it</b>. Unfortunately, I'm on a train to Melbourne...\"</i> → Cô đã ra về lên tàu mà <b>quên làm nhiệm vụ chỉnh nhiệt độ (forgot to perform a task)</b>.", "wrong": "<b>(B), (C), (D)</b> (cô nhờ chỉnh nhiệt độ <i>xuống</i> 20°) đều sai.", "tip": "Cấu trúc <b>I was supposed to do it, but I'm already on a train</b> → 100% là <b>forgot to perform a task</b>!"}}]}, {"sid": 5, "group": "Đoạn đơn", "range": "155–157", "title": "Bài 5: Câu 155–157 (Đoạn đơn)", "docs": [{"label": "🌐 Web page — Qualitekk Research (About Us)", "html": "<div class=\"doc-meta\">https://www.qualitekkresearch.com/aboutus &nbsp;|&nbsp; Home • About Us • Register • Testimonials</div>\n                <p>Thousands of large companies use surveys to measure customer satisfaction with the goal of improving their business. Qualitekk Research serves its client companies by analyzing survey results and producing detailed reports containing insights about customers' preferences. <b>— [1] —</b>. Over twelve years of operation, Qualitekk Research has built a strong reputation for providing valuable data.</p>\n                <p>Every day, consumers complete more than 20,000 online surveys that provide feedback on hundreds of different products. <b>— [2] —</b>. We connect consumers with surveys about products that may interest them. Participants who submit a survey that we facilitate will earn reward points from us. After as few as five surveys, points can be redeemed for a gift card usable at many stores. <b>— [3] —</b>.</p>\n                <p>If you would like to join, visit our Register page and complete the member profile questionnaire. This information will help us identify surveys that match your interests. We will then send you links to those surveys to complete at your leisure. If your interests change, simply update your profile. <b>— [4] —</b>. All responses in Qualitekk Research surveys are confidential, and you will never be personally identified with survey data.</p>", "tts": "Qualitekk Research serves its client companies by analyzing survey results and producing detailed reports containing insights about customers' preferences. Every day, consumers complete more than 20,000 online surveys that provide feedback on hundreds of different products. If your interests change, simply update your profile.", "vi": "<b>Trang web — Qualitekk Research</b><br>• Phục vụ các công ty khách hàng bằng cách phân tích kết quả khảo sát và <b>tạo ra các báo cáo chi tiết (producing detailed reports)</b> về sở thích khách hàng (đã hoạt động 12 năm).<br>• Mỗi ngày người tiêu dùng hoàn thành hơn 20.000 khảo sát trực tuyến cho hàng trăm sản phẩm. <i>[Những con số này tiếp tục tăng khi thương mại trực tuyến phát triển.]</i><br>• Người tham gia điền bảng hồ sơ thành viên; <b>nếu sở thích thay đổi, chỉ cần cập nhật hồ sơ (update your profile)</b>."}], "questions": [{"id": 155, "tag": "Thông tin chi tiết", "q": "What is indicated about Qualitekk Research?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ˈkwɒlɪtek rɪˈsɜːtʃ/", "options": {"A": "It recently revised its Web site.", "B": "It has won awards for its services.", "C": "It produces reports for companies.", "D": "It has been in business for twenty years."}, "ans": "C", "vi": "Điều gì được nêu về Qualitekk Research?", "opt_vi": {"A": "Gần đây đã sửa lại trang web.", "B": "Đã giành nhiều giải thưởng.", "C": "Tạo ra các báo cáo cho các công ty.", "D": "Đã kinh doanh được 20 năm."}, "explain": {"correct": "Đoạn 1 nêu trực tiếp: <i>\"serves its client companies by analyzing survey results and <b>producing detailed reports</b>\"</i> → <b>(C) It produces reports for companies</b>.", "wrong": "<b>(D)</b> sai vì mới hoạt động 12 năm (<i>twelve years</i>); <b>(A), (B)</b> không có.", "tip": "Bẫy con số rất dễ tránh: 20.000 là số khảo sát/ngày, còn số năm hoạt động là 12 năm!"}}, {"id": 156, "tag": "Thông tin chi tiết", "q": "What are Qualitekk Research's participants encouraged to do?", "ipa": "/wɒt ɑː pɑːˈtɪsɪpənts ɪnˈkʌrɪdʒd tə duː/", "options": {"A": "Write their own survey questions", "B": "Persuade their friends to register", "C": "Submit photos of preferred products", "D": "Update their member profiles if necessary"}, "ans": "D", "vi": "Người tham gia khảo sát của Qualitekk Research được khuyến khích làm gì?", "opt_vi": {"A": "Tự viết câu hỏi khảo sát", "B": "Thuyết phục bạn bè đăng ký", "C": "Gửi ảnh sản phẩm yêu thích", "D": "Cập nhật hồ sơ thành viên khi cần thiết"}, "explain": {"correct": "Đoạn 3 nêu rõ: <i>\"<b>If your interests change, simply update your profile.</b>\"</i> → <b>(D) Update their member profiles if necessary</b>.", "wrong": "<b>(A), (B), (C)</b> không có trong bài.", "tip": "Paraphrase cực rõ: <b>If your interests change = if necessary</b>!"}}, {"id": 157, "tag": "Chèn câu vào đoạn văn", "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"These numbers continue to grow as online commerce increases.\"", "ipa": "/ðiːz ˈnʌmbəz kənˈtɪnjuː tə ɡrəʊ æz ˈɒnlaɪn ˈkɒmɜːs ɪnˈkriːsɪz/", "options": {"A": "[1]", "B": "[2]", "C": "[3]", "D": "[4]"}, "ans": "B", "vi": "Câu \"Những con số này tiếp tục tăng lên khi thương mại trực tuyến phát triển.\" hợp nhất ở vị trí nào?", "opt_vi": {"A": "Vị trí [1]", "B": "Vị trí [2]", "C": "Vị trí [3]", "D": "Vị trí [4]"}, "explain": {"correct": "Cụm <b>These numbers</b> (Những con số này — số nhiều!) quy chiếu trực tiếp đến câu ngay trước vị trí <b>[2]</b> chứa 2 con số lớn: <i>\"more than <b>20,000</b> online surveys ... <b>hundreds</b> of different products\"</i> → <b>(B) [2]</b>.", "wrong": "<b>[1], [3], [4]</b> không có các con số thống kê tương ứng ngay trước đó.", "tip": "Gặp <b>These numbers</b> → quét ngay câu trước vị trí nào có các con số thống kê (<i>20,000 / hundreds</i>)!"}}]}, {"sid": 6, "group": "Đoạn đơn", "range": "158–160", "title": "Bài 6: Câu 158–160 (Đoạn đơn)", "docs": [{"label": "📝 Memo — Swansea Spotlight Theatre staff", "html": "<div class=\"doc-meta\">MEMO<br>To: Swansea Spotlight Theatre staff &nbsp;|&nbsp; From: Rhian Griffud, Chief Executive<br>Date: 7 September &nbsp;|&nbsp; Subject: What's happening</div>\n                <p>Dear Staff:</p>\n                <p>I am thrilled about the imminent reopening of our theatre, and I hope you are too. It has been a long process, and audiences will undoubtedly appreciate all the renovations, including the newly upholstered seats and the updated heating and air-conditioning system. I believe that all of us who work in the theatre will enjoy the changes as well. I know you must be eager to rehearse in the newly refurbished building next week.</p>\n                <p>One of the more visible updates to the space is the Swansea Spotlight Bistro, a new restaurant with a large seating area that replaces our previous concession stand. The bistro faces the street and will be open to the public even when no performances are scheduled. The menu will feature a wide selection of beverages, snacks, and meals, and it will change with the seasons to highlight locally available products.</p>\n                <p>On 2 October, we will celebrate the theatre's grand reopening with a one-night musical showcase starring some of the best actors and singers in Wales. One week later, we will begin the run of <i>Blake's River</i>. I appreciate all your hard work and patience as we start this new chapter in the history of Swansea Spotlight Theatre, and I look forward to our exciting future together.</p>", "tts": "Memo to Swansea Spotlight Theatre staff, 7 September. I am thrilled about the imminent reopening of our theatre after all the renovations. The Swansea Spotlight Bistro is a new restaurant that replaces our previous concession stand. On 2 October, we will celebrate the theatre's grand reopening with a one-night musical showcase. One week later, we will begin the run of Blake's River.", "vi": "<b>Thông báo nội bộ — Nhà hát Swansea Spotlight (7/9)</b><br>• Nhà hát sắp mở cửa trở lại sau đợt cải tạo lớn (ghế bọc mới, hệ thống điều hòa mới). Nhân viên sẽ bắt đầu tập luyện tại tòa nhà mới sửa vào tuần tới.<br>• Quán ăn <b>Swansea Spotlight Bistro</b> mới <b>thay thế quầy đồ ăn nhẹ cũ (replaces our previous concession stand)</b>, mở cửa cho công chúng cả khi không có suất diễn và thực đơn thay đổi theo mùa.<br>• Ngày <b>2 tháng 10</b>: lễ tái khai trương bằng <b>đêm nhạc đặc biệt chỉ diễn một đêm duy nhất (one-night musical showcase)</b>; một tuần sau mới diễn vở <i>Blake's River</i>."}], "questions": [{"id": 158, "tag": "Mục đích văn bản (Purpose)", "q": "What is the purpose of the memo?", "ipa": "/wɒt ɪz ðə ˈpɜːpəs əv ðə ˈmeməʊ/", "options": {"A": "To announce a collaboration with another theater group", "B": "To update employees about the completion of a project", "C": "To schedule some rehearsal spaces", "D": "To report on problems with a heating and cooling system"}, "ans": "B", "vi": "Mục đích của thông báo nội bộ này là gì?", "opt_vi": {"A": "Thông báo hợp tác với đoàn kịch khác", "B": "Cập nhật cho nhân viên về việc hoàn thành một dự án (cải tạo)", "C": "Xếp lịch các phòng tập", "D": "Báo cáo sự cố hệ thống sưởi và làm mát"}, "explain": {"correct": "Thông báo cập nhật tới toàn thể nhân viên về việc hoàn tất dự án cải tạo nhà hát (<i>imminent reopening ... all the renovations ... newly refurbished building</i>) và lịch khai trương → <b>(B) To update employees about the completion of a project</b>.", "wrong": "<b>(A), (C), (D)</b> đều sai nội dung (hệ thống điều hòa đã được nâng cấp xong, không bị lỗi).", "tip": "Nối <b>all the renovations + newly refurbished + imminent reopening = completion of a project</b>!"}}, {"id": 159, "tag": "Thông tin chi tiết", "q": "What is indicated about the Swansea Spotlight Bistro?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ðə ˈswɒnzi ˈspɒtlaɪt ˈbiːstrəʊ/", "options": {"A": "It will feature a fixed menu.", "B": "It will be open only during performances.", "C": "It replaces a concession stand.", "D": "It needs more tables and chairs."}, "ans": "C", "vi": "Điều gì được nêu về quán Swansea Spotlight Bistro?", "opt_vi": {"A": "Có thực đơn cố định.", "B": "Chỉ mở cửa trong giờ biểu diễn.", "C": "Nó thay thế cho một quầy bán đồ ăn nhẹ cũ.", "D": "Cần thêm bàn ghế."}, "explain": {"correct": "Đoạn 2 nêu nguyên văn: <i>\"a new restaurant with a large seating area that <b>replaces our previous concession stand</b>.\"</i> → <b>(C)</b>.", "wrong": "<b>(A)</b> thực đơn thay đổi theo mùa; <b>(B)</b> mở cả khi không có suất diễn; <b>(D)</b> có khu chỗ ngồi rộng lớn.", "tip": "Khớp trực tiếp nguyên văn ở đoạn 2: <b>replaces our previous concession stand</b>!"}}, {"id": 160, "tag": "Thông tin chi tiết (Ngày tháng)", "q": "What is mentioned about October 2?", "ipa": "/wɒt ɪz ˈmenʃənd əˈbaʊt ɒkˈtəʊbə ˈsekənd/", "options": {"A": "A single performance of a show will take place.", "B": "Town officials will attend an event.", "C": "Blake's River will begin its run.", "D": "New costumes will be delivered for an upcoming play."}, "ans": "A", "vi": "Điều gì được đề cập về ngày 2 tháng 10?", "opt_vi": {"A": "Một buổi biểu diễn duy nhất của một chương trình sẽ diễn ra.", "B": "Quan chức thị trấn sẽ tham dự.", "C": "Vở Blake's River sẽ bắt đầu công diễn.", "D": "Trang phục mới sẽ được giao."}, "explain": {"correct": "Đoạn 3 nêu rõ: <i>\"On <b>2 October</b>, we will celebrate the theatre's grand reopening with a <b>one-night musical showcase</b>\"</i> → Paraphrase: <b>one-night musical showcase = A single performance of a show (A)</b>.", "wrong": "<b>(C)</b> là bẫy — <i>Blake's River</i> bắt đầu 1 tuần sau đó (9/10); <b>(B), (D)</b> không có.", "tip": "Cặp paraphrase cực đẹp: <b>one-night musical showcase = a single performance of a show</b>!"}}]}, {"sid": 7, "group": "Đoạn đơn", "range": "161–163", "title": "Bài 7: Câu 161–163 (Đoạn đơn)", "docs": [{"label": "🌐 Company Web page — Join the Building Blocks Team (Milos Tek)", "html": "<div class=\"doc-meta\">Join the Building Blocks Team — Milos Tek Corporation</div>\n                <p>Building Blocks is the newest employee-led volunteer group at Milos Tek Corporation. Unlike other company groups that organize charity fund-raisers or clean up local parks, Building Blocks asks its members to share their professional expertise with others. We offer free seminars on management, public relations, grant writing, and various types of application software to nonprofit organizations in Lalortown. These organizations include youth clubs, community sports leagues, the Lalortown Nature Center, and Lalortown's public radio station!</p>\n                <p>Participation in Building Blocks generally involves more time than what is encouraged by other volunteer groups at Milos Tek. While each seminar is typically one hour long, planning and preparation are also part of our activities. Those who choose to volunteer with us can expect to dedicate about two hours each week to our work.</p>\n                <p>We will hold a 30-minute information session on Friday, May 3, at 12:30 P.M., in conference room B-2. In the meantime, if you have questions, please contact Min-Gyu Byun at byun003@milostek.com.</p>", "tts": "Join the Building Blocks Team at Milos Tek Corporation. Building Blocks is our newest employee-led volunteer group. We offer free seminars on management, public relations, grant writing, and application software to nonprofit organizations in Lalortown. Participation generally involves more time than other volunteer groups, about two hours each week.", "vi": "<b>Trang web nội bộ — Tham gia Nhóm Tình nguyện Building Blocks (Milos Tek Corporation)</b><br>• Là nhóm tình nguyện mới nhất do nhân viên Milos Tek dẫn dắt, tổ chức các <b>buổi hội thảo miễn phí (free seminars)</b> chia sẻ kiến thức chuyên môn cho các tổ chức phi lợi nhuận tại địa phương Lalortown.<br>• Tham gia nhóm đòi hỏi <b>nhiều thời gian hơn</b> so với các nhóm tình nguyện khác (khoảng 2 giờ/tuần tính cả lên kế hoạch và chuẩn bị)."}], "questions": [{"id": 161, "tag": "Đối tượng độc giả", "q": "For whom is the information most likely intended?", "ipa": "/fə huːm ɪz ði ˌɪnfəˈmeɪʃən məʊst ˈlaɪkli ɪnˈtendɪd/", "options": {"A": "Lalortown residents who work for nonprofit organizations", "B": "Lalortown residents who are changing careers", "C": "Milos Tek employees who want to help the local community", "D": "Milos Tek employees who want to mentor newly hired staff members"}, "ans": "C", "vi": "Thông tin này rất có thể hướng tới đối tượng nào?", "opt_vi": {"A": "Cư dân Lalortown làm cho tổ chức phi lợi nhuận", "B": "Cư dân Lalortown đang chuyển nghề", "C": "Nhân viên Milos Tek muốn giúp đỡ cộng đồng địa phương", "D": "Nhân viên Milos Tek muốn cố vấn nhân viên mới"}, "explain": {"correct": "Đây là trang web nội bộ công ty mời nhân viên Milos Tek tham gia nhóm tình nguyện hỗ trợ các tổ chức phi lợi nhuận tại địa phương (họp ngay tại <i>conference room B-2</i>) → <b>(C) Milos Tek employees who want to help the local community</b>.", "wrong": "<b>(A), (B)</b> không phải nhân viên công ty; <b>(D)</b> sai đối tượng được giúp (giúp cộng đồng địa phương, không phải nhân viên mới).", "tip": "Thấy <i>employee-led volunteer group at Milos Tek</i> + <i>conference room B-2</i> → độc giả chắc chắn là nhân viên Milos Tek!"}}, {"id": 162, "tag": "Thông tin chi tiết", "q": "What is the main activity performed by Building Blocks?", "ipa": "/wɒt ɪz ðə meɪn ækˈtɪvəti pəˈfɔːmd baɪ ˈbɪldɪŋ blɒks/", "options": {"A": "Developing radio programming", "B": "Planning fund-raisers", "C": "Presenting informational sessions", "D": "Organizing job fairs"}, "ans": "C", "vi": "Hoạt động chính của nhóm Building Blocks là gì?", "opt_vi": {"A": "Xây dựng chương trình phát thanh", "B": "Lên kế hoạch gây quỹ", "C": "Tổ chức/trình bày các buổi hội thảo cung cấp kiến thức", "D": "Tổ chức hội chợ việc làm"}, "explain": {"correct": "Đoạn 1 nêu: <i>\"We <b>offer free seminars</b> on management, public relations, grant writing, and various types of application software\"</i> → Paraphrase: <b>offer free seminars = Presenting informational sessions (C)</b>.", "wrong": "<b>(B)</b> là việc của các nhóm khác (<i>Unlike other company groups that organize charity fund-raisers</i>); <b>(A), (D)</b> sai.", "tip": "Paraphrase tủ: <b>offer seminars = presenting informational sessions</b>!"}}, {"id": 163, "tag": "Thông tin chi tiết", "q": "What is required of Building Blocks members?", "ipa": "/wɒt ɪz rɪˈkwaɪəd əv ˈbɪldɪŋ blɒks ˈmembəz/", "options": {"A": "They must be residents of Lalortown.", "B": "They must give a fairly large amount of time.", "C": "They must hold advanced academic degrees.", "D": "They must attend a day-long seminar each month."}, "ans": "B", "vi": "Điều gì được yêu cầu đối với các thành viên của Building Blocks?", "opt_vi": {"A": "Phải là cư dân Lalortown.", "B": "Phải dành một lượng thời gian khá lớn.", "C": "Phải có bằng cấp học thuật cao.", "D": "Phải dự hội thảo cả ngày mỗi tháng."}, "explain": {"correct": "Đoạn 2 nêu rõ: <i>\"generally involves <b>more time</b> than what is encouraged by other volunteer groups... expect to <b>dedicate about two hours each week</b>\"</i> → <b>(B) They must give a fairly large amount of time</b>.", "wrong": "<b>(A), (C), (D)</b> (mỗi buổi chỉ dài 1 tiếng, không phải cả ngày) đều sai.", "tip": "Đọc đoạn 2: <b>involves more time + dedicate two hours each week = give a fairly large amount of time</b>!"}}]}, {"sid": 8, "group": "Đoạn đơn", "range": "164–167", "title": "Bài 8: Câu 164–167 (Đoạn đơn)", "docs": [{"label": "📰 Article — Mehan Motors Appoints New CEO (Dana Loeb)", "html": "<div class=\"doc-meta\">Mehan Motors Appoints New CEO &nbsp;|&nbsp; By Jonas Schulz &nbsp;|&nbsp; DETROIT (January 2)</div>\n                <p>This will be a year of firsts at Mehan Motors. For the first time in its 35-year history, the company is changing its top leadership; Mehan will soon welcome the first American and the first woman to hold the title of CEO. <b>— [1] —</b>.</p>\n                <p>Dana Loeb will begin her tenure at Mehan Motors on February 1, the company announced yesterday. Ms. Loeb graduated with top honors from Clover University of Technology in Boston, where she completed a degree in electrical engineering. <b>— [2] —</b>. She eventually rose to lead the electric vehicle (EV) division at Tafts Motors in Detroit. Within two years, the company promoted her to the position of chief operating officer.</p>\n                <p>Ms. Loeb eventually left her position at Tafts Motors to become CEO of the British car company Norana, where she spearheaded the introduction of its popular subcompact EV, the Radar. Within its category, this vehicle achieved a stunning 20% higher range on a single charge than its nearest EV competitor. <b>— [3] —</b>.</p>\n                <p>Ms. Loeb summarized her vision for Mehan Motors in a recent interview. <b>— [4] —</b>. \"I look forward to leveraging the company's abundant talent to build EVs that are affordable to a mass market. The vehicles must be offered at a price that is reasonable for the average consumer.\"</p>", "tts": "Mehan Motors Appoints New CEO. Detroit, January 2. Dana Loeb will begin her tenure as CEO of Mehan Motors on February 1. She completed a degree in electrical engineering at Clover University of Technology, then rose to lead the electric vehicle division at Tafts Motors in Detroit. She later became CEO of Norana, where she spearheaded the Radar, achieving 20 percent higher range on a single charge than its nearest competitor.", "vi": "<b>Mehan Motors Bổ nhiệm CEO Mới (Detroit, 2/1)</b><br>• Dana Loeb sẽ bắt đầu nhiệm kỳ CEO vào 1/2. Bà tốt nghiệp xuất sắc ngành kỹ thuật điện tại Đại học Công nghệ Clover. <i>[Bà cũng nhận được chứng chỉ quản trị doanh nghiệp.]</i><br>• Bà khởi đầu mảng xe điện (EV) bằng việc vươn lên lãnh đạo bộ phận EV tại <b>Tafts Motors</b> ở Detroit.<br>• Sau đó bà làm CEO hãng xe Anh Norana và dẫn dắt dòng xe điện <b>Radar</b> — đạt quãng đường chạy xa hơn 20% chỉ trên một lần sạc (<b>thời lượng pin dài</b>) so với đối thủ gần nhất."}], "questions": [{"id": 164, "tag": "Mục đích bài báo (Purpose)", "q": "What is the purpose of the article?", "ipa": "/wɒt ɪz ðə ˈpɜːpəs əv ði ˈɑːtɪkəl/", "options": {"A": "To describe the future of electric vehicles", "B": "To profile a company's incoming leader", "C": "To analyze trends in the sales prices of automobiles", "D": "To explain how a company decision was made"}, "ans": "B", "vi": "Mục đích của bài báo là gì?", "opt_vi": {"A": "Mô tả tương lai xe điện", "B": "Giới thiệu chân dung vị lãnh đạo sắp nhậm chức của một công ty", "C": "Phân tích xu hướng giá bán ô tô", "D": "Giải thích cách một quyết định được đưa ra"}, "explain": {"correct": "Tiêu đề là <b>Mehan Motors Appoints New CEO</b> và cả 4 đoạn giới thiệu học vấn, quá trình công tác, thành tựu và tầm nhìn của tân CEO Dana Loeb (nhậm chức 1/2) → <b>(B) To profile a company's incoming leader</b>.", "wrong": "<b>(A), (C), (D)</b> đều chỉ là chi tiết nhỏ hoặc không có.", "tip": "Từ vựng báo chí tủ: <b>profile an incoming leader</b> = giới thiệu chân dung lãnh đạo sắp nhậm chức!"}}, {"id": 165, "tag": "Thông tin chi tiết (Trình tự sự nghiệp)", "q": "Where was Ms. Loeb's first experience working on electric vehicles?", "ipa": "/weə wɒz mɪz ləʊbz fɜːst ɪkˈspɪəriəns ˈwɜːkɪŋ ɒn ɪˈlektrɪk ˈviːɪkəlz/", "options": {"A": "At Mehan Motors", "B": "At Clover University of Technology", "C": "At Norana", "D": "At Tafts Motors"}, "ans": "D", "vi": "Kinh nghiệm làm việc đầu tiên của bà Loeb trong mảng xe điện là ở đâu?", "opt_vi": {"A": "Tại Mehan Motors", "B": "Tại ĐH Công nghệ Clover", "C": "Tại Norana", "D": "Tại Tafts Motors"}, "explain": {"correct": "Theo trình tự thời gian ở đoạn 2 & 3: tốt nghiệp ĐH Clover → làm ở bộ phận EV tại <b>Tafts Motors</b> → sang Norana → sắp nhậm chức ở Mehan Motors → Nơi đầu tiên là <b>(D) At Tafts Motors</b>.", "wrong": "<b>(A), (C)</b> là các công ty sau này; <b>(B)</b> là trường đại học.", "tip": "Vẽ nhanh trục thời gian sự nghiệp: <b>Clover Univ → Tafts Motors (EV đầu tiên) → Norana → Mehan Motors</b>!"}}, {"id": 166, "tag": "Thông tin chi tiết", "q": "What is special about the Radar?", "ipa": "/wɒt ɪz ˈspeʃəl əˈbaʊt ðə ˈreɪdɑː/", "options": {"A": "Its large size", "B": "Its attractive body design", "C": "Its long battery life", "D": "Its low price"}, "ans": "C", "vi": "Điều gì đặc biệt về dòng xe Radar?", "opt_vi": {"A": "Kích thước lớn", "B": "Thiết kế thân xe đẹp", "C": "Thời lượng pin dài", "D": "Giá thấp"}, "explain": {"correct": "Đoạn 3 nêu rõ: <i>\"achieved a stunning <b>20% higher range on a single charge</b> than its nearest EV competitor.\"</i> → Paraphrase: <b>higher range on a single charge = long battery life (C)</b>.", "wrong": "<b>(A)</b> sai vì nó là dòng <i>subcompact</i> (cỡ nhỏ); <b>(B), (D)</b> không nói về Radar.", "tip": "Paraphrase công nghệ xe điện: <b>higher range on a single charge = long battery life</b>!"}}, {"id": 167, "tag": "Chèn câu vào đoạn văn", "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"She also earned a certificate in corporate management.\"", "ipa": "/ʃiː ˈɔːlsəʊ ɜːnd ə səˈtɪfɪkət ɪn ˈkɔːpərət ˈmænɪdʒmənt/", "options": {"A": "[1]", "B": "[2]", "C": "[3]", "D": "[4]"}, "ans": "B", "vi": "Câu \"Bà cũng nhận được chứng chỉ về quản trị doanh nghiệp.\" hợp nhất ở vị trí nào?", "opt_vi": {"A": "Vị trí [1]", "B": "Vị trí [2]", "C": "Vị trí [3]", "D": "Vị trí [4]"}, "explain": {"correct": "Câu cần chèn có chữ <b>also earned a certificate</b> (cũng nhận thêm một chứng chỉ) → phải đặt ngay sau câu nói về bằng cấp học vấn: <i>\"completed a <b>degree</b> in electrical engineering\"</i> tại vị trí <b>[2]</b>!", "wrong": "<b>[1], [3], [4]</b> nói về chức vụ mới, xe Radar và tầm nhìn — không nói về bằng cấp.", "tip": "Bắt cặp từ khóa học vấn: <b>completed a degree (trước [2]) → also earned a certificate (tại [2])</b>!"}}]}, {"sid": 9, "group": "Đoạn đơn", "range": "168–171", "title": "Bài 9: Câu 168–171 (Đoạn đơn)", "docs": [{"label": "🚲 Advertisement — Dan's Specialty Bicycles", "html": "<div class=\"doc-meta\">Dan's Specialty Bicycles — 60 Everett Way, London, SW11 1AH<br>Hours: Monday–Sunday 10 A.M.–6 P.M.</div>\n                <p><b>Tenth Annual Sale of Secondhand Bicycles!</b></p>\n                <p>We are known for our stock of high-end racing bicycles, but for a limited time every year, we offer a wide selection of secondhand mountain, road, and hybrid bicycles for all ages and abilities. Each bicycle has been refurbished by a certified technician to ensure a smooth, safe ride. Prices range from £15 to £150.</p>\n                <p>The sale runs from 9 May to 22 May. Show or mention this advertisement to receive ten percent off the price of any secondhand or new bicycle. For more information, visit www.dansspecialtybicycles.co.uk.</p>", "tts": "Dan's Specialty Bicycles, London. Hours: Monday to Sunday, 10 A.M. to 6 P.M. Tenth Annual Sale of Secondhand Bicycles! We offer a wide selection of secondhand mountain, road, and hybrid bicycles for all ages and abilities, refurbished by a certified technician. The sale runs from 9 May to 22 May. Show this advertisement to receive ten percent off.", "vi": "<b>Quảng cáo — Cửa hàng Xe đạp Dan's Specialty Bicycles (London)</b><br>• Giờ mở cửa: <b>Thứ Hai – Chủ Nhật (7 ngày/tuần)</b>, 10:00–18:00.<br>• <b>Đợt Bán Xe Đạp Cũ Thường Niên Lần Thứ 10 (9/5–22/5):</b> Nổi tiếng với xe đạp đua cao cấp, nay bán nhiều loại xe đạp cũ cho <b>mọi lứa tuổi và trình độ (for all ages and abilities)</b>, do kỹ thuật viên có chứng chỉ tân trang. Xuất trình quảng cáo để được giảm 10%."}], "questions": [{"id": 168, "tag": "Mục đích quảng cáo (Purpose)", "q": "What is the main purpose of the advertisement?", "ipa": "/wɒt ɪz ðə meɪn ˈpɜːpəs əv ði ədˈvɜːtɪsmənt/", "options": {"A": "To announce a store's grand opening", "B": "To encourage bicyclists to compete in a race", "C": "To generate interest in an annual event", "D": "To invite people to attend a bicycle repair workshop"}, "ans": "C", "vi": "Mục đích chính của quảng cáo này là gì?", "opt_vi": {"A": "Thông báo khai trương cửa hàng", "B": "Khuyến khích tham gia giải đua xe", "C": "Thu hút sự quan tâm cho một sự kiện thường niên", "D": "Mời dự hội thảo sửa xe đạp"}, "explain": {"correct": "Tiêu đề nổi bật là <b>Tenth Annual Sale of Secondhand Bicycles!</b> → <b>(C) To generate interest in an annual event</b>.", "wrong": "<b>(A), (B), (D)</b> không đúng mục đích đợt bán xe cũ hằng năm.", "tip": "Bắt từ khóa ngay dòng tiêu đề: <b>Tenth Annual Sale = an annual event</b>!"}}, {"id": 169, "tag": "Thông tin chi tiết", "q": "What is indicated about Dan's Specialty Bicycles?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt dænz ˈspeʃəlti ˈbaɪsɪkəlz/", "options": {"A": "It will increase the price of most bicycles by ten percent next year.", "B": "It has several locations in London.", "C": "It is open seven days a week.", "D": "It will host a party in May."}, "ans": "C", "vi": "Điều gì được nêu về cửa hàng Dan's Specialty Bicycles?", "opt_vi": {"A": "Sẽ tăng giá 10% năm sau.", "B": "Có nhiều chi nhánh ở London.", "C": "Mở cửa bảy ngày một tuần.", "D": "Sẽ tổ chức tiệc vào tháng 5."}, "explain": {"correct": "Dòng giờ mở cửa ghi rõ: <b>Hours: Monday–Sunday 10 A.M.–6 P.M.</b> → <b>(C) It is open seven days a week</b>.", "wrong": "<b>(A)</b> 10% là mức giảm giá; <b>(B), (D)</b> không có.", "tip": "Đổi diễn đạt thời gian 2 giây: <b>Monday–Sunday = seven days a week</b>!"}}, {"id": 170, "tag": "Suy luận từ chi tiết", "q": "What is suggested about the secondhand bicycles?", "ipa": "/wɒt ɪz səˈdʒestɪd əˈbaʊt ðə ˌsekəndˈhænd ˈbaɪsɪkəlz/", "options": {"A": "They will be available for sale all year.", "B": "Each comes with a bicycle helmet.", "C": "Some are designed for children.", "D": "They cannot be returned after purchase."}, "ans": "C", "vi": "Điều gì được gợi ý về những chiếc xe đạp cũ?", "opt_vi": {"A": "Được bán quanh năm.", "B": "Mỗi xe tặng kèm mũ bảo hiểm.", "C": "Một số chiếc được thiết kế cho trẻ em.", "D": "Không thể trả lại sau khi mua."}, "explain": {"correct": "Quảng cáo nêu rõ: <i>\"a wide selection of secondhand mountain, road, and hybrid bicycles <b>for all ages</b> and abilities\"</i> → Bao gồm cả trẻ em (<b>Some are designed for children</b>).", "wrong": "<b>(A)</b> sai vì chỉ bán <i>for a limited time</i> (9–22/5); <b>(B), (D)</b> không đề cập.", "tip": "Paraphrase cực hay: <b>for all ages → Some are designed for children</b>!"}}, {"id": 171, "tag": "Thông tin KHÔNG có (NOT)", "q": "What information is NOT included in the advertisement?", "ipa": "/wɒt ˌɪnfəˈmeɪʃən ɪz nɒt ɪnˈkluːdɪd ɪn ði ədˈvɜːtɪsmənt/", "options": {"A": "The type of bicycle regularly sold at Dan's Specialty Bicycles", "B": "The credentials of those who serviced some bicycles", "C": "How to save money on a purchase at Dan's Specialty Bicycles", "D": "Where to find bicycle trails in the London area"}, "ans": "D", "vi": "Thông tin nào KHÔNG có trong quảng cáo?", "opt_vi": {"A": "Loại xe đạp cửa hàng thường bán", "B": "Chứng chỉ của người bảo dưỡng xe", "C": "Cách tiết kiệm tiền khi mua hàng", "D": "Nơi tìm các cung đường đạp xe ở khu vực London"}, "explain": {"correct": "Quảng cáo có: (A) <i>high-end racing bicycles</i>; (B) <i>certified technician</i>; (C) <i>Show or mention this ad for 10% off</i>. Hoàn toàn KHÔNG nhắc tới <b>(D) Where to find bicycle trails</b>.", "wrong": "<b>(A), (B), (C)</b> đều xuất hiện rõ ràng trong quảng cáo.", "tip": "Gạch bỏ lần lượt 3 thông tin có thật để chọn (D)!"}}]}, {"sid": 10, "group": "Đoạn đơn", "range": "172–175", "title": "Bài 10: Câu 172–175 (Đoạn đơn)", "docs": [{"label": "💬 Online chat — Internet Boosters Discussion", "html": "<div class=\"chat-box\">\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Morton Talbert (7:32 P.M.)</div>Has anyone used the Internet device Bam Booster?</div>\n                  <div class=\"chat-msg right\"><div class=\"chat-who\">Chaya Leven (7:37 P.M.)</div>I have used other brands in the past, but now I have the Bam Booster 10, and I love it.</div>\n                  <div class=\"chat-msg left\" style=\"background:#fef3c7;border-color:#fde68a;\"><div class=\"chat-who\">Laria Jones (7:38 P.M.)</div>I have a poor connection to the Internet in my basement. I have tried several Internet boosters, but they haven't helped at all. They're just not worth the money.</div>\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Morton Talbert (7:40 P.M.)</div>I am looking for a reliable booster that's easy to set up.</div>\n                  <div class=\"chat-msg right\"><div class=\"chat-who\">Chaya Leven (7:41 P.M.)</div>That one is the best.</div>\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Leonard Keff (7:48 P.M.)</div>I have the Bam Booster 7. It works fine and was easy to set up, but I've heard their newer Bam Booster 10 model is better.</div>\n                  <div class=\"chat-msg left\" style=\"background:#f0fdf4;border-color:#bbf7d0;\"><div class=\"chat-who\">Danyelle Walken (7:52 P.M.)</div>I have the Zeertox Signal Booster and it's somewhat big and unsightly. On the positive side, it's inexpensive and it works.</div>\n                  <div class=\"chat-msg right\"><div class=\"chat-who\">Chaya Leven (7:58 P.M.)</div>The Bam Booster 10 is much smaller. It does cost more than other brands, though.</div>\n                  <div class=\"chat-msg left\"><div class=\"chat-who\">Morton Talbert (8:02 P.M.)</div>I didn't realize there was more than one Bam Booster model. Thanks, everybody! Now I know what to get.</div>\n                </div>", "tts": "Morton Talbert: Has anyone used the Internet device Bam Booster? I am looking for a reliable booster that's easy to set up. Chaya Leven: Now I have the Bam Booster 10, and I love it. That one is the best. Laria Jones: I have tried several Internet boosters, but they haven't helped at all. Danyelle Walken: I have the Zeertox Signal Booster and it's somewhat big and unsightly, inexpensive and it works. Chaya Leven: The Bam Booster 10 is much smaller.", "vi": "<b>Thảo luận trực tuyến — Chọn mua bộ kích sóng Internet</b><br>• Morton hỏi xin ý kiến mua bộ kích sóng đáng tin cậy và dễ cài đặt.<br>• Chaya dùng <b>Bam Booster 10</b>, rất thích và khen <i>\"That one is the best\"</i> (cái đó là tốt nhất).<br>• <b>Laria Jones</b> từng thử nhiều bộ kích sóng nhưng chẳng giúp ích gì, phí tiền.<br>• Danyelle dùng <b>Zeertox Signal Booster</b>: rẻ và dùng được nhưng hơi <b>to và xấu</b> (Chaya xác nhận Bam Booster 10 nhỏ hơn nhiều)."}], "questions": [{"id": 172, "tag": "Mục đích bắt đầu cuộc trò chuyện", "q": "Why did Mr. Talbert initiate the online chat discussion?", "ipa": "/waɪ dɪd ˈmɪstə ˈtælbət ɪˈnɪʃieɪt ði ˈɒnlaɪn tʃæt dɪˈskʌʃən/", "options": {"A": "To solicit advice about purchasing a product", "B": "To provide a review of an appliance", "C": "To offer a specialized tool for sale", "D": "To ask how to install equipment in a basement"}, "ans": "A", "vi": "Tại sao ông Talbert bắt đầu cuộc thảo luận trực tuyến này?", "opt_vi": {"A": "Để xin lời khuyên về việc mua một sản phẩm", "B": "Đưa ra đánh giá một thiết bị", "C": "Rao bán công cụ chuyên dụng", "D": "Hỏi cách lắp đặt thiết bị dưới tầng hầm"}, "explain": {"correct": "Morton mở đầu <i>\"Has anyone used Bam Booster? I am looking for a reliable booster...\"</i> và chốt <i>\"Now I know what to get\"</i> → <b>(A) To solicit advice about purchasing a product</b>.", "wrong": "<b>(D)</b> tầng hầm là của Laria Jones; <b>(B), (C)</b> sai.", "tip": "Từ vựng tủ Part 7: <b>solicit advice = ask for advice/recommendations</b>!"}}, {"id": 173, "tag": "Thông tin chi tiết (Nhân vật)", "q": "Who reported a negative experience with multiple products?", "ipa": "/huː rɪˈpɔːtɪd ə ˈneɡətɪv ɪkˈspɪəriəns wɪð ˈmʌltɪpəl ˈprɒdʌkts/", "options": {"A": "Mr. Talbert", "B": "Ms. Jones", "C": "Mr. Keff", "D": "Ms. Walken"}, "ans": "B", "vi": "Ai đã phản ánh trải nghiệm tiêu cực với nhiều sản phẩm?", "opt_vi": {"A": "Ông Talbert", "B": "Bà Jones", "C": "Ông Keff", "D": "Bà Walken"}, "explain": {"correct": "Lúc 7:38 P.M., <b>Laria Jones</b> viết: <i>\"I have tried <b>several Internet boosters</b>, but they <b>haven't helped at all</b>. They're just not worth the money.\"</i> → <b>(B) Ms. Jones</b>.", "wrong": "<b>(A), (C), (D)</b> không phàn nàn về nhiều sản phẩm không hiệu quả.", "tip": "Paraphrase: <b>several boosters haven't helped at all = negative experience with multiple products</b>!"}}, {"id": 174, "tag": "Câu hỏi hàm ý (Implied meaning)", "q": "At 7:41 P.M., what does Ms. Leven imply when she writes, \"That one is the best\"?", "ipa": "/æt ˈsevən ˈfɔːti wʌn piː em, wɒt dʌz mɪz ˈlevən ɪmˈplaɪ/", "options": {"A": "She appreciated a prior online chat discussion.", "B": "She has been eager to try a new product.", "C": "She finds Mr. Talbert's question helpful.", "D": "She is pleased with the device she uses."}, "ans": "D", "vi": "Lúc 7:41 tối, cô Leven ngụ ý gì khi viết \"Cái đó là tốt nhất\"?", "opt_vi": {"A": "Cô đánh giá cao cuộc trò chuyện trước.", "B": "Cô háo hức thử sản phẩm mới.", "C": "Cô thấy câu hỏi của ông Talbert hữu ích.", "D": "Cô rất hài lòng với thiết bị mình đang dùng."}, "explain": {"correct": "Lúc 7:37 cô vừa nói <i>\"now I have the <b>Bam Booster 10, and I love it</b>\"</i>, rồi lúc 7:41 chốt thêm <i>\"That one is the best\"</i> → Cô rất <b>hài lòng với thiết bị mình đang dùng (pleased with the device she uses)</b>.", "wrong": "<b>(A), (B), (C)</b> đều sai đối tượng của cụm <i>That one</i>.", "tip": "Đọc tin nhắn trước đó của cùng người nói (Chaya Leven lúc 7:37) để hiểu <b>That one = Bam Booster 10</b>!"}}, {"id": 175, "tag": "Thông tin chi tiết", "q": "What is indicated about the Zeertox Signal Booster?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt ðə ˈzɪətɒks ˈsɪɡnəl ˈbuːstə/", "options": {"A": "It is too expensive.", "B": "It is unreliable.", "C": "It is better than the older version.", "D": "It is comparatively large."}, "ans": "D", "vi": "Điều gì được nêu về Zeertox Signal Booster?", "opt_vi": {"A": "Quá đắt.", "B": "Không đáng tin cậy.", "C": "Tốt hơn phiên bản cũ.", "D": "Tương đối lớn về kích thước."}, "explain": {"correct": "Danyelle nói: <i>\"it's <b>somewhat big</b> and unsightly\"</i> và Chaya bổ sung <i>\"The Bam Booster 10 is much smaller\"</i> → <b>(D) It is comparatively large</b>.", "wrong": "<b>(A)</b> sai vì <i>inexpensive</i>; <b>(B)</b> sai vì <i>it works</i>; <b>(C)</b> nói về Bam Booster 10 so với 7.", "tip": "Paraphrase: <b>somewhat big (vs much smaller) = comparatively large</b>!"}}]}, {"sid": 11, "group": "Đoạn kép", "range": "176–180", "title": "Bài 11: Câu 176–180 (Đoạn kép)", "docs": [{"label": "📧 E-mail — Ashley Nguyen → Mark Schroeder (May 5)", "html": "<div class=\"doc-meta\">To: Mark Schroeder &nbsp;|&nbsp; From: Ashley Nguyen<br>Date: May 5 &nbsp;|&nbsp; Subject: Seasonal hiring</div>\n                <p>Hi, Mark,</p>\n                <p>I hope you can take care of our summer hiring this year. Last year, Nancy Adams put an advertisement in the <i>Shoreline Observer</i>, and we had applicants right away. I suggest using that paper again. We should hire the same number of workers as last year, but this time, all four should be full-time. Please write a new advertisement, and we can look at it together next week before sending it out.</p>\n                <p>And by the way, thanks for your work getting the Gravel Road store ready to open. I know you will be a great store manager when it is operational next month. One of your first responsibilities will be to put together a terrific staff.</p>\n                <p>Best,<br><b>Ashley Nguyen</b>, General Manager — Surf Bird Beachwear</p>", "tts": "Hi Mark, I hope you can take care of our summer hiring this year. We should hire the same number of workers as last year, but this time, all four should be full-time. Please write a new advertisement. Thanks for getting the Gravel Road store ready to open. I know you will be a great store manager next month. Ashley Nguyen, General Manager.", "vi": "<b>Email — Tổng quản lý Ashley Nguyen gửi Mark Schroeder (5/5)</b><br>• Giao cho Mark phụ trách tuyển dụng mùa hè năm nay và viết tin tuyển dụng mới. Tuyển cùng số lượng như năm ngoái (4 người), nhưng <b>lần này cả 4 người đều phải làm toàn thời gian</b> (tức năm ngoái không phải tất cả đều full-time).<br>• Cảm ơn Mark đã chuẩn bị khai trương chi nhánh mới ở <b>Gravel Road</b> (tháng 6) trên cương vị <b>cửa hàng trưởng (store manager)</b>."}, {"label": "📢 Advertisement — Surf Bird Beachwear is Hiring for the Summer!", "html": "<div class=\"doc-meta\">Surf Bird Beachwear is Hiring for the Summer!</div>\n                <p>Surf Bird Beachwear, Jaxon Shore's best shop for casual clothing and beach supplies, has openings for four full-time workers. These seasonal positions will be available from the beginning of June until the end of August. Duties include handling sales, stocking shelves, assisting customers, and setting up displays. Some early morning and weekend work is required. We offer a competitive salary and excellent working conditions.</p>\n                <p>Surf Bird Beachwear has two locations in Jaxon Shore: the <u>original</u> Pelican Inlet store and, opening in June, our new Gravel Road location. All interviews will be conducted at the Gravel Road store. Go to www.surfbirdbeachwear.com/jobs to apply.</p>", "tts": "Surf Bird Beachwear is Hiring for the Summer! Openings for four full-time workers from June until the end of August. Duties include handling sales, stocking shelves, assisting customers, and setting up displays. Two locations: the original Pelican Inlet store and our new Gravel Road location. All interviews will be conducted at the Gravel Road store.", "vi": "<b>Tin Tuyển dụng — Surf Bird Beachwear</b><br>• Tuyển 4 nhân viên toàn thời gian (tháng 6–cuối tháng 8). Nhiệm vụ: bán hàng, xếp hàng lên kệ, hỗ trợ khách, trưng bày sản phẩm.<br>• Hai chi nhánh: cửa hàng đầu tiên (<i>original</i>) ở Pelican Inlet và chi nhánh mới ở <b>Gravel Road</b> (mở tháng 6). <b>Mọi buổi phỏng vấn sẽ tổ chức tại chi nhánh Gravel Road.</b>"}], "questions": [{"id": 176, "tag": "Mục đích email (Purpose)", "q": "Why did Ms. Nguyen write the e-mail?", "ipa": "/waɪ dɪd mɪz ˈŋwɪən raɪt ði ˈiːmeɪl/", "options": {"A": "To make a job offer to an applicant", "B": "To assign a task to an employee", "C": "To announce opening hours at a store", "D": "To ask a question about newspaper advertising"}, "ans": "B", "vi": "Tại sao bà Nguyen viết email này?", "opt_vi": {"A": "Gửi thư mời nhận việc cho ứng viên", "B": "Giao một nhiệm vụ cho nhân viên", "C": "Thông báo giờ mở cửa hàng", "D": "Hỏi về quảng cáo trên báo"}, "explain": {"correct": "Tổng quản lý viết cho Mark: <i>\"I hope you can <b>take care of our summer hiring</b>... <b>Please write a new advertisement</b>\"</i> → <b>(B) To assign a task to an employee</b>.", "wrong": "<b>(A), (C), (D)</b> đều sai mục đích giao việc tuyển dụng.", "tip": "Email từ cấp trên gửi cấp dưới kèm <i>take care of ... / Please write...</i> → 100% là <b>assign a task</b>!"}}, {"id": 177, "tag": "Suy luận từ chi tiết", "q": "What is suggested about the workers who were hired last year?", "ipa": "/wɒt ɪz səˈdʒestɪd əˈbaʊt ðə ˈwɜːkəz huː wɜː ˈhaɪəd lɑːst jɪə/", "options": {"A": "They will be rehired this year.", "B": "They will begin working in May.", "C": "They lived near Jaxon Shore.", "D": "They did not all work full-time."}, "ans": "D", "vi": "Điều gì được gợi ý về những nhân viên được tuyển năm ngoái?", "opt_vi": {"A": "Họ sẽ được tuyển lại năm nay.", "B": "Họ bắt đầu làm vào tháng 5.", "C": "Họ sống gần Jaxon Shore.", "D": "Không phải tất cả họ đều làm toàn thời gian."}, "explain": {"correct": "Đoạn 1 Email viết: <i>\"We should hire the same number of workers as last year, <b>but this time, all four should be full-time</b>.\"</i> → Suy ra năm ngoái <b>không phải cả 4 đều làm full-time (They did not all work full-time)</b>.", "wrong": "<b>(A), (B), (C)</b> không có căn cứ trong bài.", "tip": "Gặp cấu trúc đối lập <b>but this time, all four should be full-time</b> → suy ngược lại năm ngoái <i>did not all work full-time</i>!"}}, {"id": 178, "tag": "Thông tin KHÔNG có (NOT)", "q": "What is NOT mentioned as a job duty in the advertisement?", "ipa": "/wɒt ɪz nɒt ˈmenʃənd æz ə dʒɒb ˈdjuːti ɪn ði ədˈvɜːtɪsmənt/", "options": {"A": "Placing items on shelves", "B": "Displaying merchandise", "C": "Unloading deliveries", "D": "Helping shoppers"}, "ans": "C", "vi": "Nhiệm vụ nào KHÔNG được đề cập trong tin tuyển dụng?", "opt_vi": {"A": "Xếp hàng lên kệ", "B": "Trưng bày hàng hóa", "C": "Dỡ hàng giao đến", "D": "Hỗ trợ người mua sắm"}, "explain": {"correct": "Tin tuyển dụng liệt kê 4 nhiệm vụ: <i>handling sales, stocking shelves (A), assisting customers (D), setting up displays (B)</i> → KHÔNG có <b>(C) Unloading deliveries</b>.", "wrong": "<b>(A), (B), (D)</b> đều là paraphrase của các nhiệm vụ có trong bài.", "tip": "Đối chiếu trực tiếp câu <i>Duties include...</i> trong Văn bản 2!"}}, {"id": 179, "tag": "Liên kết 2 văn bản (Suy luận)", "q": "What is most likely true about the job interviews?", "ipa": "/wɒt ɪz məʊst ˈlaɪkli truː əˈbaʊt ðə dʒɒb ˈɪntəvjuːz/", "options": {"A": "They will take place in July.", "B": "They will be held at the Pelican Inlet location.", "C": "They will be led by Mr. Schroeder.", "D": "They will be conducted online."}, "ans": "C", "vi": "Điều nào rất có thể đúng về các buổi phỏng vấn xin việc?", "opt_vi": {"A": "Diễn ra vào tháng 7.", "B": "Tổ chức tại chi nhánh Pelican Inlet.", "C": "Sẽ do ông Schroeder chủ trì.", "D": "Sẽ diễn ra trực tuyến."}, "explain": {"correct": "<b>Email 1:</b> <b>Mark Schroeder</b> được giao phụ trách tuyển dụng mùa hè và là quản lý cửa hàng mới ở <b>Gravel Road</b> (<i>put together a terrific staff</i>).<br><b>Quảng cáo 2:</b> <i>\"All interviews will be conducted at the Gravel Road store.\"</i> → Các buổi phỏng vấn sẽ do <b>ông Schroeder phụ trách (led by Mr. Schroeder)</b>.", "wrong": "<b>(A)</b> việc làm bắt đầu từ đầu tháng 6 nên phỏng vấn phải trước tháng 6; <b>(B)</b> tổ chức tại Gravel Road; <b>(D)</b> phỏng vấn trực tiếp tại cửa hàng.", "tip": "Nối vai trò <b>take care of summer hiring + manager of Gravel Road store</b> (Email 1) với <b>interviews at Gravel Road store</b> (Bài 2)!"}}, {"id": 180, "tag": "Từ vựng đồng nghĩa trong ngữ cảnh", "q": "In the advertisement, the word \"original\" in paragraph 2, line 1, is closest in meaning to", "ipa": "/ðə wɜːd əˈrɪdʒənəl ɪz ˈkləʊsɪst ɪn ˈmiːnɪŋ tuː/", "options": {"A": "first", "B": "unique", "C": "imaginative", "D": "best"}, "ans": "A", "vi": "Trong quảng cáo, từ \"original\" ở đoạn 2, dòng 1 gần nghĩa nhất với từ nào?", "opt_vi": {"A": "đầu tiên, ban đầu", "B": "độc đáo", "C": "giàu trí tưởng tượng", "D": "tốt nhất"}, "explain": {"correct": "Trong cụm đối chiếu 2 chi nhánh: <i>\"the <b>original</b> Pelican Inlet store and, opening in June, our <b>new</b> Gravel Road location\"</i> → <b>original = first (A)</b> (cửa hàng đầu tiên, đối lập với cửa hàng mới).", "wrong": "<b>(B), (C), (D)</b> không phù hợp khi đối lập với <i>new location</i>.", "tip": "Thấy cặp đối lập <b>the original store ↔ our new location</b> → chọn ngay <b>first</b>!"}}]}, {"sid": 12, "group": "Đoạn kép", "range": "181–185", "title": "Bài 12: Câu 181–185 (Đoạn kép)", "docs": [{"label": "📧 E-mail — Kota Adachi (CEO, Ventana Airlines) → Executive Team (Oct 11)", "html": "<div class=\"doc-meta\">To: Executive Team &nbsp;|&nbsp; From: Kota Adachi (CEO, Ventana Airlines)<br>Date: October 11 &nbsp;|&nbsp; Subject: Trak-4 jets</div>\n                <p>Dear Team:</p>\n                <p>In late December, we will take possession of the first six of the twelve Trak-4 jets we ordered last year. The remaining jets will be delivered throughout the coming year. I believe these narrow-body jets represent the future of our airline. In addition to being the quietest jets on the market today, they are 20 percent more fuel efficient than the DB90s that we currently fly. They also have a smaller passenger capacity of 76 seats, making them ideally suited to underserved regional markets.</p>\n                <p>In anticipation of the upcoming delivery, we must decide what routes to fly the new aircraft on. Perhaps we need to rethink our entire hub system. We currently have seven regional urban hubs where our flights connect. Passengers flying between smaller cities must change planes at one of these hubs. Landing fees at these larger airports tend to be very high. We could drastically reduce our operating expenses by flying narrow-body craft directly to and from airports located away from these major urban centers.</p>\n                <p>I am setting up a meeting one week from today to discuss this issue. We will analyze the profitability of each of our current routes in order to reach an informed decision.<br><b>Kota Adachi</b>, CEO, Ventana Airlines</p>", "tts": "From Kota Adachi, CEO of Ventana Airlines, October 11. In late December, we will take possession of the first six of the twelve Trak-4 jets, with the remaining jets delivered throughout the coming year. They are 20 percent more fuel efficient than the DB90s and have a smaller capacity of 76 seats. We could drastically reduce operating expenses by flying directly to and from airports located away from major urban centers.", "vi": "<b>Email — CEO Kota Adachi (Ventana Airlines) gửi Ban Điều hành (11/10)</b><br>• Cuối tháng 12 sẽ nhận 6 chiếc đầu tiên trong 12 chiếc <b>máy bay phản lực Trak-4</b> (số còn lại giao trong năm tới). So với dòng DB90 hiện tại, Trak-4 tiết kiệm nhiên liệu hơn 20% và sức chứa nhỏ hơn (76 ghế).<br>• Đề xuất bỏ mô hình quá cảnh tại các trạm trung chuyển đô thị lớn (hub) tốn phí hạ cánh cao, chuyển sang <b>bay thẳng trực tiếp giữa các thành phố nhỏ</b>. Hẹn họp sau 1 tuần để quyết định."}, {"label": "📝 Blog post — Travelaider by Ken Ogawa (January 20)", "html": "<div class=\"doc-meta\">Travelaider: A Blog about Where, Why, and How to Travel &nbsp;|&nbsp; By Ken Ogawa &nbsp;|&nbsp; Springfield (January 20)</div>\n                <p>I recently flew nonstop from Silver City to Centerville on Ventana Airlines. That's right, I said \"nonstop.\" Ventana now offers direct flights between these two small cities with no need for travelers to change planes at Midwest National Airport, our only regional hub. I surely will not miss hurrying between terminals at Midwest through a sea of fellow passengers.</p>\n                <p>As for the flight itself, Ventana's new jets are a vast improvement over the old ones. The possibility of being stuck in the middle seat is no longer a concern. The new aircraft have only two seats on each side of the aisle, so everyone gets an aisle or window seat. The seats are also more comfortable than most airplane seats. The legroom was a little tight for a person my size, but someone of average height should have plenty of room to stretch out.</p>", "tts": "Travelaider Blog by Ken Ogawa, January 20. I recently flew nonstop from Silver City to Centerville on Ventana Airlines, with no need to change planes at Midwest National Airport. I surely will not miss hurrying between terminals. Ventana's new jets have only two seats on each side of the aisle, so there are no middle seats. The legroom was a little tight for a person my size, but someone of average height should have plenty of room.", "vi": "<b>Bài Blog Du lịch — Ken Ogawa (20/1)</b><br>• Gần đây tôi vừa bay thẳng (nonstop) từ Silver City đến Centerville bằng Ventana Airlines mà <b>không cần đổi máy bay tại trạm trung chuyển Midwest National Airport</b> — không còn phải <b>vội vã chạy giữa các nhà ga (hurrying between terminals)</b>.<br>• Máy bay mới chỉ có 2 ghế mỗi bên lối đi nên <b>không có ghế giữa (no middle seats)</b>. Khoảng để chân hơi chật đối với cỡ người tôi, nhưng người có chiều cao trung bình sẽ thấy thoải mái duỗi chân."}], "questions": [{"id": 181, "tag": "Thông tin chi tiết", "q": "According to the e-mail, what will happen over the next twelve months?", "ipa": "/əˈkɔːdɪŋ tə ði ˈiːmeɪl, wɒt wɪl ˈhæpən ˈəʊvə ðə nekst twelv mʌnθs/", "options": {"A": "Travel to smaller cities will decrease.", "B": "Landing fees at airports will increase.", "C": "Ventana Airlines will receive new aircraft.", "D": "Ventana Airlines will hire 76 additional staff."}, "ans": "C", "vi": "Theo email, điều gì sẽ xảy ra trong mười hai tháng tới?", "opt_vi": {"A": "Du lịch tới các thành phố nhỏ sẽ giảm.", "B": "Phí hạ cánh sân bay sẽ tăng.", "C": "Ventana Airlines sẽ nhận những chiếc máy bay mới.", "D": "Ventana sẽ tuyển thêm 76 nhân viên."}, "explain": {"correct": "Đoạn 1 Email nêu: <i>\"In late December, we will <b>take possession of the first six of the twelve Trak-4 jets</b>... The remaining jets will be <b>delivered throughout the coming year</b>.\"</i> → <b>(C) Ventana Airlines will receive new aircraft</b>.", "wrong": "<b>(D)</b> bẫy con số (76 là số ghế ngồi); <b>(A), (B)</b> không có.", "tip": "Paraphrase: <b>take possession of / delivered Trak-4 jets = receive new aircraft</b>!"}}, {"id": 182, "tag": "Liên kết 2 văn bản (So sánh máy bay)", "q": "How does the Trak-4 jet compare with the DB90 aircraft?", "ipa": "/haʊ dʌz ðə træk fɔː dʒet kəmˈpeə wɪð ðə diː biː ˈnaɪnti ˈeəkrɑːft/", "options": {"A": "It has more legroom.", "B": "It has larger windows.", "C": "It can accommodate more passengers per flight.", "D": "It has no middle seats in its cabin."}, "ans": "D", "vi": "Máy bay Trak-4 có điểm gì khác so với dòng DB90?", "opt_vi": {"A": "Có khoảng để chân rộng hơn.", "B": "Có cửa sổ lớn hơn.", "C": "Chở được nhiều hành khách hơn mỗi chuyến.", "D": "Không có ghế ngồi ở giữa trong khoang."}, "explain": {"correct": "<b>Email 1:</b> Dòng máy bay mới của Ventana là <b>Trak-4</b> (thay/bổ sung cho dòng cũ DB90).<br><b>Blog 2:</b> <i>\"Ventana's <b>new jets</b> are a vast improvement over the old ones. <b>The possibility of being stuck in the middle seat is no longer a concern</b>. The new aircraft have only two seats on each side of the aisle\"</i> → <b>(D) It has no middle seats in its cabin</b>.", "wrong": "<b>(C)</b> sai vì Trak-4 có <i>smaller passenger capacity</i>; <b>(A), (B)</b> không được so sánh.", "tip": "Liên kết <b>Trak-4 (new jets)</b> ở Email 1 sang mô tả khoang ghế ở Blog 2 → <b>no middle seats</b>!"}}, {"id": 183, "tag": "Liên kết 2 văn bản (Kết quả quyết định)", "q": "What can be concluded about the Ventana Airlines executive team?", "ipa": "/wɒt kæn biː kənˈkluːdɪd əˈbaʊt ðə venˈtɑːnə ˈeəlaɪnz ɪɡˈzekjʊtɪv tiːm/", "options": {"A": "It is no longer interested in using the Trak-4 jet.", "B": "Its next meeting will be held on January 20.", "C": "It decided to add routes that bypass urban hubs.", "D": "It received an award for achieving its profitability goals."}, "ans": "C", "vi": "Có thể kết luận điều gì về ban điều hành Ventana Airlines?", "opt_vi": {"A": "Không còn hứng thú dùng máy bay Trak-4.", "B": "Cuộc họp tiếp theo diễn ra ngày 20/1.", "C": "Họ đã quyết định mở thêm các tuyến bay thẳng bỏ qua trạm trung chuyển đô thị.", "D": "Họ đã nhận giải thưởng về lợi nhuận."}, "explain": {"correct": "<b>Email 1 (Oct 11):</b> CEO đề xuất họp bàn phương án bay thẳng giữa các thành phố nhỏ, bỏ qua các hub đô thị lớn.<br><b>Blog 2 (Jan 20):</b> <i>\"Ventana <b>now offers direct flights between these two small cities with no need for travelers to change planes at Midwest National Airport, our only regional hub</b>.\"</i> → Chứng tỏ ban điều hành đã thông qua kế hoạch mở tuyến bay thẳng bỏ qua hub <b>(C)</b>.", "wrong": "<b>(B)</b> họp sau 11/10 một tuần (18/10), còn 20/1 là ngày đăng blog; <b>(A), (D)</b> sai.", "tip": "Câu liên kết nhân – quả giữa đề xuất (Email tháng 10) và thực tế triển khai (Blog tháng 1)!"}}, {"id": 184, "tag": "Thông tin chi tiết", "q": "What does Mr. Ogawa dislike about connecting at a hub?", "ipa": "/wɒt dʌz ˈmɪstər əʊˈɡɑːwə dɪsˈlaɪk əˈbaʊt kəˈnektɪŋ æt ə hʌb/", "options": {"A": "Waiting in line at security checkpoints", "B": "Rushing from one terminal to another", "C": "Having to eat quickly at the airport", "D": "Boarding and deboarding the aircraft"}, "ans": "B", "vi": "Ông Ogawa không thích điều gì khi phải nối chuyến tại sân bay trung chuyển?", "opt_vi": {"A": "Xếp hàng kiểm tra an ninh", "B": "Vội vã chạy từ nhà ga này sang nhà ga khác", "C": "Phải ăn vội ở sân bay", "D": "Lên và xuống máy bay"}, "explain": {"correct": "Đoạn 1 Blog viết: <i>\"I surely will not miss <b>hurrying between terminals</b> at Midwest through a sea of fellow passengers.\"</i> → Paraphrase: <b>hurrying between terminals = Rushing from one terminal to another (B)</b>.", "wrong": "<b>(A), (C), (D)</b> không có trong bài blog.", "tip": "Cặp đồng nghĩa cực rõ: <b>hurrying = rushing</b>!"}}, {"id": 185, "tag": "Suy luận từ chi tiết", "q": "What is most likely true about Mr. Ogawa?", "ipa": "/wɒt ɪz məʊst ˈlaɪkli truː əˈbaʊt ˈmɪstər əʊˈɡɑːwə/", "options": {"A": "He is relatively tall.", "B": "He is a commercial pilot.", "C": "He lives in Centerville.", "D": "He prefers a window seat."}, "ans": "A", "vi": "Điều nào rất có thể đúng về ông Ogawa?", "opt_vi": {"A": "Ông tương đối cao.", "B": "Ông là phi công thương mại.", "C": "Ông sống ở Centerville.", "D": "Ông thích ngồi cạnh cửa sổ."}, "explain": {"correct": "Câu cuối Blog viết: <i>\"The <b>legroom was a little tight for a person my size</b>, but <b>someone of average height</b> should have plenty of room to stretch out.\"</i> → Suy ra ông cao hơn mức trung bình (<b>He is relatively tall</b>).", "wrong": "<b>(B), (C), (D)</b> không có căn cứ trong bài.", "tip": "Câu suy luận tinh tế ở câu kết bài: so sánh <i>a person my size</i> (chật chân) với <i>someone of average height</i> (thoải mái) → tác giả khá cao!"}}]}, {"sid": 13, "group": "Đoạn ba", "range": "186–190", "title": "Bài 13: Câu 186–190 (Đoạn ba)", "docs": [{"label": "📢 Notice — Oxton Science Museum Visitors", "html": "<div class=\"doc-meta\">Attention: Oxton Science Museum Visitors</div>\n                <p>The Gartner Wing of the museum is currently closed. We apologize for the inconvenience.</p>\n                <p>Please be patient as we prepare the space for our next exhibit, <i>The Power of Light</i>. Designed by curator Sachiko Morishita, it explores innovations that will affect the future, particularly in the world of lasers and optics. The exhibit will be open to members and private group tours starting August 15 and to the general public starting September 2.</p>", "tts": "Attention Oxton Science Museum Visitors. The Gartner Wing of the museum is currently closed as we prepare for our next exhibit, The Power of Light, designed by curator Sachiko Morishita. It opens to members and private group tours on August 15 and to the general public on September 2.", "vi": "<b>Thông báo — Bảo tàng Khoa học Oxton</b><br>Khu Gartner Wing hiện <b>tạm đóng cửa</b> để chuẩn bị cho triển lãm <i>The Power of Light</i> do giám tuyển <b>Sachiko Morishita</b> thiết kế (mở cho hội viên và đoàn tham quan riêng từ 15/8, mở cho công chúng từ 2/9)."}, {"label": "📧 E-mail — Tae-Ho Mun → Summer Interns (July 7)", "html": "<div class=\"doc-meta\">To: Summer Interns &lt;interns@renmarksolutions.com&gt;<br>From: Tae-Ho Mun &lt;thmun@renmarksolutions.com&gt;<br>Date: July 7 &nbsp;|&nbsp; Subject: August trip</div>\n                <p>Good morning, team,</p>\n                <p>Interns and their mentors are invited to take a trip to the Oxton Science Museum on Friday, August 19. Many of you have been on previous Renmark Solutions trips, so you know they are always educational and exciting. Participants will get a look at the science and technology that drives our company and customers.</p>\n                <p>We will see <i>The Power of Light</i> exhibit as part of our group tour. Vouchers will be handed out for lunch at the museum's restaurant.</p>\n                <table class=\"doc-table\">\n                  <tbody>\n                    <tr><td>9:00 A.M.</td><td>Meet in the company lobby (The bus departs at 9:15 A.M.)</td></tr>\n                    <tr><td>10:00 A.M. to noon</td><td>Private group tour</td></tr>\n                    <tr><td>Noon to 1:00 P.M.</td><td>Lunch in the museum restaurant</td></tr>\n                    <tr><td><b>1:45 to 2:00 P.M.</b></td><td><b>Meet in room 203</b></td></tr>\n                    <tr><td>3:15 P.M.</td><td>Bus leaves for the return to Renmark Solutions offices</td></tr>\n                  </tbody>\n                </table>\n                <p style=\"margin-top:8px;\">Yours,<br><b>Tae-Ho Mun</b>, Research and Development Manager</p>", "tts": "From Tae-Ho Mun to Summer Interns, July 7. Interns and mentors are invited to the Oxton Science Museum on Friday, August 19. Many of you have been on previous Renmark Solutions trips. We will see The Power of Light exhibit as part of our group tour. 1:45 to 2:00 P.M.: Meet in room 203.", "vi": "<b>Email — Tae-Ho Mun gửi Thực tập sinh mùa hè (7/7)</b><br>• Mời thực tập sinh và người hướng dẫn đi tham quan Bảo tàng Khoa học Oxton vào Thứ Sáu, <b>19/8</b> (nhiều bạn đã từng đi các chuyến trước của Renmark Solutions).<br>• Sẽ xem triển lãm <i>The Power of Light</i> trong tour riêng; từ <b>13:45 đến 14:00 tập trung tại phòng 203</b>."}, {"label": "📅 Schedule — Viewing Room Schedule (Room 203) — August 19", "html": "<div class=\"doc-meta\">Oxton Science Museum — Viewing Room Schedule (Room 203) — August 19</div>\n                <table class=\"doc-table\">\n                  <thead><tr><th>Time</th><th>Event Title</th><th>Event Description</th></tr></thead>\n                  <tbody>\n                    <tr><td>9:45 A.M.</td><td>\"Optical Systems and Applied Observation\"</td><td>Lecture by Professor Kaori Okada of Oxton University</td></tr>\n                    <tr><td>10:30 A.M.</td><td>\"Quantum Optics\"</td><td>Presentation by Oxton Science Museum curator Wallace McCabe</td></tr>\n                    <tr><td>1:00 P.M.</td><td>\"Increasing the Use of Lasers\"</td><td>Presentation by Jee-Min Hahm of Solfis University</td></tr>\n                    <tr><td><b>1:45 P.M.</b></td><td><b>\"Mirrors, Lenses, and Prisms\"</b></td><td><b>Short film by FK Institute of Technology</b></td></tr>\n                    <tr><td><b>2:45 P.M.</b></td><td><b>\"New Platforms, New Products\"</b></td><td><b>Product demonstrations by Bigham Industries</b></td></tr>\n                  </tbody>\n                </table>", "tts": "Viewing Room 203 Schedule, August 19. 9:45 A.M.: Lecture by Kaori Okada. 10:30 A.M.: Presentation by Wallace McCabe. 1:00 P.M.: Presentation by Jee-Min Hahm. 1:45 P.M.: Mirrors, Lenses, and Prisms, short film by FK Institute of Technology. 2:45 P.M.: New Platforms, New Products, product demonstrations by Bigham Industries.", "vi": "<b>Lịch Phòng Chiếu 203 — Ngày 19/8</b><br>• <b>13:45:</b> Phim ngắn của <b>FK Institute of Technology</b>.<br>• <b>14:45:</b> Trình diễn sản phẩm của <b>Bigham Industries</b>."}], "questions": [{"id": 186, "tag": "Mục đích văn bản (Purpose)", "q": "What is one purpose of the notice?", "ipa": "/wɒt ɪz wʌn ˈpɜːpəs əv ðə ˈnəʊtɪs/", "options": {"A": "To direct people to a different entrance", "B": "To warn visitors about a temporary closure", "C": "To announce the grand opening of an institution", "D": "To explain a change in operating hours"}, "ans": "B", "vi": "Một mục đích của thông báo đầu tiên là gì?", "opt_vi": {"A": "Chỉ dẫn sang lối vào khác", "B": "Báo cho khách tham quan về việc đóng cửa tạm thời", "C": "Thông báo khai trương một tổ chức", "D": "Giải thích thay đổi giờ mở cửa"}, "explain": {"correct": "Câu 1 thông báo nêu rõ: <i>\"The Gartner Wing of the museum is <b>currently closed</b>... as we prepare the space for our next exhibit\"</i> (mở lại vào tháng 8/9) → <b>(B) To warn visitors about a temporary closure</b>.", "wrong": "<b>(A), (C), (D)</b> đều không có trong thông báo.", "tip": "Đọc ngay câu 1: <b>currently closed</b> + sắp mở lại → <b>temporary closure</b>!"}}, {"id": 187, "tag": "Thông tin chi tiết", "q": "What is indicated about some of Renmark Solutions' interns?", "ipa": "/wɒt ɪz ˈɪndɪkeɪtɪd əˈbaʊt sʌm əv ˈrenmɑːk səˈluːʃənz ˈɪntɜːnz/", "options": {"A": "They have volunteered at the Oxton Science Museum before.", "B": "They installed some audiovisual equipment for Mr. Mun.", "C": "They have joined Renmark Solutions trips in the past.", "D": "They assisted with the setup of an educational display."}, "ans": "C", "vi": "Điều gì được nêu về một số thực tập sinh của Renmark Solutions?", "opt_vi": {"A": "Từng làm tình nguyện ở bảo tàng.", "B": "Từng lắp thiết bị nghe nhìn cho ông Mun.", "C": "Từng tham gia các chuyến đi của Renmark Solutions trước đây.", "D": "Từng hỗ trợ dựng khu trưng bày."}, "explain": {"correct": "Đoạn 1 Email 2 viết: <i>\"<b>Many of you have been on previous Renmark Solutions trips</b>\"</i> → <b>(C) They have joined Renmark Solutions trips in the past</b>.", "wrong": "<b>(A), (B), (D)</b> không có trong email.", "tip": "Paraphrase trực diện: <b>previous trips = trips in the past</b>!"}}, {"id": 188, "tag": "Liên kết 2 văn bản (Cross-reference)", "q": "What is suggested about the trip on August 19?", "ipa": "/wɒt ɪz səˈdʒestɪd əˈbaʊt ðə trɪp ɒn ˈɔːɡəst ˌnaɪnˈtiːnθ/", "options": {"A": "It will be led by Mr. Mun.", "B": "Its participants will travel by train.", "C": "It includes a tour of Ms. Morishita's exhibit.", "D": "It must be paid for in advance by attendees."}, "ans": "C", "vi": "Điều gì được gợi ý về chuyến đi ngày 19 tháng 8?", "opt_vi": {"A": "Do ông Mun trực tiếp dẫn đoàn.", "B": "Đi bằng tàu hỏa.", "C": "Bao gồm chuyến tham quan triển lãm của bà Morishita.", "D": "Người tham gia phải trả tiền trước."}, "explain": {"correct": "<b>Email 2:</b> <i>\"We will see <b>The Power of Light</b> exhibit as part of our group tour.\"</i><br><b>Thông báo 1:</b> Triển lãm <i>The Power of Light</i> được thiết kế bởi giám tuyển <b>Sachiko Morishita</b> → <b>(C) It includes a tour of Ms. Morishita's exhibit</b>.", "wrong": "<b>(B)</b> đi bằng xe buýt (<i>The bus departs</i>); <b>(A), (D)</b> không nêu.", "tip": "Nối tên triển lãm <b>The Power of Light</b> từ Email 2 lên tên giám tuyển <b>Sachiko Morishita</b> ở Thông báo 1!"}}, {"id": 189, "tag": "Liên kết 2 văn bản (Lịch phòng 203)", "q": "Why will the interns go to room 203 ?", "ipa": "/waɪ wɪl ði ˈɪntɜːnz ɡəʊ tə ruːm tuː ˈzɪərəʊ θriː/", "options": {"A": "To attend a lecture by Ms. Okada", "B": "To see a presentation by Mr. McCabe", "C": "To view a presentation by Solfis University", "D": "To watch a film by FK Institute of Technology"}, "ans": "D", "vi": "Tại sao các thực tập sinh sẽ đến phòng 203?", "opt_vi": {"A": "Nghe bài giảng của bà Okada", "B": "Xem thuyết trình của ông McCabe", "C": "Xem thuyết trình của ĐH Solfis", "D": "Xem phim ngắn của Học viện Công nghệ FK"}, "explain": {"correct": "<b>Lịch trong Email 2:</b> <b>1:45 to 2:00 P.M.</b> — <i>Meet in room 203</i>.<br><b>Lịch Phòng 203 (Văn bản 3):</b> Lúc <b>1:45 P.M.</b> chiếu <i>\"Short film by <b>FK Institute of Technology</b>\"</i> → <b>(D)</b>.", "wrong": "<b>(A), (B), (C)</b> diễn ra vào các khung giờ khác (9:45, 10:30, 1:00).", "tip": "Nối mốc giờ <b>1:45 P.M. — room 203</b> giữa Email 2 và Bảng 3 → <b>FK Institute of Technology</b>!"}}, {"id": 190, "tag": "Đọc bảng lịch trình", "q": "According to the schedule, when will a company give a presentation about its merchandise?", "ipa": "/əˈkɔːdɪŋ tə ðə ˈʃedjuːl, wen wɪl ə ˈkʌmpəni ɡɪv ə ˌprezənˈteɪʃən əˈbaʊt ɪts ˈmɜːtʃəndaɪs/", "options": {"A": "At 9:45 A.M.", "B": "At 10:30 A.M.", "C": "At 1:00 P.M.", "D": "At 2:45 P.M."}, "ans": "D", "vi": "Theo lịch trình, khi nào một công ty sẽ trình bày về các sản phẩm của mình?", "opt_vi": {"A": "Lúc 9:45 sáng", "B": "Lúc 10:30 sáng", "C": "Lúc 1:00 chiều", "D": "Lúc 2:45 chiều"}, "explain": {"correct": "Dòng cuối Lịch Phòng 203 (<b>2:45 P.M.</b>): <i>\"New Platforms, New Products — <b>Product demonstrations by Bigham Industries</b>\"</i> → Paraphrase: <b>Bigham Industries = a company</b>; <b>Product demonstrations = presentation about its merchandise (D)</b>.", "wrong": "<b>(A), (B), (C)</b> đều do trường đại học hoặc bảo tàng trình bày.", "tip": "Paraphrase quen thuộc: <b>Product demonstrations = presentation about merchandise</b>!"}}]}, {"sid": 14, "group": "Đoạn ba", "range": "191–195", "title": "Bài 14: Câu 191–195 (Đoạn ba)", "docs": [{"label": "📢 Advertisement — Protecto Umbrella Wrapping Machines", "html": "<div class=\"doc-meta\">Protecto Umbrella Wrapping Machines (PUW Machine)</div>\n                <p>Visitors entering and walking through a building with wet umbrellas unintentionally create wet and slippery floors. The Protecto Umbrella Wrapping machine (PUW machine) provides a simple and convenient way to address this problem. The machine is best placed in the entryway of your building. Upon entry, visitors insert their wet umbrellas into the machine. It automatically wraps the umbrella in a clear plastic bag, after which visitors can take their umbrellas. Upon leaving, they can discard the used bags in any nearby trash can.</p>\n                <p>PUW machines are available with one or two umbrella-wrapping devices and come in stainless steel or black. The machine wraps umbrellas in 1.5 seconds. The stand is mobile and thus can be rolled around to different locations. <b>Purchase a PUW machine throughout November and receive a lightweight umbrella featuring our company logo.</b></p>", "tts": "Protecto Umbrella Wrapping Machines automatically wrap wet umbrellas in a clear plastic bag in 1.5 seconds. The stand is mobile and can be rolled around to different locations. Purchase a PUW machine throughout November and receive a lightweight umbrella featuring our company logo.", "vi": "<b>Quảng cáo — Máy Bọc Ô Tự Động Protecto (PUW)</b><br>• Bọc ô trong 1,5 giây; có bản 1 đầu bọc hoặc 2 đầu bọc (màu thép không gỉ hoặc đen).<br>• <b>Chân máy di động, có thể lăn đẩy sang các vị trí khác nhau (mobile and can be rolled around)</b>.<br>• <b>Ưu đãi tháng 11:</b> Mua máy trong tháng 11 được <b>tặng 1 chiếc ô nhẹ có logo công ty</b>."}, {"label": "💲 Price List — Protecto Products Price List", "html": "<div class=\"doc-meta\">Protecto Products Price List</div>\n                <table class=\"doc-table\">\n                  <thead><tr><th>Product #</th><th>Description</th><th>Price/Unit</th></tr></thead>\n                  <tbody>\n                    <tr><td><b>143</b></td><td><b>PUW machine with two umbrella-wrapping devices.</b> Price includes 2,000 bags. Stainless steel or black.</td><td><b>$450</b></td></tr>\n                    <tr><td>144</td><td>PUW machine with one umbrella-wrapping device. Price includes 1,000 bags. Stainless steel or black.</td><td>$350</td></tr>\n                    <tr><td>192</td><td>Box of 3,000 plastic bags for refilling any of our units. Available online only.</td><td>$100</td></tr>\n                    <tr><td>194</td><td>Box of 1,000 plastic bags for refilling any of our units. Available online only.</td><td>$35</td></tr>\n                  </tbody>\n                </table>", "tts": "Protecto Products Price List. Product 143: PUW machine with two devices, 450 dollars. Product 144: PUW machine with one device, 350 dollars. Product 192: Box of 3,000 plastic bags, 100 dollars. Product 194: Box of 1,000 plastic bags, 35 dollars.", "vi": "<b>Bảng giá Sản phẩm Protecto</b><br>• <b>Mã 143 (Máy 2 đầu bọc, kèm 2.000 túi): $450</b> | Mã 144 (Máy 1 đầu bọc): $350.<br>• Túi thay thế (chỉ bán online): Hộp 3.000 túi ($100) và Hộp 1.000 túi ($35)."}, {"label": "⭐ Review — Andrew Barr (setterlyproductreviews.com)", "html": "<div class=\"doc-meta\">https://www.setterlyproductreviews.com/officeequipment &nbsp;|&nbsp; Office Equipment Review — Andrew Barr</div>\n                <p>I love our new PUW machine! As the facilities manager of a medium-sized office building, I often have to deal with the inconvenience of wet floors caused by visitors entering with umbrellas. We used to have a large umbrella stand in the lobby where visitors could leave umbrellas, but only a few people used it. Then we tried an umbrella stand that included disposable plastic bags that visitors could tear off and put their umbrellas in. However, this method was ineffective because the bags were rather flimsy, thus failing to prevent water leakage.</p>\n                <p>So, in November, we decided to try a PUW machine. Because we have many visitors, we purchased the PUW machine with two devices and ordered it in stainless steel to match our modern-looking lobby.</p>\n                <p>Since then, the entranceway has been safer and cleaner. Visitors love that it is automatic, and everyone is grateful that the lobby is no longer wet and slippery because of umbrellas dripping with water!<br><b>— Andrew Barr</b></p>", "tts": "Review by Andrew Barr. We used to have a large umbrella stand in the lobby, but only a few people used it. So, in November, we purchased the PUW machine with two devices in stainless steel. Since then, the entranceway has been safer and cleaner.", "vi": "<b>Đánh giá của Andrew Barr (Quản lý cơ sở vật chất)</b><br>Trước đây chúng tôi đặt giá để ô lớn ở sảnh nhưng <b>chỉ rất ít người dùng</b>; sau đó thử túi xé tay nhưng túi quá mỏng bị rò nước. Vì vậy <b>vào tháng 11</b>, chúng tôi mua <b>máy PUW loại 2 đầu bọc</b> màu thép không gỉ. Từ đó sảnh luôn sạch và an toàn."}], "questions": [{"id": 191, "tag": "Suy luận từ chi tiết", "q": "What does the advertisement suggest about PUW machines?", "ipa": "/wɒt dʌz ði ədˈvɜːtɪsmənt səˈdʒest əˈbaʊt piː juː ˈdʌbəljuː məˈʃiːnz/", "options": {"A": "Their material makes them cost-efficient.", "B": "They can wrap an umbrella in less than one second.", "C": "Their wheels allow them to be moved around.", "D": "They contain a receptacle for used bags."}, "ans": "C", "vi": "Quảng cáo gợi ý điều gì về các máy PUW?", "opt_vi": {"A": "Chất liệu giúp tiết kiệm chi phí.", "B": "Bọc ô dưới 1 giây.", "C": "Bánh xe giúp di chuyển máy quanh các vị trí.", "D": "Có thùng chứa túi đã dùng tích hợp."}, "explain": {"correct": "Đoạn 2 quảng cáo nêu: <i>\"The stand is <b>mobile and thus can be rolled around to different locations</b>.\"</i> → Paraphrase: <b>rolled around = wheels allow them to be moved around (C)</b>.", "wrong": "<b>(B)</b> sai vì mất 1,5 giây; <b>(D)</b> sai vì vứt túi vào <i>any nearby trash can</i>; <b>(A)</b> không có.", "tip": "Từ khóa động từ <b>rolled around</b> (lăn đi) suy ra ngay thiết bị có <b>wheels</b>!"}}, {"id": 192, "tag": "Đọc bảng giá", "q": "What does the price list indicate about bags?", "ipa": "/wɒt dʌz ðə praɪs lɪst ˈɪndɪkeɪt əˈbaʊt bæɡz/", "options": {"A": "They are available to buy in different quantities.", "B": "They fit in all brands of umbrella-wrapping machines.", "C": "They are not included in the price of PUW machines.", "D": "They are sold in retail stores."}, "ans": "A", "vi": "Bảng giá cho biết điều gì về các túi bọc?", "opt_vi": {"A": "Có thể mua với các số lượng khác nhau.", "B": "Vừa với mọi thương hiệu máy bọc ô.", "C": "Không bao gồm trong giá máy PUW.", "D": "Được bán ở các cửa hàng bán lẻ."}, "explain": {"correct": "Bảng giá có 2 quy cách bán túi thay thế: <b>Box of 3,000 plastic bags ($100)</b> và <b>Box of 1,000 plastic bags ($35)</b> → <b>(A) They are available to buy in different quantities</b>.", "wrong": "<b>(B)</b> chỉ dùng cho <i>any of our units</i>; <b>(C)</b> giá máy đã kèm 1.000 hoặc 2.000 túi; <b>(D)</b> chỉ bán online (<i>online only</i>).", "tip": "Nhìn 2 mã 192 (3,000 bags) & 194 (1,000 bags) → chọn ngay <b>different quantities</b>!"}}, {"id": 193, "tag": "Liên kết 2 văn bản (Khuyến mãi)", "q": "What is suggested about Mr. Barr?", "ipa": "/wɒt ɪz səˈdʒestɪd əˈbaʊt ˈmɪstə bɑː/", "options": {"A": "He is a longtime customer of Protecto.", "B": "He received an umbrella with his order.", "C": "He works in a quiet office building.", "D": "He recently changed jobs."}, "ans": "B", "vi": "Điều gì được gợi ý về ông Barr?", "opt_vi": {"A": "Là khách hàng lâu năm của Protecto.", "B": "Ông đã nhận được một chiếc ô tặng kèm đơn hàng.", "C": "Ông làm trong tòa nhà văn phòng vắng khách.", "D": "Ông mới đổi việc gần đây."}, "explain": {"correct": "<b>Đánh giá 3:</b> <i>\"So, <b>in November</b>, we decided to try a PUW machine.\"</i><br><b>Quảng cáo 1:</b> <i>\"Purchase a PUW machine <b>throughout November and receive a lightweight umbrella</b> featuring our company logo.\"</i> → Ông đã nhận được một chiếc ô kèm đơn hàng <b>(B)</b>.", "wrong": "<b>(A)</b> đây là lần đầu mua Protecto; <b>(C)</b> tòa nhà có rất nhiều khách (<i>many visitors</i>); <b>(D)</b> không có.", "tip": "Liên kết mốc thời gian <b>in November</b> (Văn bản 3) với ưu đãi tháng 11 (Văn bản 1)!"}}, {"id": 194, "tag": "Liên kết 2 văn bản (Giá sản phẩm)", "q": "What is the cost of the product that Mr. Barr reviewed?", "ipa": "/wɒt ɪz ðə kɒst əv ðə ˈprɒdʌkt ðæt ˈmɪstə bɑː rɪˈvjuːd/", "options": {"A": "$35", "B": "$100", "C": "$350", "D": "$450"}, "ans": "D", "vi": "Sản phẩm mà ông Barr đánh giá có giá bao nhiêu?", "opt_vi": {"A": "$35", "B": "$100", "C": "$350", "D": "$450"}, "explain": {"correct": "<b>Đánh giá 3:</b> <i>\"we purchased the <b>PUW machine with two devices</b>\"</i>.<br><b>Bảng giá 2 (Mã 143):</b> <i>PUW machine with two umbrella-wrapping devices</i> = <b>$450 (D)</b>.", "wrong": "<b>(C) $350</b> là bản 1 đầu bọc; <b>(A), (B)</b> là giá hộp túi.", "tip": "Khớp đúng từ khóa <b>two devices</b> (Đánh giá 3) → Mã 143 (Bảng giá 2) → <b>$450</b>!"}}, {"id": 195, "tag": "Thông tin chi tiết (Vấn đề)", "q": "What problem does Mr. Barr describe?", "ipa": "/wɒt ˈprɒbləm dʌz ˈmɪstə bɑː dɪˈskraɪb/", "options": {"A": "Protecto products are not modern-looking.", "B": "Visitors were not using an umbrella stand.", "C": "The lobby of his building is not clean.", "D": "Some disposable umbrella bags were too small."}, "ans": "B", "vi": "Ông Barr mô tả vấn đề nào?", "opt_vi": {"A": "Sản phẩm Protecto trông không hiện đại.", "B": "Khách tham quan không mấy khi dùng giá để ô.", "C": "Sảnh tòa nhà của ông hiện không sạch.", "D": "Một số túi bọc ô dùng một lần quá nhỏ."}, "explain": {"correct": "Đoạn 1 bài đánh giá nêu: <i>\"We used to have a large <b>umbrella stand</b> in the lobby where visitors could leave umbrellas, <b>but only a few people used it</b>.\"</i> → <b>(B) Visitors were not using an umbrella stand</b>.", "wrong": "<b>(A)</b> bản thép không gỉ hợp sảnh hiện đại; <b>(C)</b> từ khi dùng PUW sảnh đã sạch hơn; <b>(D)</b> túi trước đây bị mỏng (<i>flimsy</i>), không phải quá nhỏ.", "tip": "Đọc kỹ vấn đề trước khi mua máy ở đoạn 1 bài đánh giá!"}}]}, {"sid": 15, "group": "Đoạn ba", "range": "196–200", "title": "Bài 15: Câu 196–200 (Đoạn ba)", "docs": [{"label": "🌐 Web page — Croydon Construction (News)", "html": "<div class=\"doc-meta\">https://www.croydonconstruction.co.nz/news &nbsp;|&nbsp; Home • News • Jobs • Contact Us</div>\n                <p>In December, Croydon Construction will mark 25 years in business on the South Island of New Zealand. We take great pride in the many buildings we have built here in Christchurch, where our headquarters are located, and in other locations along the South Island's east coast.</p>\n                <p>We have been busy recently with some exciting projects. In Christchurch, we are building the <b>Willoughby Medical Clinic on Grove Road</b>, with a grand opening date of 1 November, and we are expanding the Blakefield Community Centre on Springdale Avenue. In Ashburton, we have nearly finished a 107-unit apartment complex on Passerine Way and have just broken ground on the new wing of the Dismus School on Sixth Street. <b>Steve Kogler is our new chief site engineer.</b></p>\n                <p>Are you interested in employment with Croydon Construction? We're hiring for both office and jobsite positions. <b>Go to our Jobs page to view open positions and to apply.</b></p>", "tts": "Croydon Construction News. In December, Croydon Construction will mark 25 years in business in New Zealand, with headquarters in Christchurch. Current projects include the Willoughby Medical Clinic on Grove Road, opening 1 November. Steve Kogler is our new chief site engineer. Go to our Jobs page to view open positions and to apply.", "vi": "<b>Trang web — Croydon Construction (New Zealand)</b><br>• Kỷ niệm 25 năm hoạt động, trụ sở tại Christchurch.<br>• Các dự án đang làm: <b>Phòng khám Y tế Willoughby trên đường Grove Road</b> (khai trương 1/11); mở rộng Trung tâm Cộng đồng Blakefield (Springdale Ave); khu căn hộ ở Passerine Way; khu mới Trường Dismus (Sixth St). <b>Steve Kogler là kỹ sư trưởng công trường mới của chúng tôi.</b><br>• Tuyển dụng: <b>vào trang Jobs trên website để xem vị trí và nộp đơn trực tuyến</b>."}, {"label": "📧 E-mail 1 — Zack Makoare → Sanaa Rahija (15 August)", "html": "<div class=\"doc-meta\">To: Sanaa Rahija &lt;srahija@wilmawindows.co.nz&gt;<br>From: Zack Makoare &lt;zmakoare@croydonconstruction.co.nz&gt;<br>Date: 15 August &nbsp;|&nbsp; Subject: Shipment overdue</div>\n                <p>Dear Ms. Rahija:</p>\n                <p>I am writing to check on the status of order 47992, which should have arrived here by 31 July and is now two weeks overdue. We are extremely concerned. The building's completion date cannot be postponed. Please let me know when we can expect our windows to arrive. <b>We shall withhold the balance of payment until the items have been received.</b> Wilma Windows has been our supplier for many years, and this is the first time a problem like this has occurred.</p>\n                <p>Thank you for your prompt attention to this matter.<br>Sincerely,<br><b>Zack Makoare</b>, Construction Manager, Croydon Construction</p>", "tts": "From Zack Makoare to Sanaa Rahija, 15 August. Order 47992 is two weeks overdue. The building's completion date cannot be postponed. We shall withhold the balance of payment until the items have been received.", "vi": "<b>Email 1 — Zack Makoare (Croydon Construction) gửi Sanaa Rahija (Wilma Windows, 15/8)</b><br>Đơn hàng cửa sổ mã 47992 đã trễ 2 tuần (lẽ ra đến 31/7). Ngày hoàn thành tòa nhà không thể trì hoãn. <b>Chúng tôi sẽ giữ lại phần tiền thanh toán còn lại cho đến khi nhận được hàng.</b>"}, {"label": "📧 E-mail 2 — Sanaa Rahija → Zack Makoare (16 August)", "html": "<div class=\"doc-meta\">To: Zack Makoare &nbsp;|&nbsp; From: Sanaa Rahija<br>Date: 16 August &nbsp;|&nbsp; Subject: RE: Shipment overdue</div>\n                <p>Dear Mr. Makoare:</p>\n                <p>Please accept my apologies for the lateness of order 47992. <b>A machine in our factory malfunctioned, creating flaws in the window glass.</b> The machine has been repaired, and the factory is back to its usual production schedule. We are expediting your order and will ship it tomorrow. <b>It will arrive at your medical clinic construction site on 20 August.</b> As a goodwill gesture, we will refund your entire shipping fee.</p>\n                <p>Sincerely,<br><b>Sanaa Rahija</b></p>", "tts": "From Sanaa Rahija to Zack Makoare, 16 August. Apologies for the lateness of order 47992. A machine in our factory malfunctioned, creating flaws in the window glass. It has been repaired. We will ship your order tomorrow, and it will arrive at your medical clinic construction site on 20 August.", "vi": "<b>Email 2 — Sanaa Rahija phản hồi (16/8)</b><br>Xin lỗi vì sự chậm trễ. <b>Một chiếc máy trong nhà máy bị trục trặc (malfunctioned)</b> gây lỗi kính, nay đã sửa xong. Chúng tôi sẽ gửi gấp ngày mai và hàng sẽ <b>tới công trường phòng khám y tế vào ngày 20/8</b> (hoàn trả toàn bộ phí vận chuyển)."}], "questions": [{"id": 196, "tag": "Suy luận từ chi tiết", "q": "What is suggested on the Web page about Croydon Construction?", "ipa": "/wɒt ɪz səˈdʒestɪd ɒn ðə ˈwebsaɪt əˈbaʊt ˈkrɔɪdən kənˈstrʌkʃən/", "options": {"A": "It recently hired Mr. Kogler.", "B": "It has been in business for only a short time.", "C": "It is planning to move its headquarters to Christchurch.", "D": "It completes projects in countries outside of New Zealand."}, "ans": "A", "vi": "Trang web gợi ý điều gì về Croydon Construction?", "opt_vi": {"A": "Gần đây đã tuyển dụng ông Kogler.", "B": "Mới kinh doanh thời gian ngắn.", "C": "Định chuyển trụ sở tới Christchurch.", "D": "Làm dự án ngoài New Zealand."}, "explain": {"correct": "Đoạn 2 trang web nêu: <i>\"<b>Steve Kogler is our new chief site engineer.</b>\"</i> → <b>(A) It recently hired Mr. Kogler</b>.", "wrong": "<b>(B)</b> sai vì đã hoạt động 25 năm; <b>(C)</b> trụ sở đã ở Christchurch sẵn; <b>(D)</b> chỉ làm ở Đảo Nam New Zealand.", "tip": "Paraphrase: <b>is our new chief site engineer = recently hired Mr. Kogler</b>!"}}, {"id": 197, "tag": "Thông tin chi tiết", "q": "According to the Web page, what should job applicants do?", "ipa": "/əˈkɔːdɪŋ tə ðə ˈwebsaɪt, wɒt ʃʊd dʒɒb ˈæplɪkənts duː/", "options": {"A": "Visit the company headquarters in person", "B": "Attend a career fair", "C": "Contact the hiring manager by e-mail", "D": "Submit an application online"}, "ans": "D", "vi": "Theo trang web, các ứng viên xin việc nên làm gì?", "opt_vi": {"A": "Đến trụ sở công ty trực tiếp", "B": "Tham dự hội chợ việc làm", "C": "Liên hệ quản lý tuyển dụng qua email", "D": "Nộp đơn ứng tuyển trực tuyến"}, "explain": {"correct": "Câu cuối trang web nêu rõ: <i>\"<b>Go to our Jobs page to view open positions and to apply.</b>\"</i> → <b>(D) Submit an application online</b>.", "wrong": "<b>(A), (B), (C)</b> không được yêu cầu trên trang web.", "tip": "Nộp đơn qua <i>our Jobs page</i> trên website = <b>Submit an application online</b>!"}}, {"id": 198, "tag": "Thông tin chi tiết (Sự cố)", "q": "In the second e-mail, what problem does Ms. Rahija describe?", "ipa": "/ɪn ðə ˈsekənd ˈiːmeɪl, wɒt ˈprɒbləm dʌz mɪz rəˈhiːdʒə dɪˈskraɪb/", "options": {"A": "The wrong product was manufactured.", "B": "The factory was understaffed.", "C": "Some equipment did not operate properly.", "D": "Some items in an order broke during transport."}, "ans": "C", "vi": "Trong email thứ hai, bà Rahija mô tả vấn đề gì?", "opt_vi": {"A": "Sản xuất nhầm sản phẩm.", "B": "Nhà máy thiếu nhân công.", "C": "Một thiết bị đã hoạt động không đúng cách/bị trục trặc.", "D": "Một số món bị vỡ khi vận chuyển."}, "explain": {"correct": "Email 2 nêu trực tiếp: <i>\"<b>A machine in our factory malfunctioned</b>, creating flaws in the window glass.\"</i> → Paraphrase: <b>machine malfunctioned = Some equipment did not operate properly (C)</b>.", "wrong": "<b>(A), (B), (D)</b> đều sai nguyên nhân sự cố.", "tip": "Cặp từ đồng nghĩa kỹ thuật kinh điển: <b>malfunctioned = did not operate properly</b>!"}}, {"id": 199, "tag": "Liên kết 2 văn bản (Địa chỉ giao hàng)", "q": "Where most likely will order 47992 be delivered?", "ipa": "/weə məʊst ˈlaɪkli wɪl ˈɔːdə fɔː ˈsevən naɪn naɪn tuː biː dɪˈlɪvəd/", "options": {"A": "To Grove Road", "B": "To Springdale Avenue", "C": "To Passerine Way", "D": "To Sixth Street"}, "ans": "A", "vi": "Đơn hàng 47992 rất có thể sẽ được giao tới đâu?", "opt_vi": {"A": "Tới đường Grove Road", "B": "Tới đại lộ Springdale", "C": "Tới đường Passerine Way", "D": "Tới phố Sixth"}, "explain": {"correct": "<b>Email 2:</b> Đơn hàng 47992 sẽ giao tới <i>\"your <b>medical clinic</b> construction site\"</i>.<br><b>Web 1:</b> Dự án phòng khám y tế là <i>\"the Willoughby <b>Medical Clinic on Grove Road</b>\"</i> → <b>(A) To Grove Road</b>.", "wrong": "<b>(B), (C), (D)</b> là địa chỉ trung tâm cộng đồng, chung cư và trường học.", "tip": "Liên kết Văn bản 3 & Văn bản 1: <b>medical clinic construction site</b> → <b>Grove Road</b>!"}}, {"id": 200, "tag": "Liên kết 2 văn bản (Hành động sắp tới)", "q": "What can be concluded about Mr. Makoare?", "ipa": "/wɒt kæn biː kənˈkluːdɪd əˈbaʊt ˈmɪstə mɑːkəˈwɑːri/", "options": {"A": "He plans to retire on November 1.", "B": "He wants to change his order to a better type of window glass.", "C": "He will probably have to postpone a grand opening.", "D": "He will soon pay a supplier in full."}, "ans": "D", "vi": "Có thể kết luận điều gì về ông Makoare?", "opt_vi": {"A": "Ông định nghỉ hưu vào 1/11.", "B": "Ông muốn đổi sang loại kính tốt hơn.", "C": "Ông có lẽ sẽ phải hoãn lễ khai trương.", "D": "Ông sẽ sớm thanh toán đầy đủ cho nhà cung cấp."}, "explain": {"correct": "<b>Email 1 (15 Aug):</b> <i>\"We shall <b>withhold the balance of payment until the items have been received</b>.\"</i><br><b>Email 2 (16 Aug):</b> Hàng sẽ đến vào <b>20 August</b> (chỉ 4 ngày sau) → Khi nhận hàng ông sẽ <b>sớm thanh toán nốt phần còn lại đầy đủ cho nhà cung cấp (soon pay a supplier in full)</b>.", "wrong": "<b>(C)</b> sai vì cửa sổ đến 20/8 trong khi 1/11 mới khai trương phòng khám (còn hơn 2 tháng); <b>(A), (B)</b> không có.", "tip": "Câu chốt 200 chuẩn mực: Nối điều kiện thanh toán ở Email 1 (<i>pay balance when received</i>) với ngày nhận hàng sắp tới ở Email 2 (<i>20 August</i>)!"}}]}];
+const ALL_QUESTIONS = SETS.flatMap(s => s.questions);
+const LOCAL_DICT = {"redeemed": {"ipa": "/rɪˈdiːmd/", "pos": "v", "vi": "được quy đổi (điểm thưởng / phiếu giảm giá)", "syn": "exchanged, cashed in, claimed", "ant": "—"}, "entitled": {"ipa": "/ɪnˈtaɪtəld/", "pos": "adj", "vi": "có quyền được hưởng (be entitled to)", "syn": "eligible, qualified, permitted", "ant": "ineligible"}, "waiving": {"ipa": "/ˈweɪvɪŋ/", "pos": "v", "vi": "miễn (phí / quy định), không áp dụng", "syn": "forgoing, dropping, excusing", "ant": "enforcing, charging"}, "custodian": {"ipa": "/kʌˈstəʊdiən/", "pos": "n", "vi": "nhân viên bảo trì / tạp vụ trông coi tòa nhà", "syn": "janitor, caretaker, maintenance worker", "ant": "—"}, "thermostat": {"ipa": "/ˈθɜːməstæt/", "pos": "n", "vi": "bộ điều chỉnh nhiệt độ (điều hòa / máy sưởi)", "syn": "temperature control", "ant": "—"}, "facilitate": {"ipa": "/fəˈsɪlɪteɪt/", "pos": "v", "vi": "tạo điều kiện thuận lợi, hỗ trợ thực hiện", "syn": "assist, enable, support", "ant": "hinder"}, "confidential": {"ipa": "/ˌkɒnfɪˈdenʃəl/", "pos": "adj", "vi": "bảo mật, giữ kín", "syn": "private, secret, classified", "ant": "public"}, "imminent": {"ipa": "/ˈɪmɪnənt/", "pos": "adj", "vi": "sắp xảy ra, cận kề", "syn": "impending, upcoming, approaching", "ant": "distant"}, "upholstered": {"ipa": "/ʌpˈhəʊlstəd/", "pos": "adj/v", "vi": "được bọc đệm vải/da (ghế ngồi)", "syn": "cushioned, padded, recovered", "ant": "—"}, "refurbished": {"ipa": "/ˌriːˈfɜːbɪʃt/", "pos": "adj/v", "vi": "được tân trang, tu sửa lại như mới", "syn": "renovated, restored, upgraded", "ant": "run-down"}, "concession": {"ipa": "/kənˈseʃən/", "pos": "n", "vi": "quầy bán đồ ăn thức uống (concession stand)", "syn": "snack bar, refreshment stand", "ant": "—"}, "dedicate": {"ipa": "/ˈdedɪkeɪt/", "pos": "v", "vi": "dành (thời gian / công sức) cho việc gì", "syn": "devote, commit, allocate", "ant": "neglect"}, "tenure": {"ipa": "/ˈtenjər/", "pos": "n", "vi": "nhiệm kỳ, thời gian đảm nhiệm chức vụ", "syn": "term, period in office", "ant": "—"}, "spearheaded": {"ipa": "/ˈspɪəhedɪd/", "pos": "v", "vi": "dẫn đầu, tiên phong chỉ đạo", "syn": "led, pioneered, directed", "ant": "followed"}, "leveraging": {"ipa": "/ˈliːvərɪdʒɪŋ/", "pos": "v", "vi": "tận dụng tối đa (nguồn lực / tài năng)", "syn": "utilizing, capitalizing on, using", "ant": "wasting"}, "unsightly": {"ipa": "/ʌnˈsaɪtli/", "pos": "adj", "vi": "xấu xí, khó coi, mất thẩm mỹ", "syn": "unattractive, ugly, unappealing", "ant": "attractive"}, "underserved": {"ipa": "/ˌʌndəˈsɜːvd/", "pos": "adj", "vi": "chưa được phục vụ đầy đủ (thị trường ít đối thủ)", "syn": "neglected, under-supplied", "ant": "oversaturated"}, "drastically": {"ipa": "/ˈdræstɪkli/", "pos": "adv", "vi": "một cách mạnh mẽ, đáng kể", "syn": "dramatically, sharply, significantly", "ant": "slightly"}, "curator": {"ipa": "/kjʊəˈreɪtər/", "pos": "n", "vi": "giám tuyển (người phụ trách trưng bày bảo tàng)", "syn": "exhibit director, keeper", "ant": "—"}, "flimsy": {"ipa": "/ˈflɪmzi/", "pos": "adj", "vi": "mỏng manh, yếu ớt, dễ rách", "syn": "fragile, thin, weak", "ant": "sturdy, durable"}, "overdue": {"ipa": "/ˌəʊvəˈdjuː/", "pos": "adj", "vi": "quá hạn, bị trễ hẹn", "syn": "late, delayed, past due", "ant": "on time, early"}, "withhold": {"ipa": "/wɪðˈhəʊld/", "pos": "v", "vi": "giữ lại (chưa thanh toán)", "syn": "hold back, retain", "ant": "release, pay"}, "malfunctioned": {"ipa": "/ˌmælˈfʌŋkʃənd/", "pos": "v", "vi": "bị trục trặc, hỏng hóc, hoạt động sai", "syn": "broke down, failed, did not operate properly", "ant": "worked properly"}, "expediting": {"ipa": "/ˈekspədaɪtɪŋ/", "pos": "v", "vi": "đang đẩy nhanh tiến độ xử lý/giao hàng", "syn": "speeding up, accelerating, rushing", "ant": "delaying"}};
+const PRAISES = ["Chị Mimi vỗ tay rần rần cho em luôn! Quá đỉnh! 🎉", "Xuất sắc quá em ơi, chị Mimi tự hào về em ghê! 💖", "Chuẩn không cần chỉnh! Chị Mimi chấm 100 điểm luôn! ✨", "Trời ơi giỏi quá trời! Chị Mimi thả nghìn tim cho em! ❤️", "Đúng phóc luôn! Học trò chị Mimi có khác! 🔥", "Quá mượt mà! Chị Mimi tin em sắp chạm mốc 900+ rồi! 🚀", "Bắt bài ETS gọn ơ! Chị Mimi khen em nức nở luôn! 🌟", "Chính xác 100%! Chị Mimi tặng em một tràng pháo tay! 👏", "Nhanh như chớp, chuẩn như máy! Chị Mimi phục sát đất! ⚡", "Ôi đỉnh của chóp! Chị Mimi cười tít mắt vì em đấy! 😍", "Tuyệt vời ông mặt trời! Chị Mimi cộng cho em 10 điểm phong độ! ☀️", "ETS cũng phải chào thua em thôi! Chị Mimi tự hào quá! 🏆", "Đúng rồi nha! Chị Mimi biết ngay em làm được mà! 💪", "Cú khoanh quá uy tín! Chị Mimi duyệt luôn! ✅", "Học đâu chắc đó, chị Mimi thích cái cách em làm bài ghê! 📘", "Quá xịn xò! Chị Mimi thả tim mỏi tay cho em luôn! 💗", "Chuẩn từng milimet! Chị Mimi phong em làm cao thủ Part 5! 👑", "Giỏi dữ vậy trời! Chị Mimi phải học hỏi lại em mất thôi! 😆", "Ngầu quá em ơi! Chị Mimi cổ vũ hết mình cho câu tiếp theo! 🎯", "Đáp án chuẩn không lệch một ly! Chị Mimi mê quá! ✨", "Bẫy của ETS gặp em là tắt điện! Chị Mimi khen nhé! 💡", "Tốc độ và chính xác đều 10/10! Chị Mimi vỗ tay! 🙌", "Em làm bài đỉnh quá, chị Mimi vui nguyên ngày luôn! 🌈", "Đúng rồi nè! Chị Mimi gửi ngàn lời khen tới em! 💐", "Phong độ đỉnh cao! Chị Mimi thấy mùi điểm cao đâu đây rồi! 📈", "Chắc tay quá em ơi! Chị Mimi cực kỳ ấn tượng! 🌟", "Khoanh phát ăn ngay! Chị Mimi tặng em 5 sao chất lượng! ⭐⭐⭐⭐⭐", "Chị Mimi biết em có thực lực mà, chuẩn quá chuẩn! 💖", "Quá thông minh! Em vừa né bẫy ETS cực nghệ luôn! 😎", "Tuyệt cú mèo! Chị Mimi chấm em điểm A+ nha! 🏅", "Đúng chuẩn sách giáo khoa! Chị Mimi ưng cái bụng lắm! 🥰", "Em tiến bộ nhanh quá trời! Chị Mimi thấy rõ luôn á! 🌱", "Một pha xử lý cực kỳ đi vào lòng chị Mimi! ❤️", "Không trượt phát nào! Chị Mimi cổ vũ em phá đảo đề này! 🔥", "Giỏi quá đi mất! Chị Mimi thưởng em một cái ôm tinh thần! 🤗", "Chị Mimi nhìn đáp án mà gật gù khen ngợi luôn! 👍", "Chính xác tuyệt đối! Em đang vào guồng cực tốt đó! ⚡", "Đỉnh thật sự! Chị Mimi tin mục tiêu TOEIC của em trong tầm tay! 🎯", "Làm câu nào chắc câu đó, chị Mimi khen em chăm chỉ nha! 📚", "Quá hay em ơi! Chị Mimi thấy em nắm ngữ pháp cực chắc! 🧠", "Chuẩn đét! Chị Mimi thả mưa tim cho sự xuất sắc này! 💕", "Em làm chị Mimi bất ngờ quá, nhanh mà chuẩn ghê! 🤩", "Đúng rồi! Chị Mimi chúc mừng em ghi thêm 1 điểm ngọt lịm! 🍬", "Xử lý gọn gàng! Chị Mimi đánh giá cao sự tập trung của em! 💎", "ETS ra đề khó mấy cũng không làm khó được trò chị Mimi! 🦁", "Chị Mimi phải thả icon tim tới tấp cho pha khoanh này! 💓", "Quá đỉnh luôn! Giữ vững nhịp độ này em nhé — chị Mimi cổ vũ! 📣", "Chính xác! Chị Mimi thấy sự nỗ lực của em đang đơm hoa kết trái! 🌸", "Đúng chuẩn rồi! Chị Mimi tin em sẽ làm bài thi thật cực mượt! ✨", "Ôi sao mà giỏi thế! Chị Mimi tự hào khoe em với cả lớp mất thôi! 🎉", "Một điểm cộng siêu to khổng lồ từ chị Mimi! 🎁", "Nhìn em làm bài mà chị Mimi mát lòng mát dạ quá! 💙", "Đúng quá trời đúng! Chị Mimi tung hoa chúc mừng em! 🎊", "Phản xạ Part 5 đỉnh ghê! Chị Mimi khen em hết lời! ⚡", "Chuẩn xác từng chi tiết! Chị Mimi rất hài lòng! ✅", "Em đúng là chiến thần ngữ pháp của lớp chị Mimi! 🛡️", "Khoanh cực kỳ tự tin và chuẩn xác! Chị Mimi rất thích! 💖", "Thêm một câu đúng nữa rồi! Chị Mimi cổ vũ em về đích rực rỡ! 🏁", "Chị Mimi thấy em đọc câu là ra đáp án luôn, quá siêu! 🧠", "Tuyệt vời lắm em! Chị Mimi luôn tin tưởng ở em! 🌟", "Đúng rồi nha! Chị Mimi ghi nhận sự tiến bộ vượt bậc của em! 📊", "Pha chọn đáp án quá sắc bén! Chị Mimi vỗ tay tán thưởng! 👏", "Giỏi hết phần thiên hạ rồi! Chị Mimi thả tim liên hoàn! ❤️‍🔥", "Em làm tốt lắm! Chị Mimi thấy em sắp thành bậc thầy TOEIC rồi! 🎓", "Chuẩn bài luôn! Chị Mimi khen em nhớ mẹo cực tốt! 💡", "Không gì cản nổi em lúc này! Chị Mimi cổ vũ nhiệt tình! 🔥", "Đáp án quá đẹp! Chị Mimi tặng em ngàn bông hoa điểm 10! 🌺", "Chính xác! Em đang chứng minh học chăm là có thưởng đó! 🏆", "Chị Mimi cười tươi như hoa vì em làm đúng câu này! 🌻", "Xuất sắc không tì vết! Chị Mimi cực kỳ tự hào! ✨", "Quá nhạy bén! Em nhìn phát ra ngay từ khóa — chị Mimi khen! 👀", "Đúng rồi em yêu quý! Chị Mimi tiếp thêm năng lượng cho em nhé! ⚡", "Một bước nữa gần hơn tới chứng chỉ TOEIC mơ ước! Chị Mimi mừng cho em! 🎯", "Chị Mimi chấm câu này 10 điểm tinh tế, không vướng bẫy nào! 💎", "Trời ơi quá xuất sắc! Chị Mimi muốn nhảy múa ăn mừng luôn! 💃", "Chuẩn xác 1000%! Chị Mimi luôn đồng hành cổ vũ em! 🤝", "Em làm bài có tâm và có tầm quá! Chị Mimi khen nha! 📘", "Đúng chuẩn chỉnh! Chị Mimi thấy em ngày càng tự tin hơn rồi! 🌈", "Quá giỏi! Chị Mimi gửi em một cơn mưa lời khen! 🌧️💖", "Khoanh đâu trúng đó! Chị Mimi gọi em là xạ thủ TOEIC! 🏹", "Đỉnh cao phong độ! Chị Mimi tin em sẽ vượt target dễ dàng! 🚀", "Chính xác tuyệt đối! Chị Mimi thích tinh thần học của em lắm! 🌟", "Tuyệt vời! Em vừa ghi điểm cực đẹp trong mắt chị Mimi! 👀❤️", "Chị Mimi vỗ vai khen em một cái thật kêu: Quá giỏi! 👏", "Đúng rồi! Cứ đà này thì đề nào cũng qua cái vèo — chị Mimi đảm bảo! 😎", "Em nắm bài chắc quá trời! Chị Mimi vui lắm luôn á! 🥰", "Chuẩn không còn gì để bàn! Chị Mimi tặng em cúp vàng! 🏆", "Hay quá em ơi! Chị Mimi thấy em tư duy cực kỳ logic! 🧩", "Đúng phóc! Chị Mimi cổ vũ em giữ lửa đến câu 130 nhé! 🔥", "Quá tài năng! Chị Mimi rất hạnh phúc khi có học viên như em! 💕", "Một câu trả lời điểm 10! Chị Mimi thả tim nồng nhiệt! ❤️", "Em vừa hạ gục câu này trong một nốt nhạc! Chị Mimi khen! 🎵", "Chính xác! Chị Mimi thấy em xử lý bẫy từ vựng/ngữ pháp siêu mượt! ✨", "Giỏi quá chừng! Chị Mimi gửi ngàn sao lấp lánh cho em! 🌟", "Đúng chuẩn gu chị Mimi! Nhanh, gọn, chính xác! ✅", "Chị Mimi chúc mừng em! Càng làm càng lên tay thấy rõ luôn! 📈", "Quá tuyệt! Em đang tỏa sáng rực rỡ với câu trả lời này! ☀️", "Đúng rồi nhé! Chị Mimi tự hào vì sự kiên trì của em! 💪", "Pha chốt đáp án quá đỉnh! Chị Mimi cho em tràng pháo tay lớn! 👏🎉", "Hoàn hảo luôn em ơi! Chị Mimi thương và tự hào về em lắm! 💖"];
+const ENCOURAGES = ["Ôi suýt đúng rồi! Chị Mimi ở đây, mình thử chọn lại câu này nhé! 💪", "Không sao đâu em ơi, sai ở đây để đi thi không sai! Chị Mimi cổ vũ! 🌟", "Bẫy của ETS hơi tinh vi xíu, chị Mimi gợi ý em nhìn kỹ từ trước chỗ trống nha! 👀", "Đừng buồn nha, chị Mimi tin lần chọn tiếp theo em sẽ đúng ngay! 💖", "Sai một câu là nhớ thêm một mẹo! Mở 💡 Giải thích của chị Mimi xem nhé! 💡", "Cố lên em ơi! Ai học TOEIC cũng từng dính bẫy này, chị Mimi cũng từng đó! 😄", "Chưa chuẩn lắm nè, hít thở sâu rồi đọc lại cả câu cùng chị Mimi nhé! 📘", "Suýt trúng rồi đó! Chị Mimi tin em chỉ cần soi kỹ từ loại thêm 3 giây thôi! ⏱️", "Không có gì phải nản hết, chị Mimi luôn ở đây đồng hành cùng em! 🤗", "Bẫy ETS vừa gài em đó! Thử lại đáp án khác cho chị Mimi xem nào! 🎯", "Sai lúc luyện tập là điều tuyệt vời nhất để lên điểm thật — chị Mimi hứa luôn! 📈", "Chị Mimi nhắc nhỏ: coi chừng từ loại hoặc ngữ cảnh phía sau chỗ trống nha! 🔍", "Thất bại là mẹ thành công! Chị Mimi cổ vũ em chinh phục lại câu này! 🔥", "Chưa đúng rồi, nhưng đừng vội bỏ cuộc nhé — chị Mimi tin em làm được! 💪", "Một chút nhầm lẫn thôi, chị Mimi vẫn chấm em 10 điểm tinh thần cố gắng! ❤️", "Ôi tiếc quá! Em bấm xem nghĩa hoặc mẹo của chị Mimi rồi chọn lại nhé! 📖", "Cứ bình tĩnh em ơi, đọc chậm lại một nhịp là thấy ngay đáp án — chị Mimi đảm bảo! 🌿", "ETS thích đánh lừa chỗ này lắm, chị Mimi chỉ mẹo trong nút 💡 rồi đó, xem nha! 💡", "Chưa trúng đích, nhưng em đang rất gần rồi! Thử lại cùng chị Mimi nào! 🏹", "Đừng lo lắng nhé, mỗi lần sai là một lần não ghi nhớ sâu hơn — chị Mimi khẳng định! 🧠", "Chị Mimi gửi em chút năng lượng tích cực: Làm lại câu này thật tự tin nào! ⚡", "Câu này hơi lắt léo thật, chị Mimi hiểu mà! Mình xem kỹ lại rồi chọn tiếp nhé! 😊", "Chưa đúng em ơi, nhưng không sao hết — học cùng chị Mimi là phải thoải mái! 🌈", "Bị ETS gài kèo rồi! Em đọc lại phần giải thích của chị Mimi để lần sau né mượt nha! 🛡️", "Cố lên chiến binh của chị Mimi! Thử một phương án khác xem sao nào! 🚀", "Sai câu này giúp em tỉnh táo hơn cho 29 câu còn lại — chị Mimi cổ vũ! ✨", "Chưa chính xác lắm, chị Mimi gợi ý em thử dịch nhanh nghĩa cả câu xem nhé! 🇻🇳", "Đừng để một câu sai làm tụt mood nha, chị Mimi vẫn tin em siêu giỏi! 💕", "Chị Mimi vỗ vai động viên em: Không sao cả, mình làm lại phát nữa là chuẩn! 👏", "Câu này là bẫy kinh điển đó em! Mở mẹo của chị Mimi ra bỏ túi ngay nhé! 🎒", "Gần đúng rồi nè! Chỉ lệch một xíu thôi, chị Mimi cổ vũ em chọn lại! 🎯", "Học là quá trình thử và sai mà, chị Mimi luôn kiên nhẫn chờ em chọn đúng! 🌸", "Chưa đúng rồi, nhưng chị Mimi rất thích việc em dám thử và không ngại sai! 🌟", "Nhìn kỹ lại dấu hiệu ngữ pháp một chút nhé, chị Mimi tin em sẽ phát hiện ra ngay! 🔎", "Ôi chao, ETS chơi khó ghê! Để chị Mimi tiếp sức cho em làm lại câu này nha! 💪", "Sai bây giờ để ngày thi cười tươi nhé em! Chị Mimi luôn ủng hộ em! 😊", "Chưa chuẩn đâu nha, em nghe lại cả câu hoặc xem nghĩa rồi chọn lại cùng chị Mimi! 🎧", "Cố lên em yêu quý! Chị Mimi biết em chỉ hơi vội một xíu thôi! ⏱️", "Một cú trượt nhẹ không làm khó được trò chị Mimi đâu, làm lại nào! 🔥", "Chị Mimi tặng em một nụ cười động viên: Cứ từ từ phân tích, em sẽ ra đáp án! 😄", "Chưa đúng rồi! Em thử loại trừ 2 đáp án vô lý trước nhé — mẹo ruột chị Mimi đó! 💡", "Đừng nản chí nhé, cao thủ 990 cũng từng sai những câu thế này — chị Mimi thề! 🏆", "Sai một lần, nhớ cả đời! Chị Mimi tin lần sau gặp dạng này em khoanh trong 3 giây! ⚡", "Chưa trúng rồi em ơi, nhưng chị Mimi thấy em đang rất cố gắng, tiếp tục nào! 💖", "ETS lại tung hỏa mù rồi! Mình bình tĩnh gỡ bẫy cùng chị Mimi nhé! 🕵️", "Không sao đâu nha! Bấm nút 💡 Giải thích của chị Mimi là hiểu liền trong tích tắc! ✨", "Chị Mimi nhắc nhẹ: Kiểm tra xem câu đã có động từ chính chưa hoặc cần từ loại gì nhé! 📝", "Hơi tiếc một chút, nhưng em hoàn toàn có thể sửa sai ngay bây giờ — chị Mimi cổ vũ! 🙌", "Cứ thoải mái chọn lại nhé em, phòng luyện tập của chị Mimi không trừ điểm đâu! 😉", "Chưa đúng lắm, chị Mimi tin em chỉ cần đọc thêm vế sau chỗ trống là thấy ngay! 👀", "Đừng buồn nha em, mỗi câu sai là một viên gạch xây nền tảng vững chắc — chị Mimi tin vậy! 🧱", "Ôi suýt nữa thì ăn điểm rồi! Thử lại thêm một lần nữa cho chị Mimi vui nào! 🎉", "Chị Mimi gửi em cái ôm cổ vũ: Câu này hơi khoai, mình xem mẹo rồi chinh phục nó nhé! 🤗", "Chưa chuẩn em ơi! Chú ý cụm từ cố định (collocation) trong câu nha — chị Mimi mách nhỏ! 🤫", "Sai không đáng sợ, bỏ cuộc mới đáng sợ! Chiến tiếp cùng chị Mimi nào! 🔥", "Chị Mimi thấy em đang đi đúng hướng rồi, chỉ cần chỉnh lại lựa chọn một chút thôi! 🧭", "Câu này nhiều bạn cũng nhầm lắm, nên em đừng tự trách mình nhé — chị Mimi hiểu mà! 💙", "Thử lại nào! Chị Mimi đặt cược 100% lần này em sẽ khoanh trúng tim đen! ❤️", "Chưa đúng rồi, nhưng không sao — chị Mimi luôn ở đây gỡ rối cùng em! 🧩", "Hít một hơi thật sâu, đọc lại câu hỏi rồi chọn lại thật ngầu nhé — chị Mimi cổ vũ! 😎", "Bẫy này hơi sâu đó em! Mở giải thích của chị Mimi để thấy rõ chân tướng nha! 💡", "Cố lên nào! Chị Mimi tin sức bền của em sẽ đánh bại mọi câu khó! 💪", "Chưa khớp đáp án rồi, em thử kiểm tra lại thì hoặc giới từ đi kèm nhé — chị Mimi gợi ý! 📌", "Đừng để câu này làm khó được em! Xem lại một chút rồi phục thù cùng chị Mimi nào! ⚔️", "Sai một bước nhỏ để tiến ba bước lớn! Chị Mimi luôn tự hào vì sự chăm chỉ của em! 🌱", "Chưa đúng nha em, nhưng chị Mimi vẫn thả tim cho tinh thần tự học tuyệt vời này! 💗", "Ôi ETS lừa khéo quá! Không sao, mình ghi chú lại mẹo của chị Mimi là xong! 📓", "Thử chọn lại xem sao em ơi, chị Mimi đang chờ tung hoa chúc mừng em đây! 🎊", "Chưa chính xác lắm, mình chậm lại 5 giây để soi kỹ ngữ cảnh nhé — chị Mimi khuyên thật! ⏳", "Cố lên em nhé! Mỗi lần vấp ngã là một lần trưởng thành hơn trong TOEIC — chị Mimi tin thế! 🌟", "Không sao hết trơn! Chị Mimi vẫn chấm em 10 điểm nỗ lực, chọn lại nha! 💯", "Câu này hơi đánh đố xíu, em bấm 📖 Hiện nghĩa xem rồi chọn lại cùng chị Mimi nhé! 📖", "Chưa đúng rồi! Chị Mimi cổ vũ em đừng nản, câu sau lấy lại phong độ ngay! 🚀", "Lệch một chút xíu thôi em ơi! Chị Mimi tin em sẽ sửa đúng ngay trong nốt nhạc tiếp theo! 🎵", "Đừng lo, chị Mimi đã viết sẵn mẹo siêu dễ hiểu ở dưới rồi, mở ra xem nhé! 💡", "Chị Mimi tiếp thêm vitamin tự tin cho em nè: Chọn lại và chiến thắng câu này thôi! 🍊", "Sai ở nhà còn hơn sai ở phòng thi! Chị Mimi mừng vì em phát hiện ra lỗ hổng này sớm! 🛡️", "Chưa trúng đáp án rồi, em thử đọc to cả câu lên xem từ nào nghe thuận tai nhất nha! 🗣️", "Cố lên nào bạn nhỏ của chị Mimi! Chỉ cần tinh mắt thêm một tí là ra ngay! 👀", "Chị Mimi hiểu cảm giác bị dính bẫy mà, cay cú xíu thôi rồi mình làm lại cho chuẩn nha! 😆", "Chưa đúng em ơi, nhưng không ai giỏi ngay từ lần đầu cả — chị Mimi luôn bên em! 🤝", "Một chút thử thách mới thú vị chứ! Chị Mimi cổ vũ em vượt qua câu này! 🏔️", "Đừng vội nản nhé, chị Mimi thấy em sắp tìm ra quy luật của câu này rồi đó! 🔍", "Chưa chuẩn xác lắm, em xem lại mối quan hệ giữa 2 vế câu giúp chị Mimi nhé! 🔗", "Ôi tiếc ghê, suýt nữa thì đúng! Làm lại phát nữa là ăn chắc luôn — chị Mimi cổ vũ! 🎯", "Chị Mimi gửi ngàn lời động viên tới em: Sai thì sửa, chửa thì... à nhầm, học thì giỏi! 😂", "Chưa đúng rồi nha! Mình dừng lại 3 giây xem phần loại trừ của chị Mimi để nhớ lâu hơn! 🧠", "Cố lên em ơi! Mục tiêu TOEIC đang vẫy gọi, chị Mimi kéo tay em đi tiếp nhé! 🏁", "Không có câu khó, chỉ có câu mình chưa biết mẹo thôi! Mở mẹo chị Mimi ra ngay nào! 💡", "Chưa đúng lắm đâu, nhưng chị Mimi cực kỳ trân trọng từng phút em ngồi luyện đề! 💖", "ETS vừa ghi 1 điểm, giờ tới lượt em ghi điểm gỡ hòa nhé — chị Mimi cổ vũ! ⚽", "Đừng nhíu mày nha, cười lên một cái rồi chọn lại cùng chị Mimi nào! 😊", "Chị Mimi nhắc nhẹ: Đọc kỹ từ khóa ngay sát chỗ trống là ra chân ái đó em! ✨", "Sai một câu không ảnh hưởng đến đẳng cấp của em đâu! Thử lại nhé — chị Mimi tin em! 👑", "Chưa chuẩn rồi, nhưng mỗi lỗi sai hôm nay là điểm cộng cho ngày mai — chị Mimi khẳng định! ☀️", "Cố lên nào! Chị Mimi luôn ở đây, sẵn sàng vỗ tay khi em chọn lại đúng! 👏", "Câu này hơi lừa tình xíu, em đừng mắc bẫy lần hai nhé — chị Mimi mách mẹo ở dưới rồi! 😉", "Chưa đúng em ơi! Thử lại đáp án khác đi, chị Mimi linh cảm lần này chuẩn 100%! 🔮", "Kiên trì là chìa khóa vàng! Chị Mimi cổ vũ em chinh phục trọn bộ 30 câu này! 🔑", "Không sao đâu em yêu quý, có chị Mimi đồng hành thì câu nào rồi cũng thành dễ ợt! 💕"];
+
+let currentSpeed = 1.0;
+let userAnswers = {};
+let showAllAns = false;
+let showAllVi = false;
+let showAllExp = false;
+let activeGroup = "Tất cả";
+let timerSec = 0;
+let timerInterval = null;
+
+// Web Audio API
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playCorrectSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [587.33, 880].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      gain.gain.setValueAtTime(0.18, now + i * 0.11);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.3);
+    });
+  } catch (e) {}
+}
+function playWrongSound() {
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    [220, 185].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now + i * 0.14);
+      gain.gain.setValueAtTime(0.12, now + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.22);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.24);
+    });
+  } catch (e) {}
+}
+
+let toastTimer = null;
+function showFeedback(isRight) {
+  const toast = document.getElementById('fbToast');
+  document.getElementById('fbEmoji').textContent = isRight ? '❤️' : '🤡';
+  const arr = isRight ? PRAISES : ENCOURAGES;
+  document.getElementById('fbMsg').textContent = arr[Math.floor(Math.random() * arr.length)];
+  toast.className = 'fb-toast show ' + (isRight ? 'right' : 'wrong');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+  if (isRight) {
+    for (let i = 0; i < 6; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = ['❤️','💖','✨','💙'][i % 4];
+      h.style.left = (35 + Math.random() * 30) + 'vw';
+      h.style.top = (48 + Math.random() * 14) + 'vh';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1250);
+    }
+  }
+}
+
+function makeClickable(text) {
+  return text.replace(/([A-Za-z]+(?:'[A-Za-z]+)?)/g, '<span class="w-click" data-word="$1">$1</span>');
+}
+
+// Wrap English words inside HTML safely (only text nodes, not tags)
+function makeHtmlClickable(htmlStr) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = htmlStr;
+  const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(node => {
+    if (!/[A-Za-z]/.test(node.nodeValue)) return;
+    const span = document.createElement('span');
+    span.innerHTML = makeClickable(node.nodeValue);
+    node.parentNode.replaceChild(span, node);
+  });
+  return tmp.innerHTML;
+}
+
+// ===== US TTS ĐỒNG BỘ FILE MẪU =====
+let cachedUSVoice = null;
+function loadUSVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || voices.length === 0) return;
+  const preferredNames = [
+    'Google US English', 'Microsoft Aria Online', 'Microsoft Jenny Online',
+    'Microsoft Guy Online', 'Samantha', 'Alex', 'Microsoft Zira', 'Microsoft David'
+  ];
+  for (const name of preferredNames) {
+    const found = voices.find(v => v.name.includes(name) && v.lang.toLowerCase().startsWith('en-us'));
+    if (found) { cachedUSVoice = found; return; }
+  }
+  cachedUSVoice = voices.find(v => v.lang.toLowerCase() === 'en-us')
+               || voices.find(v => v.lang.toLowerCase().startsWith('en-us'))
+               || voices.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+}
+if ('speechSynthesis' in window) {
+  loadUSVoice();
+  window.speechSynthesis.onvoiceschanged = loadUSVoice;
+}
+
+let activeAudioBox = null;
+let progressTimer = null;
+
+function speakWordUS(text) {
+  if (!('speechSynthesis' in window)) return;
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = Math.min(currentSpeed, 0.9);
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function playTTSBox(boxId, text, defaultLabel) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ tính năng phát âm thanh.');
+    return;
+  }
+  const box = document.getElementById(boxId);
+  const btn = box.querySelector('.play-tts-btn');
+  const fill = box.querySelector('.progress-fill');
+
+  if (activeAudioBox === box) {
+    window.speechSynthesis.cancel();
+    stopActiveAudio();
+    return;
+  }
+  stopActiveAudio();
+  window.speechSynthesis.cancel();
+
+  activeAudioBox = box;
+  box.dataset.defaultLabel = defaultLabel;
+  box.classList.add('playing');
+  btn.classList.add('playing');
+  btn.textContent = '⏹ Đang phát (US)...';
+  fill.style.width = '5%';
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = currentSpeed;
+  if (!cachedUSVoice) loadUSVoice();
+  if (cachedUSVoice) u.voice = cachedUSVoice;
+
+  const totalChars = Math.max(text.length, 1);
+  const estDurationMs = Math.max(1500, (text.split(/\s+/).length * 380) / currentSpeed);
+  const startTime = Date.now();
+
+  progressTimer = setInterval(() => {
+    if (activeAudioBox !== box) { clearInterval(progressTimer); return; }
+    const elapsed = Date.now() - startTime;
+    fill.style.width = Math.min(95, Math.max(6, (elapsed / estDurationMs) * 100)) + '%';
+  }, 80);
+
+  u.onboundary = function(ev) {
+    if (activeAudioBox === box && typeof ev.charIndex === 'number' && ev.charIndex > 0) {
+      fill.style.width = Math.min(98, Math.round((ev.charIndex / totalChars) * 100)) + '%';
+    }
+  };
+  u.onend = function() {
+    if (activeAudioBox === box) {
+      clearInterval(progressTimer);
+      fill.style.width = '100%';
+      setTimeout(() => { if (activeAudioBox === box) stopActiveAudio(); }, 220);
+    }
+  };
+  u.onerror = () => { if (activeAudioBox === box) stopActiveAudio(); };
+  window.speechSynthesis.speak(u);
+}
+
+function stopActiveAudio() {
+  clearInterval(progressTimer);
+  if (activeAudioBox) {
+    activeAudioBox.classList.remove('playing');
+    const btn = activeAudioBox.querySelector('.play-tts-btn');
+    btn.classList.remove('playing');
+    btn.textContent = activeAudioBox.dataset.defaultLabel || '▶ Nghe (Anh - Mỹ)';
+    activeAudioBox.querySelector('.progress-fill').style.width = '0%';
+    activeAudioBox = null;
+  }
+}
+
+function playDocAudio(sid, docIdx) {
+  const s = SETS.find(x => x.sid === sid);
+  playTTSBox(`daudio-${sid}-${docIdx}`, s.docs[docIdx].tts, '▶ Nghe bài đọc (Anh - Mỹ)');
+}
+
+function playQuestionAudio(qId) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  playTTSBox(`qaudio-${qId}`, q.q, '▶ Nghe câu hỏi (Anh - Mỹ)');
+}
+
+function renderFilters() {
+  const groups = ["Tất cả", "Đoạn đơn", "Đoạn kép", "Đoạn ba"];
+  const bar = document.getElementById('filterBar');
+  bar.innerHTML = groups.map(g => {
+    const cnt = g === "Tất cả" ? SETS.length : SETS.filter(s => s.group === g).length;
+    return `<button class="filter-pill ${g === activeGroup ? 'active' : ''}" data-grp="${g}">${g} (${cnt} bài)</button>`;
+  }).join('');
+  bar.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGroup = btn.dataset.grp;
+      renderFilters();
+      SETS.forEach(s => {
+        const el = document.getElementById(`set-${s.sid}`);
+        if (el) el.style.display = (activeGroup === "Tất cả" || s.group === activeGroup) ? 'block' : 'none';
+      });
+    });
+  });
+}
+
+function renderNav() {
+  document.getElementById('qNav').innerHTML = ALL_QUESTIONS.map(q => `<a class="q-dot" id="dot-${q.id}" href="#q-${q.id}">${q.id}</a>`).join('');
+}
+
+function renderSets() {
+  const wrap = document.getElementById('setsWrap');
+  wrap.innerHTML = SETS.map(s => {
+    const docsHtml = s.docs.map((d, idx) => `
+      <div class="doc-box">
+        <div class="doc-label">
+          <span>${d.label}</span>
+          <label class="chk-label">
+            <input type="checkbox" class="dvi-chk" id="dvichk-${s.sid}-${idx}" onchange="toggleDocVi(${s.sid}, ${idx}, this.checked)">
+            📖 Dịch tóm tắt văn bản
+          </label>
+        </div>
+        <div class="audio-box" id="daudio-${s.sid}-${idx}">
+          <button class="play-tts-btn" onclick="playDocAudio(${s.sid}, ${idx})">▶ Nghe bài đọc (Anh - Mỹ)</button>
+          <div class="wave-wrap">
+            <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+          </div>
+        </div>
+        <div class="doc-content">${makeHtmlClickable(d.html)}</div>
+        <div class="doc-vi" id="dvi-${s.sid}-${idx}">${d.vi}</div>
+      </div>
+    `).join('');
+
+    const qCards = s.questions.map(q => {
+      const isShort = Object.values(q.options).every(v => v.length <= 26);
+      const optsHtml = ['A','B','C','D'].map(l => `
+        <div class="opt-row" id="opt-${q.id}-${l}">
+          <button class="opt-circle" onclick="chooseOption(${q.id}, '${l}')">${l}</button>
+          <div class="opt-text">${makeClickable(q.options[l])}</div>
+        </div>
+      `).join('');
+      const optViHtml = ['A','B','C','D'].map(l => `<div><b>(${l})</b> ${q.opt_vi[l]}</div>`).join('');
+
+      return `
+        <article class="q-card" id="q-${q.id}">
+          <div class="q-header">
+            <span class="q-badge-num">Câu ${q.id}</span>
+            <span class="q-tag">🏷️ ${q.tag}</span>
+          </div>
+
+          <div class="q-stem">${makeClickable(q.q)}</div>
+          <div class="ipa-line"><strong>UK IPA:</strong> ${q.ipa}</div>
+
+          <div class="audio-box" id="qaudio-${q.id}">
+            <button class="play-tts-btn" onclick="playQuestionAudio(${q.id})">▶ Nghe câu hỏi (Anh - Mỹ)</button>
+            <div class="wave-wrap">
+              <div class="wave-bars"><span></span><span></span><span></span><span></span></div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="options-grid ${isShort ? 'two-col' : ''}">${optsHtml}</div>
+
+          <div class="card-actions">
+            <label class="chk-label">
+              <input type="checkbox" class="vi-chk" id="vichk-${q.id}" onchange="toggleVi(${q.id}, this.checked)">
+              📖 Hiện nghĩa câu hỏi
+            </label>
+            <button class="exp-toggle-btn" id="expbtn-${q.id}" onclick="toggleExp(${q.id})">💡 Giải thích &amp; Mẹo làm bài</button>
+          </div>
+
+          <div class="vi-box" id="vi-${q.id}">
+            <div class="vi-sentence">🇻🇳 ${q.vi}</div>
+            <div class="vi-opts">${optViHtml}</div>
+          </div>
+
+          <div class="exp-box" id="exp-${q.id}">
+            <div class="exp-item"><span class="exp-title">🏷️ Dạng câu hỏi:</span> ${q.tag}</div>
+            <div class="exp-item"><span class="exp-title">✅ Phân tích đáp án đúng (${q.ans}):</span> ${q.explain.correct}</div>
+            <div class="exp-item"><span class="exp-title">❌ Loại trừ 3 đáp án sai:</span> ${q.explain.wrong}</div>
+            <div class="exp-tip"><span class="exp-title">🎯 Mẹo làm nhanh:</span> ${q.explain.tip}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <section class="set-section" id="set-${s.sid}">
+        <div class="set-header">
+          <span class="set-badge">📚 ${s.title}</span>
+          <span class="set-group-tag">${s.group} • ${s.docs.length} văn bản</span>
+        </div>
+        ${docsHtml}
+        <div class="q-list">${qCards}</div>
+      </section>
+    `;
+  }).join('');
+}
+
+function chooseOption(qId, letter) {
+  const q = ALL_QUESTIONS.find(x => x.id === qId);
+  userAnswers[qId] = letter;
+  const isRight = (letter === q.ans);
+
+  ['A','B','C','D'].forEach(l => document.getElementById(`opt-${qId}-${l}`).classList.remove('correct', 'wrong'));
+  const chosenRow = document.getElementById(`opt-${qId}-${letter}`);
+  const dot = document.getElementById(`dot-${qId}`);
+  const card = document.getElementById(`q-${qId}`);
+
+  if (isRight) {
+    chosenRow.classList.add('correct');
+    dot.classList.remove('wrong'); dot.classList.add('right');
+    playCorrectSound(); showFeedback(true);
+  } else {
+    chosenRow.classList.add('wrong');
+    if (showAllAns) document.getElementById(`opt-${qId}-${q.ans}`).classList.add('correct');
+    dot.classList.remove('right'); dot.classList.add('wrong');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    playWrongSound(); showFeedback(false);
+  }
+  updateScore();
+}
+
+function updateScore() {
+  let c = 0;
+  ALL_QUESTIONS.forEach(q => { if (userAnswers[q.id] === q.ans) c++; });
+  document.getElementById('scoreVal').textContent = c;
+}
+
+function toggleDocVi(sid, idx, force) {
+  const box = document.getElementById(`dvi-${sid}-${idx}`);
+  const chk = document.getElementById(`dvichk-${sid}-${idx}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+function toggleVi(qId, force) {
+  const box = document.getElementById(`vi-${qId}`);
+  const chk = document.getElementById(`vichk-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  chk.checked = show;
+}
+function toggleExp(qId, force) {
+  const box = document.getElementById(`exp-${qId}`);
+  const btn = document.getElementById(`expbtn-${qId}`);
+  const show = (typeof force === 'boolean') ? force : !box.classList.contains('show');
+  box.classList.toggle('show', show);
+  btn.classList.toggle('open', show);
+}
+
+// Toolbar events
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSpeed = parseFloat(btn.dataset.speed);
+  });
+});
+
+document.getElementById('toggleAllAns').addEventListener('click', function() {
+  showAllAns = !showAllAns;
+  this.classList.toggle('active', showAllAns);
+  this.textContent = showAllAns ? '✅ Ẩn tất cả đáp án' : '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    const ansRow = document.getElementById(`opt-${q.id}-${q.ans}`);
+    if (showAllAns) ansRow.classList.add('correct');
+    else if (userAnswers[q.id] !== q.ans) ansRow.classList.remove('correct');
+  });
+});
+
+document.getElementById('toggleAllVi').addEventListener('click', function() {
+  showAllVi = !showAllVi;
+  this.classList.toggle('active', showAllVi);
+  this.textContent = showAllVi ? '📖 Ẩn tất cả nghĩa' : '📖 Hiện tất cả nghĩa';
+  SETS.forEach(s => s.docs.forEach((_, idx) => toggleDocVi(s.sid, idx, showAllVi)));
+  ALL_QUESTIONS.forEach(q => toggleVi(q.id, showAllVi));
+});
+
+document.getElementById('toggleAllExp').addEventListener('click', function() {
+  showAllExp = !showAllExp;
+  this.classList.toggle('active', showAllExp);
+  this.textContent = showAllExp ? '💡 Ẩn tất cả giải thích & mẹo' : '💡 Hiện tất cả giải thích & mẹo';
+  ALL_QUESTIONS.forEach(q => toggleExp(q.id, showAllExp));
+});
+
+document.getElementById('toggleTags').addEventListener('click', function() {
+  const hidden = document.body.classList.toggle('hide-tags');
+  this.classList.toggle('active', !hidden);
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  userAnswers = {}; showAllAns = false;
+  document.getElementById('toggleAllAns').classList.remove('active');
+  document.getElementById('toggleAllAns').textContent = '✅ Hiện tất cả đáp án';
+  ALL_QUESTIONS.forEach(q => {
+    ['A','B','C','D'].forEach(l => document.getElementById(`opt-${q.id}-${l}`).classList.remove('correct', 'wrong'));
+    document.getElementById(`dot-${q.id}`).classList.remove('right', 'wrong');
+  });
+  updateScore();
+  clearInterval(timerInterval); timerInterval = null; timerSec = 0;
+  document.getElementById('timerText').textContent = '00:00';
+  document.getElementById('timerToggle').textContent = 'Bắt đầu';
+});
+
+document.getElementById('timerToggle').addEventListener('click', function() {
+  if (timerInterval) {
+    clearInterval(timerInterval); timerInterval = null; this.textContent = 'Tiếp tục';
+  } else {
+    this.textContent = 'Tạm dừng';
+    timerInterval = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      document.getElementById('timerText').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+});
+
+// Dictionary Modal
+let currentDictWord = "";
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('.w-click');
+  if (!el) return;
+  const raw = el.dataset.word || el.textContent.trim();
+  const key = raw.toLowerCase().replace(/[^a-z']/g, '');
+  if (!key) return;
+  currentDictWord = raw;
+  speakWordUS(raw);
+
+  const modal = document.getElementById('dictModal');
+  document.getElementById('dWord').textContent = raw;
+  const entry = LOCAL_DICT[key] || LOCAL_DICT[key.replace(/s$/, '')] || LOCAL_DICT[key.replace(/ed$/, '')] || LOCAL_DICT[key.replace(/ing$/, '')];
+
+  if (entry) {
+    document.getElementById('dMeta').textContent = `${entry.ipa}  •  (${entry.pos})`;
+    document.getElementById('dVi').textContent = `🇻🇳 ${entry.vi}`;
+    document.getElementById('dExtra').innerHTML = `<div><b>Đồng nghĩa (TOEIC):</b> ${entry.syn}</div><div><b>Trái nghĩa:</b> ${entry.ant}</div>`;
+    modal.classList.add('show');
+  } else {
+    document.getElementById('dMeta').textContent = 'Đang tra từ điển mở rộng...';
+    document.getElementById('dVi').textContent = '⏳ Đang tải nghĩa tiếng Việt...';
+    document.getElementById('dExtra').innerHTML = '';
+    modal.classList.add('show');
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(key)}&langpair=en|vi`);
+      const data = await res.json();
+      const trans = data?.responseData?.translatedText || 'Không tìm thấy nghĩa (chế độ ngoại tuyến).';
+      document.getElementById('dMeta').textContent = 'Tra tự động (Online Fallback)';
+      document.getElementById('dVi').textContent = `🇻🇳 ${trans}`;
+      document.getElementById('dExtra').innerHTML = `<div style="color:#64748b;">Mẹo: Bấm nút 🔊 Phát âm để nghe lại giọng đọc chuẩn.</div>`;
+    } catch {
+      document.getElementById('dMeta').textContent = 'Chế độ ngoại tuyến (Offline)';
+      document.getElementById('dVi').textContent = 'Từ chưa có trong từ điển nội bộ — em hãy bật 📖 Dịch tóm tắt văn bản để xem nghĩa ngữ cảnh nhé!';
+    }
+  }
+});
+
+document.getElementById('dSpeak').addEventListener('click', () => { if (currentDictWord) speakWordUS(currentDictWord); });
+document.getElementById('dictClose').addEventListener('click', () => { document.getElementById('dictModal').classList.remove('show'); });
+document.getElementById('dictModal').addEventListener('click', (e) => { if (e.target.id === 'dictModal') e.currentTarget.classList.remove('show'); });
+
+renderFilters();
+renderNav();
+renderSets();
+</script>
+</body>
+</html>
