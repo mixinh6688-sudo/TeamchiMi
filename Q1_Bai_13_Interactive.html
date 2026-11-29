@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 13: Chúc mừng sinh nhật (第十三課：生日快樂) - TOCFL A1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        zh: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            min-width: 0;
+        }
+        .zh-word {
+            display: inline-block;
+            border-bottom: 1.5px dotted #0284c7;
+            cursor: pointer;
+            padding: 0 1px;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+        }
+        .zh-word:hover {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        .speaking-active {
+            background-color: #fef3c7 !important;
+            border-left: 4px solid #f59e0b !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Heart & Mimi Feedback Animations */
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(-10deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-90px) scale(1.25) rotate(10deg);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-200px) scale(1.5) rotate(-6deg);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUpHeart 1.8s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .mimi-pop {
+            animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .tile-chip {
+            user-select: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .tile-chip:hover {
+            transform: translateY(-2px);
+        }
+        .tile-chip:active {
+            transform: scale(0.96);
+        }
+        .drop-zone-active {
+            border-color: #0284c7 !important;
+            background-color: #f0f9ff !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- STICKY TOP TOOLBAR (2 ROWS) -->
+    <header class="sticky top-0 z-40 bg-white shadow-md border-b border-slate-200 flex-none">
+        <!-- ROW 1: HEADER & AUDIO & VISIBILITY CONTROLS -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
+            <!-- Left: Badge + Lesson Title -->
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="bg-sky-600 text-white font-bold text-xs px-2.5 py-1 rounded-full shrink-0 shadow-sm">TOCFL A1</span>
+                <h1 class="text-base sm:text-lg font-bold text-slate-800 truncate">
+                    第十三課：生日快樂 <span class="text-xs sm:text-sm font-normal text-slate-500 hidden md:inline">(Bài 13: Chúc mừng sinh nhật)</span>
+                </h1>
+            </div>
+
+            <!-- Right: Controls -->
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <!-- TTS Speed -->
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200">
+                    <span class="text-slate-500 hidden sm:inline">⚡ Tốc độ:</span>
+                    <select id="tts-rate" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer">
+                        <option value="0.75">0.75x (Chậm)</option>
+                        <option value="0.9" selected>0.9x (Vừa)</option>
+                        <option value="1.0">1.0x (Chuẩn thời sự)</option>
+                        <option value="1.15">1.15x (Nhanh)</option>
+                    </select>
+                </div>
+
+                <!-- Voice Selector -->
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200 max-w-[140px] sm:max-w-[200px]">
+                    <span class="text-slate-500 hidden sm:inline">🗣️ Giọng:</span>
+                    <select id="tts-voice" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer truncate w-full">
+                        <option value="">Tự động chọn zh-TW</option>
+                    </select>
+                </div>
+
+                <!-- Global Display Toggles -->
+                <button id="toggle-pinyin" onclick="togglePinyin()" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-medium transition-colors">
+                    🔤 Pinyin: <span id="pinyin-status">Hiện</span>
+                </button>
+                <button id="toggle-trans" onclick="toggleTrans()" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-medium transition-colors">
+                    🌐 Dịch: <span id="trans-status">Hiện</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ROW 2: TABS & ZOOM CONTROL -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Navigation Tabs -->
+            <nav class="flex flex-wrap space-x-1 sm:space-x-2 text-xs sm:text-sm font-medium">
+                <button id="tab-btn-1" onclick="switchTab(1)" class="px-3 py-1.5 rounded-lg transition-all bg-sky-600 text-white font-semibold shadow-sm">
+                    Phần 1: Bài khóa 1 & 23 Từ vựng
+                </button>
+                <button id="tab-btn-2" onclick="switchTab(2)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all">
+                    Phần 2: Bài khóa 2 & 17 Từ vựng
+                </button>
+                <button id="tab-btn-3" onclick="switchTab(3)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all">
+                    Ngữ pháp trọng tâm (8 điểm × 10 ví dụ)
+                </button>
+                <button id="tab-btn-4" onclick="switchTab(4)" class="px-3 py-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-semibold transition-all">
+                    💖 Luyện tập Ghép câu cùng Chị Mimi
+                </button>
+            </nav>
+
+            <!-- Page-Wide Zoom Control -->
+            <div class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200 text-xs">
+                <span class="text-slate-500 font-medium hidden lg:inline">Phóng to text:</span>
+                <button onclick="adjustZoom(-10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 active:bg-slate-200 text-slate-700">A-</button>
+                <input type="range" id="zoom-slider" min="80" max="300" step="10" value="100" oninput="setZoom(this.value)" class="w-16 sm:w-24 accent-sky-600 cursor-pointer">
+                <span id="zoom-val" class="w-10 text-center font-bold text-sky-700">100%</span>
+                <button onclick="adjustZoom(10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 active:bg-slate-200 text-slate-700">A+</button>
+                <!-- Quick Preset Badges -->
+                <div class="hidden sm:flex gap-1 ml-1">
+                    <button onclick="setZoom(100)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">100%</button>
+                    <button onclick="setZoom(150)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">150%</button>
+                    <button onclick="setZoom(200)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">200%</button>
+                    <button onclick="setZoom(300)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">300%</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- INSTRUCTION BANNER -->
+    <div class="bg-gradient-to-r from-sky-600 to-sky-700 text-white py-2.5 px-4 text-center text-xs sm:text-sm font-medium shadow-inner flex-none">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center items-center gap-x-6 gap-y-1">
+            <span>🔊 Bấm nút <b class="bg-sky-800/60 px-1.5 py-0.5 rounded">▶</b> để nghe phát âm chuẩn Đài Loan</span>
+            <span>💡 Bấm vào <b>bất kỳ từ Hán nào</b> để xem từ điển tra cứu nhanh</span>
+            <span>💖 Vào tab <b>Luyện tập Ghép câu cùng Chị Mimi</b> để kéo thả ghép 80 câu ngữ pháp!</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: PHẦN 1 - BÀI KHÓA 1 & 23 TỪ VỰNG -->
+        <!-- =================================================================== -->
+        <div id="tab-content-1" class="tab-page space-y-8">
+            
+            <!-- DIALOGUE 1 SECTION -->
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">課文 (1) • Bài khóa 1</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">記得你的生日 (Nhớ sinh nhật của cậu)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="playDialogue('dialogue-1')" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                            ▶ Nghe cả bài khóa 1
+                        </button>
+                        <button onclick="stopAudio()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-semibold text-sm transition-colors">
+                            ⏹️ Dừng
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dialogue-1" class="space-y-4">
+                    <!-- Line 1 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="喂，安同嗎？">
+                        <button onclick="speakSentence(this.parentElement, '喂，安同嗎？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Wèi, Āntóng ma?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: A lô, An Đồng à?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 2 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="是，我就是。怡君，好久不見，聽說妳去花蓮？">
+                        <button onclick="speakSentence(this.parentElement, '是，我就是。怡君，好久不見，聽說妳去花蓮？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Shì, wǒ jiù shì. Yíjūn, hǎojiǔ bú jiàn, tīngshuō nǐ qù Huālián?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Đúng, tớ đây. Di Quân, lâu quá không gặp, nghe nói cậu đi Hoa Liên à?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 3 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="我沒去花蓮，我剛從臺東回來。">
+                        <button onclick="speakSentence(this.parentElement, '我沒去花蓮，我剛從臺東回來。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Wǒ méi qù Huālián, wǒ gāng cóng Táidōng huílái.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Tớ không đi Hoa Liên, tớ vừa mới từ Đài Đông về.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 4 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="找我有什麼事？">
+                        <button onclick="speakSentence(this.parentElement, '找我有什麼事？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Zhǎo wǒ yǒu shénme shì?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Tìm tớ có chuyện gì không?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 5 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="明天是你的生日，對不對？">
+                        <button onclick="speakSentence(this.parentElement, '明天是你的生日，對不對？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Míngtiān shì nǐ de shēngrì, duì bù duì?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Ngày mai là sinh nhật cậu, đúng không?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 6 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="啊，我怎麼忘了！最近太忙了，謝謝妳還記得。">
+                        <button onclick="speakSentence(this.parentElement, '啊，我怎麼忘了！最近太忙了，謝謝妳還記得。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: A, wǒ zěnme wàng le! Zuìjìn tài máng le, xièxiè nǐ hái jìde.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Ôi, sao mình lại quên mất! Dạo này bận quá, cảm ơn cậu vẫn nhớ.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 7 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="當然記得！語言交換的時候，你那麼熱心教我西班牙文。">
+                        <button onclick="speakSentence(this.parentElement, '當然記得！語言交換的時候，你那麼熱心教我西班牙文。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Dāngrán jìde! Yǔyán jiāohuàn de shíhou, nǐ nàme rèxīn jiāo wǒ Xībānyá wén.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Tất nhiên là nhớ rồi! Lúc trao đổi ngôn ngữ, cậu rất nhiệt tình dạy tớ tiếng Tây Ban Nha.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 8 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="不必客氣，妳也一樣。">
+                        <button onclick="speakSentence(this.parentElement, '不必客氣，妳也一樣。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Búbì kèqì, nǐ yě yíyàng.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Không cần khách sáo, cậu cũng vậy mà.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 9 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="明天我想請你吃晚飯，給你過生日。">
+                        <button onclick="speakSentence(this.parentElement, '明天我想請你吃晚飯，給你過生日。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Míngtiān wǒ xiǎng qǐng nǐ chī wǎnfàn, gěi nǐ guò shēngrì.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Ngày mai tớ muốn mời cậu ăn tối, tổ chức sinh nhật cho cậu.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 10 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="妳太客氣了！我們在哪裡見面呢？">
+                        <button onclick="speakSentence(this.parentElement, '妳太客氣了！我們在哪裡見面呢？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Nǐ tài kèqì le! Wǒmen zài nǎlǐ jiànmiàn ne?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Cậu khách sáo quá rồi! Chúng ta gặp nhau ở đâu?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 11 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="明天我一下課，就去你們學校找你。">
+                        <button onclick="speakSentence(this.parentElement, '明天我一下課，就去你們學校找你。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Míngtiān wǒ yí xiàkè, jiù qù nǐmen xuéxiào zhǎo nǐ.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Ngày mai tan học xong tớ sẽ đến trường tìm cậu.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 12 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="大概幾點？">
+                        <button onclick="speakSentence(this.parentElement, '大概幾點？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Dàgài jǐ diǎn?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Khoảng mấy giờ?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 13 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="五點左右。">
+                        <button onclick="speakSentence(this.parentElement, '五點左右。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Wǔ diǎn zuǒyòu.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Khoảng 5 giờ.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 14 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="好，我會在學校門口等妳。">
+                        <button onclick="speakSentence(this.parentElement, '好，我會在學校門口等妳。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Hǎo, wǒ huì zài xuéxiào ménkǒu děng nǐ.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Được, tớ sẽ đợi cậu ở cổng trường.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOCABULARY PART 1 SECTION -->
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">生詞 (1) • Từ vựng 1</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">生詞（一） (23 Từ vựng Phần 1)</h2>
+                    </div>
+                    <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Trình độ TOCFL A1</span>
+                </div>
+
+                <div id="vocab-grid-1" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: PHẦN 2 - BÀI KHÓA 2 & 17 TỪ VỰNG -->
+        <!-- =================================================================== -->
+        <div id="tab-content-2" class="tab-page hidden space-y-8">
+            
+            <!-- DIALOGUE 2 SECTION -->
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">課文 (2) • Bài khóa 2</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">生日禮物與傳統美食 (Quà sinh nhật và món ăn truyền thống)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="playDialogue('dialogue-2')" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                            ▶ Nghe cả bài khóa 2
+                        </button>
+                        <button onclick="stopAudio()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-semibold text-sm transition-colors">
+                            ⏹️ Dừng
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dialogue-2" class="space-y-4">
+                    <!-- Line 1 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="怡君，謝謝妳請我到這麼有名的餐廳吃飯。">
+                        <button onclick="speakSentence(this.parentElement, '怡君，謝謝妳請我到這麼有名的餐廳吃飯。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Tóng'ān: Yíjūn, xièxiè nǐ qǐng wǒ dào zhème yǒumíng de cāntīng chīfàn.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Di Quân, cảm ơn cậu đã mời tớ đến nhà hàng nổi tiếng thế này ăn cơm.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 2 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="哪裡，哪裡！這是我給你的禮物。">
+                        <button onclick="speakSentence(this.parentElement, '哪裡，哪裡！這是我給你的禮物。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Nǎlǐ, nǎlǐ! Zhè shì wǒ gěi nǐ de lǐwù.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Đâu có đâu! Đây là món quà tớ tặng cậu.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 3 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="謝謝！真開心，今年有臺灣朋友給我過生日。">
+                        <button onclick="speakSentence(this.parentElement, '謝謝！真開心，今年有臺灣朋友給我過生日。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Tóng'ān: Xièxiè! Zhēn kāixīn, jīnnián yǒu Táiwān péngyǒu gěi wǒ guò shēngrì.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Cảm ơn! Vui thật, năm nay có bạn Đài Loan tổ chức sinh nhật cho tớ.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 4 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="你想吃什麼？有沒有不吃的東西？">
+                        <button onclick="speakSentence(this.parentElement, '你想吃什麼？有沒有不吃的東西？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Nǐ xiǎng chī shénme? Yǒu méiyǒu bù chī de dōngxī?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Cậu muốn ăn gì? Có món gì không ăn không?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 5 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="我什麼都吃。">
+                        <button onclick="speakSentence(this.parentElement, '我什麼都吃。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Tóng'ān: Wǒ shénme dōu chī.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Tớ ăn gì cũng được.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 6 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="我已經訂了豬腳麵線和蛋。等一下你多吃一點。">
+                        <button onclick="speakSentence(this.parentElement, '我已經訂了豬腳麵線和蛋。等一下你多吃一點。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn. Děng yíxià nǐ duō chī yìdiǎn.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Tớ đã đặt chân giò heo, mì sợi nhỏ và trứng rồi. Lát nữa cậu ăn nhiều một chút nhé.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 7 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="臺灣人過生日是不是都吃這些東西？">
+                        <button onclick="speakSentence(this.parentElement, '臺灣人過生日是不是都吃這些東西？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Táiwān rén guò shēngrì shì bú shì dōu chī zhèxiē dōngxī?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Người Đài Loan tổ chức sinh nhật có phải đều ăn mấy món này không?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 8 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="對啊！這是傳統，不過，現在大部分年輕人過生日不吃這些東西了。">
+                        <button onclick="speakSentence(this.parentElement, '對啊！這是傳統，不過，現在大部分年輕人過生日不吃這些東西了。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Duì a! Zhè shì chuántǒng, búguò, xiànzài dà bùfèn niánqīngrén guò shēngrì bù chī zhèxiē dōngxī le.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Đúng vậy! Đây là truyền thống, nhưng mà bây giờ phần lớn người trẻ tổ chức sinh nhật không ăn những món này nữa rồi.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 9 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="那麼，你們過生日吃什麼呢？">
+                        <button onclick="speakSentence(this.parentElement, '那麼，你們過生日吃什麼呢？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Tóng'ān: Nàme, nǐmen guò shēngrì chī shénme ne?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Vậy thì các cậu tổ chức sinh nhật ăn gì thế?</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 10 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="跟你們一樣，吃蛋糕。今天我也訂了一個生日蛋糕。">
+                        <button onclick="speakSentence(this.parentElement, '跟你們一樣，吃蛋糕。今天我也訂了一個生日蛋糕。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Gēn nǐmen yíyàng, chī dàngāo. Jīntiān wǒ yě dìng le yí ge shēngrì dàngāo.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: Giống các cậu thôi, ăn bánh kem. Hôm nay tớ cũng đặt một cái bánh sinh nhật.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 11 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="妳對我真好。">
+                        <button onclick="speakSentence(this.parentElement, '妳對我真好。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Tóng'ān: Nǐ duì wǒ zhēn hǎo.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Cậu đối với tớ tốt thật đấy.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 12 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="安同，祝你生日快樂、萬事如意、心想事成。">
+                        <button onclick="speakSentence(this.parentElement, '安同，祝你生日快樂、萬事如意、心想事成。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-teal-800 text-sm sm:text-base">怡君 (Di Quân)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Yíjūn: Āntóng, zhù nǐ shēngrì kuàilè, wànshì rúyì, xīnxiǎng shìchéng.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Di Quân: An Đồng, chúc cậu sinh nhật vui vẻ, vạn sự như ý, tâm nghĩ việc thành.</div>
+                        </div>
+                    </div>
+
+                    <!-- Line 13 -->
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="謝謝！謝謝！">
+                        <button onclick="speakSentence(this.parentElement, '謝謝！謝謝！')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">同安 (Đồng An)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Tóng'ān: Xièxiè! Xièxiè!</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đồng An: Cảm ơn! Cảm ơn cậu nhiều!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOCABULARY PART 2 SECTION -->
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">生詞 (2) • Từ vựng 2</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">生詞（二） (17 Từ vựng Phần 2)</h2>
+                    </div>
+                    <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Trình độ TOCFL A1</span>
+                </div>
+
+                <div id="vocab-grid-2" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: NGỮ PHÁP TRỌNG TÂM (8 ĐIỂM x 10 VÍ DỤ) -->
+        <!-- =================================================================== -->
+        <div id="tab-content-3" class="tab-page hidden space-y-8">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="mb-6 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">Ngữ pháp trọng tâm</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">8 Điểm Ngữ Pháp Bài 13 (Mỗi chủ đề 10 ví dụ tích lũy Bài 1–13)</h2>
+                        <p class="text-sm text-slate-500 mt-1">Nắm vững từ vựng sinh nhật & chúc mừng (生日快樂, 過生日, 祝, 萬事如意, 心想事成), 「回來」 & 「門口」, 「忘(了)」 & 「記得」, 「熱心 / 那麼 / 一樣」, 「左右」 (khoảng), 「訂...了」 & 「一點」, 「哪裡，哪裡」 và 「大部分 / 傳統 / 對...好」.</p>
+                    </div>
+                    <button onclick="switchTab(4)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center gap-2">
+                        <span>💖</span> Vào luyện tập ghép câu ngay
+                    </button>
+                </div>
+
+                <div id="grammar-container" class="space-y-8">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: LUYỆN TẬP GHÉP CÂU CÙNG CHỊ MIMI -->
+        <!-- =================================================================== -->
+        <div id="tab-content-4" class="tab-page hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-rose-200">
+                <!-- Header & Score -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-rose-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-600 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            👧🏻
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Tương tác Kéo & Thả</span>
+                                <span class="text-xs font-semibold text-slate-500">80 câu ví dụ chuẩn Bài 1–13</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Luyện tập Ghép câu cùng Chị Mimi</h2>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl text-center">
+                            <div class="text-[11px] font-bold text-rose-500 uppercase">Số tim tích lũy</div>
+                            <div class="text-lg font-extrabold text-rose-600">❤️ <span id="heartCount">0</span></div>
+                        </div>
+                        <div class="bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl text-center">
+                            <div class="text-[11px] font-bold text-sky-600 uppercase">Hoàn thành</div>
+                            <div class="text-lg font-extrabold text-sky-800"><span id="completedCount">0</span>/80</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grammar Topic Selector -->
+                <div class="mt-4 space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">1. Chọn chủ đề ngữ pháp muốn luyện tập:</label>
+                    <div id="practiceTopicTabs" class="flex flex-wrap gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Question Quick Selector (1-10) -->
+                <div class="mt-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Chọn câu số (1 → 10 trong 10 ví dụ của chủ đề):</label>
+                        <span id="topicProgressBadge" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">Chủ đề 1: 0/10 câu</span>
+                    </div>
+                    <div id="questionNumberGrid" class="flex flex-wrap gap-1.5">
+                        <!-- Buttons 1 to 10 -->
+                    </div>
+                </div>
+
+                <!-- Practice Workspace -->
+                <div class="mt-6 bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-5">
+                    <!-- Prompt Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="currentQBadge" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Câu 1 / 10</span>
+                            <span id="currentTopicTitle" class="ml-2 text-sm font-bold text-slate-700"></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="togglePreHint()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold text-xs rounded-lg border border-amber-300 transition">
+                                💡 Gợi ý cấu trúc
+                            </button>
+                            <button onclick="resetCurrentSentence()" class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs rounded-lg border border-slate-300 transition">
+                                🔄 Làm lại câu này
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vietnamese Meaning Prompt -->
+                    <div class="bg-white p-4 rounded-xl border border-sky-100 shadow-sm">
+                        <div class="text-xs font-bold text-sky-600 uppercase tracking-wider mb-1">Hãy sắp xếp các từ bên dưới thành câu tiếng Trung đúng với nghĩa sau:</div>
+                        <div id="promptViText" class="text-base sm:text-lg font-bold text-slate-900"></div>
+                        <div id="preHintBox" class="hidden mt-2 pt-2 border-t border-amber-100 text-xs sm:text-sm text-amber-800 bg-amber-50/70 p-2.5 rounded-lg"></div>
+                    </div>
+
+                    <!-- Answer Drop Zone -->
+                    <div class="space-y-1.5">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                            <span>Khung ghép câu của bạn (Kéo thả thẻ từ vào đây hoặc bấm vào từ bên dưới):</span>
+                            <span class="text-[11px] font-normal text-slate-400">Bấm vào thẻ đã chọn để trả lại</span>
+                        </div>
+                        <div id="answerDropZone"
+                             ondragover="handleDragOver(event)"
+                             ondragleave="handleDragLeave(event)"
+                             ondrop="handleDropToAnswer(event)"
+                             class="min-h-[76px] p-3 bg-white rounded-xl border-2 border-dashed border-sky-300 flex flex-wrap items-center gap-2 transition">
+                            <span id="dropPlaceholder" class="text-slate-400 text-sm italic select-none">Thả hoặc bấm các mảnh từ vựng vào đây theo đúng trật tự ngữ pháp...</span>
+                        </div>
+                    </div>
+
+                    <!-- Word Bank -->
+                    <div class="space-y-1.5">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Kho từ vựng cho sẵn:</div>
+                        <div id="wordBankZone"
+                             ondragover="handleDragOver(event)"
+                             ondrop="handleDropToBank(event)"
+                             class="min-h-[68px] p-3 bg-sky-50/60 rounded-xl border border-sky-200 flex flex-wrap items-center gap-2">
+                            <!-- Draggable tiles -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="prevQuestion()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">
+                                ← Câu trước
+                            </button>
+                            <button onclick="nextQuestion()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">
+                                Câu tiếp theo →
+                            </button>
+                        </div>
+
+                        <button onclick="checkUserSentence()" class="px-6 py-2.5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">
+                            ✅ Kiểm tra kết quả
+                        </button>
+                    </div>
+
+                    <!-- Mimi Feedback Area -->
+                    <div id="mimiFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3">
+                        <!-- Populated on check -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- DICTIONARY MODAL -->
+    <div id="dict-modal" onclick="if(event.target.id==='dict-modal') closeModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm hidden transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 max-w-lg w-full p-6 space-y-4 relative transform transition-all scale-95" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <span id="modal-word" class="font-zh text-3xl font-bold text-slate-800"></span>
+                        <button id="modal-audio-btn" class="w-9 h-9 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center font-bold text-base transition-colors">▶</button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span id="modal-pinyin" class="text-sky-700 font-mono font-semibold text-lg"></span>
+                        <span id="modal-pos" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded font-medium"></span>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold p-1">✕</button>
+            </div>
+
+            <!-- Modal Content: Vietnamese Meanings -->
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nghĩa tiếng Việt:</h4>
+                <div id="modal-meanings" class="space-y-2 text-slate-700 text-sm sm:text-base leading-relaxed font-medium"></div>
+            </div>
+
+            <!-- Taiwan Culture & Usage Note Box -->
+            <div id="modal-note-box" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-900 space-y-1">
+                <div class="font-bold flex items-center gap-1.5 text-amber-800">
+                    <span>🇹🇼 Ghi chú văn hóa & Cách dùng tại Đài Loan:</span>
+                </div>
+                <div id="modal-note" class="leading-relaxed text-amber-900/90"></div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="pt-2 text-right">
+                <button onclick="closeModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-4 py-2 rounded-xl text-sm transition-colors">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* --------------------------------------------------------------------- */
+        /* 1. DICTIONARY DATABASE (Lesson 13 + Cumulative Lessons 1-12)          */
+        /* --------------------------------------------------------------------- */
+        const dictionary = {
+            // LESSON 13 PART 1 VOCABULARY (23 words)
+            "生日": { pinyin: "shēngrì", pos: "Danh từ", meanings: ["1. Sinh nhật."], note: "祝你生日快樂！ (Chúc bạn sinh nhật vui vẻ!). 過生日 = tổ chức sinh nhật / đón sinh nhật." },
+            "快樂": { pinyin: "kuàilè", pos: "Tính từ", meanings: ["1. Vui vẻ, hạnh phúc."], note: "Ví dụ: 生日快樂 (chúc mừng sinh nhật), 新年快樂 (chúc mừng năm mới)." },
+            "回來": { pinyin: "huílái", pos: "Động từ", meanings: ["1. Quay lại, trở lại (hướng về phía người nói)."], note: "Cấu trúc: 從 + Địa điểm + 回來 (từ đâu trở về: 從臺東回來 = từ Đài Đông trở về)." },
+            "啊": { pinyin: "a", pos: "Trợ từ / Thán từ", meanings: ["1. A, ôi (thán từ cảm thán).", "2. À, nhé (trợ từ ngữ khí cuối câu)."], note: "Ví dụ: 啊，我怎麼忘了！ (Ôi, sao mình lại quên mất!)." },
+            "怎麼": { pinyin: "zěnme", pos: "Đại từ nghi vấn", meanings: ["1. Sao lại, tại sao (hỏi nguyên nhân kèm ngạc nhiên).", "2. Thế nào, làm sao."], note: "Ví dụ: 我怎麼忘了！ (Sao mình lại quên mất!)." },
+            "忘": { pinyin: "wàng", pos: "Động từ", meanings: ["1. Quên, quên mất (thường đi kèm 了: 忘了)."], note: "Ví dụ: 我忘了帶書 (Tôi quên mang sách)." },
+            "忘了": { pinyin: "wàng le", pos: "Cụm động từ", meanings: ["1. Quên mất rồi."], note: "Ví dụ: 啊，我怎麼忘了！" },
+            "記得": { pinyin: "jìde", pos: "Động từ", meanings: ["1. Nhớ, còn nhớ."], note: "Phủ định: 不記得 (không nhớ). Ví dụ: 謝謝妳還記得 (Cảm ơn cậu vẫn nhớ)." },
+            "當然": { pinyin: "dāngrán", pos: "Phó từ", meanings: ["1. Đương nhiên, tất nhiên."], note: "Ví dụ: 當然記得！ (Tất nhiên là nhớ rồi!)." },
+            "語言": { pinyin: "yǔyán", pos: "Danh từ", meanings: ["1. Ngôn ngữ."], note: "Ví dụ: 語言交換 (trao đổi ngôn ngữ)." },
+            "交換": { pinyin: "jiāohuàn", pos: "Động từ", meanings: ["1. Trao đổi."], note: "語言交換 = language exchange (trao đổi ngôn ngữ)." },
+            "那麼": { pinyin: "nàme", pos: "Phó từ", meanings: ["1. Đến mức đó, như vậy (nhấn mạnh mức độ trước tính từ).", "2. Vậy thì."], note: "Ví dụ: 你那麼熱心教我西班牙文 (cậu nhiệt tình dạy tớ tiếng Tây Ban Nha đến thế)." },
+            "熱心": { pinyin: "rèxīn", pos: "Tính từ", meanings: ["1. Nhiệt tình, tận tâm, tốt bụng giúp đỡ."], note: "Ví dụ: 他是個熱心的人 (Anh ấy là người nhiệt tình)." },
+            "西班牙文": { pinyin: "Xībānyá wén", pos: "Danh từ", meanings: ["1. Tiếng Tây Ban Nha."], note: "Tại Đài Loan gọi ngôn ngữ là 語言 + 文 (như 西班牙文, 英文, 日文), còn tên quốc gia là 西班牙." },
+            "一樣": { pinyin: "yíyàng", pos: "Tính từ", meanings: ["1. Giống nhau, như nhau."], note: "Ví dụ: 你也一樣 (Cậu cũng vậy / giống vậy)." },
+            "過": { pinyin: "guò", pos: "Động từ / Trợ từ", meanings: ["1. Đón, tổ chức, trải qua (過生日 = đón/tổ chức sinh nhật).", "2. Trợ từ kinh nghiệm (đặt sau động từ)."], note: "Ví dụ: 給你過生日 (tổ chức sinh nhật cho cậu)." },
+            "左右": { pinyin: "zuǒyòu", pos: "Danh từ / Phó từ", meanings: ["1. Khoảng, xấp xỉ (đặt sau số lượng/thời gian).", "2. Trái phải."], note: "Ví dụ: 五點左右 (khoảng 5 giờ), 兩小時左右 (khoảng 2 tiếng)." },
+            "門口": { pinyin: "ménkǒu", pos: "Danh từ", meanings: ["1. Cửa ra vào, cổng, lối vào."], note: "Ví dụ: 學校門口 (cổng trường học)." },
+            "西班牙": { pinyin: "Xībānyá", pos: "Danh từ riêng", meanings: ["1. Tây Ban Nha."], note: "Ví dụ: 去西班牙旅行 (đi Tây Ban Nha du lịch)." },
+            "生日快樂": { pinyin: "shēngrì kuàilè", pos: "Cụm từ", meanings: ["1. Chúc mừng sinh nhật."], note: "Lời chúc sinh nhật chuẩn mực và phổ biến nhất." },
+            "我就是": { pinyin: "wǒ jiù shì", pos: "Cụm từ", meanings: ["1. Tôi chính là / Tớ đây."], note: "Thường dùng khi nghe điện thoại hoặc trả lời người khác đang tìm mình: 「安同嗎？」「是，我就是。」." },
+            "好久不見": { pinyin: "hǎojiǔ bú jiàn", pos: "Cụm từ", meanings: ["1. Lâu quá không gặp."], note: "Câu chào hỏi thân mật khi gặp lại bạn bè, người quen sau thời gian dài." },
+            "不必客氣": { pinyin: "búbì kèqì", pos: "Cụm từ", meanings: ["1. Không cần khách sáo, đừng khách sáo."], note: "Đáp lại lời cảm ơn hoặc khen ngợi một cách tự nhiên." },
+            "太客氣": { pinyin: "tài kèqì", pos: "Cụm từ", meanings: ["1. Khách sáo quá rồi."], note: "Thường dùng: 你太客氣了！ (Bạn khách sáo quá rồi!)." },
+
+            // LESSON 13 PART 2 VOCABULARY (17 words)
+            "禮物": { pinyin: "lǐwù", pos: "Danh từ", meanings: ["1. Quà, quà tặng."], note: "生日禮物 = quà sinh nhật." },
+            "今年": { pinyin: "jīnnián", pos: "Danh từ thời gian", meanings: ["1. Năm nay."], note: "Ví dụ: 今年有臺灣朋友給我過生日 (Năm nay có bạn Đài Loan tổ chức sinh nhật cho tớ)." },
+            "訂": { pinyin: "dìng", pos: "Động từ", meanings: ["1. Đặt (mua, đặt bàn, đặt bánh, đặt phòng/vé)."], note: "Ví dụ: 訂了豬腳麵線和蛋 (đã đặt chân giò, mì sợi và trứng), 訂了一個生日蛋糕 (đặt một chiếc bánh sinh nhật)." },
+            "了": { pinyin: "le", pos: "Trợ từ tình thái", meanings: ["1. Trợ từ biểu thị hành động đã xảy ra / trạng thái thay đổi."], note: "Ví dụ: 我已經訂了... (Tôi đã đặt... rồi)." },
+            "豬腳": { pinyin: "zhūjiǎo", pos: "Danh từ", meanings: ["1. Chân giò heo, giò heo."], note: "Theo phong tục truyền thống Đài Loan, vào sinh nhật người lớn tuổi hoặc dịp đặc biệt thường ăn 豬腳麵線 (chân giò heo và mì trường thọ) để cầu may mắn, bình an và sống lâu." },
+            "麵線": { pinyin: "miànxiàn", pos: "Danh từ", meanings: ["1. Mì sợi nhỏ / Mì trường thọ."], note: "Sợi mì dài tượng trưng cho sự trường thọ (長壽)." },
+            "蛋": { pinyin: "dàn", pos: "Danh từ", meanings: ["1. Trứng."], note: "Ví dụ: 吃一個蛋 (ăn một quả trứng)." },
+            "一點": { pinyin: "yìdiǎn", pos: "Lượng từ / Phó từ", meanings: ["1. Một chút, một ít."], note: "Đặt sau động từ: 多吃一點 (ăn nhiều một chút)." },
+            "傳統": { pinyin: "chuántǒng", pos: "Danh từ / Tính từ", meanings: ["1. Truyền thống."], note: "Ví dụ: 這是傳統 (Đây là truyền thống), 傳統文化 (văn hóa truyền thống)." },
+            "年輕": { pinyin: "niánqīng", pos: "Tính từ", meanings: ["1. Trẻ, trẻ tuổi."], note: "年輕人 = người trẻ / giới trẻ." },
+            "蛋糕": { pinyin: "dàngāo", pos: "Danh từ", meanings: ["1. Bánh kem, bánh ga-tô."], note: "生日蛋糕 = bánh sinh nhật." },
+            "對": { pinyin: "duì", pos: "Giới từ / Động từ", meanings: ["1. Đối với (giới từ: 對 + Người + 很好/不錯).", "2. Đúng (động từ/tính từ)."], note: "Ví dụ: 妳對我真好 (Cậu đối với tớ tốt thật đấy)." },
+            "祝": { pinyin: "zhù", pos: "Động từ", meanings: ["1. Chúc, chúc mừng."], note: "Cấu trúc: 祝 + Người + Lời chúc (祝你生日快樂)." },
+            "哪裡，哪裡": { pinyin: "nǎlǐ, nǎlǐ", pos: "Cụm từ", meanings: ["1. Đâu có đâu (cách đáp lại khiêm tốn khi được khen ngợi hoặc cảm ơn)."], note: "Nét văn hóa khiêm tốn phổ biến trong giao tiếp tiếng Trung." },
+            "大部分": { pinyin: "dàbùfèn", pos: "Danh từ / Cụm từ", meanings: ["1. Phần lớn, đa số."], note: "Ví dụ: 大部分年輕人 (phần lớn người trẻ)." },
+            "萬事如意": { pinyin: "wànshì rúyì", pos: "Cụm từ", meanings: ["1. Vạn sự như ý (mọi việc đều như ý muốn)."], note: "Lời chúc tốt đẹp dùng trong sinh nhật, năm mới, khai trương." },
+            "心想事成": { pinyin: "xīnxiǎng shìchéng", pos: "Cụm từ", meanings: ["1. Tâm nghĩ việc thành (điều mong ước đều trở thành hiện thực)."], note: "Lời chúc rất phổ biến trong dịp sinh nhật hoặc đầu năm." },
+
+            // CUMULATIVE VOCABULARY
+            "怡君": { pinyin: "Yíjūn", pos: "Tên riêng", meanings: ["1. Di Quân."], note: "Nhân vật nữ người Đài Loan." },
+            "同安": { pinyin: "Tóng'ān", pos: "Tên riêng", meanings: ["1. Đồng An."], note: "Nhân vật nam." },
+            "西班牙文": { pinyin: "Xībānyá wén", pos: "Danh từ", meanings: ["1. Tiếng Tây Ban Nha."], note: "Ngôn ngữ của Tây Ban Nha." },
+            "豬腳麵線": { pinyin: "zhūjiǎo miànxiàn", pos: "Danh từ", meanings: ["1. Chân giò heo và mì trường thọ (món ăn truyền thống Đài Loan)."], note: "Món ăn mang ý nghĩa may mắn và trường thọ." },
+            "生日蛋糕": { pinyin: "shēngrì dàngāo", pos: "Danh từ", meanings: ["1. Bánh sinh nhật."], note: "Bánh kem dùng trong tiệc sinh nhật." }
+        };
+
+        /* --------------------------------------------------------------------- */
+        /* 2. VOCABULARY LISTS (PDF EXACT MATCH: 23 PART 1 + 17 PART 2)          */
+        /* --------------------------------------------------------------------- */
+        const vocabPart1 = [
+            {
+                stt: 1, word: "生日", pinyin: "shēngrì", pos: "Danh từ", meaning: "Sinh nhật",
+                examples: [
+                    { zh: "明天是你的生日，對不對？", py: "Míngtiān shì nǐ de shēngrì, duì bù duì?", vi: "Ngày mai là sinh nhật cậu, đúng không?" },
+                    { zh: "今天是我的生日。", py: "Jīntiān shì wǒ de shēngrì.", vi: "Hôm nay là sinh nhật tôi." },
+                    { zh: "我想買生日禮物。", py: "Wǒ xiǎng mǎi shēngrì lǐwù.", vi: "Tôi muốn mua quà sinh nhật." }
+                ]
+            },
+            {
+                stt: 2, word: "快樂", pinyin: "kuàilè", pos: "Tính từ", meaning: "Vui vẻ, hạnh phúc",
+                examples: [
+                    { zh: "祝你生日快樂！", py: "Zhù nǐ shēngrì kuàilè!", vi: "Chúc bạn sinh nhật vui vẻ!" },
+                    { zh: "我今天很快樂。", py: "Wǒ jīntiān hěn kuàilè.", vi: "Hôm nay tôi rất vui vẻ." },
+                    { zh: "他笑得很快樂。", py: "Tā xiào de hěn kuàilè.", vi: "Cậu ấy cười rất vui vẻ." }
+                ]
+            },
+            {
+                stt: 3, word: "回來", pinyin: "huílái", pos: "Động từ", meaning: "Quay lại, trở lại",
+                examples: [
+                    { zh: "我剛從臺東回來。", py: "Wǒ gāng cóng Táidōng huílái.", vi: "Tớ vừa mới từ Đài Đông trở về." },
+                    { zh: "你什麼時候回來？", py: "Nǐ shénme shíhou huílái?", vi: "Khi nào bạn quay lại?" },
+                    { zh: "我晚上七點回來。", py: "Wǒ wǎnshàng qī diǎn huílái.", vi: "7 giờ tối tôi về." }
+                ]
+            },
+            {
+                stt: 4, word: "啊", pinyin: "a", pos: "Trợ từ", meaning: "A (thán từ, cảm thán)",
+                examples: [
+                    { zh: "啊，我怎麼忘了！", py: "A, wǒ zěnme wàng le!", vi: "Ôi, sao mình lại quên mất!" },
+                    { zh: "對啊！這是傳統。", py: "Duì a! Zhè shì chuántǒng.", vi: "Đúng vậy! Đây là truyền thống." },
+                    { zh: "啊，原來是這樣！", py: "A, yuánlái shì zhèyàng!", vi: "À, hóa ra là như vậy!" }
+                ]
+            },
+            {
+                stt: 5, word: "怎麼", pinyin: "zěnme", pos: "Đại từ", meaning: "Như thế nào, sao lại",
+                examples: [
+                    { zh: "啊，我怎麼忘了！", py: "A, wǒ zěnme wàng le!", vi: "Ôi, sao mình lại quên mất!" },
+                    { zh: "他怎麼沒來？", py: "Tā zěnme méi lái?", vi: "Sao cậu ấy không đến?" },
+                    { zh: "你怎麼了？", py: "Nǐ zěnme le?", vi: "Bạn làm sao thế?" }
+                ]
+            },
+            {
+                stt: 6, word: "忘(了)", pinyin: "wàng (le)", pos: "Động từ", meaning: "Quên (mất)",
+                examples: [
+                    { zh: "啊，我怎麼忘了！", py: "A, wǒ zěnme wàng le!", vi: "Ôi, sao mình lại quên mất!" },
+                    { zh: "我忘了帶書。", py: "Wǒ wàng le dài shū.", vi: "Tôi quên mang sách rồi." },
+                    { zh: "別忘了寫功課！", py: "Bié wàng le xiě gōngkè!", vi: "Đừng quên làm bài tập nhé!" }
+                ]
+            },
+            {
+                stt: 7, word: "記得", pinyin: "jìde", pos: "Động từ", meaning: "Nhớ",
+                examples: [
+                    { zh: "謝謝妳還記得。", py: "Xièxiè nǐ hái jìde.", vi: "Cảm ơn cậu vẫn nhớ." },
+                    { zh: "當然記得！", py: "Dāngrán jìde!", vi: "Tất nhiên là nhớ rồi!" },
+                    { zh: "你還記得他的名字嗎？", py: "Nǐ hái jìde tā de míngzì ma?", vi: "Bạn còn nhớ tên của anh ấy không?" }
+                ]
+            },
+            {
+                stt: 8, word: "當然", pinyin: "dāngrán", pos: "Phó từ", meaning: "Đương nhiên, tất nhiên",
+                examples: [
+                    { zh: "當然記得！", py: "Dāngrán jìde!", vi: "Tất nhiên là nhớ rồi!" },
+                    { zh: "我當然知道。", py: "Wǒ dāngrán zhīdào.", vi: "Tất nhiên là tôi biết." },
+                    { zh: "當然可以！", py: "Dāngrán kěyǐ!", vi: "Tất nhiên là được rồi!" }
+                ]
+            },
+            {
+                stt: 9, word: "語言", pinyin: "yǔyán", pos: "Danh từ", meaning: "Ngôn ngữ",
+                examples: [
+                    { zh: "語言交換的時候，你那麼熱心教我西班牙文。", py: "Yǔyán jiāohuàn de shíhou, nǐ nàme rèxīn jiāo wǒ Xībānyá wén.", vi: "Lúc trao đổi ngôn ngữ, cậu rất nhiệt tình dạy tớ tiếng Tây Ban Nha." },
+                    { zh: "你會幾種語言？", py: "Nǐ huì jǐ zhǒng yǔyán?", vi: "Bạn biết mấy ngôn ngữ?" },
+                    { zh: "中文是一種很有趣的語言。", py: "Zhōngwén shì yì zhǒng hěn yǒuqù de yǔyán.", vi: "Tiếng Trung là một ngôn ngữ rất thú vị." }
+                ]
+            },
+            {
+                stt: 10, word: "交換", pinyin: "jiāohuàn", pos: "Động từ", meaning: "Trao đổi",
+                examples: [
+                    { zh: "語言交換的時候，你那麼熱心教我西班牙文。", py: "Yǔyán jiāohuàn de shíhou, nǐ nàme rèxīn jiāo wǒ Xībānyá wén.", vi: "Lúc trao đổi ngôn ngữ, cậu rất nhiệt tình dạy tớ tiếng Tây Ban Nha." },
+                    { zh: "我想跟你交換語言。", py: "Wǒ xiǎng gēn nǐ jiāohuàn yǔyán.", vi: "Tôi muốn trao đổi ngôn ngữ với bạn." },
+                    { zh: "我們交換了電話號碼。", py: "Wǒmen jiāohuàn le diànhuà hàomǎ.", vi: "Chúng tôi đã trao đổi số điện thoại." }
+                ]
+            },
+            {
+                stt: 11, word: "那麼", pinyin: "nàme", pos: "Phó từ", meaning: "Như vậy, đến mức đó",
+                examples: [
+                    { zh: "你那麼熱心教我西班牙文。", py: "Nǐ nàme rèxīn jiāo wǒ Xībānyá wén.", vi: "Cậu nhiệt tình dạy tớ tiếng Tây Ban Nha đến thế." },
+                    { zh: "他那麼高！", py: "Tā nàme gāo!", vi: "Anh ấy cao đến mức đó cơ à!" },
+                    { zh: "你那麼喜歡吃芒果嗎？", py: "Nǐ nàme xǐhuān chī mángguǒ ma?", vi: "Bạn thích ăn xoài đến vậy sao?" }
+                ]
+            },
+            {
+                stt: 12, word: "熱心", pinyin: "rèxīn", pos: "Tính từ", meaning: "Nhiệt tình, tận tâm",
+                examples: [
+                    { zh: "你那麼熱心教我西班牙文。", py: "Nǐ nàme rèxīn jiāo wǒ Xībānyá wén.", vi: "Cậu nhiệt tình dạy tớ tiếng Tây Ban Nha đến thế." },
+                    { zh: "他是一個熱心的人。", py: "Tā shì yí ge rèxīn de rén.", vi: "Anh ấy là một người nhiệt tình." },
+                    { zh: "她很熱心，常常幫助別人。", py: "Tā hěn rèxīn, chángcháng bāngzhù biérén.", vi: "Cô ấy rất nhiệt tình, thường giúp đỡ người khác." }
+                ]
+            },
+            {
+                stt: 13, word: "西班牙文", pinyin: "Xībānyá wén", pos: "Danh từ", meaning: "Tiếng Tây Ban Nha",
+                examples: [
+                    { zh: "你那麼熱心教我西班牙文。", py: "Nǐ nàme rèxīn jiāo wǒ Xībānyá wén.", vi: "Cậu nhiệt tình dạy tớ tiếng Tây Ban Nha đến thế." },
+                    { zh: "我會說一點西班牙文。", py: "Wǒ huì shuō yìdiǎn Xībānyá wén.", vi: "Tôi biết nói một chút tiếng Tây Ban Nha." },
+                    { zh: "西班牙文很有趣。", py: "Xībānyá wén hěn yǒuqù.", vi: "Tiếng Tây Ban Nha rất thú vị." }
+                ]
+            },
+            {
+                stt: 14, word: "一樣", pinyin: "yíyàng", pos: "Tính từ", meaning: "Giống nhau, như nhau",
+                examples: [
+                    { zh: "不必客氣，妳也一樣。", py: "Búbì kèqì, nǐ yě yíyàng.", vi: "Không cần khách sáo, cậu cũng vậy mà." },
+                    { zh: "跟你們一樣，吃蛋糕。", py: "Gēn nǐmen yíyàng, chī dàngāo.", vi: "Giống các cậu thôi, ăn bánh kem." },
+                    { zh: "我們的衣服一樣。", py: "Wǒmen de yīfu yíyàng.", vi: "Quần áo của chúng ta giống nhau." }
+                ]
+            },
+            {
+                stt: 15, word: "過", pinyin: "guò", pos: "Động từ", meaning: "Đón, tổ chức (sinh nhật); trải qua",
+                examples: [
+                    { zh: "明天我想請你吃晚飯，給你過生日。", py: "Míngtiān wǒ xiǎng qǐng nǐ chī wǎnfàn, gěi nǐ guò shēngrì.", vi: "Ngày mai tớ muốn mời cậu ăn tối, tổ chức sinh nhật cho cậu." },
+                    { zh: "今年有臺灣朋友給我過生日。", py: "Jīnnián yǒu Táiwān péngyǒu gěi wǒ guò shēngrì.", vi: "Năm nay có bạn Đài Loan tổ chức sinh nhật cho tớ." },
+                    { zh: "我去過臺南。", py: "Wǒ qù guò Táinán.", vi: "Tôi từng đi Đài Nam." }
+                ]
+            },
+            {
+                stt: 16, word: "左右", pinyin: "zuǒyòu", pos: "Danh từ / Phó từ", meaning: "Khoảng, xấp xỉ",
+                examples: [
+                    { zh: "五點左右。", py: "Wǔ diǎn zuǒyòu.", vi: "Khoảng 5 giờ." },
+                    { zh: "我們八點左右出發。", py: "Wǒmen bā diǎn zuǒyòu chūfā.", vi: "Chúng tôi xuất phát khoảng 8 giờ." },
+                    { zh: "我們學了三個月左右。", py: "Wǒmen xué le sān ge yuè zuǒyòu.", vi: "Chúng tôi đã học khoảng ba tháng." }
+                ]
+            },
+            {
+                stt: 17, word: "門口", pinyin: "ménkǒu", pos: "Danh từ", meaning: "Cửa ra vào, cổng",
+                examples: [
+                    { zh: "我會在學校門口等你。", py: "Wǒ huì zài xuéxiào ménkǒu děng nǐ.", vi: "Tớ sẽ đợi cậu ở cổng trường." },
+                    { zh: "學校門口有很多車。", py: "Xuéxiào ménkǒu yǒu hěn duō chē.", vi: "Ở cổng trường có rất nhiều xe." },
+                    { zh: "他站在門口。", py: "Tā zhàn zài ménkǒu.", vi: "Anh ấy đang đứng ở cửa ra vào." }
+                ]
+            },
+            {
+                stt: 18, word: "西班牙", pinyin: "Xībānyá", pos: "Danh từ riêng", meaning: "Tây Ban Nha",
+                examples: [
+                    { zh: "我想去西班牙旅行。", py: "Wǒ xiǎng qù Xībānyá lǚxíng.", vi: "Tôi muốn đi du lịch Tây Ban Nha." },
+                    { zh: "西班牙是一個很美的國家。", py: "Xībānyá shì yí ge hěn měi de guójiā.", vi: "Tây Ban Nha là một đất nước rất đẹp." },
+                    { zh: "我朋友是西班牙人。", py: "Wǒ péngyǒu shì Xībānyá rén.", vi: "Bạn tôi là người Tây Ban Nha." }
+                ]
+            },
+            {
+                stt: 19, word: "生日快樂", pinyin: "shēngrì kuàilè", pos: "Cụm từ", meaning: "Chúc mừng sinh nhật",
+                examples: [
+                    { zh: "祝你生日快樂！", py: "Zhù nǐ shēngrì kuàilè!", vi: "Chúc bạn sinh nhật vui vẻ!" },
+                    { zh: "昨天是她的生日，我說了生日快樂。", py: "Zuótiān shì tā de shēngrì, wǒ shuō le shēngrì kuàilè.", vi: "Hôm qua là sinh nhật cô ấy, tôi đã chúc sinh nhật vui vẻ." },
+                    { zh: "我們一起唱生日快樂歌吧！", py: "Wǒmen yìqǐ chàng shēngrì kuàilè gē ba!", vi: "Chúng ta cùng hát bài chúc mừng sinh nhật nhé!" }
+                ]
+            },
+            {
+                stt: 20, word: "我就是", pinyin: "wǒ jiù shì", pos: "Cụm từ", meaning: "Tôi chính là / Tớ đây",
+                examples: [
+                    { zh: "「安同嗎？」「是，我就是。」", py: "“Āntóng ma?” “Shì, wǒ jiù shì.”", vi: "“An Đồng à?” “Đúng, tớ đây.”" },
+                    { zh: "「老師找我嗎？」「我就是。」", py: "“Lǎoshī zhǎo wǒ ma?” “Wǒ jiù shì.”", vi: "“Thầy tìm em à?” “Dạ em đây ạ.”" },
+                    { zh: "不用找了，我就是你要找的人。", py: "Bú yòng zhǎo le, wǒ jiù shì nǐ yào zhǎo de rén.", vi: "Không cần tìm nữa, tôi chính là người bạn đang tìm." }
+                ]
+            },
+            {
+                stt: 21, word: "好久不見", pinyin: "hǎojiǔ bú jiàn", pos: "Cụm từ", meaning: "Lâu quá không gặp",
+                examples: [
+                    { zh: "怡君，好久不見！", py: "Yíjūn, hǎojiǔ bú jiàn!", vi: "Di Quân, lâu quá không gặp!" },
+                    { zh: "好久不見，最近怎麼樣？", py: "Hǎojiǔ bú jiàn, zuìjìn zěnmeyàng?", vi: "Lâu quá không gặp, dạo này thế nào?" },
+                    { zh: "老師，好久不見，您還記得我嗎？", py: "Lǎoshī, hǎojiǔ bú jiàn, nín hái jìde wǒ ma?", vi: "Thầy ơi, lâu quá không gặp, thầy còn nhớ em không ạ?" }
+                ]
+            },
+            {
+                stt: 22, word: "不必客氣", pinyin: "búbì kèqì", pos: "Cụm từ", meaning: "Đừng khách sáo, không cần khách sáo",
+                examples: [
+                    { zh: "不必客氣，妳也一樣。", py: "Búbì kèqì, nǐ yě yíyàng.", vi: "Không cần khách sáo, cậu cũng vậy mà." },
+                    { zh: "「謝謝你！」「不必客氣！」", py: "“Xièxie nǐ!” “Búbì kèqì!”", vi: "“Cảm ơn bạn!” “Không cần khách sáo!”" },
+                    { zh: "幫你是應該的，不必客氣。", py: "Bāng nǐ shì yīnggāi de, búbì kèqì.", vi: "Giúp bạn là điều nên làm, đừng khách sáo." }
+                ]
+            },
+            {
+                stt: 23, word: "太客氣", pinyin: "tài kèqì", pos: "Cụm từ", meaning: "Khách sáo quá rồi",
+                examples: [
+                    { zh: "妳太客氣了！", py: "Nǐ tài kèqì le!", vi: "Cậu khách sáo quá rồi!" },
+                    { zh: "你送我禮物，太客氣了！", py: "Nǐ sòng wǒ lǐwù, tài kèqì le!", vi: "Bạn tặng quà mình, khách sáo quá rồi!" },
+                    { zh: "不用那麼多禮物，你太客氣了！", py: "Bú yòng nàme duō lǐwù, nǐ tài kèqì le!", vi: "Không cần nhiều quà thế đâu, bạn khách sáo quá rồi!" }
+                ]
+            }
+        ];
+
+        const vocabPart2 = [
+            {
+                stt: 1, word: "禮物", pinyin: "lǐwù", pos: "Danh từ", meaning: "Quà, quà tặng",
+                examples: [
+                    { zh: "這是我給你的禮物。", py: "Zhè shì wǒ gěi nǐ de lǐwù.", vi: "Đây là món quà tớ tặng cậu." },
+                    { zh: "你買了什麼生日禮物？", py: "Nǐ mǎi le shénme shēngrì lǐwù?", vi: "Bạn đã mua quà sinh nhật gì thế?" },
+                    { zh: "她收到一個大禮物。", py: "Tā shōudào yí ge dà lǐwù.", vi: "Cô ấy nhận được một món quà lớn." }
+                ]
+            },
+            {
+                stt: 2, word: "今年", pinyin: "jīnnián", pos: "Danh từ", meaning: "Năm nay",
+                examples: [
+                    { zh: "今年有臺灣朋友給我過生日。", py: "Jīnnián yǒu Táiwān péngyǒu gěi wǒ guò shēngrì.", vi: "Năm nay có bạn Đài Loan tổ chức sinh nhật cho tớ." },
+                    { zh: "今年我想去旅行。", py: "Jīnnián wǒ xiǎng qù lǚxíng.", vi: "Năm nay tôi muốn đi du lịch." },
+                    { zh: "你今年學什麼？", py: "Nǐ jīnnián xué shénme?", vi: "Năm nay bạn học gì?" }
+                ]
+            },
+            {
+                stt: 3, word: "訂", pinyin: "dìng", pos: "Động từ", meaning: "Đặt (mua, chỗ, hàng...)",
+                examples: [
+                    { zh: "我已經訂了豬腳麵線和蛋。", py: "Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn.", vi: "Tớ đã đặt chân giò, mì sợi và trứng rồi." },
+                    { zh: "今天我也訂了一個生日蛋糕。", py: "Jīntiān wǒ yě dìng le yí ge shēngrì dàngāo.", vi: "Hôm nay tớ cũng đặt một chiếc bánh sinh nhật." },
+                    { zh: "你訂高鐵車票了嗎？", py: "Nǐ dìng gāotiě chēpiào le ma?", vi: "Bạn đã đặt vé tàu cao tốc chưa?" }
+                ]
+            },
+            {
+                stt: 4, word: "了", pinyin: "le", pos: "Trợ từ", meaning: "Trợ từ tình thái (đã)",
+                examples: [
+                    { zh: "我已經訂了豬腳麵線和蛋。", py: "Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn.", vi: "Tớ đã đặt chân giò, mì sợi và trứng rồi." },
+                    { zh: "我吃晚飯了。", py: "Wǒ chī wǎnfàn le.", vi: "Tôi ăn cơm tối rồi." },
+                    { zh: "她來了嗎？", py: "Tā lái le ma?", vi: "Cô ấy đến chưa?" }
+                ]
+            },
+            {
+                stt: 5, word: "豬腳", pinyin: "zhūjiǎo", pos: "Danh từ", meaning: "Chân giò heo",
+                examples: [
+                    { zh: "我已經訂了豬腳麵線和蛋。", py: "Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn.", vi: "Tớ đã đặt chân giò, mì sợi và trứng rồi." },
+                    { zh: "我想吃豬腳。", py: "Wǒ xiǎng chī zhūjiǎo.", vi: "Tôi muốn ăn chân giò heo." },
+                    { zh: "臺灣的豬腳很好吃。", py: "Táiwān de zhūjiǎo hěn hǎochī.", vi: "Chân giò heo Đài Loan rất ngon." }
+                ]
+            },
+            {
+                stt: 6, word: "麵線", pinyin: "miànxiàn", pos: "Danh từ", meaning: "Mì sợi nhỏ (Mì trường thọ)",
+                examples: [
+                    { zh: "我已經訂了豬腳麵線和蛋。", py: "Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn.", vi: "Tớ đã đặt chân giò, mì sợi và trứng rồi." },
+                    { zh: "生日要吃麵線。", py: "Shēngrì yào chī miànxiàn.", vi: "Sinh nhật phải ăn mì sợi nhỏ." },
+                    { zh: "這家店的麵線很好吃。", py: "Zhè jiā diàn de miànxiàn hěn hǎochī.", vi: "Mì sợi quán này rất ngon." }
+                ]
+            },
+            {
+                stt: 7, word: "蛋", pinyin: "dàn", pos: "Danh từ", meaning: "Trứng",
+                examples: [
+                    { zh: "我已經訂了豬腳麵線和蛋。", py: "Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn.", vi: "Tớ đã đặt chân giò, mì sợi và trứng rồi." },
+                    { zh: "我早餐吃了一個蛋。", py: "Wǒ zǎocān chī le yí ge dàn.", vi: "Bữa sáng tôi ăn một quả trứng." },
+                    { zh: "這個蛋很新鮮。", py: "Zhège dàn hěn xīnxiān.", vi: "Quả trứng này rất tươi." }
+                ]
+            },
+            {
+                stt: 8, word: "一點", pinyin: "yìdiǎn", pos: "Lượng từ", meaning: "Một chút",
+                examples: [
+                    { zh: "等一下你多吃一點。", py: "Děng yíxià nǐ duō chī yìdiǎn.", vi: "Lát nữa cậu ăn nhiều một chút nhé." },
+                    { zh: "請給我一點水。", py: "Qǐng gěi wǒ yìdiǎn shuǐ.", vi: "Xin cho tôi một chút nước." },
+                    { zh: "你可以說慢一點嗎？", py: "Nǐ kěyǐ shuō màn yìdiǎn ma?", vi: "Bạn có thể nói chậm một chút được không?" }
+                ]
+            },
+            {
+                stt: 9, word: "傳統", pinyin: "chuántǒng", pos: "Danh từ / Tính từ", meaning: "Truyền thống",
+                examples: [
+                    { zh: "對啊！這是傳統。", py: "Duì a! Zhè shì chuántǒng.", vi: "Đúng vậy! Đây là truyền thống." },
+                    { zh: "我喜歡傳統文化。", py: "Wǒ xǐhuān chuántǒng wénhuà.", vi: "Tôi thích văn hóa truyền thống." },
+                    { zh: "傳統食物很好吃。", py: "Chuántǒng shíwù hěn hǎochī.", vi: "Món ăn truyền thống rất ngon." }
+                ]
+            },
+            {
+                stt: 10, word: "年輕", pinyin: "niánqīng", pos: "Tính từ", meaning: "Trẻ, trẻ tuổi",
+                examples: [
+                    { zh: "現在大部分年輕人過生日不吃這些東西了。", py: "Xiànzài dà bùfèn niánqīngrén guò shēngrì bù chī zhèxiē dōngxī le.", vi: "Bây giờ phần lớn người trẻ tổ chức sinh nhật không ăn những món này nữa rồi." },
+                    { zh: "年輕人喜歡用手機。", py: "Niánqīngrén xǐhuān yòng shǒujī.", vi: "Người trẻ thích dùng điện thoại." },
+                    { zh: "這一位老師很年輕也很熱心。", py: "Zhè yí wèi lǎoshī hěn niánqīng yě hěn rèxīn.", vi: "Thầy giáo này rất trẻ cũng rất nhiệt tình." }
+                ]
+            },
+            {
+                stt: 11, word: "蛋糕", pinyin: "dàngāo", pos: "Danh từ", meaning: "Bánh kem, bánh ga-tô",
+                examples: [
+                    { zh: "跟你們一樣，吃蛋糕。", py: "Gēn nǐmen yíyàng, chī dàngāo.", vi: "Giống các cậu thôi, ăn bánh kem." },
+                    { zh: "今天我也訂了一個生日蛋糕。", py: "Jīntiān wǒ yě dìng le yí ge shēngrì dàngāo.", vi: "Hôm nay tớ cũng đặt một chiếc bánh sinh nhật." },
+                    { zh: "這家店的蛋糕很好吃。", py: "Zhè jiā diàn de dàngāo hěn hǎochī.", vi: "Bánh kem của quán này rất ngon." }
+                ]
+            },
+            {
+                stt: 12, word: "對", pinyin: "duì", pos: "Giới từ / Động từ", meaning: "Đối với; đúng",
+                examples: [
+                    { zh: "妳對我真好。", py: "Nǐ duì wǒ zhēn hǎo.", vi: "Cậu đối với tớ tốt thật đấy." },
+                    { zh: "他對我很好。", py: "Tā duì wǒ hěn hǎo.", vi: "Anh ấy đối với tôi rất tốt." },
+                    { zh: "這個答案是對的。", py: "Zhège dá'àn shì duì de.", vi: "Đáp án này là đúng." }
+                ]
+            },
+            {
+                stt: 13, word: "祝", pinyin: "zhù", pos: "Động từ", meaning: "Chúc, chúc mừng",
+                examples: [
+                    { zh: "安同，祝你生日快樂、萬事如意、心想事成。", py: "Āntóng, zhù nǐ shēngrì kuàilè, wànshì rúyì, xīnxiǎng shìchéng.", vi: "An Đồng, chúc cậu sinh nhật vui vẻ, vạn sự như ý, tâm nghĩ việc thành." },
+                    { zh: "祝大家新年快樂！", py: "Zhù dàjiā xīnnián kuàilè!", vi: "Chúc mọi người năm mới vui vẻ!" },
+                    { zh: "祝你考試順利！", py: "Zhù nǐ kǎoshì shùnlì!", vi: "Chúc bạn thi cử thuận lợi!" }
+                ]
+            },
+            {
+                stt: 14, word: "哪裡，哪裡", pinyin: "nǎlǐ, nǎlǐ", pos: "Cụm từ", meaning: "Đâu có đâu (khiêm tốn khi được khen)",
+                examples: [
+                    { zh: "哪裡，哪裡！這是我給你的禮物。", py: "Nǎlǐ, nǎlǐ! Zhè shì wǒ gěi nǐ de lǐwù.", vi: "Đâu có đâu! Đây là món quà tớ tặng cậu." },
+                    { zh: "「你中文說得很好！」「哪裡，哪裡，我還在學。」", py: "“Nǐ Zhōngwén shuō de hěn hǎo!” “Nǎlǐ, nǎlǐ, wǒ hái zài xué.”", vi: "“Bạn nói tiếng Trung giỏi lắm!” “Đâu có đâu, mình vẫn đang học mà.”" },
+                    { zh: "哪裡，哪裡，我只是試試看。", py: "Nǎlǐ, nǎlǐ, wǒ zhǐshì shìshì kàn.", vi: "Đâu có đâu, mình chỉ thử làm xem thôi." }
+                ]
+            },
+            {
+                stt: 15, word: "大部分", pinyin: "dàbùfèn", pos: "Cụm từ", meaning: "Phần lớn, đa số",
+                examples: [
+                    { zh: "現在大部分年輕人過生日不吃這些東西了。", py: "Xiànzài dà bùfèn niánqīngrén guò shēngrì bù chī zhèxiē dōngxī le.", vi: "Bây giờ phần lớn người trẻ tổ chức sinh nhật không ăn những món này nữa rồi." },
+                    { zh: "大部分學生喜歡中文課。", py: "Dà bùfèn xuéshēng xǐhuān Zhōngwén kè.", vi: "Phần lớn sinh viên thích lớp tiếng Trung." },
+                    { zh: "大部分人早上八點上班。", py: "Dà bùfèn rén zǎoshang bā diǎn shàngbān.", vi: "Phần lớn mọi người 8 giờ sáng đi làm." }
+                ]
+            },
+            {
+                stt: 16, word: "萬事如意", pinyin: "wànshì rúyì", pos: "Cụm từ", meaning: "Vạn sự như ý",
+                examples: [
+                    { zh: "祝你生日快樂、萬事如意、心想事成。", py: "Zhù nǐ shēngrì kuàilè, wànshì rúyì, xīnxiǎng shìchéng.", vi: "Chúc bạn sinh nhật vui vẻ, vạn sự như ý, tâm nghĩ việc thành." },
+                    { zh: "新年快樂，萬事如意！", py: "Xīnnián kuàilè, wànshì rúyì!", vi: "Năm mới vui vẻ, vạn sự như ý!" },
+                    { zh: "我們都希望他萬事如意。", py: "Wǒmen dōu xīwàng tā wànshì rúyì.", vi: "Chúng tôi đều hy vọng anh ấy vạn sự như ý." }
+                ]
+            },
+            {
+                stt: 17, word: "心想事成", pinyin: "xīnxiǎng shìchéng", pos: "Cụm từ", meaning: "Tâm nghĩ việc thành (ước gì được nấy)",
+                examples: [
+                    { zh: "祝你生日快樂、萬事如意、心想事成。", py: "Zhù nǐ shēngrì kuàilè, wànshì rúyì, xīnxiǎng shìchéng.", vi: "Chúc bạn sinh nhật vui vẻ, vạn sự như ý, tâm nghĩ việc thành." },
+                    { zh: "希望你心想事成！", py: "Xīwàng nǐ xīnxiǎng shìchéng!", vi: "Hy vọng bạn tâm nghĩ việc thành!" },
+                    { zh: "祝你每天都心想事成。", py: "Zhù nǐ měitiān dōu xīnxiǎng shìchéng.", vi: "Chúc bạn ngày nào cũng tâm nghĩ việc thành." }
+                ]
+            }
+        ];
+
+        /* --------------------------------------------------------------------- */
+        /* 3. GRAMMAR DATA (8 CHỦ ĐỀ × 10 VÍ DỤ TÍCH LŨY BÀI 1–13 = 80 CÂU)      */
+        /* --------------------------------------------------------------------- */
+        const grammarPoints = [
+            {
+                id: 1,
+                title: "1. Chúc mừng sinh nhật & Lời chúc tốt đẹp: 生日快樂, 過生日, 祝...",
+                explain: "• 「過生日」(tổ chức/đón sinh nhật): 給 + Người + 過生日 (tổ chức sinh nhật cho ai).\n• Lời chúc mẫu: 「祝 + Người + 生日快樂、萬事如意、心想事成」.",
+                structures: [
+                    "給 + Người + 過生日 (Tổ chức sinh nhật cho ai)",
+                    "祝 + Người + 生日快樂 / 萬事如意 / 心想事成"
+                ],
+                examples: [
+                    { zh: "安同，祝你生日快樂、萬事如意、心想事成。", py: "Āntóng, zhù nǐ shēngrì kuàilè, wànshì rúyì, xīnxiǎng shìchéng.", vi: "An Đồng, chúc cậu sinh nhật vui vẻ, vạn sự như ý, tâm nghĩ việc thành.", tokens: ["安同，", "祝你", "生日快樂、", "萬事如意、", "心想事成。"] },
+                    { zh: "明天我想請你吃晚飯，給你過生日。", py: "Míngtiān wǒ xiǎng qǐng nǐ chī wǎnfàn, gěi nǐ guò shēngrì.", vi: "Ngày mai tớ muốn mời cậu ăn tối, tổ chức sinh nhật cho cậu.", tokens: ["明天我想", "請你吃晚飯，", "給", "你", "過生日。"] },
+                    { zh: "今年有臺灣朋友給我過生日。", py: "Jīnnián yǒu Táiwān péngyǒu gěi wǒ guò shēngrì.", vi: "Năm nay có bạn Đài Loan tổ chức sinh nhật cho tớ.", tokens: ["今年有", "臺灣朋友", "給", "我", "過生日。"] },
+                    { zh: "明天是你的生日，對不對？", py: "Míngtiān shì nǐ de shēngrì, duì bù duì?", vi: "Ngày mai là sinh nhật cậu, đúng không?", tokens: ["明天是", "你的", "生日，", "對不對", "？"] },
+                    { zh: "祝大家新年快樂、萬事如意！", py: "Zhù dàjiā xīnnián kuàilè, wànshì rúyì!", vi: "Chúc mọi người năm mới vui vẻ, vạn sự như ý!", tokens: ["祝大家", "新年快樂、", "萬事如意", "！"] },
+                    { zh: "我們一起唱生日快樂歌吧！", py: "Wǒmen yìqǐ chàng shēngrì kuàilè gē ba!", vi: "Chúng ta cùng hát bài chúc mừng sinh nhật nhé!", tokens: ["我們一起", "唱", "生日快樂歌", "吧", "！"] },
+                    { zh: "我祝你考試順利、心想事成。", py: "Wǒ zhù nǐ kǎoshì shùnlì, xīnxiǎng shìchéng.", vi: "Tôi chúc bạn thi cử thuận lợi, tâm nghĩ việc thành.", tokens: ["我祝你", "考試順利、", "心想事成", "。"] },
+                    { zh: "他送我一個生日禮物，祝我生日快樂。", py: "Tā sòng wǒ yí ge shēngrì lǐwù, zhù wǒ shēngrì kuàilè.", vi: "Anh ấy tặng tôi một món quà sinh nhật và chúc tôi sinh nhật vui vẻ.", tokens: ["他送我", "一個生日禮物，", "祝我", "生日快樂", "。"] },
+                    { zh: "你什麼時候過生日？", py: "Nǐ shénme shíhou guò shēngrì?", vi: "Khi nào bạn đón sinh nhật?", tokens: ["你", "什麼時候", "過生日", "？"] },
+                    { zh: "謝謝你給我過生日，我真開心！", py: "Xièxie nǐ gěi wǒ guò shēngrì, wǒ zhēn kāixīn!", vi: "Cảm ơn bạn đã tổ chức sinh nhật cho mình, mình vui thật đấy!", tokens: ["謝謝你", "給", "我", "過生日，", "我真開心！"] }
+                ]
+            },
+            {
+                id: 2,
+                title: "2. Hướng quay về「回來」 & Vị trí「門口」(Cổng / Cửa ra vào)",
+                explain: "• 「從 + Nơi đi + 回來」: Trở về từ nơi nào đó (hướng về phía người nói): 我剛從臺東回來 (Tớ vừa từ Đài Đông trở về).\n• 「在 + Địa điểm + 門口 + 等/站...」: Đợi / đứng ở cổng hoặc cửa ra vào của địa điểm nào.",
+                structures: [
+                    "從 + Địa điểm + 回來 (Trở về từ...)",
+                    "在 + Địa điểm + 門口 + Động từ"
+                ],
+                examples: [
+                    { zh: "我沒去花蓮，我剛從臺東回來。", py: "Wǒ méi qù Huālián, wǒ gāng cóng Táidōng huílái.", vi: "Tớ không đi Hoa Liên, tớ vừa mới từ Đài Đông về.", tokens: ["我沒去花蓮，", "我剛", "從臺東", "回來", "。"] },
+                    { zh: "好，我會在學校門口等妳。", py: "Hǎo, wǒ huì zài xuéxiào ménkǒu děng nǐ.", vi: "Được, tớ sẽ đợi cậu ở cổng trường.", tokens: ["好，", "我會", "在學校", "門口", "等妳。"] },
+                    { zh: "學校門口有很多車。", py: "Xuéxiào ménkǒu yǒu hěn duō chē.", vi: "Ở cổng trường có rất nhiều xe.", tokens: ["學校", "門口", "有很多車", "。"] },
+                    { zh: "你什麼時候從公司回來？", py: "Nǐ shénme shíhou cóng gōngsī huílái?", vi: "Khi nào bạn từ công ty trở về?", tokens: ["你", "什麼時候", "從公司", "回來", "？"] },
+                    { zh: "他站在門口等朋友。", py: "Tā zhàn zài ménkǒu děng péngyǒu.", vi: "Anh ấy đang đứng ở cửa ra vào đợi bạn.", tokens: ["他", "站在", "門口", "等朋友", "。"] },
+                    { zh: "我剛從圖書館回來，現在有點累。", py: "Wǒ gāng cóng túshūguǎn huílái, xiànzài yǒudiǎn lèi.", vi: "Tôi vừa từ thư viện về, bây giờ hơi mệt một chút.", tokens: ["我剛", "從圖書館", "回來，", "現在有點累", "。"] },
+                    { zh: "我們在旅館門口見面吧！", py: "Wǒmen zài lǚguǎn ménkǒu jiànmiàn ba!", vi: "Chúng ta gặp nhau ở cổng khách sạn nhé!", tokens: ["我們", "在旅館", "門口", "見面吧", "！"] },
+                    { zh: "弟弟晚上七點才從學校回來。", py: "Dìdi wǎnshàng qī diǎn cái cóng xuéxiào huílái.", vi: "7 giờ tối em trai mới từ trường trở về.", tokens: ["弟弟晚上七點", "才", "從學校", "回來", "。"] },
+                    { zh: "門口有一隻很可愛的小狗。", py: "Ménkǒu yǒu yì zhī hěn kě'ài de xiǎogǒu.", vi: "Ở cửa ra vào có một chú chó nhỏ rất đáng yêu.", tokens: ["門口", "有一隻", "很可愛的", "小狗", "。"] },
+                    { zh: "他從臺南坐高鐵回來了。", py: "Tā cóng Táinán zuò gāotiě huílái le.", vi: "Anh ấy đi tàu cao tốc từ Đài Nam trở về rồi.", tokens: ["他", "從臺南", "坐高鐵", "回來了", "。"] }
+                ]
+            },
+            {
+                id: 3,
+                title: "3. Quên & Nhớ:「忘(了)」(wàng le) &「記得」(jìde) &「當然」(dāngrán)",
+                explain: "• 「怎麼 + 忘了！」: Dùng để cảm thán đầy ngạc nhiên/tiếc nuối: 「我怎麼忘了！」 (Sao mình lại quên mất!).\n• 「記得」(nhớ) & 「當然」(tất nhiên): 謝謝妳還記得 (Cảm ơn cậu vẫn nhớ) — 當然記得！ (Tất nhiên là nhớ rồi!).",
+                structures: [
+                    "Chủ ngữ + 怎麼 + 忘了 + (Tân ngữ)！",
+                    "當然 + 記得 / 知道 / 可以！"
+                ],
+                examples: [
+                    { zh: "啊，我怎麼忘了！最近太忙了，謝謝妳還記得。", py: "A, wǒ zěnme wàng le! Zuìjìn tài máng le, xièxiè nǐ hái jìde.", vi: "Ôi, sao mình lại quên mất! Dạo này bận quá, cảm ơn cậu vẫn nhớ.", tokens: ["啊，", "我怎麼", "忘了！", "最近太忙了，", "謝謝妳還記得。"] },
+                    { zh: "當然記得！", py: "Dāngrán jìde!", vi: "Tất nhiên là nhớ rồi!", tokens: ["當然", "記得", "！"] },
+                    { zh: "我忘了帶生日禮物。", py: "Wǒ wàng le dài shēngrì lǐwù.", vi: "Tôi quên mang quà sinh nhật rồi.", tokens: ["我", "忘了", "帶生日禮物", "。"] },
+                    { zh: "別忘了今天下午兩點去旅館！", py: "Bié wàng le jīntiān xiàwǔ liǎng diǎn qù lǚguǎn!", vi: "Đừng quên 2 giờ chiều nay đến khách sạn nhé!", tokens: ["別", "忘了", "今天下午兩點", "去旅館", "！"] },
+                    { zh: "你還記得我嗎？——當然記得！", py: "Nǐ hái jìde wǒ ma? — Dāngrán jìde!", vi: "Bạn còn nhớ tôi không? — Tất nhiên là nhớ!", tokens: ["你還", "記得", "我嗎？", "——", "當然記得！"] },
+                    { zh: "我怎麼忘了今天要付房租！", py: "Wǒ zěnme wàng le jīntiān yào fù fángzū!", vi: "Sao mình lại quên mất hôm nay phải trả tiền thuê nhà!", tokens: ["我怎麼", "忘了", "今天要", "付房租", "！"] },
+                    { zh: "我當然知道臺灣的夜市很有名。", py: "Wǒ dāngrán zhīdào Táiwān de yèshì hěn yǒumíng.", vi: "Tất nhiên là tôi biết chợ đêm Đài Loan rất nổi tiếng.", tokens: ["我", "當然", "知道", "臺灣的夜市很有名", "。"] },
+                    { zh: "請你記得帶錢和手機。", py: "Qǐng nǐ jìde dài qián hé shǒujī.", vi: "Xin bạn nhớ mang tiền và điện thoại.", tokens: ["請你", "記得", "帶錢", "和手機", "。"] },
+                    { zh: "他忘了今天是星期六。", py: "Tā wàng le jīntiān shì xīngqíliù.", vi: "Cậu ấy quên mất hôm nay là thứ Bảy.", tokens: ["他", "忘了", "今天是", "星期六", "。"] },
+                    { zh: "明天要上課，你當然要去學校！", py: "Míngtiān yào shàngkè, nǐ dāngrán yào qù xuéxiào!", vi: "Ngày mai phải đi học, tất nhiên bạn phải đến trường!", tokens: ["明天要上課，", "你", "當然", "要去學校", "！"] }
+                ]
+            },
+            {
+                id: 4,
+                title: "4. Phó từ「那麼」(nàme), Tính từ「熱心」(rèxīn) &「一樣」(yíyàng - Giống nhau)",
+                explain: "• 「那麼 + Tính từ」(đến mức đó / rất...): 你那麼熱心教我西班牙文 (cậu nhiệt tình dạy tớ tiếng Tây Ban Nha đến thế).\n• 「A 跟/和 B 一樣」(A giống B): 妳也一樣 (Cậu cũng vậy); 跟你們一樣，吃蛋糕 (Giống các cậu, ăn bánh kem).",
+                structures: [
+                    "Chủ ngữ + 那麼 + Tính từ + (Động từ)",
+                    "A + 跟 / 和 + B + 一樣"
+                ],
+                examples: [
+                    { zh: "語言交換的時候，你那麼熱心教我西班牙文。", py: "Yǔyán jiāohuàn de shíhou, nǐ nàme rèxīn jiāo wǒ Xībānyá wén.", vi: "Lúc trao đổi ngôn ngữ, cậu rất nhiệt tình dạy tớ tiếng Tây Ban Nha.", tokens: ["語言交換的時候，", "你", "那麼", "熱心", "教我西班牙文。"] },
+                    { zh: "不必客氣，妳也一樣。", py: "Búbì kèqì, nǐ yě yíyàng.", vi: "Không cần khách sáo, cậu cũng vậy mà.", tokens: ["不必客氣，", "妳", "也", "一樣", "。"] },
+                    { zh: "跟你們一樣，吃蛋糕。", py: "Gēn nǐmen yíyàng, chī dàngāo.", vi: "Giống các cậu thôi, ăn bánh kem.", tokens: ["跟你們", "一樣", "，", "吃蛋糕", "。"] },
+                    { zh: "他是一個非常熱心的人。", py: "Tā shì yí ge fēicháng rèxīn de rén.", vi: "Anh ấy là một người vô cùng nhiệt tình.", tokens: ["他", "是一個", "非常", "熱心", "的人。"] },
+                    { zh: "今天的天氣那麼熱，我們去喝飲料吧！", py: "Jīntiān de tiānqì nàme rè, wǒmen qù hē yǐnliào ba!", vi: "Thời tiết hôm nay nóng đến thế, chúng ta đi uống nước giải khát nhé!", tokens: ["今天的天氣", "那麼", "熱，", "我們去喝飲料吧", "！"] },
+                    { zh: "中文和西班牙文不一樣。", py: "Zhōngwén hé Xībānyá wén bù yíyàng.", vi: "Tiếng Trung và tiếng Tây Ban Nha không giống nhau.", tokens: ["中文", "和", "西班牙文", "不", "一樣", "。"] },
+                    { zh: "我吃的和你吃的一樣。", py: "Wǒ chī de hé nǐ chī de yíyàng.", vi: "Món tôi ăn giống với món bạn ăn.", tokens: ["我吃的", "和", "你吃的", "一樣", "。"] },
+                    { zh: "你那麼忙，怎麼還來幫我？", py: "Nǐ nàme máng, zěnme hái lái bāng wǒ?", vi: "Bạn bận đến thế, sao còn đến giúp tôi?", tokens: ["你", "那麼", "忙，", "怎麼還來幫我", "？"] },
+                    { zh: "老師對學生很熱心。", py: "Lǎoshī duì xuéshēng hěn rèxīn.", vi: "Thầy giáo đối với học sinh rất nhiệt tình.", tokens: ["老師", "對學生", "很", "熱心", "。"] },
+                    { zh: "我們的想法一樣。", py: "Wǒmen de xiǎngfǎ yíyàng.", vi: "Cách nghĩ của chúng ta giống nhau.", tokens: ["我們的想法", "一樣", "。"] }
+                ]
+            },
+            {
+                id: 5,
+                title: "5. Ước lượng thời gian & số lượng với「左右」(zuǒyòu - Khoảng / Xấp xỉ)",
+                explain: "「左右」 đặt SAU số từ / thời gian / lượng từ để biểu thị khoảng chừng, xấp xỉ (ví dụ: 五點左右 = khoảng 5 giờ, 三個月左右 = khoảng 3 tháng).",
+                structures: [
+                    "Giờ / Số lượng + 左右 (Khoảng ...)"
+                ],
+                examples: [
+                    { zh: "大概幾點？——五點左右。", py: "Dàgài jǐ diǎn? — Wǔ diǎn zuǒyòu.", vi: "Khoảng mấy giờ? — Khoảng 5 giờ.", tokens: ["大概幾點？", "——", "五點", "左右", "。"] },
+                    { zh: "我們八點左右出發。", py: "Wǒmen bā diǎn zuǒyòu chūfā.", vi: "Chúng tôi xuất phát khoảng 8 giờ.", tokens: ["我們", "八點", "左右", "出發", "。"] },
+                    { zh: "我們在臺灣學了三個月左右。", py: "Wǒmen xué le sān ge yuè zuǒyòu.", vi: "Chúng tôi đã học ở Đài Loan khoảng ba tháng.", tokens: ["我們學了", "三個月", "左右", "。"] },
+                    { zh: "這部電影兩個鐘頭左右。", py: "Zhè bù diànyǐng liǎng ge zhōngtóu zuǒyòu.", vi: "Bộ phim này dài khoảng 2 tiếng đồng hồ.", tokens: ["這部電影", "兩個鐘頭", "左右", "。"] },
+                    { zh: "他明天下午三點左右到。", py: "Tā míngtiān xiàwǔ sān diǎn zuǒyòu dào.", vi: "Anh ấy đến vào khoảng 3 giờ chiều mai.", tokens: ["他明天下午", "三點", "左右", "到", "。"] },
+                    { zh: "那家餐廳有五十個人左右。", py: "Nà jiā cāntīng yǒu wǔshí ge rén zuǒyòu.", vi: "Nhà hàng đó có khoảng 50 người.", tokens: ["那家餐廳有", "五十個人", "左右", "。"] },
+                    { zh: "我每天晚上十一點左右睡覺。", py: "Wǒ měitiān wǎnshàng shíyī diǎn zuǒyòu shuìjiào.", vi: "Mỗi tối tôi đi ngủ vào khoảng 11 giờ.", tokens: ["我每天晚上", "十一點", "左右", "睡覺", "。"] },
+                    { zh: "從臺北到臺南坐高鐵一個半鐘頭左右。", py: "Cóng Táiběi dào Táinán zuò gāotiě yí ge bàn zhōngtóu zuǒyòu.", vi: "Từ Đài Bắc đến Đài Nam đi tàu cao tốc khoảng 1 tiếng rưỡi.", tokens: ["從臺北到臺南坐高鐵", "一個半鐘頭", "左右", "。"] },
+                    { zh: "他二十歲左右。", py: "Tā èrshí suì zuǒyòu.", vi: "Cậu ấy khoảng 20 tuổi.", tokens: ["他", "二十歲", "左右", "。"] },
+                    { zh: "我們下午四點左右去逛夜市吧！", py: "Wǒmen xiàwǔ sì diǎn zuǒyòu qù guàng yèshì ba!", vi: "Khoảng 4 giờ chiều chúng ta đi dạo chợ đêm nhé!", tokens: ["我們下午", "四點", "左右", "去逛夜市吧", "！"] }
+                ]
+            },
+            {
+                id: 6,
+                title: "6. Động từ「訂」(dìng - Đặt), Trợ từ「了」(le) & Lượng từ「一點」(Một chút)",
+                explain: "• 「訂 + Tân ngữ + 了」: Đã đặt món gì / chỗ nào / bánh gì rồi.\n• 「多 + Động từ + 一點」: Làm gì đó nhiều hơn một chút (等一下你多吃一點 = Lát nữa cậu ăn nhiều một chút nhé).",
+                structures: [
+                    "Chủ ngữ + (已經) + 訂 + Tân ngữ + 了",
+                    "多 + Động từ + 一點 (Làm gì nhiều hơn một chút)"
+                ],
+                examples: [
+                    { zh: "我已經訂了豬腳麵線和蛋。等一下你多吃一點。", py: "Wǒ yǐjīng dìng le zhūjiǎo miànxiàn hé dàn. Děng yíxià nǐ duō chī yìdiǎn.", vi: "Tớ đã đặt chân giò, mì sợi và trứng rồi. Lát nữa cậu ăn nhiều một chút nhé.", tokens: ["我已經", "訂了", "豬腳麵線和蛋。", "等一下你", "多吃一點", "。"] },
+                    { zh: "今天我也訂了一個生日蛋糕。", py: "Jīntiān wǒ yě dìng le yí ge shēngrì dàngāo.", vi: "Hôm nay tớ cũng đặt một chiếc bánh sinh nhật.", tokens: ["今天我也", "訂了", "一個", "生日蛋糕", "。"] },
+                    { zh: "你訂高鐵車票了嗎？", py: "Nǐ dìng gāotiě chēpiào le ma?", vi: "Bạn đã đặt vé tàu cao tốc chưa?", tokens: ["你", "訂", "高鐵車票", "了嗎", "？"] },
+                    { zh: "他幫我訂了餐廳的位子。", py: "Tā bāng wǒ dìng le cāntīng de wèizi.", vi: "Anh ấy đặt giúp tôi chỗ ngồi ở nhà hàng rồi.", tokens: ["他幫我", "訂了", "餐廳的", "位子", "。"] },
+                    { zh: "天氣冷了，你多穿一點衣服吧！", py: "Tiānqì lěng le, nǐ duō chuān yìdiǎn yīfu ba!", vi: "Trời lạnh rồi, bạn mặc thêm nhiều quần áo một chút nhé!", tokens: ["天氣冷了，", "你", "多穿一點", "衣服吧", "！"] },
+                    { zh: "我訂了一個巧克力蛋糕。", py: "Wǒ dìng le yí ge qiǎokèlì dàngāo.", vi: "Tôi đã đặt một chiếc bánh kem sô-cô-la.", tokens: ["我", "訂了", "一個", "巧克力蛋糕", "。"] },
+                    { zh: "想學好中文，就要多說一點。", py: "Xiǎng xué hǎo Zhōngwén, jiù yào duō shuō yìdiǎn.", vi: "Muốn học giỏi tiếng Trung thì phải nói nhiều hơn một chút.", tokens: ["想學好中文，", "就要", "多說一點", "。"] },
+                    { zh: "我們已經訂好旅館了。", py: "Wǒmen yǐjīng dìng hǎo lǚguǎn le.", vi: "Chúng tôi đã đặt xong khách sạn rồi.", tokens: ["我們已經", "訂好", "旅館", "了", "。"] },
+                    { zh: "這家店的麵線很好吃，你多吃一點！", py: "Zhè jiā diàn de miànxiàn hěn hǎochī, nǐ duō chī yìdiǎn!", vi: "Mì sợi quán này rất ngon, bạn ăn nhiều một chút đi!", tokens: ["這家店的麵線很好吃，", "你", "多吃一點", "！"] },
+                    { zh: "她訂了一杯熱烏龍茶。", py: "Tā dìng le yì bēi rè wūlóngchá.", vi: "Cô ấy đã đặt một ly trà Ô Long nóng.", tokens: ["她", "訂了", "一杯", "熱烏龍茶", "。"] }
+                ]
+            },
+            {
+                id: 7,
+                title: "7. Cách nói khiêm tốn「哪裡，哪裡」& Khách sáo「不必客氣 / 太客氣了」",
+                explain: "• 「哪裡，哪裡」(Đâu có đâu): Dùng để khiêm tốn đáp lại lời khen ngợi hoặc cảm ơn (哪裡，哪裡！這是我給你的禮物).\n• 「太客氣了！」: Khách sáo quá rồi! Đáp lại bằng 「不必客氣」(Không cần khách sáo).",
+                structures: [
+                    "哪裡，哪裡！...",
+                    "你太客氣了！— 不必客氣！"
+                ],
+                examples: [
+                    { zh: "哪裡，哪裡！這是我給你的禮物。", py: "Nǎlǐ, nǎlǐ! Zhè shì wǒ gěi nǐ de lǐwù.", vi: "Đâu có đâu! Đây là món quà tớ tặng cậu.", tokens: ["哪裡，哪裡！", "這", "是", "我給你的", "禮物。"] },
+                    { zh: "妳太客氣了！", py: "Nǐ tài kèqì le!", vi: "Cậu khách sáo quá rồi!", tokens: ["妳", "太客氣了", "！"] },
+                    { zh: "不必客氣，妳也一樣。", py: "Búbì kèqì, nǐ yě yíyàng.", vi: "Không cần khách sáo, cậu cũng vậy mà.", tokens: ["不必客氣", "，", "妳也", "一樣", "。"] },
+                    { zh: "「你中文說得很好！」「哪裡，哪裡，我還在學。」", py: "“Nǐ Zhōngwén shuō de hěn hǎo!” “Nǎlǐ, nǎlǐ, wǒ hái zài xué.”", vi: "“Bạn nói tiếng Trung giỏi lắm!” “Đâu có đâu, mình vẫn đang học mà.”", tokens: ["“你中文說得很好！”", "“", "哪裡，哪裡", "，我還在學。”"] },
+                    { zh: "你請我吃這麼好的晚餐，太客氣了！", py: "Nǐ qǐng wǒ chī zhème hǎo de wǎncān, tài kèqì le!", vi: "Bạn mời tôi ăn bữa tối ngon thế này, khách sáo quá rồi!", tokens: ["你請我吃這麼好的晚餐，", "太客氣了", "！"] },
+                    { zh: "幫你是應該的，不必客氣。", py: "Bāng nǐ shì yīnggāi de, búbì kèqì.", vi: "Giúp bạn là điều nên làm, đừng khách sáo.", tokens: ["幫你是應該的，", "不必客氣", "。"] },
+                    { zh: "哪裡，哪裡，我只是試試看。", py: "Nǎlǐ, nǎlǐ, wǒ zhǐshì shìshì kàn.", vi: "Đâu có đâu, tôi chỉ thử làm xem thôi.", tokens: ["哪裡，哪裡", "，我只是", "試試看", "。"] },
+                    { zh: "不用那麼多禮物，你太客氣了！", py: "Bú yòng nàme duō lǐwù, nǐ tài kèqì le!", vi: "Không cần nhiều quà thế đâu, bạn khách sáo quá rồi!", tokens: ["不用那麼多禮物，", "你", "太客氣了", "！"] },
+                    { zh: "「謝謝你！」「不必客氣！」", py: "“Xièxie nǐ!” “Búbì kèqì!”", vi: "“Cảm ơn bạn!” “Không cần khách sáo!”", tokens: ["“謝謝你！”", "“", "不必客氣", "！”"] },
+                    { zh: "「你的蛋糕很好吃！」「哪裡，哪裡！」", py: "“Nǐ de dàngāo hěn hǎochī!” “Nǎlǐ, nǎlǐ!”", vi: "“Bánh kem của bạn ngon lắm!” “Đâu có đâu!”", tokens: ["“你的蛋糕很好吃！”", "“", "哪裡，哪裡", "！”"] }
+                ]
+            },
+            {
+                id: 8,
+                title: "8. 「大部分」(Phần lớn),「傳統」(Truyền thống) & Giới từ「對」(Đối với)",
+                explain: "• 「大部分 + Danh từ」(Phần lớn...): 大部分年輕人 (phần lớn người trẻ).\n• 「對 + Người + 很好/不錯」(Đối với ai đó tốt/ổn): 妳對我真好 (Cậu đối với tớ tốt thật đấy).",
+                structures: [
+                    "大部分 + Danh từ + (都 / 不...了)",
+                    "Chủ ngữ + 對 + Người + 很 / 真 + 好"
+                ],
+                examples: [
+                    { zh: "這是傳統，不過，現在大部分年輕人過生日不吃這些東西了。", py: "Zhè shì chuántǒng, búguò, xiànzài dà bùfèn niánqīngrén guò shēngrì bù chī zhèxiē dōngxī le.", vi: "Đây là truyền thống, nhưng bây giờ phần lớn người trẻ tổ chức sinh nhật không ăn những món này nữa rồi.", tokens: ["這是", "傳統，", "不過，現在", "大部分年輕人", "過生日不吃這些東西了。"] },
+                    { zh: "妳對我真好。", py: "Nǐ duì wǒ zhēn hǎo.", vi: "Cậu đối với tớ tốt thật đấy.", tokens: ["妳", "對", "我", "真好", "。"] },
+                    { zh: "大部分學生都很喜歡中文課。", py: "Dà bùfèn xuéshēng dōu hěn xǐhuān Zhōngwén kè.", vi: "Phần lớn sinh viên đều rất thích lớp tiếng Trung.", tokens: ["大部分", "學生", "都很喜歡", "中文課", "。"] },
+                    { zh: "我喜歡臺灣的傳統文化。", py: "Wǒ xǐhuān Táiwān de chuántǒng wénhuà.", vi: "Tôi thích văn hóa truyền thống Đài Loan.", tokens: ["我喜歡", "臺灣的", "傳統", "文化", "。"] },
+                    { zh: "他對朋友非常熱心。", py: "Tā duì péngyǒu fēicháng rèxīn.", vi: "Anh ấy đối với bạn bè vô cùng nhiệt tình.", tokens: ["他", "對", "朋友", "非常熱心", "。"] },
+                    { zh: "大部分人早上八點上班。", py: "Dà bùfèn rén zǎoshang bā diǎn shàngbān.", vi: "Phần lớn mọi người 8 giờ sáng đi làm.", tokens: ["大部分", "人", "早上八點", "上班", "。"] },
+                    { zh: "豬腳麵線是臺灣的傳統食物。", py: "Zhūjiǎo miànxiàn shì Táiwān de chuántǒng shíwù.", vi: "Chân giò mì sợi là món ăn truyền thống của Đài Loan.", tokens: ["豬腳麵線", "是臺灣的", "傳統", "食物", "。"] },
+                    { zh: "中文對她來說不難。", py: "Zhōngwén duì tā lái shuō bù nán.", vi: "Đối với cô ấy thì tiếng Trung không khó.", tokens: ["中文", "對", "她", "來說不難", "。"] },
+                    { zh: "大部分的蛋糕都很甜。", py: "Dà bùfèn de dàngāo dōu hěn tián.", vi: "Phần lớn bánh kem đều rất ngọt.", tokens: ["大部分", "的蛋糕", "都", "很甜", "。"] },
+                    { zh: "房東對我們很好，沒關係。", py: "Fángdōng duì wǒmen hěn hǎo, méi guānxi.", vi: "Chủ nhà đối với chúng tôi rất tốt, không sao đâu.", tokens: ["房東", "對", "我們", "很好，", "沒關係。"] }
+                ]
+            }
+        ];
+
+        /* --------------------------------------------------------------------- */
+        /* 4. 100 LỜI KHEN & 100 LỜI ĐỘNG VIÊN TỪ CHỊ MIMI                       */
+        /* --------------------------------------------------------------------- */
+        const mimiPraises = [
+            "Ting ting! Xuất sắc quá em ơi, chị Mimi thả tim rần rần cho em nè! 💖",
+            "Chuẩn không cần chỉnh! Em ghép câu mượt mà như người Đài Loan bản xứ luôn đó!",
+            "Chị Mimi vỗ tay rào rào! Ngữ pháp Bài 13 này không làm khó được em rồi!",
+            "Quá đỉnh! Một trái tim lấp lánh dành tặng cho sự thông minh của em! ✨",
+            "Tuyệt vời ông mặt trời! Em nắm chắc cách chúc mừng sinh nhật tiếng Trung rồi đấy!",
+            "Chị Mimi tự hào về em quá! Tiếp tục giữ vững phong độ đỉnh cao này nhé!",
+            "Đúng 100%! Não bộ ngôn ngữ của em đang hoạt động siêu tốc độ luôn!",
+            "Giỏi quá đi mất! Chị Mimi gửi ngàn nụ hôn gió và tim hồng cho em nè! 💕",
+            "Không sai một chữ nào! Em học tập trung và tiến bộ nhanh thật sự!",
+            "BINGO! Câu trả lời hoàn hảo đến từng dấu câu luôn em ơi!",
+            "Chị Mimi chấm em 10 điểm thanh lịch và 100 điểm chuẩn xác!",
+            "Ôi trời ơi, sao em có thể ghép nhanh và đúng đến thế nhỉ? Quá siêu!",
+            "Đỉnh của chóp! Ngữ pháp phồn thể Đài Loan gặp em là phải chào thua!",
+            "Chị Mimi nhảy cẫng lên vì vui sướng khi thấy em làm đúng câu này đấy!",
+            "Chuẩn xác từng milimet! Em đúng là ngôi sao sáng của lớp tiếng Trung!",
+            "Tim bay ngập màn hình rồi kìa! Chúc mừng em đã chinh phục câu này!",
+            "Quá xuất thần! Em hiểu sâu bản chất cấu trúc '從...回來' rồi đó!",
+            "Chị Mimi tặng em một tràng pháo tay nồng nhiệt nhất! 👏👏👏",
+            "Thật đáng ngưỡng mộ! Em nhớ từ vựng và ngữ pháp cực kỳ chắc chắn!",
+            "Chính xác tuyệt đối! Cứ đà này TOCFL A1 nằm gọn trong lòng bàn tay em!",
+            "Em làm chị Mimi bất ngờ quá, ghép câu chuẩn xác không tì vết!",
+            "Tuyệt cú mèo! Một bông hoa điểm 10 kèm trái tim đỏ thắm cho em!",
+            "Siêu nhân tiếng Trung là đây chứ đâu! Chị Mimi khen em hết lời luôn!",
+            "Đúng rồi đó em! Cảm giác ngôn ngữ của em rất nhạy bén!",
+            "Chị Mimi thả 1000 trái tim cho sự nỗ lực và thông minh của em!",
+            "Hoàn mỹ! Em sắp xếp các thành phần câu rất logic và tự nhiên!",
+            "Quá giỏi! Chị Mimi tin rằng em sẽ giao tiếp tiếng Trung cực kỳ lưu loát!",
+            "Chính xác! Em vừa ghi thêm một điểm cộng rực rỡ vào bảng thành tích!",
+            "Tuyệt vời! Tốc độ và độ chính xác của em khiến chị Mimi phải trầm trồ!",
+            "Đúng bong! Không gì có thể làm khó được học trò cưng của chị Mimi!",
+            "Chị Mimi gửi lời khen đặc biệt cho trí nhớ siêu phàm của em!",
+            "Rất xuất sắc! Em đã vận dụng nhuần nhuyễn kiến thức từ Bài 1 đến Bài 13!",
+            "Quá chuẩn! Mỗi câu em làm đúng là một bước tiến gần hơn tới Đài Loan!",
+            "Chị Mimi mỉm cười thật tươi vì câu trả lời cực kỳ chuẩn xác của em!",
+            "Hay quá em ơi! Em ghép câu tự nhiên như đang dự tiệc sinh nhật ở Đài Loan vậy!",
+            "Chuẩn đét! Chị Mimi tặng em huy chương vàng ngữ pháp hôm nay!",
+            "Tuyệt diệu! Sự chăm chỉ của em đang đơm hoa kết trái rực rỡ rồi!",
+            "Đúng rồi nè! Chị Mimi thấy tim mình rung rinh vì độ giỏi của em!",
+            "Quá cừ khôi! Em xử lý ước lượng '左右' nhẹ tựa lông hồng!",
+            "Chị Mimi chúc mừng em! Lại thêm một câu trả lời không thể chê vào đâu được!",
+            "Xuất sắc vượt mong đợi! Em đúng là bậc thầy ghép câu rồi!",
+            "Chuẩn xác! Tiếng ting ting vang lên báo hiệu chiến thắng rực rỡ của em!",
+            "Chị Mimi thả tim liên tục cho sự tập trung cao độ của em nè!",
+            "Giỏi xuất sắc! Em đã nắm trọn bí kíp của điểm ngữ pháp này rồi!",
+            "Tuyệt vời! Chị Mimi rất vui khi đồng hành cùng một học viên giỏi như em!",
+            "Đúng hoàn toàn! Em có tố chất học ngoại ngữ cực kỳ tốt luôn!",
+            "Chị Mimi tặng em một chiếc bánh sinh nhật 🎂 kèm lời chúc '生日快樂、萬事如意、心想事成'!",
+            "Quá đỉnh cao! Không một lỗi nhỏ nào lọt qua mắt em được!",
+            "Chính xác 10/10! Em đang tiến bộ từng giây từng phút luôn đó!",
+            "Chị Mimi vỗ tay tán thưởng! Em ghép câu rất chắc tay!",
+            "Thật tuyệt vời! Em đã biến ngữ pháp khó thành trò chơi dễ dàng!",
+            "Đúng rồi em yêu! Chị Mimi gửi ngàn lời khen ngợi tới em!",
+            "Quá xịn xò! Trình độ tiếng Trung phồn thể của em tăng vùn vụt luôn!",
+            "Chuẩn không sai một ly! Chị Mimi tự hào khoe em với cả thế giới!",
+            "Bắn tim chíu chíu! Em làm bài quá ư là xuất sắc!",
+            "Tuyệt vời! Em đã ghi nhớ rất kỹ cách dùng '忘(了)' và '記得'!",
+            "Chị Mimi khen em nức nở! Câu này em ghép cực kỳ mượt!",
+            "Đúng quá trời quá đất! Em đúng là niềm tự hào của chị Mimi!",
+            "Siêu cấp xuất sắc! Chị Mimi tặng em một trái tim siêu to khổng lồ!",
+            "Chính xác! Em đã chinh phục thử thách này một cách ngoạn mục!",
+            "Quá tài năng! Chị Mimi thấy em học tiếng Trung rất có duyên luôn đó!",
+            "Đúng rồi! Sự kiên trì và tỉ mỉ giúp em đạt kết quả hoàn hảo!",
+            "Chị Mimi reo hò cổ vũ em! Tiếp tục phát huy nhé chiến binh ngôn ngữ!",
+            "Hoàn hảo không tì vết! Em ghép câu chuẩn như sách giáo khoa!",
+            "Tuyệt vời lắm! Chị Mimi gửi tặng em cơn mưa tim hồng rực rỡ!",
+            "Quá thông minh! Em nhìn ra ngay trật tự đúng của các mảnh từ!",
+            "Chính xác! Một bát 豬腳麵線 may mắn trường thọ dành thưởng cho em! 🍜",
+            "Chị Mimi khen ngợi tinh thần học tập hăng say và chuẩn xác của em!",
+            "Đúng từng chữ một! Em làm bài chắc chắn quá đi thôi!",
+            "Quá xuất sắc! Chị Mimi biết ngay là em sẽ làm đúng câu này mà!",
+            "Tuyệt hảo! Em đã làm chủ hoàn toàn mẫu câu này rồi đấy!",
+            "Chuẩn xác! Tiếng ting ting ngọt ngào dành riêng cho nỗ lực của em!",
+            "Chị Mimi thả tim không ngớt! Em học nhanh hiểu sâu quá!",
+            "Giỏi quá chừng! Câu trả lời của em sáng bừng cả màn hình luôn!",
+            "Đúng 100% luôn! Chị Mimi chúc mừng thành tích tuyệt vời của em!",
+            "Quá đỉnh! Em sắp xếp từ ngữ mạch lạc và chuẩn xác vô cùng!",
+            "Chị Mimi tặng em điểm tối đa cho sự nhạy bén tuyệt vời này!",
+            "Tuyệt vời! Em đang xây nền móng tiếng Trung cực kỳ vững chắc!",
+            "Chính xác! Không gì làm khó được đôi tay khéo léo và trí óc thông minh của em!",
+            "Chị Mimi vui quá xá! Em làm đúng liên tiếp luôn rồi kìa!",
+            "Quá siêu đẳng! Em nắm bắt quy tắc ngữ pháp nhanh như chớp!",
+            "Đúng rồi đó! Chị Mimi gửi tới em một trái tim ấm áp nhất!",
+            "Hoàn toàn chính xác! Em xứng đáng nhận được mọi lời khen ngợi!",
+            "Tuyệt vời! Em học đâu chắc đó, chị Mimi rất yên tâm về em!",
+            "Chuẩn không cần bàn cãi! Một màn thể hiện quá ấn tượng!",
+            "Chị Mimi vỗ tay khen ngợi! Em đã vượt qua câu hỏi một cách dễ dàng!",
+            "Quá giỏi giang! Từng chữ Hán đều nằm đúng vị trí vàng!",
+            "Chính xác tuyệt đối! Chị Mimi chúc em luôn giữ ngọn lửa đam mê này!",
+            "Đúng rồi nè! Tim hồng bay lên chúc mừng chiến thắng của em!",
+            "Xuất sắc lắm em ơi! Chị Mimi thấy em tiến bộ rõ rệt qua từng câu!",
+            "Quá tuyệt! Em đã vận dụng từ vựng tích lũy cực kỳ thông minh!",
+            "Chị Mimi tặng em một tràng pháo hoa rực rỡ trong tim! 🎆",
+            "Chuẩn xác! Em ghép câu tự tin và chuẩn mực như người bản xứ!",
+            "Giỏi hết nấc! Chị Mimi không biết dùng từ gì để khen hết độ siêu của em!",
+            "Đúng rồi! Mỗi câu đúng là một viên gạch xây nên thành công của em!",
+            "Tuyệt vời! Chị Mimi luôn cổ vũ hết mình cho những bước tiến của em!",
+            "Chính xác! Em đã giải mã thành công cấu trúc câu này rồi!",
+            "Quá xuất sắc! Chị Mimi gửi ngàn lời chúc mừng ngọt ngào đến em!",
+            "Đúng hoàn hảo! Em thật sự rất có năng khiếu với tiếng Trung!",
+            "Chị Mimi thả tim chốt hạ đầy tự hào: Em giỏi nhất quả đất! 💖"
+        ];
+
+        const mimiEncouragements = [
+            "Tè tè! Suýt chút nữa là đúng rồi em ơi, chị Mimi ở đây cổ vũ em thử lại nè!",
+            "Không sao đâu em! Sai một chút giúp mình nhớ lâu hơn, cùng chị Mimi xếp lại nhé!",
+            "Cố lên em ơi! Chỉ lệch một xíu trật tự thôi, em kiểm tra lại cụm '給...過生日' nha!",
+            "Chị Mimi vỗ vai động viên em nè! Bình tĩnh nhìn lại nghĩa tiếng Việt rồi ghép lại nhé!",
+            "Đừng nản lòng nhé! Học ngoại ngữ ai cũng từng ghép nhầm, thử lại lần nữa nào!",
+            "Suýt đúng rồi đó! Em xem lại xem '從...回來' đứng đúng thứ tự chưa nhé, chị Mimi tin em!",
+            "Tè tè nhẹ một cái thôi! Em bấm xem gợi ý cấu trúc của chị Mimi rồi thử lại nha!",
+            "Không hề gì! Mỗi lần sửa sai là một lần em hiểu sâu ngữ pháp hơn đó!",
+            "Cố lên nào chiến binh! Chỉ cần đổi chỗ một chút xíu là câu hoàn hảo ngay!",
+            "Chị Mimi luôn bên cạnh em! Hãy hít thở sâu, đọc lại các mảnh từ và sắp xếp lại nhé!",
+            "Chưa chuẩn lắm rồi, nhưng em đang đi đúng hướng đấy! Thử lại một lần nữa nào!",
+            "Đừng lo nhé em ơi! Sai ở bước luyện tập thì đi thi mới đúng 100% được!",
+            "Chị Mimi gửi cái ôm động viên! Em kiểm tra lại cách dùng '忘了' và '記得' nhé!",
+            "Gần thành công rồi! Chỉ một điều chỉnh nhỏ nữa thôi là tiếng ting ting sẽ vang lên!",
+            "Tè tè báo hiệu mình cần xem kỹ lại một chút! Chị Mimi tin em sẽ làm được ngay!",
+            "Không sao cả! Em thử đọc nhẩm câu vừa ghép xem đã thuận tai chưa nhé!",
+            "Cố lên em nhé! Từ '左右' đứng sau số lượng hoặc mốc thời gian đó!",
+            "Chị Mimi cổ vũ em! Hãy chú ý đến cấu trúc '那麼 + Tính từ' và '跟...一樣' nhé!",
+            "Sai một ly đi một dặm, nhưng sửa lại thì siêu nhanh! Thử lại cùng chị Mimi nào!",
+            "Đừng buồn nha! Ngay cả người giỏi nhất cũng cần luyện tập nhiều lần mà!",
+            "Chị Mimi thấy em sắp tìm ra đáp án đúng rồi đó! Kiên trì thêm chút nữa nhé!",
+            "Tè tè! Một thử thách nhỏ dành cho em nè, hãy chinh phục lại nó ngay nào!",
+            "Không vấn đề gì hết! Em bấm 'Gợi ý cấu trúc' để chị Mimi bật mí bí kíp cho nhé!",
+            "Cố lên! Em chỉ cần sắp xếp lại trật tự một chút là sẽ nhận được tim hồng ngay!",
+            "Chị Mimi tin tưởng ở em 100%! Làm lại câu này thật cẩn thận nhé!",
+            "Chưa khớp hoàn toàn rồi em ơi! Hãy nhìn vào nghĩa tiếng Việt để tìm từ khóa chính nha!",
+            "Đừng bỏ cuộc nhé! Thành công luôn dành cho những người kiên trì thử lại!",
+            "Chị Mimi tiếp thêm năng lượng cho em nè! Xem lại vị trí động từ chính nhé!",
+            "Tè tè nhỏ xíu thôi! Em đang học rất chăm chỉ, sai một câu không làm khó được em!",
+            "Suýt nữa thì trúng phóc! Em kiểm tra lại xem có mảnh từ nào bị đặt nhầm chỗ không nhé!",
+            "Cố lên em ơi! Chị Mimi đang chờ để thả tim rần rần cho em ở lần thử này đây!",
+            "Không sao đâu! Nhầm lẫn là mẹ của thành công, cùng làm lại thật chuẩn nào!",
+            "Chị Mimi động viên em! Hãy tách câu thành Chủ ngữ + Thời gian + Động từ nhé!",
+            "Gần đúng rồi đó em! Chỉ cần đảo nhẹ hai mảnh từ là chuẩn ngay!",
+            "Đừng ngại sai nhé! Càng luyện nhiều em càng phản xạ nhanh hơn!",
+            "Chị Mimi ở ngay đây hỗ trợ em! Thử ghép lại một lần nữa xem sao nào!",
+            "Tè tè! Câu này hơi lắt léo một chút, em đọc kỹ gợi ý rồi làm lại nhé!",
+            "Không hề sao cả! Tinh thần học hỏi của em mới là điều quý giá nhất!",
+            "Cố lên nào! Chị Mimi biết em chỉ vô tình đặt nhầm một mảnh từ thôi!",
+            "Thử lại nhé em yêu! Lần này chắc chắn tiếng ting ting sẽ vang lên!",
+            "Chị Mimi vỗ tay khích lệ em! Sai thì sửa, không có gì phải lo lắng hết!",
+            "Chưa đúng trật tự rồi, nhưng em đã chọn đúng các từ quan trọng rồi đó!",
+            "Bình tĩnh nào em ơi! Đọc từng thẻ từ và ghép theo đúng công thức nhé!",
+            "Chị Mimi gửi lời động viên ấm áp nhất! Cố gắng lên một chút nữa nào!",
+            "Tè tè nhẹ thôi nhé! Em hãy thử đổi vị trí của cụm thời gian xem sao!",
+            "Không sao đâu em! Mỗi lần làm lại là trí nhớ của em được củng cố thêm!",
+            "Cố lên! Chị Mimi tin rằng lần thử tiếp theo em sẽ làm chuẩn không cần chỉnh!",
+            "Suýt đạt điểm tối đa rồi! Em kiểm tra lại phần cuối câu nhé!",
+            "Đừng nản chí nha! Con đường chinh phục tiếng Trung luôn có những khúc cua nhỏ!",
+            "Chị Mimi luôn ủng hộ em! Hãy thử sắp xếp lại theo từng cụm từ có nghĩa nhé!",
+            "Chưa chính xác lắm rồi! Em xem lại xem '多 + Động từ + 一點' đặt đúng chỗ chưa nha!",
+            "Không có gì phải buồn cả! Học từ lỗi sai giúp em vững vàng hơn rất nhiều!",
+            "Cố lên em nhé! Chỉ một bước nữa thôi là em sẽ mở khóa được tim hồng!",
+            "Chị Mimi cổ vũ hết mình! Em hãy thử lại với sự tập trung cao nhất nào!",
+            "Tè tè! Báo hiệu mình cần tinh chỉnh lại trật tự từ một chút xíu!",
+            "Gần tới đích rồi em ơi! Xem lại câu tiếng Việt để đối chiếu từng phần nhé!",
+            "Đừng lo lắng! Chị Mimi luôn kiên nhẫn đồng hành cùng em qua từng câu hỏi!",
+            "Thử lại một lần nữa nào! Em hoàn toàn có đủ khả năng giải đúng câu này!",
+            "Chị Mimi khích lệ em! Hãy chú ý đến vị trí của '嗎/！/？' ở cuối câu nhé!",
+            "Sai một chút thôi mà! Sửa lại ngay để rinh về trái tim lấp lánh nào!",
+            "Cố lên! Sự nỗ lực không ngừng nghỉ của em thật đáng khen ngợi!",
+            "Chị Mimi tin em làm được! Đọc kỹ lại các thẻ từ rồi ghép lại nhé!",
+            "Chưa khớp đáp án rồi! Em thử suy nghĩ theo tư duy ngữ pháp tiếng Trung xem sao!",
+            "Không sao hết em ơi! Thất bại là mẹ thành công, làm lại ngay thôi!",
+            "Chị Mimi gửi năng lượng tích cực tới em! Cố lên, sắp đúng rồi!",
+            "Tè tè! Một chút thử thách giúp não bộ hoạt động sắc bén hơn đó!",
+            "Đừng vội vàng nhé! Em cứ từ từ xếp từng cụm từ một cho thật chắc chắn!",
+            "Chị Mimi ở bên cạnh cổ vũ em! Thử lại lần nữa chắc chắn sẽ thành công!",
+            "Suýt chút nữa là hoàn hảo rồi! Kiểm tra lại vị trí của từ chỉ địa điểm hoặc người nhé!",
+            "Không sao đâu! Em đã rất cố gắng rồi, giờ mình điều chỉnh lại một chút nha!",
+            "Cố lên nào bạn nhỏ chăm chỉ! Tiếng ting ting đang đợi em ở phía trước!",
+            "Chị Mimi mỉm cười động viên em! Sai một câu không làm giảm độ giỏi của em đâu!",
+            "Chưa đúng lắm rồi em ơi! Hãy bấm gợi ý nếu cần chị Mimi trợ giúp nhé!",
+            "Thử lại nhé! Em chỉ cần đổi chỗ một chút là câu sẽ trôi chảy ngay!",
+            "Chị Mimi luôn tin vào sự thông minh của em! Làm lại nào!",
+            "Tè tè nhẹ nhàng nhắc nhở: Em xem lại cách dùng '對 + Người + 很好/真好' nhé!",
+            "Không hề gì! Luyện tập càng kỹ thì kiến thức càng khắc sâu vào trí nhớ!",
+            "Cố lên em ơi! Chỉ cần bình tĩnh quan sát lại là em sẽ thấy chỗ cần sửa ngay!",
+            "Chị Mimi tiếp sức cho em nè! Đừng bỏ cuộc, hãy chinh phục câu này nào!",
+            "Gần đúng rồi! Em đã nắm được ý chính của câu rồi đó, sắp xếp lại chút nhé!",
+            "Đừng buồn nha em! Chị Mimi vẫn luôn tự hào vì sự chăm chỉ của em!",
+            "Thử lại một lần nữa thật tự tin nào! Em sẽ làm được mà!",
+            "Chị Mimi vỗ tay động viên! Hãy kiểm tra lại xem mảnh từ nào nên đứng đầu câu nhé!",
+            "Chưa chuẩn lắm rồi! Nhưng không sao, mình cùng sửa lại cho thật đúng nhé!",
+            "Cố lên! Mỗi câu sai được sửa lại là một bài học quý giá!",
+            "Chị Mimi gửi tới em ngàn lời cổ vũ! Bình tĩnh ghép lại từng mảnh từ nha!",
+            "Tè tè! Câu này hơi đánh đố một chút, em thử lại xem sao nhé!",
+            "Không sao đâu em yêu! Sai thì mình làm lại, chẳng có gì khó cả!",
+            "Cố lên nào! Chị Mimi đang chuẩn bị sẵn tim hồng để thưởng cho em đây!",
+            "Suýt thành công rồi! Em xem lại phần đầu câu và cuối câu nhé!",
+            "Đừng nản lòng nhé! Em đang tiến bộ mỗi ngày rồi đó!",
+            "Chị Mimi tin rằng lần này em sẽ ghép chuẩn xác 100%!",
+            "Chưa đúng trật tự rồi em ơi! Thử đọc lại nghĩa tiếng Việt thật kỹ nhé!",
+            "Không vấn đề gì! Cứ từ từ suy nghĩ và ghép lại thật chuẩn nào!",
+            "Cố lên em nhé! Sự kiên trì của em chắc chắn sẽ được đền đáp!",
+            "Chị Mimi khích lệ tinh thần em! Thử lại một lần nữa thật xuất sắc nào!",
+            "Tè tè! Đừng lo lắng, hãy xem giải thích gợi ý và sắp xếp lại nhé!",
+            "Gần chạm tới đáp án đúng rồi! Cố thêm một chút xíu nữa thôi!",
+            "Chị Mimi luôn đồng hành cùng em! Làm lại câu này thật tự tin nhé!",
+            "Cố lên em ơi, chị Mimi tin em chỉ cần thử lại một lần nữa là chuẩn ngay! 💪"
+        ];
+
+        /* --------------------------------------------------------------------- */
+        /* 5. WEB AUDIO API SOUND EFFECTS ("TING TING" & "TÈ TÈ") & HEARTS      */
+        /* --------------------------------------------------------------------- */
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTingTingSound() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const freqs = [987.77, 1318.51];
+            freqs.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+                gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.16 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.55);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.16);
+                osc.stop(now + idx * 0.16 + 0.56);
+            });
+        }
+
+        function playTeTeSound() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const freqs = [174.61, 146.83];
+            freqs.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+                gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.22 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 0.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.22);
+                osc.stop(now + idx * 0.22 + 0.22);
+            });
+        }
+
+        function spawnFloatingHearts() {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+            for (let i = 0; i < 14; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (15 + Math.random() * 70) + 'vw';
+                heart.style.top = (55 + Math.random() * 25) + 'vh';
+                heart.style.fontSize = (20 + Math.random() * 18) + 'px';
+                heart.style.animationDelay = (Math.random() * 0.35) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2200);
+            }
+        }
+
+        /* --------------------------------------------------------------------- */
+        /* 6. LONGEST-MATCH-FIRST DICTIONARY TOKENIZER                           */
+        /* --------------------------------------------------------------------- */
+        const dictKeys = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+
+        function tokenizeToHTML(text) {
+            let result = "";
+            let i = 0;
+            while (i < text.length) {
+                let matched = false;
+                for (const key of dictKeys) {
+                    if (text.substr(i, key.length) === key) {
+                        result += `<span class="zh-word" onclick="openDictModal('${key}')">${key}</span>`;
+                        i += key.length;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    const char = text[i];
+                    if (/[\u4e00-\u9fa5]/.test(char)) {
+                        result += `<span class="zh-word" onclick="openDictModal('${char}')">${char}</span>`;
+                    } else {
+                        result += char;
+                    }
+                    i++;
+                }
+            }
+            return result;
+        }
+
+        function renderDialogues() {
+            document.querySelectorAll('.dialogue-line').forEach(line => {
+                const text = line.getAttribute('data-text');
+                const zhContainer = line.querySelector('.zh-text');
+                if (zhContainer) {
+                    zhContainer.innerHTML = tokenizeToHTML(text);
+                }
+            });
+        }
+
+        function renderVocabCards(vocabList, gridId) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = vocabList.map(item => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 hover:border-sky-300 transition-colors">
+                    <div class="flex items-start justify-between border-b border-slate-200/60 pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-bold text-slate-400">#${item.stt}</span>
+                            <span class="font-zh text-2xl font-bold text-slate-800">${tokenizeToHTML(item.word)}</span>
+                            <button onclick="speakText('${item.word}')" class="w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center font-bold text-xs transition-colors">🔊</button>
+                        </div>
+                        <span class="bg-sky-100 text-sky-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">${item.pos}</span>
+                    </div>
+
+                    <div>
+                        <div class="text-sky-700 font-mono text-sm font-semibold">${item.pinyin}</div>
+                        <div class="text-slate-700 font-medium text-sm mt-0.5">${item.meaning}</div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-200/50 text-xs sm:text-sm">
+                        ${item.examples.map(ex => `
+                            <div class="flex items-start gap-2 group">
+                                <button onclick="speakSentence(this.parentElement, '${ex.zh}')" class="mt-0.5 text-sky-600 hover:text-sky-800 font-bold shrink-0">▶</button>
+                                <div>
+                                    <div class="font-zh text-slate-800 leading-snug">${tokenizeToHTML(ex.zh)}</div>
+                                    <div class="pinyin-text text-sky-700 font-mono text-[11px]">${ex.py}</div>
+                                    <div class="trans-text text-slate-500 text-[12px]">${ex.vi}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGrammar() {
+            const container = document.getElementById('grammar-container');
+            container.innerHTML = grammarPoints.map((g, gIdx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4 hover:border-sky-200 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg sm:text-xl font-bold text-sky-800 flex items-center gap-2">
+                            <span>${g.title}</span>
+                        </h3>
+                        <button onclick="jumpToPractice(${gIdx})" class="px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-lg text-xs font-bold transition">
+                            💖 Luyện 10 câu chủ đề này
+                        </button>
+                    </div>
+                    
+                    <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${g.explain}</p>
+
+                    <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3 text-xs sm:text-sm font-mono text-sky-900 space-y-1">
+                        <div class="font-bold text-sky-700 uppercase tracking-wider text-[10px]">Cấu trúc:</div>
+                        ${g.structures.map(s => `<div>• ${s}</div>`).join('')}
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">10 Ví dụ mẫu tích lũy (Bài 1–13):</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${g.examples.map((ex, eIdx) => `
+                                <div class="bg-white border border-slate-200/80 rounded-xl p-3 flex items-start gap-3 shadow-2xs">
+                                    <button onclick="speakSentence(this.parentElement, '${ex.zh}')" class="mt-1 w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold text-xs transition-colors">▶</button>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[11px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded">#${eIdx + 1}</span>
+                                            <span class="font-zh text-base sm:text-lg font-medium text-slate-800">${tokenizeToHTML(ex.zh)}</span>
+                                        </div>
+                                        <div class="pinyin-text text-xs sm:text-sm text-sky-700 font-mono mt-0.5">${ex.py}</div>
+                                        <div class="trans-text text-xs sm:text-sm text-slate-600 mt-0.5">${ex.vi}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* --------------------------------------------------------------------- */
+        /* 7. INTERACTIVE SENTENCE BUILDER ENGINE (TAB 4 - CHỊ MIMI)             */
+        /* --------------------------------------------------------------------- */
+        let currentTopicIdx = 0;
+        let currentQuestionIdx = 0;
+        let bankTiles = [];
+        let answerTiles = [];
+        let completedSet = new Set();
+        let heartScore = 0;
+        let draggedInfo = null;
+
+        function jumpToPractice(topicIdx) {
+            currentTopicIdx = topicIdx;
+            currentQuestionIdx = 0;
+            switchTab(4);
+            loadPracticeQuestion();
+        }
+
+        function renderPracticeTopicTabs() {
+            const container = document.getElementById('practiceTopicTabs');
+            container.innerHTML = grammarPoints.map((g, idx) => {
+                const isActive = idx === currentTopicIdx;
+                let solvedInTopic = 0;
+                for (let q = 0; q < g.examples.length; q++) {
+                    if (completedSet.has(`${idx}-${q}`)) solvedInTopic++;
+                }
+                return `
+                    <button onclick="selectPracticeTopic(${idx})"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
+                            isActive
+                                ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300'
+                        }">
+                        Điểm ${g.id} (${solvedInTopic}/10)
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderQuestionNumberGrid() {
+            const container = document.getElementById('questionNumberGrid');
+            const totalQ = grammarPoints[currentTopicIdx].examples.length;
+            let solvedInTopic = 0;
+            for (let q = 0; q < totalQ; q++) {
+                if (completedSet.has(`${currentTopicIdx}-${q}`)) solvedInTopic++;
+            }
+            document.getElementById('topicProgressBadge').textContent = `Chủ đề ${currentTopicIdx + 1}: ${solvedInTopic}/${totalQ} câu`;
+
+            container.innerHTML = Array.from({ length: totalQ }, (_, qIdx) => {
+                const isCurrent = qIdx === currentQuestionIdx;
+                const isSolved = completedSet.has(`${currentTopicIdx}-${qIdx}`);
+                let cls = 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50';
+                if (isCurrent) {
+                    cls = 'bg-rose-500 text-white border-rose-600 shadow-sm ring-2 ring-rose-200';
+                } else if (isSolved) {
+                    cls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                }
+                return `
+                    <button onclick="selectPracticeQuestion(${qIdx})"
+                        class="w-8 h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${cls}">
+                        ${isSolved && !isCurrent ? '✓' : qIdx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPracticeTopic(idx) {
+            currentTopicIdx = idx;
+            currentQuestionIdx = 0;
+            loadPracticeQuestion();
+        }
+
+        function selectPracticeQuestion(qIdx) {
+            currentQuestionIdx = qIdx;
+            loadPracticeQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                loadPracticeQuestion();
+            } else if (currentTopicIdx > 0) {
+                currentTopicIdx--;
+                currentQuestionIdx = grammarPoints[currentTopicIdx].examples.length - 1;
+                loadPracticeQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const maxQ = grammarPoints[currentTopicIdx].examples.length - 1;
+            if (currentQuestionIdx < maxQ) {
+                currentQuestionIdx++;
+                loadPracticeQuestion();
+            } else if (currentTopicIdx < grammarPoints.length - 1) {
+                currentTopicIdx++;
+                currentQuestionIdx = 0;
+                loadPracticeQuestion();
+            }
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            if (copy.length > 1 && copy.join('') === arr.join('')) {
+                [copy[0], copy[1]] = [copy[1], copy[0]];
+            }
+            return copy;
+        }
+
+        function loadPracticeQuestion() {
+            const topic = grammarPoints[currentTopicIdx];
+            const question = topic.examples[currentQuestionIdx];
+
+            document.getElementById('currentQBadge').textContent = `Câu ${currentQuestionIdx + 1} / ${topic.examples.length}`;
+            document.getElementById('currentTopicTitle').textContent = topic.title;
+            document.getElementById('promptViText').textContent = `"${question.vi}"`;
+
+            const hintBox = document.getElementById('preHintBox');
+            hintBox.classList.add('hidden');
+            hintBox.innerHTML = `<strong>Công thức gợi ý:</strong> ${topic.structures.join(' | ')}<br><span class="text-xs text-amber-700">${topic.explain}</span>`;
+
+            const feedbackBox = document.getElementById('mimiFeedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            const tokens = question.tokens || question.zh.split('');
+            bankTiles = shuffleArray(tokens).map((text, idx) => ({ id: `t-${idx}-${Math.random()}`, text }));
+            answerTiles = [];
+
+            renderPracticeTopicTabs();
+            renderQuestionNumberGrid();
+            renderTiles();
+        }
+
+        function resetCurrentSentence() {
+            loadPracticeQuestion();
+        }
+
+        function togglePreHint() {
+            const hintBox = document.getElementById('preHintBox');
+            hintBox.classList.toggle('hidden');
+        }
+
+        function renderTiles() {
+            const answerZone = document.getElementById('answerDropZone');
+            const bankZone = document.getElementById('wordBankZone');
+
+            if (answerTiles.length === 0) {
+                answerZone.innerHTML = `<span id="dropPlaceholder" class="text-slate-400 text-sm italic select-none">Thả hoặc bấm các mảnh từ vựng vào đây theo đúng trật tự ngữ pháp...</span>`;
+            } else {
+                answerZone.innerHTML = answerTiles.map((tile, idx) => `
+                    <button type="button"
+                        draggable="true"
+                        ondragstart="handleDragStart(event, 'answer', ${idx})"
+                        ondragover="handleDragOver(event)"
+                        ondrop="handleDropOnAnswerTile(event, ${idx})"
+                        onclick="moveAnswerToBank(${idx})"
+                        class="tile-chip px-3.5 py-2 bg-sky-600 text-white font-zh font-bold text-base sm:text-lg rounded-xl shadow-sm hover:bg-sky-700 cursor-pointer">
+                        ${tile.text}
+                    </button>
+                `).join('');
+            }
+
+            bankZone.innerHTML = bankTiles.map((tile, idx) => `
+                <button type="button"
+                    draggable="true"
+                    ondragstart="handleDragStart(event, 'bank', ${idx})"
+                    onclick="moveBankToAnswer(${idx})"
+                    class="tile-chip px-3.5 py-2 bg-white text-slate-800 border-2 border-sky-200 font-zh font-bold text-base sm:text-lg rounded-xl shadow-sm hover:border-sky-500 hover:text-sky-800 cursor-pointer">
+                    ${tile.text}
+                </button>
+            `).join('');
+        }
+
+        function moveBankToAnswer(bankIdx) {
+            const [tile] = bankTiles.splice(bankIdx, 1);
+            if (tile) {
+                answerTiles.push(tile);
+                renderTiles();
+            }
+        }
+
+        function moveAnswerToBank(ansIdx) {
+            const [tile] = answerTiles.splice(ansIdx, 1);
+            if (tile) {
+                bankTiles.push(tile);
+                renderTiles();
+            }
+        }
+
+        function handleDragStart(e, source, index) {
+            draggedInfo = { source, index };
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const zone = document.getElementById('answerDropZone');
+            if (zone) zone.classList.add('drop-zone-active');
+        }
+
+        function handleDragLeave(e) {
+            const zone = document.getElementById('answerDropZone');
+            if (zone) zone.classList.remove('drop-zone-active');
+        }
+
+        function handleDropToAnswer(e) {
+            e.preventDefault();
+            handleDragLeave(e);
+            if (!draggedInfo) return;
+            if (draggedInfo.source === 'bank') {
+                moveBankToAnswer(draggedInfo.index);
+            } else if (draggedInfo.source === 'answer') {
+                const [tile] = answerTiles.splice(draggedInfo.index, 1);
+                if (tile) answerTiles.push(tile);
+                renderTiles();
+            }
+            draggedInfo = null;
+        }
+
+        function handleDropOnAnswerTile(e, targetIdx) {
+            e.preventDefault();
+            e.stopPropagation();
+            handleDragLeave(e);
+            if (!draggedInfo) return;
+            if (draggedInfo.source === 'bank') {
+                const [tile] = bankTiles.splice(draggedInfo.index, 1);
+                if (tile) answerTiles.splice(targetIdx, 0, tile);
+            } else if (draggedInfo.source === 'answer') {
+                const [tile] = answerTiles.splice(draggedInfo.index, 1);
+                if (tile) answerTiles.splice(targetIdx, 0, tile);
+            }
+            draggedInfo = null;
+            renderTiles();
+        }
+
+        function handleDropToBank(e) {
+            e.preventDefault();
+            handleDragLeave(e);
+            if (!draggedInfo) return;
+            if (draggedInfo.source === 'answer') {
+                moveAnswerToBank(draggedInfo.index);
+            }
+            draggedInfo = null;
+        }
+
+        function checkUserSentence() {
+            const topic = grammarPoints[currentTopicIdx];
+            const question = topic.examples[currentQuestionIdx];
+            const userStr = answerTiles.map(t => t.text).join('').trim();
+            const targetStr = question.zh.trim();
+
+            const feedbackBox = document.getElementById('mimiFeedbackBox');
+            feedbackBox.classList.remove('hidden', 'mimi-pop');
+            void feedbackBox.offsetWidth;
+            feedbackBox.classList.add('mimi-pop');
+
+            if (answerTiles.length === 0) {
+                playTeTeSound();
+                feedbackBox.className = 'mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-amber-300 bg-amber-50 space-y-2';
+                feedbackBox.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">👧🏻</span>
+                        <div>
+                            <div class="font-bold text-amber-800 text-sm sm:text-base">Chị Mimi nhắc nhẹ nè:</div>
+                            <p class="text-sm text-amber-900">Em chưa chọn mảnh từ vựng nào vào khung ghép câu cả! Hãy bấm hoặc kéo thả các từ bên trên vào khung trước khi kiểm tra nhé!</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (userStr === targetStr) {
+                playTingTingSound();
+                spawnFloatingHearts();
+                speakText(question.zh);
+
+                const key = `${currentTopicIdx}-${currentQuestionIdx}`;
+                if (!completedSet.has(key)) {
+                    completedSet.add(key);
+                    heartScore++;
+                    document.getElementById('heartCount').textContent = heartScore;
+                    document.getElementById('completedCount').textContent = completedSet.size;
+                    renderPracticeTopicTabs();
+                    renderQuestionNumberGrid();
+                }
+
+                const praise = mimiPraises[Math.floor(Math.random() * mimiPraises.length)];
+                feedbackBox.className = 'mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50/90 space-y-3';
+                feedbackBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 text-white flex items-center justify-center text-2xl shadow shrink-0">👧🏻</div>
+                        <div class="flex-grow">
+                            <div class="font-extrabold text-emerald-800 text-sm sm:text-base flex items-center gap-1.5">
+                                <span>💖 Chị Mimi khen ngợi:</span>
+                            </div>
+                            <p class="text-sm sm:text-base font-semibold text-emerald-900 mt-0.5">${praise}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-emerald-200 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-emerald-700 uppercase">Đáp án chuẩn xác:</span>
+                            <button onclick="speakText('${question.zh}')" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg transition">▶ Nghe lại phát âm</button>
+                        </div>
+                        <div class="text-lg sm:text-xl font-bold text-slate-900 font-zh">${question.zh}</div>
+                        <div class="text-sm font-semibold text-sky-700 font-mono">${question.py}</div>
+                        <div class="text-sm text-slate-600">👉 ${question.vi}</div>
+                    </div>
+
+                    <div class="pt-1">
+                        <button onclick="document.getElementById('postExplainDetail').classList.toggle('hidden')" class="px-3.5 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs rounded-lg border border-sky-300 transition">
+                            📖 Xem giải thích chi tiết ngữ pháp
+                        </button>
+                        <div id="postExplainDetail" class="hidden mt-2.5 p-3.5 bg-white rounded-xl border border-sky-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                            <div class="font-bold text-sky-800">${topic.title}</div>
+                            <div><strong>Cấu trúc áp dụng:</strong> ${topic.structures.join(' | ')}</div>
+                            <div><strong>Phân tích chi tiết:</strong> ${topic.explain}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                playTeTeSound();
+                const encourage = mimiEncouragements[Math.floor(Math.random() * mimiEncouragements.length)];
+                feedbackBox.className = 'mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-rose-300 bg-rose-50/90 space-y-3';
+                feedbackBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-2xl shadow shrink-0">👧🏻</div>
+                        <div class="flex-grow">
+                            <div class="font-extrabold text-rose-800 text-sm sm:text-base">💪 Chị Mimi động viên em nè:</div>
+                            <p class="text-sm sm:text-base font-semibold text-rose-900 mt-0.5">${encourage}</p>
+                            <div class="mt-2 text-xs text-rose-700 bg-white/80 px-3 py-1.5 rounded-lg border border-rose-200 inline-block">
+                                Câu em vừa ghép: <strong class="font-zh text-sm">${userStr}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button onclick="document.getElementById('wrongHintDetail').classList.toggle('hidden')" class="px-3.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs rounded-lg border border-amber-300 transition">
+                            💡 Xem gợi ý & giải thích ngữ pháp
+                        </button>
+                        <button onclick="revealCorrectAnswer()" class="px-3.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-lg border border-slate-300 transition">
+                            👀 Xem đáp án chuẩn (Pinyin & Dịch)
+                        </button>
+                    </div>
+
+                    <div id="wrongHintDetail" class="hidden p-3.5 bg-white rounded-xl border border-amber-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                        <div class="font-bold text-amber-800">Gợi ý cấu trúc (${topic.title}):</div>
+                        <div>${topic.structures.join(' | ')}</div>
+                        <div class="text-slate-600">${topic.explain}</div>
+                    </div>
+                    <div id="revealedAnswerBox" class="hidden p-3.5 bg-white rounded-xl border border-sky-200 space-y-1">
+                        <div class="text-xs font-bold text-sky-700 uppercase">Đáp án chuẩn tham khảo:</div>
+                        <div class="text-lg font-bold text-slate-900 font-zh">${question.zh}</div>
+                        <div class="text-sm font-semibold text-sky-700 font-mono">${question.py}</div>
+                        <div class="text-sm text-slate-600">👉 ${question.vi}</div>
+                    </div>
+                `;
+            }
+        }
+
+        function revealCorrectAnswer() {
+            const box = document.getElementById('revealedAnswerBox');
+            if (box) {
+                box.classList.remove('hidden');
+                const question = grammarPoints[currentTopicIdx].examples[currentQuestionIdx];
+                speakText(question.zh);
+            }
+        }
+
+        /* --------------------------------------------------------------------- */
+        /* 8. TEXT-TO-SPEECH (TTS) SYSTEM WITH TAIWAN VOICE DETECTION           */
+        /* --------------------------------------------------------------------- */
+        let synth = window.speechSynthesis;
+        let voices = [];
+        let currentDialogueTimeout = null;
+        let isDialoguePlaying = false;
+
+        function populateVoiceList() {
+            if (!synth) return;
+            voices = synth.getVoices();
+            const voiceSelect = document.getElementById('tts-voice');
+            voiceSelect.innerHTML = '<option value="">Tự động chọn zh-TW (Đài Loan)</option>';
+
+            const zhVoices = voices.filter(v => v.lang.startsWith('zh'));
+
+            zhVoices.sort((a, b) => {
+                const aTW = a.lang.includes('TW') || a.name.includes('Taiwan') || a.name.includes('Meijia') || a.name.includes('HsiaoChen');
+                const bTW = b.lang.includes('TW') || b.name.includes('Taiwan') || b.name.includes('Meijia') || b.name.includes('HsiaoChen');
+                if (aTW && !bTW) return -1;
+                if (!aTW && bTW) return 1;
+                return 0;
+            });
+
+            zhVoices.forEach(voice => {
+                const option = document.createElement('option');
+                option.value = voice.name;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.lang.includes('TW') || voice.name.includes('Taiwan') || voice.name.includes('Meijia')) {
+                    option.selected = true;
+                }
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        if (synth) {
+            populateVoiceList();
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = populateVoiceList;
+            }
+        }
+
+        function speakText(text, callback) {
+            if (!synth) return;
+            synth.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            const rate = parseFloat(document.getElementById('tts-rate').value) || 0.9;
+            utterance.rate = rate;
+
+            const selectedVoiceName = document.getElementById('tts-voice').value;
+            if (selectedVoiceName) {
+                const selectedVoice = voices.find(v => v.name === selectedVoiceName);
+                if (selectedVoice) utterance.voice = selectedVoice;
+            } else {
+                const twVoice = voices.find(v => (v.lang === 'zh-TW' || v.name.includes('Taiwan') || v.name.includes('Meijia') || v.name.includes('HsiaoChen')) && v.lang.startsWith('zh'));
+                const anyZh = voices.find(v => v.lang.startsWith('zh'));
+                if (twVoice) utterance.voice = twVoice;
+                else if (anyZh) utterance.voice = anyZh;
+            }
+
+            utterance.onend = () => {
+                if (callback) callback();
+            };
+            utterance.onerror = () => {
+                if (callback) callback();
+            };
+
+            synth.speak(utterance);
+        }
+
+        function clearSpeakingHighlights() {
+            document.querySelectorAll('.speaking-active').forEach(el => {
+                el.classList.remove('speaking-active');
+            });
+        }
+
+        function speakSentence(containerEl, text) {
+            stopAudio();
+            clearSpeakingHighlights();
+            if (containerEl) {
+                containerEl.classList.add('speaking-active');
+            }
+            speakText(text, () => {
+                clearSpeakingHighlights();
+            });
+        }
+
+        function playDialogue(dialogueId) {
+            stopAudio();
+            isDialoguePlaying = true;
+            const lines = Array.from(document.querySelectorAll(`#${dialogueId} .dialogue-line`));
+            let index = 0;
+
+            function playNextLine() {
+                if (!isDialoguePlaying || index >= lines.length) {
+                    isDialoguePlaying = false;
+                    clearSpeakingHighlights();
+                    return;
+                }
+
+                clearSpeakingHighlights();
+                const currentLine = lines[index];
+                currentLine.classList.add('speaking-active');
+                currentLine.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                const text = currentLine.getAttribute('data-text');
+                index++;
+                speakText(text, () => {
+                    if (isDialoguePlaying) {
+                        currentDialogueTimeout = setTimeout(playNextLine, 400);
+                    }
+                });
+            }
+
+            playNextLine();
+        }
+
+        function stopAudio() {
+            isDialoguePlaying = false;
+            if (currentDialogueTimeout) clearTimeout(currentDialogueTimeout);
+            if (synth) synth.cancel();
+            clearSpeakingHighlights();
+        }
+
+        /* --------------------------------------------------------------------- */
+        /* 9. DICTIONARY MODAL INTERACTION                                       */
+        /* --------------------------------------------------------------------- */
+        function openDictModal(word) {
+            stopAudio();
+            const modal = document.getElementById('dict-modal');
+            const data = dictionary[word] || {
+                pinyin: "",
+                pos: "Từ đơn",
+                meanings: ["Từ Hán Nôm / Từ vựng trong bài."],
+                note: "Từ vựng thuộc giáo trình TOCFL A1 Đài Loan."
+            };
+
+            document.getElementById('modal-word').textContent = word;
+            document.getElementById('modal-pinyin').textContent = data.pinyin || "";
+            document.getElementById('modal-pos').textContent = data.pos || "Danh từ";
+
+            const meaningsContainer = document.getElementById('modal-meanings');
+            meaningsContainer.innerHTML = data.meanings.map(m => `<div>${m}</div>`).join('');
+
+            const noteBox = document.getElementById('modal-note-box');
+            const noteEl = document.getElementById('modal-note');
+            if (data.note) {
+                noteEl.textContent = data.note;
+                noteBox.classList.remove('hidden');
+            } else {
+                noteBox.classList.add('hidden');
+            }
+
+            const audioBtn = document.getElementById('modal-audio-btn');
+            audioBtn.onclick = () => speakText(word);
+
+            modal.classList.remove('hidden');
+            speakText(word);
+        }
+
+        function closeModal() {
+            document.getElementById('dict-modal').classList.add('hidden');
+            stopAudio();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        /* --------------------------------------------------------------------- */
+        /* 10. GLOBAL DISPLAY & ZOOM CONTROLS                                    */
+        /* --------------------------------------------------------------------- */
+        let pinyinVisible = true;
+        let transVisible = true;
+
+        function togglePinyin() {
+            pinyinVisible = !pinyinVisible;
+            document.getElementById('pinyin-status').textContent = pinyinVisible ? "Hiện" : "Ẩn";
+            document.querySelectorAll('.pinyin-text').forEach(el => {
+                el.style.display = pinyinVisible ? 'block' : 'none';
+            });
+        }
+
+        function toggleTrans() {
+            transVisible = !transVisible;
+            document.getElementById('trans-status').textContent = transVisible ? "Hiện" : "Ẩn";
+            document.querySelectorAll('.trans-text').forEach(el => {
+                el.style.display = transVisible ? 'block' : 'none';
+            });
+        }
+
+        function setZoom(value) {
+            const zoomVal = Math.min(Math.max(parseInt(value) || 100, 80), 300);
+            document.documentElement.style.fontSize = (16 * zoomVal / 100) + 'px';
+            document.getElementById('zoom-slider').value = zoomVal;
+            document.getElementById('zoom-val').textContent = zoomVal + '%';
+            localStorage.setItem('tocfl_lesson13_zoom', zoomVal);
+        }
+
+        function adjustZoom(delta) {
+            const current = parseInt(document.getElementById('zoom-slider').value) || 100;
+            setZoom(current + delta);
+        }
+
+        /* --------------------------------------------------------------------- */
+        /* 11. TAB NAVIGATION SYSTEM                                             */
+        /* --------------------------------------------------------------------- */
+        function switchTab(tabIndex) {
+            stopAudio();
+            document.querySelectorAll('.tab-page').forEach(page => page.classList.add('hidden'));
+            document.getElementById(`tab-content-${tabIndex}`).classList.remove('hidden');
+
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                if (i === 4) {
+                    if (tabIndex === 4) {
+                        btn.className = "px-3 py-1.5 rounded-lg transition-all bg-rose-600 text-white font-semibold shadow-sm";
+                    } else {
+                        btn.className = "px-3 py-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-semibold transition-all";
+                    }
+                } else {
+                    if (i === tabIndex) {
+                        btn.className = "px-3 py-1.5 rounded-lg transition-all bg-sky-600 text-white font-semibold shadow-sm";
+                    } else {
+                        btn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all font-medium";
+                    }
+                }
+            }
+        }
+
+        /* --------------------------------------------------------------------- */
+        /* 12. APPLICATION INITIALIZATION                                        */
+        /* --------------------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedZoom = localStorage.getItem('tocfl_lesson13_zoom');
+            if (savedZoom) setZoom(savedZoom);
+
+            renderDialogues();
+            renderVocabCards(vocabPart1, 'vocab-grid-1');
+            renderVocabCards(vocabPart2, 'vocab-grid-2');
+            renderGrammar();
+            loadPracticeQuestion();
+        });
+    </script>
+</body>
+</html>
