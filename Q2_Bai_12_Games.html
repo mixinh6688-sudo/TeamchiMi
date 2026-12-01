@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Học Tập Quyển 2 - Bài 12: 第十二課：怎麼吃才健康？ (TOCFL A1-A2)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        zh: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            min-width: 0;
+        }
+        @keyframes floatUpHeart {
+            0% { transform: translateY(0) scale(0.6) rotate(-10deg); opacity: 1; }
+            50% { transform: translateY(-90px) scale(1.25) rotate(10deg); opacity: 0.95; }
+            100% { transform: translateY(-210px) scale(1.5) rotate(-6deg); opacity: 0; }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUpHeart 1.9s ease-out forwards;
+            user-select: none;
+        }
+        @keyframes popBounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .mimi-pop {
+            animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes matchVanish {
+            0% { transform: scale(1); opacity: 1; background-color: #d1fae5; border-color: #10b981; }
+            50% { transform: scale(1.05); opacity: 0.9; background-color: #a7f3d0; border-color: #059669; }
+            100% { transform: scale(0.75); opacity: 0; }
+        }
+        .card-vanish {
+            animation: matchVanish 0.65s ease-in-out forwards;
+            pointer-events: none;
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .card-shake {
+            animation: shakeError 0.35s ease-in-out;
+        }
+        .match-card {
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+        .match-card:hover:not(.card-matched):not(.card-vanish) {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- STICKY TOP TOOLBAR -->
+    <header class="sticky top-0 z-40 bg-white shadow-md border-b border-slate-200 flex-none">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="bg-gradient-to-r from-rose-500 to-pink-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shrink-0 shadow-sm">GAME • TOCFL A1-A2</span>
+                <h1 class="text-base sm:text-lg font-bold text-slate-800 truncate">
+                    第十二課：怎麼吃才健康？ <span class="text-xs sm:text-sm font-normal text-slate-500 hidden md:inline">(Bộ 5 Game ôn luyện Quyển 2 - Bài 12)</span>
+                </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200">
+                    <span class="text-slate-500 hidden sm:inline">⚡ Tốc độ:</span>
+                    <select id="tts-rate" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer">
+                        <option value="0.75">0.75x (Chậm)</option>
+                        <option value="0.9" selected>0.9x (Vừa)</option>
+                        <option value="1.0">1.0x (Chuẩn)</option>
+                        <option value="1.15">1.15x (Nhanh)</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200 max-w-[150px] sm:max-w-[210px]">
+                    <span class="text-slate-500 hidden sm:inline">🗣️ Giọng:</span>
+                    <select id="tts-voice" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer truncate w-full">
+                        <option value="">Tự động chọn zh-TW</option>
+                    </select>
+                </div>
+
+                <div class="bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1 rounded-md font-extrabold flex items-center gap-1 shadow-2xs">
+                    <span>❤️</span> <span id="global-hearts">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: GAME TABS (5 GAMES) & ZOOM -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-semibold">
+                <button id="game-tab-1" onclick="switchGameTab(1)" class="px-3 py-1.5 rounded-xl transition-all bg-sky-600 text-white shadow-sm">
+                    🧩 Game 1: Ghép Chữ & Nghĩa
+                </button>
+                <button id="game-tab-2" onclick="switchGameTab(2)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">
+                    🎧 Game 2: Nghe & Chọn Pinyin
+                </button>
+                <button id="game-tab-3" onclick="switchGameTab(3)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">
+                    🀄 Game 3: Nghe & Chọn Chữ Hán
+                </button>
+                <button id="game-tab-4" onclick="switchGameTab(4)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">
+                    🇻🇳 Game 4: Nghe & Chọn Nghĩa Việt
+                </button>
+                <button id="game-tab-5" onclick="switchGameTab(5)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">
+                    ⌨️ Game 5: Nghe & Gõ Câu (100 câu)
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200 text-xs">
+                <span class="text-slate-500 font-medium hidden lg:inline">Cỡ chữ:</span>
+                <button onclick="adjustZoom(-10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 text-slate-700">A-</button>
+                <input type="range" id="zoom-slider" min="80" max="200" step="10" value="100" oninput="setZoom(this.value)" class="w-16 sm:w-20 accent-sky-600 cursor-pointer">
+                <span id="zoom-val" class="w-9 text-center font-bold text-sky-700">100%</span>
+                <button onclick="adjustZoom(10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 text-slate-700">A+</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+
+        <!-- GAME 1 -->
+        <section id="game-panel-1" class="space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md">Game 1 • Nhận mặt chữ & Nghĩa</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Ghép Chữ Hán & Nghĩa Tiếng Việt</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Chọn 1 thẻ Chữ Hán và 1 thẻ Nghĩa tương ứng. Khi ghép đúng, từ đó sẽ tự động <b>đọc to 3 lần</b> rồi biến mất!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g1-progress-badge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Đã ghép: 0 / 29 từ</span>
+                        <button onclick="resetGame1()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Chơi lại phần này</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g1-stage-1" onclick="setGame1Stage(1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (29 từ)</button>
+                    <button id="g1-stage-2" onclick="setGame1Stage(2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">Phần 2: Từ vựng 2 (18 từ)</button>
+                    <button id="g1-stage-3" onclick="setGame1Stage(3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">Phần 3: Tổng hợp Từ vựng 1 & 2 (47 từ)</button>
+                </div>
+
+                <div id="g1-reading-banner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 mimi-pop">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl animate-bounce">🔊</span>
+                        <div>
+                            <div class="text-xs font-bold text-amber-700 uppercase">Đang đọc phát âm 3 lần để khắc sâu trí nhớ:</div>
+                            <div class="flex items-baseline gap-2.5 mt-0.5">
+                                <span id="g1-read-zh" class="font-zh text-2xl font-extrabold text-slate-900"></span>
+                                <span id="g1-read-py" class="font-mono text-sm font-bold text-sky-700"></span>
+                                <span id="g1-read-vi" class="text-sm font-semibold text-slate-700"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="g1-read-count" class="bg-amber-500 text-white font-extrabold text-xs px-3 py-1 rounded-full shadow-sm">Lần 1 / 3</span>
+                </div>
+
+                <div id="g1-board" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="bg-slate-50 rounded-2xl p-3.5 sm:p-4 border border-slate-200 space-y-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 flex items-center justify-between pb-1 border-b border-slate-200">
+                            <span>🀄 Cột Chữ Hán (Phồn thể)</span>
+                            <span class="text-[11px] font-normal text-slate-400">Bấm chọn 1 thẻ</span>
+                        </div>
+                        <div id="g1-zh-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-3.5 sm:p-4 border border-slate-200 space-y-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 flex items-center justify-between pb-1 border-b border-slate-200">
+                            <span>🇻🇳 Cột Nghĩa Tiếng Việt</span>
+                            <span class="text-[11px] font-normal text-slate-400">Bấm ghép nghĩa tương ứng</span>
+                        </div>
+                        <div id="g1-vi-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+
+                <div id="g1-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border-2 border-rose-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🎉👧🏻💖</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-rose-700">Chúc mừng em đã hoàn thành xuất sắc!</h3>
+                    <p id="g1-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetGame1()" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button>
+                        <button id="g1-next-stage-btn" onclick="nextGame1Stage()" class="px-5 py-2.5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 2 -->
+        <section id="game-panel-2" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">Game 2 • Luyện Nghe & Thanh Điệu Pinyin</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Âm Thanh & Chọn Pinyin Chuẩn</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Lắng nghe phát âm từ vựng và chọn phiên âm Pinyin + dấu thanh chính xác nhất.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g2-progress-badge" class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Câu 1 / 29</span>
+                        <button onclick="resetListeningQuiz(2)" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Làm lại từ đầu</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g2-stage-1" onclick="setListeningStage(2, 1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (29 từ)</button>
+                    <button id="g2-stage-2" onclick="setListeningStage(2, 2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 transition">Phần 2: Từ vựng 2 (18 từ)</button>
+                    <button id="g2-stage-3" onclick="setListeningStage(2, 3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 transition">Phần 3: Tổng hợp Từ vựng 1 & 2 (47 từ)</button>
+                </div>
+
+                <div id="g2-quiz-area" class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200 space-y-6 text-center">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm nút loa bên dưới để nghe từ vựng:</div>
+                        <button onclick="playListeningAudio(2)" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-sky-600 hover:from-indigo-600 hover:to-sky-700 text-white flex items-center justify-center text-3xl shadow-lg hover:scale-105 active:scale-95 transition transform">🔊</button>
+                        <div class="flex justify-center gap-2 pt-1">
+                            <button onclick="playListeningAudio(2)" class="px-3 py-1 bg-white hover:bg-slate-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-bold transition">🔁 Nghe lại</button>
+                            <button onclick="toggleListeningHint(2)" class="px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition">💡 Gợi ý nghĩa tiếng Việt</button>
+                        </div>
+                        <div id="g2-hint-box" class="hidden text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl inline-block"></div>
+                    </div>
+
+                    <div id="g2-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"></div>
+                    <div id="g2-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-4 border-2 text-left space-y-2"></div>
+                </div>
+
+                <div id="g2-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-indigo-50 via-sky-50 to-rose-50 border-2 border-indigo-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🎧👧🏻🌟</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-indigo-800">Tuyệt vời! Em đã hoàn thành xuất sắc phần nghe Pinyin!</h3>
+                    <p id="g2-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetListeningQuiz(2)" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button>
+                        <button id="g2-next-stage-btn" onclick="nextListeningStage(2)" class="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 3 -->
+        <section id="game-panel-3" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Game 3 • Luyện Nghe & Nhận Diện Mặt Chữ Hán</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Âm Thanh & Chọn Chữ Hán Chuẩn</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Lắng nghe phát âm và chọn đúng mặt chữ Hán Phồn thể tương ứng trong 4 đáp án.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g3-progress-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Câu 1 / 29</span>
+                        <button onclick="resetListeningQuiz(3)" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Làm lại từ đầu</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g3-stage-1" onclick="setListeningStage(3, 1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (29 từ)</button>
+                    <button id="g3-stage-2" onclick="setListeningStage(3, 2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Phần 2: Từ vựng 2 (18 từ)</button>
+                    <button id="g3-stage-3" onclick="setListeningStage(3, 3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Phần 3: Tổng hợp Từ vựng 1 & 2 (47 từ)</button>
+                </div>
+
+                <div id="g3-quiz-area" class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200 space-y-6 text-center">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm nút loa bên dưới để nghe từ vựng:</div>
+                        <button onclick="playListeningAudio(3)" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white flex items-center justify-center text-3xl shadow-lg hover:scale-105 active:scale-95 transition transform">🔊</button>
+                        <div class="flex justify-center gap-2 pt-1">
+                            <button onclick="playListeningAudio(3)" class="px-3 py-1 bg-white hover:bg-slate-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition">🔁 Nghe lại</button>
+                            <button onclick="toggleListeningHint(3)" class="px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg text-xs font-bold transition">💡 Gợi ý Pinyin & Nghĩa</button>
+                        </div>
+                        <div id="g3-hint-box" class="hidden text-sm font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-4 py-2 rounded-xl inline-block"></div>
+                    </div>
+
+                    <div id="g3-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"></div>
+                    <div id="g3-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-4 border-2 text-left space-y-2"></div>
+                </div>
+
+                <div id="g3-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🀄👧🏻✨</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-amber-800">Xuất sắc! Em đã nhận diện chuẩn xác toàn bộ Chữ Hán!</h3>
+                    <p id="g3-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetListeningQuiz(3)" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button>
+                        <button id="g3-next-stage-btn" onclick="nextListeningStage(3)" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 4 -->
+        <section id="game-panel-4" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Game 4 • Phản Xạ Nghe Hiểu Nghĩa Tiếng Việt</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Âm Thanh & Chọn Nghĩa Tiếng Việt</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Lắng nghe phát âm tiếng Trung và chọn đúng nghĩa tiếng Việt của từ đó.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g4-progress-badge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Câu 1 / 29</span>
+                        <button onclick="resetListeningQuiz(4)" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Làm lại từ đầu</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g4-stage-1" onclick="setListeningStage(4, 1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (29 từ)</button>
+                    <button id="g4-stage-2" onclick="setListeningStage(4, 2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">Phần 2: Từ vựng 2 (18 từ)</button>
+                    <button id="g4-stage-3" onclick="setListeningStage(4, 3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">Phần 3: Tổng hợp Từ vựng 1 & 2 (47 từ)</button>
+                </div>
+
+                <div id="g4-quiz-area" class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200 space-y-6 text-center">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm nút loa bên dưới để nghe từ vựng:</div>
+                        <button onclick="playListeningAudio(4)" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white flex items-center justify-center text-3xl shadow-lg hover:scale-105 active:scale-95 transition transform">🔊</button>
+                        <div class="flex justify-center gap-2 pt-1">
+                            <button onclick="playListeningAudio(4)" class="px-3 py-1 bg-white hover:bg-slate-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-bold transition">🔁 Nghe lại</button>
+                            <button onclick="toggleListeningHint(4)" class="px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition">💡 Gợi ý Chữ Hán & Pinyin</button>
+                        </div>
+                        <div id="g4-hint-box" class="hidden text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl inline-block"></div>
+                    </div>
+
+                    <div id="g4-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"></div>
+                    <div id="g4-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-4 border-2 text-left space-y-2"></div>
+                </div>
+
+                <div id="g4-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-emerald-50 via-teal-50 to-rose-50 border-2 border-emerald-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🇻🇳👧🏻💖</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-800">Tuyệt vời! Em đã nghe hiểu nghĩa tiếng Việt chuẩn xác 100%!</h3>
+                    <p id="g4-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetListeningQuiz(4)" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button>
+                        <button id="g4-next-stage-btn" onclick="nextListeningStage(4)" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 5 -->
+        <section id="game-panel-5" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md">Game 5 • Nghe Chép Chính Tả & Phản Xạ Gõ Phím</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Câu Tiếng Trung & Gõ Lại Câu Đó (100 Câu Ngữ Pháp Q2 Bài 12)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Bấm nghe câu mẫu từ 10 chủ điểm ngữ pháp Bài 12 Quyển 2, sau đó gõ lại câu tiếng Trung (hỗ trợ cả chữ Phồn thể & Giản thể, không phân biệt dấu câu).</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g5-overall-badge" class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Hoàn thành: 0 / 100 câu</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">1. Chọn chủ điểm ngữ pháp (10 chủ điểm × 10 câu):</label>
+                    <div id="g5-topic-tabs" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Chọn câu số (1 → 10):</label>
+                        <span id="g5-topic-progress" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">Chủ đề 1: 0/10 câu</span>
+                    </div>
+                    <div id="g5-q-grid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div id="g5-workspace" class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="g5-q-badge" class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Câu 1 / 10</span>
+                            <span id="g5-topic-title" class="ml-2 text-sm font-bold text-slate-700"></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleG5HintVi()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold text-xs rounded-lg border border-amber-300 transition">🌐 Gợi ý nghĩa tiếng Việt</button>
+                            <button onclick="toggleG5HintPy()" class="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 font-semibold text-xs rounded-lg border border-sky-300 transition">🔤 Gợi ý Pinyin</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-sky-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <button onclick="playCurrentG5Audio(1.0)" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white flex items-center justify-center text-2xl shadow-md hover:scale-105 active:scale-95 transition shrink-0">🔊</button>
+                            <div>
+                                <div class="text-sm font-bold text-slate-800">Nghe câu tiếng Trung và gõ lại vào ô bên dưới</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Bấm nút loa để nghe lại bất cứ lúc nào</div>
+                            </div>
+                        </div>
+                        <button onclick="playCurrentG5Audio(0.75)" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl border border-slate-200 transition shrink-0">🐢 Nghe chậm (0.75x)</button>
+                    </div>
+
+                    <div id="g5-hints-container" class="hidden space-y-1.5 bg-amber-50/80 border border-amber-200 p-3.5 rounded-xl text-sm">
+                        <div id="g5-hint-vi" class="hidden text-slate-800 font-semibold"></div>
+                        <div id="g5-hint-py" class="hidden text-sky-700 font-mono font-semibold"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="g5-input" class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Nhập câu tiếng Trung bạn nghe được:</label>
+                        <input id="g5-input" type="text" autocomplete="off" onkeydown="if(event.key==='Enter') checkGame5Answer()" placeholder="Gõ chữ Hán tại đây rồi nhấn Enter hoặc bấm Kiểm tra..." class="w-full px-4 py-3.5 bg-white border-2 border-sky-300 focus:border-sky-600 focus:ring-4 focus:ring-sky-100 rounded-xl font-zh text-xl sm:text-2xl text-slate-900 outline-none transition">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="prevG5Question()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">← Câu trước</button>
+                            <button onclick="nextG5Question()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">Câu tiếp theo →</button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="revealG5Answer()" class="px-3.5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition">👀 Xem đáp án</button>
+                            <button onclick="checkGame5Answer()" class="px-6 py-2.5 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">✅ Kiểm tra câu gõ</button>
+                        </div>
+                    </div>
+
+                    <div id="g5-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3"></div>
+                </div>
+
+                <div id="g5-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-amber-50 via-rose-50 to-sky-50 border-2 border-rose-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🏆👧🏻🎶</div>
+                    <h3 id="g5-celeb-title" class="text-xl sm:text-2xl font-extrabold text-rose-700">Chúc mừng em đã hoàn thành xuất sắc!</h3>
+                    <p id="g5-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <button onclick="document.getElementById('g5-celebration').classList.add('hidden')" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl shadow transition">Tiếp tục luyện tập →</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const vocabPart1 = [
+    {
+        "id": "v1_1",
+        "zh": "新",
+        "py": "xīn",
+        "vi": "Mới, vừa mới"
+    },
+    {
+        "id": "v1_2",
+        "zh": "開",
+        "py": "kāi",
+        "vi": "Mở (kinh doanh)"
+    },
+    {
+        "id": "v1_3",
+        "zh": "素食",
+        "py": "sùshí",
+        "vi": "Đồ ăn chay"
+    },
+    {
+        "id": "v1_4",
+        "zh": "速食",
+        "py": "sùshí",
+        "vi": "Đồ ăn nhanh"
+    },
+    {
+        "id": "v1_5",
+        "zh": "錯",
+        "py": "cuò",
+        "vi": "Sai, nhầm"
+    },
+    {
+        "id": "v1_6",
+        "zh": "肉",
+        "py": "ròu",
+        "vi": "Thịt"
+    },
+    {
+        "id": "v1_7",
+        "zh": "欸",
+        "py": "èi",
+        "vi": "À, ừ, này (trợ từ cảm thán)"
+    },
+    {
+        "id": "v1_8",
+        "zh": "讓",
+        "py": "ràng",
+        "vi": "Để cho, khiến cho"
+    },
+    {
+        "id": "v1_9",
+        "zh": "吃素",
+        "py": "chīsù",
+        "vi": "Ăn chay"
+    },
+    {
+        "id": "v1_10",
+        "zh": "漢堡",
+        "py": "hànbǎo",
+        "vi": "Bánh hamburger"
+    },
+    {
+        "id": "v1_11",
+        "zh": "變",
+        "py": "biàn",
+        "vi": "Trở thành, biến đổi"
+    },
+    {
+        "id": "v1_12",
+        "zh": "胖",
+        "py": "pàng",
+        "vi": "Béo, mập"
+    },
+    {
+        "id": "v1_13",
+        "zh": "素菜",
+        "py": "sùcài",
+        "vi": "Món ăn chay, rau chay"
+    },
+    {
+        "id": "v1_14",
+        "zh": "油膩",
+        "py": "yóunì",
+        "vi": "Nhiều dầu mỡ, ngấy"
+    },
+    {
+        "id": "v1_15",
+        "zh": "樣",
+        "py": "yàng",
+        "vi": "Loại, kiểu, món (lượng từ)"
+    },
+    {
+        "id": "v1_16",
+        "zh": "好奇",
+        "py": "hàoqí",
+        "vi": "Tò mò, hiếu kỳ"
+    },
+    {
+        "id": "v1_17",
+        "zh": "女孩",
+        "py": "nǚhái",
+        "vi": "Cô gái, bé gái"
+    },
+    {
+        "id": "v1_18",
+        "zh": "青菜",
+        "py": "qīngcài",
+        "vi": "Rau xanh"
+    },
+    {
+        "id": "v1_19",
+        "zh": "瘦",
+        "py": "shòu",
+        "vi": "Gầy, ốm"
+    },
+    {
+        "id": "v1_20",
+        "zh": "室友",
+        "py": "shìyǒu",
+        "vi": "Bạn cùng phòng"
+    },
+    {
+        "id": "v1_21",
+        "zh": "豬肉",
+        "py": "zhūròu",
+        "vi": "Thịt lợn"
+    },
+    {
+        "id": "v1_22",
+        "zh": "西方",
+        "py": "xīfāng",
+        "vi": "Phương Tây, miền Tây"
+    },
+    {
+        "id": "v1_23",
+        "zh": "完全",
+        "py": "wánquán",
+        "vi": "Hoàn toàn, hoàn tất"
+    },
+    {
+        "id": "v1_24",
+        "zh": "鹹",
+        "py": "xián",
+        "vi": "Mặn"
+    },
+    {
+        "id": "v1_25",
+        "zh": "炸",
+        "py": "zhá",
+        "vi": "Chiên ngập dầu"
+    },
+    {
+        "id": "v1_26",
+        "zh": "烤",
+        "py": "kǎo",
+        "vi": "Nướng, quay, BBQ"
+    },
+    {
+        "id": "v1_27",
+        "zh": "沙拉",
+        "py": "shālā",
+        "vi": "Salad"
+    },
+    {
+        "id": "v1_28",
+        "zh": "麥當勞",
+        "py": "Màidāngláo",
+        "vi": "McDonald's"
+    },
+    {
+        "id": "v1_29",
+        "zh": "速食店",
+        "py": "sùshí diàn",
+        "vi": "Cửa hàng đồ ăn nhanh"
+    }
+];
+
+        const vocabPart2 = [
+    {
+        "id": "v2_1",
+        "zh": "只要",
+        "py": "zhǐyào",
+        "vi": "Miễn là, chỉ cần"
+    },
+    {
+        "id": "v2_2",
+        "zh": "討厭",
+        "py": "tǎoyàn",
+        "vi": "Ghét, không thích"
+    },
+    {
+        "id": "v2_3",
+        "zh": "餐",
+        "py": "cān",
+        "vi": "Bữa (lượng từ cho bữa ăn)"
+    },
+    {
+        "id": "v2_4",
+        "zh": "宗教",
+        "py": "zōngjiào",
+        "vi": "Tôn giáo"
+    },
+    {
+        "id": "v2_5",
+        "zh": "關係",
+        "py": "guānxì",
+        "vi": "Quan hệ, mối quan hệ"
+    },
+    {
+        "id": "v2_6",
+        "zh": "薯條",
+        "py": "shǔtiáo",
+        "vi": "Khoai tây chiên"
+    },
+    {
+        "id": "v2_7",
+        "zh": "作法",
+        "py": "zuòfǎ",
+        "vi": "Cách làm (ví dụ: cách nấu ăn)"
+    },
+    {
+        "id": "v2_8",
+        "zh": "越",
+        "py": "yuè",
+        "vi": "Càng (越...越... / 越來越...)"
+    },
+    {
+        "id": "v2_9",
+        "zh": "簡單",
+        "py": "jiǎndān",
+        "vi": "Đơn giản"
+    },
+    {
+        "id": "v2_10",
+        "zh": "蒸",
+        "py": "zhēng",
+        "vi": "Hấp"
+    },
+    {
+        "id": "v2_11",
+        "zh": "有機",
+        "py": "yóujī",
+        "vi": "Hữu cơ"
+    },
+    {
+        "id": "v2_12",
+        "zh": "食品",
+        "py": "shípǐn",
+        "vi": "Thực phẩm, đồ ăn"
+    },
+    {
+        "id": "v2_13",
+        "zh": "地球",
+        "py": "dìqiú",
+        "vi": "Trái Đất"
+    },
+    {
+        "id": "v2_14",
+        "zh": "汙染",
+        "py": "wūrǎn",
+        "vi": "Ô nhiễm"
+    },
+    {
+        "id": "v2_15",
+        "zh": "嚴重",
+        "py": "yánzhòng",
+        "vi": "Nghiêm trọng"
+    },
+    {
+        "id": "v2_16",
+        "zh": "衛生",
+        "py": "wèishēng",
+        "vi": "Vệ sinh"
+    },
+    {
+        "id": "v2_17",
+        "zh": "營養",
+        "py": "yíngyǎng",
+        "vi": "Dinh dưỡng"
+    },
+    {
+        "id": "v2_18",
+        "zh": "什麼的",
+        "py": "shénmede",
+        "vi": "Đại loại thế, vân vân"
+    }
+];
+
+        const grammarPoints = [
+    {
+        "id": 1,
+        "title": "1. Câu nhấn mạnh「是...的 (shì...de)」& Động từ sai khiến「讓 (ràng)」",
+        "examples": [
+            {
+                "zh": "我是到了台灣以後才覺得吃素不錯。",
+                "simp": "我是到了台湾以后才觉得吃素不错。",
+                "py": "Wǒ shì dào le Táiwān yǐhòu cái juéde chīsù búcuò.",
+                "vi": "Mình là sau khi đến Đài Loan mới cảm thấy ăn chay khá ổn."
+            },
+            {
+                "zh": "對不起，讓妳等了這麼久。",
+                "simp": "对不起，让你等了这么久。",
+                "py": "Duìbuqǐ, ràng nǐ děng le zhème jiǔ.",
+                "vi": "Xin lỗi, để bạn đợi lâu thế này."
+            },
+            {
+                "zh": "速食吃多了對健康不好，而且容易讓體重變胖。",
+                "simp": "速食吃多了对健康不好，而且容易让体重变胖。",
+                "py": "Sùshí chī duō le duì jiànkāng bù hǎo, érqiě róngyì ràng tǐzhòng biàn pàng.",
+                "vi": "Đồ ăn nhanh ăn nhiều không tốt cho sức khỏe, hơn nữa dễ làm cân nặng tăng lên."
+            },
+            {
+                "zh": "我希望多吃菜、瘦一點，讓自己看起來更好看。",
+                "simp": "我希望多吃菜、瘦一点，让自己看起来更好看。",
+                "py": "Wǒ xīwàng duō chī cài, shòu yìdiǎn, ràng zìjǐ kàn qǐlái gèng hǎokàn.",
+                "vi": "Mình hy vọng ăn nhiều rau, gầy đi một chút để bản thân trông ưa nhìn hơn."
+            },
+            {
+                "zh": "他可以趁住在台灣的機會，多吃吃素食，讓自己瘦下來。",
+                "simp": "他可以趁住在台湾的机会，多吃吃素食，让自己瘦下来。",
+                "py": "Tā kěyǐ chèn zhù zài Táiwān de jīhuì, duō chīchi sùshí, ràng zìjǐ shòu xiàlái.",
+                "vi": "Cậu ấy có thể nhân cơ hội sống ở Đài Loan ăn thêm nhiều đồ chay để bản thân gầy xuống."
+            },
+            {
+                "zh": "很多台灣人吃素是為了宗教的關係。",
+                "simp": "很多台湾人吃素是为了宗教的关系。",
+                "py": "Hěn duō Táiwān rén chīsù shì wèile zōngjiào de guānxì.",
+                "vi": "Rất nhiều người Đài Loan ăn chay là vì lý do tôn giáo."
+            },
+            {
+                "zh": "這家素食餐廳的青菜不油膩，讓人吃起來很舒服。",
+                "simp": "这家素食餐厅的青菜不油腻，让人吃起来很舒服。",
+                "py": "Zhè jiā sùshí cāntīng de qīngcài bù yóunì, ràng rén chī qǐlái hěn shūfu.",
+                "vi": "Rau xanh của nhà hàng chay này không ngấy mỡ, khiến người ăn cảm thấy rất dễ chịu."
+            },
+            {
+                "zh": "他以前是住在美國的時候常吃漢堡和薯條的。",
+                "simp": "他以前是住在美国的时候常吃汉堡和薯条的。",
+                "py": "Tā yǐqián shì zhù zài Měiguó de shíhòu cháng chī hànbǎo hé shǔtiáo de.",
+                "vi": "Trước đây cậu ấy là hồi sống ở Mỹ thường xuyên ăn hamburger và khoai tây chiên."
+            },
+            {
+                "zh": "每天多運動、少吃炸的東西可以讓身體更健康。",
+                "simp": "每天多运动、少吃炸的东西可以让身体更健康。",
+                "py": "Měitiān duō yùndòng, shǎo chī zhá de dōngxi kěyǐ ràng shēntǐ gèng jiànkāng.",
+                "vi": "Mỗi ngày tập thể dục nhiều, ăn ít đồ chiên rán có thể giúp cơ thể khỏe mạnh hơn."
+            },
+            {
+                "zh": "這道簡單的越南素菜讓他覺得清爽極了。",
+                "simp": "这道简单的越南素菜让他觉得清爽极了。",
+                "py": "Zhè dào jiǎndān de Yuènán sùcài ràng tā juéde qīngshuǎng jí le.",
+                "vi": "Món chay Việt Nam đơn giản này khiến cậu ấy cảm thấy thanh mát cực kỳ."
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "2. Điều kiện đủ「只要...，就...」(Chỉ cần / Miễn là... thì...)",
+        "examples": [
+            {
+                "zh": "他們注意到只要在學校附近就找得到素食餐廳。",
+                "simp": "他们注意到只要在学校附近就找得到素食餐厅。",
+                "py": "Tāmen zhùyì dào zhǐyào zài xuéxiào fùjìn jiù zhǎo de dào sùshí cāntīng.",
+                "vi": "Họ để ý thấy chỉ cần ở gần trường học là có thể tìm thấy nhà hàng chay."
+            },
+            {
+                "zh": "只要少吃漢堡和薯條，改吃青菜，身體就會比較健康。",
+                "simp": "只要少吃汉堡和薯条，改吃青菜，身体就会比较健康。",
+                "py": "Zhǐyào shǎo chī hànbǎo hé shǔtiáo, gǎi chī qīngcài, shēntǐ jiù huì bǐjiào jiànkāng.",
+                "vi": "Chỉ cần ăn ít hamburger và khoai tây chiên, chuyển sang ăn rau xanh thì cơ thể sẽ khỏe mạnh hơn."
+            },
+            {
+                "zh": "只要菜的作法簡單、不油膩，我就喜歡吃。",
+                "simp": "只要菜的做法简单、不油腻，我就喜欢吃。",
+                "py": "Zhǐyào cài de zuòfǎ jiǎndān, bù yóunì, wǒ jiù xǐhuān chī.",
+                "vi": "Miễn là cách làm món ăn đơn giản, không dầu mỡ thì tôi đều thích ăn."
+            },
+            {
+                "zh": "只要注意食品的衛生和營養，就不容易生病。",
+                "simp": "只要注意食品的卫生和营养，就不容易生病。",
+                "py": "Zhǐyào zhùyì shípǐn de wèishēng hé yíngyǎng, jiù bù róngyì shēngbìng.",
+                "vi": "Chỉ cần chú ý vệ sinh và dinh dưỡng của thực phẩm thì sẽ không dễ bị ốm."
+            },
+            {
+                "zh": "只要大家重視環境問題，地球的汙染就會慢慢減少。",
+                "simp": "只要大家重视环境问题，地球的污染就会慢慢减少。",
+                "py": "Zhǐyào dàjiā zhòngshì huánjìng wèntí, dìqiú de wūrǎn jiù huì mànmàn jiǎnshǎo.",
+                "vi": "Chỉ cần mọi người coi trọng vấn đề môi trường thì ô nhiễm Trái Đất sẽ dần dần giảm bớt."
+            },
+            {
+                "zh": "只要是有機食物，再貴也有很多人去買。",
+                "simp": "只要是有机食物，再贵也有很多人去买。",
+                "py": "Zhǐyào shì yǒujī shíwù, zài guì yě yǒu hěn duō rén qù mǎi.",
+                "vi": "Miễn là thực phẩm hữu cơ thì đắt hơn nữa cũng vẫn có rất nhiều người đi mua."
+            },
+            {
+                "zh": "只要有時間，馬丁就想去新開的餐廳嚐一嚐。",
+                "simp": "只要有时间，马丁就想去新开的餐厅尝一尝。",
+                "py": "Zhǐyào yǒu shíjiān, Mǎdīng jiù xiǎng qù xīn kāi de cāntīng cháng yì cháng.",
+                "vi": "Chỉ cần có thời gian, Martin liền muốn đến nhà hàng mới mở nếm thử một chút."
+            },
+            {
+                "zh": "只要每天多吃青菜、多運動，你一定能瘦下來。",
+                "simp": "只要每天多吃青菜、多运动，你一定能瘦下来。",
+                "py": "Zhǐyào měitiān duō chī qīngcài, duō yùndòng, nǐ yídìng néng shòu xiàlái.",
+                "vi": "Chỉ cần mỗi ngày ăn nhiều rau xanh, tập thể dục nhiều thì bạn nhất định có thể gầy xuống."
+            },
+            {
+                "zh": "只要不太鹹，這道蒸魚的味道就很好。",
+                "simp": "只要不太咸，这道蒸鱼的味道就很好。",
+                "py": "Zhǐyào bú tài xián, zhè dào zhēng yú de wèidào jiù hěn hǎo.",
+                "vi": "Miễn là không quá mặn thì hương vị của món cá hấp này rất ngon."
+            },
+            {
+                "zh": "只要我們一起努力，下午的考試就沒問題。",
+                "simp": "只要我们一起努力，下午的考试就没问题。",
+                "py": "Zhǐyào wǒmen yìqǐ nǔlì, xiàwǔ de kǎoshì jiù méi wèntí.",
+                "vi": "Chỉ cần chúng ta cùng nỗ lực thì kỳ thi buổi chiều sẽ không thành vấn đề."
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "3. Mức độ tăng tiến「越...越...」(Càng... càng...) &「越來越...」(Càng ngày càng...)",
+        "examples": [
+            {
+                "zh": "菜的作法越簡單越好，煮的或是蒸的都不太油膩。",
+                "simp": "菜的做法越简单越好，煮的或是蒸的都不太油腻。",
+                "py": "Cài de zuòfǎ yuè jiǎndān yuè hǎo, zhǔ de huò shì zhēng de dōu bú tài yóunì.",
+                "vi": "Cách chế biến món ăn càng đơn giản càng tốt, đồ luộc hoặc hấp đều không quá nhiều dầu mỡ."
+            },
+            {
+                "zh": "好像人越來越重視飲食健康了。",
+                "simp": "好像人越来越重视饮食健康了。",
+                "py": "Hǎoxiàng rén yuè lái yuè zhòngshì yǐnshí jiànkāng le.",
+                "vi": "Hình như con người càng ngày càng coi trọng sức khỏe ăn uống rồi."
+            },
+            {
+                "zh": "地球的環境汙染越來越嚴重了。",
+                "simp": "地球的环境污染越来越严重了。",
+                "py": "Dìqiú de huánjìng wūrǎn yuè lái yuè yánzhòng le.",
+                "vi": "Ô nhiễm môi trường của Trái Đất càng ngày càng nghiêm trọng rồi."
+            },
+            {
+                "zh": "炸的、烤的東西吃得越多，體重越容易變胖。",
+                "simp": "炸的、烤的东西吃得越多，体重越容易变胖。",
+                "py": "Zhá de, kǎo de dōngxi chī de yuè duō, tǐzhòng yuè róngyì biàn pàng.",
+                "vi": "Đồ chiên, đồ nướng ăn càng nhiều thì cân nặng càng dễ tăng lên."
+            },
+            {
+                "zh": "馬丁來台灣以後，越來越喜歡吃素食了。",
+                "simp": "马丁来台湾以后，越来越喜欢吃素食了。",
+                "py": "Mǎdīng lái Táiwān yǐhòu, yuè lái yuè xǐhuān chī sùshí le.",
+                "vi": "Sau khi đến Đài Loan, Martin càng ngày càng thích ăn đồ chay rồi."
+            },
+            {
+                "zh": "有機食品店在台北和台中越來越常見了。",
+                "simp": "有机食品店在台北和台中越来越常见了。",
+                "py": "Yǒujī shípǐn diàn zài Táiběi hé Táizhōng yuè lái yuè chángjiàn le.",
+                "vi": "Cửa hàng thực phẩm hữu cơ ở Đài Bắc và Đài Trung càng ngày càng phổ biến."
+            },
+            {
+                "zh": "食物越新鮮，做出來的味道就越好吃。",
+                "simp": "食物越新鲜，做出来的味道就越好吃。",
+                "py": "Shíwù yuè xīnxiān, zuò chūlái de wèidào jiù yuè hǎochī.",
+                "vi": "Thực phẩm càng tươi ngon thì hương vị nấu ra càng ngon miệng."
+            },
+            {
+                "zh": "現在大家越來越注意食品的衛生和營養問題。",
+                "simp": "现在大家越来越注意食品的卫生和营养问题。",
+                "py": "Xiànzài dàjiā yuè lái yuè zhùyì shípǐn de wèishēng hé yíngyǎng wèntí.",
+                "vi": "Ngày nay mọi người càng ngày càng chú ý đến vấn đề vệ sinh và dinh dưỡng của thực phẩm."
+            },
+            {
+                "zh": "青菜吃得越多，身體就越健康。",
+                "simp": "青菜吃得越多，身体就越健康。",
+                "py": "Qīngcài chī de yuè duō, shēntǐ jiù yuè jiànkāng.",
+                "vi": "Rau xanh ăn càng nhiều thì cơ thể càng khỏe mạnh."
+            },
+            {
+                "zh": "她每天堅持運動，身材變得越來越瘦了。",
+                "simp": "她每天坚持运动，身材变得越来越瘦了。",
+                "py": "Tā měitiān jiānchí yùndòng, shēncái biàn de yuè lái yuè shòu le.",
+                "vi": "Cô ấy kiên trì tập thể dục mỗi ngày, vóc dáng trở nên càng ngày càng thon gọn."
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "4. Đối lập tương phản「卻 (què)」(Thế nhưng, lại...)",
+        "examples": [
+            {
+                "zh": "我大學時候有個朋友不吃肉，卻好胖！",
+                "simp": "我大学时候有个朋友不吃肉，却好胖！",
+                "py": "Wǒ dàxué shíhòu yǒu ge péngyǒu bù chī ròu, què hǎo pàng!",
+                "vi": "Hồi đại học mình có một người bạn không ăn thịt, thế nhưng lại béo ơi là béo!"
+            },
+            {
+                "zh": "他每天都吃素菜，體重卻一點也沒瘦下來。",
+                "simp": "他每天都吃素菜，体重却一点也没瘦下来。",
+                "py": "Tā měitiān dōu chī sùcài, tǐzhòng què yìdiǎn yě méi shòu xiàlái.",
+                "vi": "Cậu ấy ngày nào cũng ăn món chay, thế nhưng cân nặng chẳng giảm đi chút nào."
+            },
+            {
+                "zh": "這家餐廳的作法很簡單，味道卻好極了。",
+                "simp": "这家餐厅的做法很简单，味道却好极了。",
+                "py": "Zhè jiā cāntīng de zuòfǎ hěn jiǎndān, wèidào què hǎo jí le.",
+                "vi": "Cách chế biến của nhà hàng này rất đơn giản, thế nhưng hương vị lại ngon cực kỳ."
+            },
+            {
+                "zh": "速食店的漢堡吃起來很方便，對健康卻不好。",
+                "simp": "速食店的汉堡吃起来很方便，对健康却不好。",
+                "py": "Sùshí diàn de hànbǎo chī qǐlái hěn fāngbiàn, duì jiànkāng què bù hǎo.",
+                "vi": "Hamburger ở tiệm đồ ăn nhanh ăn vào rất tiện lợi, thế nhưng lại không tốt cho sức khỏe."
+            },
+            {
+                "zh": "有機食物雖然比較貴，買的人卻越來越多。",
+                "simp": "有机食物虽然比较贵，买的人却越来越多。",
+                "py": "Yǒujī shíwù suīrán bǐjiào guì, mǎi de rén què yuè lái yuè duō.",
+                "vi": "Thực phẩm hữu cơ tuy đắt hơn, thế nhưng người mua lại càng ngày càng đông."
+            },
+            {
+                "zh": "他以前很討厭吃青菜，現在卻愛上了素食。",
+                "simp": "他以前很讨厌吃青菜，现在却爱上了素食。",
+                "py": "Tā yǐqián hěn tǎoyàn chī qīngcài, xiànzài què àishàng le sùshí.",
+                "vi": "Trước đây cậu ấy rất ghét ăn rau xanh, thế nhưng bây giờ lại phải lòng đồ chay."
+            },
+            {
+                "zh": "這家素食餐廳新開不久，生意卻好得不得了。",
+                "simp": "这家素食餐厅新开不久，生意却好得不得了。",
+                "py": "Zhè jiā sùshí cāntīng xīn kāi bù jiǔ, shēngyì què hǎo de bùdéliǎo.",
+                "vi": "Nhà hàng chay này mới mở chưa lâu, thế nhưng việc kinh doanh lại tốt vô cùng."
+            },
+            {
+                "zh": "她不是宗教素食者，平時卻很喜歡吃素。",
+                "simp": "她不是宗教素食者，平时却很喜欢吃素。",
+                "py": "Tā bú shì zōngjiào sùshízhě, píngshí què hěn xǐhuān chīsù.",
+                "vi": "Cô ấy không phải người ăn chay theo tôn giáo, thế nhưng bình thường lại rất thích ăn chay."
+            },
+            {
+                "zh": "這道菜看起來很清淡，吃起來卻有點鹹。",
+                "simp": "这道菜看起来很清淡，吃起来却有点咸。",
+                "py": "Zhè dào cài kàn qǐlái hěn qīngdàn, chī qǐlái què yǒudiǎn xián.",
+                "vi": "Món ăn này trông rất thanh đạm, thế nhưng ăn vào lại hơi mặn một chút."
+            },
+            {
+                "zh": "大家知道環境汙染很嚴重，很多人卻不注意保護地球。",
+                "simp": "大家知道环境污染很严重，很多人却不注意保护地球。",
+                "py": "Dàjiā zhīdào huánjìng wūrǎn hěn yánzhòng, hěn duō rén què bú zhùyì bǎohù dìqiú.",
+                "vi": "Mọi người đều biết ô nhiễm môi trường rất nghiêm trọng, thế nhưng nhiều người lại không chú ý bảo vệ Trái Đất."
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "5. Mục đích「為了 (wèile)...」(Vì / Để...)",
+        "examples": [
+            {
+                "zh": "我想他們是為了宗教吃素。",
+                "simp": "我想他们是为了宗教吃素。",
+                "py": "Wǒ xiǎng tāmen shì wèile zōngjiào chīsù.",
+                "vi": "Mình nghĩ họ ăn chay là vì tôn giáo."
+            },
+            {
+                "zh": "我覺得吃素應該是為了健康。",
+                "simp": "我觉得吃素应该是为了健康。",
+                "py": "Wǒ juéde chīsù yīnggāi shì wèile jiànkāng.",
+                "vi": "Mình cảm thấy ăn chay hẳn là vì sức khỏe."
+            },
+            {
+                "zh": "很多台灣人吃素只是為了宗教的關係。",
+                "simp": "很多台湾人吃素只是为了宗教的关系。",
+                "py": "Hěn duō Táiwān rén chīsù zhǐ shì wèile zōngjiào de guānxì.",
+                "vi": "Rất nhiều người Đài Loan ăn chay chỉ là vì lý do tôn giáo."
+            },
+            {
+                "zh": "為了讓自己瘦一點，她每天只吃青菜和沙拉。",
+                "simp": "为了让自己瘦一点，她每天只吃青菜和沙拉。",
+                "py": "Wèile ràng zìjǐ shòu yìdiǎn, tā měitiān zhǐ chī qīngcài hé shālā.",
+                "vi": "Để giúp bản thân gầy đi một chút, ngày nào cô ấy cũng chỉ ăn rau xanh và salad."
+            },
+            {
+                "zh": "為了保護地球，我們應該減少環境汙染。",
+                "simp": "为了保护地球，我们应该减少环境污染。",
+                "py": "Wèile bǎohù dìqiú, wǒmen yīnggāi jiǎnshǎo huánjìng wūrǎn.",
+                "vi": "Để bảo vệ Trái Đất, chúng ta nên giảm bớt ô nhiễm môi trường."
+            },
+            {
+                "zh": "為了食品衛生，媽媽常去那家有機食品店買菜。",
+                "simp": "为了食品卫生，妈妈常去那家有机食品店买菜。",
+                "py": "Wèile shípǐn wèishēng, māma cháng qù nà jiā yǒujī shípǐn diàn mǎi cài.",
+                "vi": "Vì vệ sinh thực phẩm, mẹ thường đến cửa hàng thực phẩm hữu cơ đó mua rau."
+            },
+            {
+                "zh": "為了準備下午的考試，我們快一點吃午餐吧！",
+                "simp": "为了准备下午的考试，我们快一点吃午餐吧！",
+                "py": "Wèile zhǔnbèi xiàwǔ de kǎoshì, wǒmen kuài yìdiǎn chī wǔcān ba!",
+                "vi": "Để chuẩn bị cho kỳ thi buổi chiều, chúng ta ăn trưa nhanh một chút nhé!"
+            },
+            {
+                "zh": "他為了健康，決定少吃炸的、烤的東西。",
+                "simp": "他为了健康，决定少吃炸的、烤的东西。",
+                "py": "Tā wèile jiànkāng, juédìng shǎo chī zhá de, kǎo de dōngxi.",
+                "vi": "Cậu ấy vì sức khỏe nên quyết định ăn ít đồ chiên, đồ nướng lại."
+            },
+            {
+                "zh": "為了讓大家嚐嚐越南菜，月美打算週末自己做菜。",
+                "simp": "为了让大家尝尝越南菜，月美打算周末自己做菜。",
+                "py": "Wèile ràng dàjiā chángchang Yuènán cài, Yuèměi dǎsuàn zhōumò zìjǐ zuòcài.",
+                "vi": "Để mọi người nếm thử món Việt Nam, Nguyệt Mỹ dự định cuối tuần tự nấu ăn."
+            },
+            {
+                "zh": "人們越來越重視營養，都是為了過更健康的生活。",
+                "simp": "人们越来越重视营养，都是为了过更健康的生活。",
+                "py": "Rénmen yuè lái yuè zhòngshì yíngyǎng, dōu shì wèile guò gèng jiànkāng de shēnghuó.",
+                "vi": "Mọi người càng ngày càng coi trọng dinh dưỡng, tất cả đều là để có cuộc sống khỏe mạnh hơn."
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "6. Kết quả tất yếu「就 (jiù)...」& Từng người một「個個 (gègè)」",
+        "examples": [
+            {
+                "zh": "很多人吃了有問題的食物就生病了。",
+                "simp": "很多人吃了有问题的食物就生病了。",
+                "py": "Hěn duō rén chī le yǒu wèntí de shíwù jiù shēngbìng le.",
+                "vi": "Rất nhiều người ăn phải thực phẩm có vấn đề liền bị ốm."
+            },
+            {
+                "zh": "我看台灣吃素的人看起來個個都很瘦。",
+                "simp": "我看台湾吃素的人看起来个个都很瘦。",
+                "py": "Wǒ kàn Táiwān chīsù de rén kàn qǐlái gègè dōu hěn shòu.",
+                "vi": "Mình thấy người ăn chay ở Đài Loan trông ai nấy đều rất gầy."
+            },
+            {
+                "zh": "他吃了一塊太油膩的肉，肚子就不舒服了。",
+                "simp": "他吃了一块太油腻的肉，肚子就不舒服了。",
+                "py": "Tā chī le yí kuài tài yóunì de ròu, dùzi jiù bù shūfu le.",
+                "vi": "Cậu ấy ăn một miếng thịt quá ngấy mỡ, bụng liền thấy khó chịu."
+            },
+            {
+                "zh": "這家素食餐廳的菜個個都清爽又好吃。",
+                "simp": "这家素食餐厅的菜个个都清爽又好吃。",
+                "py": "Zhè jiā sùshí cāntīng de cài gègè dōu qīngshuǎng yòu hǎochī.",
+                "vi": "Món ăn của nhà hàng chay này món nào món nấy đều thanh mát và ngon miệng."
+            },
+            {
+                "zh": "我室友每天吃青菜，很快就瘦下來了。",
+                "simp": "我室友每天吃青菜，很快就瘦下来了。",
+                "py": "Wǒ shìyǒu měitiān chī qīngcài, hěn kuài jiù shòu xiàlái le.",
+                "vi": "Bạn cùng phòng của tôi ngày nào cũng ăn rau xanh, chẳng mấy chốc đã gầy xuống."
+            },
+            {
+                "zh": "他一看到漢堡和薯條，就忘了減肥的事。",
+                "simp": "他一看到汉堡和薯条，就忘了减肥的事。",
+                "py": "Tā yí kàndào hànbǎo hé shǔtiáo, jiù wàng le jiǎnféi de shì.",
+                "vi": "Cậu ấy hễ nhìn thấy hamburger và khoai tây chiên là quên ngay chuyện giảm cân."
+            },
+            {
+                "zh": "我們班上的同學個個都很重視飲食健康。",
+                "simp": "我们班上的同学个个都很重视饮食健康。",
+                "py": "Wǒmen bān shàng de tóngxué gègè dōu hěn zhòngshì yǐnshí jiànkāng.",
+                "vi": "Các bạn học trong lớp chúng tôi ai nấy đều rất coi trọng sức khỏe ăn uống."
+            },
+            {
+                "zh": "學校對面新開了一家素食餐廳，我們今天就去嚐一嚐。",
+                "simp": "学校对面新开了一家素食餐厅，我们今天就去尝一尝。",
+                "py": "Xuéxiào duìmiàn xīn kāi le yì jiā sùshí cāntīng, wǒmen jīntiān jiù qù cháng yì cháng.",
+                "vi": "Đối diện trường mới mở một nhà hàng chay, hôm nay chúng ta đi nếm thử ngay nhé."
+            },
+            {
+                "zh": "那家有機食品店的東西個個都很新鮮。",
+                "simp": "那家有机食品店的东西个个都很新鲜。",
+                "py": "Nà jiā yǒujī shípǐn diàn de dōngxi gègè dōu hěn xīnxiān.",
+                "vi": "Đồ ở cửa hàng thực phẩm hữu cơ đó thứ nào thứ nấy đều rất tươi ngon."
+            },
+            {
+                "zh": "他改吃素食以後，精神就變得更好了。",
+                "simp": "他改吃素食以后，精神就变得更好了。",
+                "py": "Tā gǎi chī sùshí yǐhòu, jīngshén jiù biàn de gèng hǎo le.",
+                "vi": "Sau khi cậu ấy chuyển sang ăn đồ chay, tinh thần liền trở nên tốt hơn."
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "7. Liệt kê mở rộng「...什麼的 (shénmede)」& Cụm danh từ「炸的、烤的 / 煮的或是蒸的」",
+        "examples": [
+            {
+                "zh": "她建議馬丁應該少吃一點漢堡、薯條什麼的，改吃青菜。",
+                "simp": "她建议马丁应该少吃一点汉堡、薯条什么的，改吃青菜。",
+                "py": "Tā jiànyì Mǎdīng yīnggāi shǎo chī yìdiǎn hànbǎo, shǔtiáo shénmede, gǎi chī qīngcài.",
+                "vi": "Cô ấy khuyên Martin nên ăn ít lại một chút hamburger, khoai tây chiên đại loại thế, chuyển sang ăn rau xanh."
+            },
+            {
+                "zh": "菜的味道不要太鹹，不要常吃炸的、烤的東西會比較健康。",
+                "simp": "菜的味道不要太咸，不要常吃炸的、烤的东西会比较健康。",
+                "py": "Cài de wèidào bú yào tài xián, bú yào cháng chī zhá de, kǎo de dōngxi huì bǐjiào jiànkāng.",
+                "vi": "Hương vị món ăn đừng quá mặn, đừng thường ăn đồ chiên, đồ nướng thì sẽ khỏe mạnh hơn."
+            },
+            {
+                "zh": "陳月美覺得不要吃炸的、烤的食物，煮的或是蒸的都不太油膩。",
+                "simp": "陈月美觉得不要吃炸的、烤的食物，煮的或是蒸的都不太油腻。",
+                "py": "Chén Yuèměi juéde bú yào chī zhá de, kǎo de shíwù, zhǔ de huò shì zhēng de dōu bú tài yóunì.",
+                "vi": "Trần Nguyệt Mỹ cảm thấy không nên ăn đồ chiên, đồ nướng; đồ luộc hoặc hấp đều không quá dầu mỡ."
+            },
+            {
+                "zh": "我喜歡吃清淡的，像沙拉、蒸豆腐什麼的。",
+                "simp": "我喜欢吃清淡的，像沙拉、蒸豆腐什么的。",
+                "py": "Wǒ xǐhuān chī qīngdàn de, xiàng shālā, zhēng dòufu shénmede.",
+                "vi": "Tôi thích ăn đồ thanh đạm, ví dụ như salad, đậu phụ hấp đại loại thế."
+            },
+            {
+                "zh": "速食店賣的都是漢堡、炸雞、飲料什麼的。",
+                "simp": "速食店卖的都是汉堡、炸鸡、饮料什么的。",
+                "py": "Sùshí diàn mài de dōu shì hànbǎo, zhájī, yǐnliào shénmede.",
+                "vi": "Tiệm đồ ăn nhanh bán toàn là hamburger, gà rán, nước ngọt đại loại thế."
+            },
+            {
+                "zh": "他完全不吃肉，像牛肉、豬肉、雞肉什麼的都不碰。",
+                "simp": "他完全不吃肉，像牛肉、猪肉、鸡肉什么的都不碰。",
+                "py": "Tā wánquán bù chī ròu, xiàng niúròu, zhūròu, jīròu shénmede dōu bú pèng.",
+                "vi": "Cậu ấy hoàn toàn không ăn thịt, như thịt bò, thịt lợn, thịt gà đại loại thế đều không đụng tới."
+            },
+            {
+                "zh": "那家有機食品店有賣有機青菜、水果、米什麼的。",
+                "simp": "那家有机食品店有卖有机青菜、水果、米什么的。",
+                "py": "Nà jiā yǒujī shípǐn diàn yǒu mài yǒujī qīngcài, shuǐguǒ, mǐ shénmede.",
+                "vi": "Cửa hàng thực phẩm hữu cơ đó có bán rau xanh hữu cơ, trái cây, gạo vân vân."
+            },
+            {
+                "zh": "昨天吃了太多油膩的，今天我想吃點煮的。",
+                "simp": "昨天吃了太多油腻的，今天我想吃点煮的。",
+                "py": "Zuótiān chī le tài duō yóunì de, jīntiān wǒ xiǎng chī diǎn zhǔ de.",
+                "vi": "Hôm qua ăn nhiều đồ ngấy dầu mỡ quá, hôm nay tôi muốn ăn chút đồ luộc."
+            },
+            {
+                "zh": "為了健康，我們應該多吃新鮮的、有機的食品。",
+                "simp": "为了健康，我们应该多吃新鲜的、有机的食品。",
+                "py": "Wèile jiànkāng, wǒmen yīnggāi duō chī xīnxiān de, yǒujī de shípǐn.",
+                "vi": "Vì sức khỏe, chúng ta nên ăn nhiều thực phẩm tươi ngon và hữu cơ."
+            },
+            {
+                "zh": "他每天晚上都要複習生詞、準備考試什麼的。",
+                "simp": "他每天晚上都要复习生词、准备考试什么的。",
+                "py": "Tā měitiān wǎnshàng dōu yào fùxí shēngcí, zhǔnbèi kǎoshì shénmede.",
+                "vi": "Tối nào cậu ấy cũng phải ôn tập từ mới, chuẩn bị thi cử đại loại thế."
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "8. Trạng thái tiếp diễn「正在 (zhèngzài)...」& Không nhất định「不一定 (bù yídìng)」",
+        "examples": [
+            {
+                "zh": "我正在等白如玉，我們要去吃飯，你想跟我們一起去嗎？",
+                "simp": "我正在等白如玉，我们要去吃饭，你想跟我们一起去吗？",
+                "py": "Wǒ zhèngzài děng Bái Rúyù, wǒmen yào qù chīfàn, nǐ xiǎng gēn wǒmen yìqǐ qù ma?",
+                "vi": "Mình đang đợi Bạch Như Ngọc, chúng mình sắp đi ăn cơm, cậu có muốn đi cùng tụi mình không?"
+            },
+            {
+                "zh": "這也不一定，我室友吃素，但她還是有點胖。",
+                "simp": "这也不一定，我室友吃素，但她还是有点胖。",
+                "py": "Zhè yě bù yídìng, wǒ shìyǒu chīsù, dàn tā háishi yǒudiǎn pàng.",
+                "vi": "Điều này cũng chưa chắc đâu, bạn cùng phòng của mình ăn chay nhưng cô ấy vẫn hơi mập."
+            },
+            {
+                "zh": "很多台灣人不一定是餐餐都吃素。",
+                "simp": "很多台湾人不一定是餐餐都吃素。",
+                "py": "Hěn duō Táiwān rén bù yídìng shì cāncān dōu chīsù.",
+                "vi": "Rất nhiều người Đài Loan không nhất thiết là bữa nào cũng ăn chay."
+            },
+            {
+                "zh": "吃素的人不一定個個都很瘦。",
+                "simp": "吃素的人不一定个个都很瘦。",
+                "py": "Chīsù de rén bù yídìng gègè dōu hěn shòu.",
+                "vi": "Người ăn chay chưa chắc ai nấy đều rất gầy."
+            },
+            {
+                "zh": "媽媽正在廚房裡做簡單的素菜。",
+                "simp": "妈妈正在厨房里做简单的素菜。",
+                "py": "Māma zhèngzài chúfáng lǐ zuò jiǎndān de sùcài.",
+                "vi": "Mẹ đang nấu những món chay đơn giản ở trong bếp."
+            },
+            {
+                "zh": "馬丁和月美正在素食餐廳裡聊吃素的經驗。",
+                "simp": "马丁和月美正在素食餐厅里聊吃素的经验。",
+                "py": "Mǎdīng hé Yuèměi zhèngzài sùshí cāntīng lǐ liáo chīsù de jīngyàn.",
+                "vi": "Martin và Nguyệt Mỹ đang trò chuyện về kinh nghiệm ăn chay trong nhà hàng chay."
+            },
+            {
+                "zh": "貴的食物不一定最健康，作法簡單才重要。",
+                "simp": "贵的食物不一定最健康，做法简单才重要。",
+                "py": "Guì de shíwù bù yídìng zuì jiànkāng, zuòfǎ jiǎndān cái zhòngyào.",
+                "vi": "Thức ăn đắt tiền chưa chắc đã lành mạnh nhất, cách chế biến đơn giản mới quan trọng."
+            },
+            {
+                "zh": "西方人吃素不一定都是為了宗教，也有人是為了健康。",
+                "simp": "西方人吃素不一定都是为了宗教，也有人是为了健康。",
+                "py": "Xīfāng rén chīsù bù yídìng dōu shì wèile zōngjiào, yě yǒurén shì wèile jiànkāng.",
+                "vi": "Người phương Tây ăn chay không nhất định đều là vì tôn giáo, cũng có người vì sức khỏe."
+            },
+            {
+                "zh": "他們正在討論怎麼減少地球的環境汙染。",
+                "simp": "他们正在讨论怎么减少地球的环境污染。",
+                "py": "Tāmen zhèngzài tǎolùn zěnme jiǎnshǎo dìqiú de huánjìng wūrǎn.",
+                "vi": "Họ đang thảo luận cách làm thế nào để giảm bớt ô nhiễm môi trường Trái Đất."
+            },
+            {
+                "zh": "不吃肉的人不一定每天都只吃青菜和沙拉。",
+                "simp": "不吃肉的人不一定每天都只吃青菜和沙拉。",
+                "py": "Bù chī ròu de rén bù yídìng měitiān dōu zhǐ chī qīngcài hé shālā.",
+                "vi": "Người không ăn thịt chưa chắc ngày nào cũng chỉ ăn rau xanh và salad."
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "title": "9. Bổ ngữ kết quả「想錯 / 瘦下來 / 找得到」(Kết quả & Xu hướng của động tác)",
+        "examples": [
+            {
+                "zh": "你想錯了，不是麥當勞那種速食店，是不吃肉的素食餐廳。",
+                "simp": "你想错了，不是麦当劳那种速食店，是不吃肉的素食餐厅。",
+                "py": "Nǐ xiǎng cuò le, bú shì Màidāngláo nà zhǒng sùshí diàn, shì bù chī ròu de sùshí cāntīng.",
+                "vi": "Cậu nghĩ nhầm rồi, không phải tiệm đồ ăn nhanh kiểu McDonald's đâu, mà là nhà hàng chay không ăn thịt."
+            },
+            {
+                "zh": "他可以趁住在台灣的機會，多吃吃素食，讓自己瘦下來。",
+                "simp": "他可以趁住在台湾的机会，多吃吃素食，让自己瘦下来。",
+                "py": "Tā kěyǐ chèn zhù zài Táiwān de jīhuì, duō chīchi sùshí, ràng zìjǐ shòu xiàlái.",
+                "vi": "Cậu ấy có thể nhân cơ hội sống ở Đài Loan ăn thêm nhiều đồ chay để bản thân gầy xuống."
+            },
+            {
+                "zh": "只要在學校附近就找得到素食餐廳。",
+                "simp": "只要在学校附近就找得到素食餐厅。",
+                "py": "Zhǐyào zài xuéxiào fùjìn jiù zhǎo de dào sùshí cāntīng.",
+                "vi": "Chỉ cần ở gần trường học là có thể tìm thấy nhà hàng chay."
+            },
+            {
+                "zh": "對不起，我聽錯了，我以為你說的是速食。",
+                "simp": "对不起，我听错了，我以为你说的是速食。",
+                "py": "Duìbuqǐ, wǒ tīng cuò le, wǒ yǐwéi nǐ shuō de shì sùshí.",
+                "vi": "Xin lỗi, mình nghe nhầm rồi, mình tưởng cậu nói là đồ ăn nhanh."
+            },
+            {
+                "zh": "他少吃漢堡和薯條以後，體重慢慢瘦下來了。",
+                "simp": "他少吃汉堡和薯条以后，体重慢慢瘦下来了。",
+                "py": "Tā shǎo chī hànbǎo hé shǔtiáo yǐhòu, tǐzhòng mànmàn shòu xiàlái le.",
+                "vi": "Sau khi cậu ấy ăn ít hamburger và khoai tây chiên, cân nặng dần dần giảm xuống rồi."
+            },
+            {
+                "zh": "在台北的超市裡，很容易買得到有機食品。",
+                "simp": "在台北的超市里，很容易买得到有机食品。",
+                "py": "Zài Táiběi de chāoshì lǐ, hěn róngyì mǎi de dào yǒujī shípǐn.",
+                "vi": "Trong siêu thị ở Đài Bắc rất dễ mua được thực phẩm hữu cơ."
+            },
+            {
+                "zh": "你走錯方向了，那家新開的餐廳在學校對面。",
+                "simp": "你走错方向了，那家新开的餐厅在学校对面。",
+                "py": "Nǐ zǒu cuò fāngxiàng le, nà jiā xīn kāi de cāntīng zài xuéxiào duìmiàn.",
+                "vi": "Bạn đi nhầm hướng rồi, nhà hàng mới mở đó ở đối diện trường học cơ."
+            },
+            {
+                "zh": "這道菜太鹹了，我吃不下去。",
+                "simp": "这道菜太咸了，我吃不下去。",
+                "py": "Zhè dào cài tài xián le, wǒ chī bu xiàqù.",
+                "vi": "Món ăn này mặn quá, tôi ăn không nổi."
+            },
+            {
+                "zh": "我們已經吃飽了，這麼多素菜吃不完。",
+                "simp": "我们已经吃饱了，这么多素菜吃不完。",
+                "py": "Wǒmen yǐjīng chī bǎo le, zhème duō sùcài chī bù wán.",
+                "vi": "Chúng ta đã ăn no rồi, nhiều món chay thế này ăn không hết đâu."
+            },
+            {
+                "zh": "只要你改變飲食習慣，一定能健康地瘦下來。",
+                "simp": "只要你改变饮食习惯，一定能健康地瘦下来。",
+                "py": "Zhǐyào nǐ gǎibiàn yǐnshí xíguàn, yídìng néng jiànkāng de shòu xiàlái.",
+                "vi": "Chỉ cần bạn thay đổi thói quen ăn uống thì nhất định có thể giảm cân một cách khỏe mạnh."
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "title": "10. Chủ đề Ăn uống lành mạnh & Sống xanh Bài 12: 怎麼吃才健康？",
+        "examples": [
+            {
+                "zh": "我們每天應該怎麼吃才健康呢？",
+                "simp": "我们每天应该怎么吃才健康呢？",
+                "py": "Wǒmen měitiān yīnggāi zěnme chī cái jiànkāng ne?",
+                "vi": "Mỗi ngày chúng ta nên ăn thế nào mới khỏe mạnh nhỉ?"
+            },
+            {
+                "zh": "這家餐廳的青菜看起來不油膩，好像每一樣都值得試試。",
+                "simp": "这家餐厅的青菜看起来不油腻，好像每一样都值得试试。",
+                "py": "Zhè jiā cāntīng de qīngcài kàn qǐlái bù yóunì, hǎoxiàng měi yí yàng dōu zhíde shìshi.",
+                "vi": "Rau xanh của nhà hàng này trông không ngấy mỡ, hình như mỗi món đều đáng để thử."
+            },
+            {
+                "zh": "新開的餐廳我都想去嚐一嚐，我跟妳們一起去。",
+                "simp": "新开的餐厅我都想去尝一尝，我跟你们一起去。",
+                "py": "Xīn kāi de cāntīng wǒ dōu xiǎng qù cháng yì cháng, wǒ gēn nǐmen yìqǐ qù.",
+                "vi": "Nhà hàng mới mở nào mình cũng muốn đi nếm thử một chút, mình đi cùng các cậu."
+            },
+            {
+                "zh": "下次有機會，請你們也嚐嚐我做的越南菜。",
+                "simp": "下次有机会，请你们也尝尝我做的越南菜。",
+                "py": "Xià cì yǒu jīhuì, qǐng nǐmen yě chángchang wǒ zuò de Yuènán cài.",
+                "vi": "Lần sau có cơ hội, mời các cậu cũng nếm thử món Việt Nam do mình nấu nhé."
+            },
+            {
+                "zh": "我也可以做一些青菜炒麵請大家吃。",
+                "simp": "我也可以做一些青菜炒面请大家吃。",
+                "py": "Wǒ yě kěyǐ zuò yìxiē qīngcài chǎomiàn qǐng dàjiā chī.",
+                "vi": "Mình cũng có thể làm một ít mì xào rau xanh mời mọi người ăn."
+            },
+            {
+                "zh": "白如玉說她也不是宗教素食者，平常也吃肉。",
+                "simp": "白如玉说她也不是宗教素食者，平常也吃肉。",
+                "py": "Bái Rúyù shuō tā yě bú shì zōngjiào sùshízhě, píngcháng yě chī ròu.",
+                "vi": "Bạch Như Ngọc nói cô ấy cũng không phải người ăn chay theo tôn giáo, bình thường vẫn ăn thịt."
+            },
+            {
+                "zh": "在他家附近有一家賣有機食物的店，天天都有很多人去買。",
+                "simp": "在他家附近有一家卖有机食物的店，天天都有很多人去买。",
+                "py": "Zài tā jiā fùjìn yǒu yì jiā mài yǒujī shíwù de diàn, tiāntiān dōu yǒu hěn duō rén qù mǎi.",
+                "vi": "Ở gần nhà cô ấy có một cửa hàng bán thực phẩm hữu cơ, ngày nào cũng có rất nhiều người đến mua."
+            },
+            {
+                "zh": "人們慢慢開始注意食品的衛生和營養問題。",
+                "simp": "人们慢慢开始注意食品的卫生和营养问题。",
+                "py": "Rénmen mànmàn kāishǐ zhùyì shípǐn de wèishēng hé yíngyǎng wèntí.",
+                "vi": "Mọi người dần dần bắt đầu chú ý đến vấn đề vệ sinh và dinh dưỡng của thực phẩm."
+            },
+            {
+                "zh": "吃太多肉和油膩的食物容易讓體重變胖。",
+                "simp": "吃太多肉和油腻的食物容易让体重变胖。",
+                "py": "Chī tài duō ròu hé yóunì de shíwù róngyì ràng tǐzhòng biàn pàng.",
+                "vi": "Ăn quá nhiều thịt và đồ ăn nhiều dầu mỡ dễ làm cân nặng tăng lên."
+            },
+            {
+                "zh": "快一點吃吧！我們等一下還要準備下午的考試。",
+                "simp": "快一点吃吧！我们等一下还要准备下午的考试。",
+                "py": "Kuài yìdiǎn chī ba! Wǒmen děng yíxià hái yào zhǔnbèi xiàwǔ de kǎoshì.",
+                "vi": "Ăn nhanh một chút đi nhé! Lát nữa chúng mình còn phải chuẩn bị cho kỳ thi buổi chiều."
+            }
+        ]
+    }
+];
+
+        const mimiPraises = [
+            "Ting ting! Xuất sắc quá em ơi, chị Mimi thả tim rần rần cho em nè! 💖",
+            "Chuẩn không cần chỉnh! Em gõ và ghép câu mượt mà như người Đài Loan bản xứ luôn đó!",
+            "Chị Mimi vỗ tay rào rào! Ngữ pháp Quyển 2 Bài 12 này không làm khó được em rồi!",
+            "Quá đỉnh! Một trái tim lấp lánh dành tặng cho sự thông minh của em! ✨",
+            "Tuyệt vời ông mặt trời! Em nắm chắc cấu trúc '只要...就...' và từ vựng sức khỏe rồi đấy!",
+            "Chị Mimi tự hào về em quá! Tiếp tục giữ vững phong độ đỉnh cao này nhé!",
+            "Đúng 100%! Não bộ ngôn ngữ của em đang hoạt động siêu tốc độ luôn!",
+            "Giỏi quá đi mất! Chị Mimi gửi ngàn nụ hôn gió và tim hồng cho em nè! 💕",
+            "Không sai một chữ nào! Em học tập trung và tiến bộ nhanh thật sự!",
+            "BINGO! Câu trả lời hoàn hảo đến từng dấu câu luôn em ơi!"
+        ];
+
+        const mimiEncouragements = [
+            "Tè tè! Suýt chút nữa là đúng rồi em ơi, chị Mimi ở đây cổ vũ em thử lại nè!",
+            "Không sao đâu em! Sai một chút giúp mình nhớ lâu hơn, cùng chị Mimi thử lại nhé!",
+            "Cố lên em ơi! Chỉ lệch một xíu thôi, em nghe kỹ lại rồi chọn/gõ lại nha!",
+            "Chị Mimi vỗ vai động viên em nè! Bình tĩnh lắng nghe phát âm rồi làm lại nhé!",
+            "Đừng nản lòng nhé! Học ngoại ngữ ai cũng từng nhầm, thử lại lần nữa nào!",
+            "Suýt đúng rồi đó! Em xem kỹ lại thanh điệu và mặt chữ nhé, chị Mimi tin em!",
+            "Tè tè nhẹ một cái thôi! Em bấm xem gợi ý của chị Mimi rồi thử lại nha!",
+            "Không hề gì! Mỗi lần sửa sai là một lần em hiểu sâu từ vựng và ngữ pháp hơn đó!"
+        ];
+
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTingTingSound() {
+            const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+            [987.77, 1318.51].forEach((freq, idx) => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+                gain.gain.exponentialRampToValueAtTime(0.25, now + idx * 0.14 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.45);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.46);
+            });
+        }
+
+        function playTeTeSound() {
+            const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+            [174.61, 146.83].forEach((freq, idx) => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now + idx * 0.2);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.2);
+                gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.2 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.2 + 0.19);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + idx * 0.2); osc.stop(now + idx * 0.2 + 0.2);
+            });
+        }
+
+        function playVictoryMusic() {
+            const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+            [{ f: 523.25, t: 0.00, d: 0.16 }, { f: 659.25, t: 0.16, d: 0.16 }, { f: 783.99, t: 0.32, d: 0.16 }, { f: 1046.50, t: 0.48, d: 0.34 }, { f: 783.99, t: 0.84, d: 0.16 }, { f: 1046.50, t: 1.02, d: 0.55 }].forEach(note => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(note.f, now + note.t);
+                gain.gain.setValueAtTime(0.001, now + note.t);
+                gain.gain.linearRampToValueAtTime(0.28, now + note.t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + note.t + note.d);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + note.t); osc.stop(now + note.t + note.d + 0.02);
+            });
+        }
+
+        function spawnFloatingHearts(count = 16) {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '🎉', '✨'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div'); heart.className = 'floating-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (10 + Math.random() * 80) + 'vw'; heart.style.top = (55 + Math.random() * 25) + 'vh';
+                heart.style.fontSize = (22 + Math.random() * 20) + 'px'; heart.style.animationDelay = (Math.random() * 0.4) + 's';
+                document.body.appendChild(heart); setTimeout(() => heart.remove(), 2300);
+            }
+        }
+
+        let totalHearts = 0;
+        function addHearts(n = 1) { totalHearts += n; document.getElementById('global-hearts').textContent = totalHearts; }
+
+        let synth = window.speechSynthesis, voices = [];
+        function populateVoiceList() {
+            if (!synth) return; voices = synth.getVoices();
+            const voiceSelect = document.getElementById('tts-voice');
+            voiceSelect.innerHTML = '<option value="">Tự động chọn zh-TW (Đài Loan)</option>';
+            const zhVoices = voices.filter(v => v.lang.startsWith('zh'));
+            zhVoices.sort((a, b) => {
+                const aTW = a.lang.includes('TW') || a.name.includes('Taiwan') || a.name.includes('Meijia') || a.name.includes('HsiaoChen');
+                const bTW = b.lang.includes('TW') || b.name.includes('Taiwan') || b.name.includes('Meijia') || b.name.includes('HsiaoChen');
+                return (aTW ? -1 : 1) - (bTW ? -1 : 1);
+            });
+            zhVoices.forEach(voice => {
+                const option = document.createElement('option');
+                option.value = voice.name; option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.lang.includes('TW') || voice.name.includes('Taiwan') || voice.name.includes('Meijia')) option.selected = true;
+                voiceSelect.appendChild(option);
+            });
+        }
+        if (synth) { populateVoiceList(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = populateVoiceList; }
+
+        function speakText(text, customRate = null, onEndCallback = null) {
+            if (!synth) { if (onEndCallback) setTimeout(onEndCallback, 400); return; }
+            synth.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = customRate || parseFloat(document.getElementById('tts-rate').value) || 0.9;
+            const selectedVoiceName = document.getElementById('tts-voice').value;
+            if (selectedVoiceName) { const v = voices.find(item => item.name === selectedVoiceName); if (v) utterance.voice = v; }
+            else {
+                const tw = voices.find(v => (v.lang === 'zh-TW' || v.name.includes('Taiwan') || v.name.includes('Meijia') || v.name.includes('HsiaoChen')) && v.lang.startsWith('zh'));
+                const anyZh = voices.find(v => v.lang.startsWith('zh'));
+                if (tw) utterance.voice = tw; else if (anyZh) utterance.voice = anyZh;
+            }
+            let finished = false;
+            const done = () => { if (!finished) { finished = true; if (onEndCallback) onEndCallback(); } };
+            utterance.onend = done; utterance.onerror = done; synth.speak(utterance);
+            setTimeout(done, Math.max(1800, text.length * 450));
+        }
+
+        function speakWordThreeTimes(wordObj, onComplete) {
+            const banner = document.getElementById('g1-reading-banner');
+            document.getElementById('g1-read-zh').textContent = wordObj.zh;
+            document.getElementById('g1-read-py').textContent = wordObj.py;
+            document.getElementById('g1-read-vi').textContent = `— ${wordObj.vi}`;
+            banner.classList.remove('hidden');
+            let count = 1;
+            function readOnce() {
+                if (count > 3) { banner.classList.add('hidden'); if (onComplete) onComplete(); return; }
+                document.getElementById('g1-read-count').textContent = `Lần ${count} / 3`;
+                speakText(wordObj.zh, null, () => { count++; setTimeout(readOnce, 220); });
+            }
+            readOnce();
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+            return copy;
+        }
+
+        let g1Stage = 1, g1Words = [], g1SelectedZh = null, g1SelectedVi = null, g1MatchedIds = new Set(), g1Busy = false;
+        function setGame1Stage(stage) {
+            g1Stage = stage;
+            [1, 2, 3].forEach(s => {
+                document.getElementById(`g1-stage-${s}`).className = s === stage
+                    ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm transition"
+                    : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition";
+            });
+            resetGame1();
+        }
+        function resetGame1() {
+            if (synth) synth.cancel();
+            g1Busy = false; g1SelectedZh = null; g1SelectedVi = null; g1MatchedIds = new Set();
+            g1Words = g1Stage === 1 ? vocabPart1 : (g1Stage === 2 ? vocabPart2 : [...vocabPart1, ...vocabPart2]);
+            document.getElementById('g1-reading-banner').classList.add('hidden');
+            document.getElementById('g1-celebration').classList.add('hidden');
+            document.getElementById('g1-board').classList.remove('hidden');
+            updateG1Progress(); renderG1Board();
+        }
+        function updateG1Progress() { document.getElementById('g1-progress-badge').textContent = `Đã ghép: ${g1MatchedIds.size} / ${g1Words.length} từ`; }
+        function renderG1Board() {
+            document.getElementById('g1-zh-list').innerHTML = shuffleArray(g1Words).map(w => `
+                <button type="button" id="g1-zh-${w.id}" onclick="selectG1Zh('${w.id}')" class="match-card p-3 bg-white border-2 border-slate-200 hover:border-sky-400 rounded-xl font-zh text-lg sm:text-xl font-bold text-slate-800 shadow-2xs text-center">${w.zh}</button>
+            `).join('');
+            document.getElementById('g1-vi-list').innerHTML = shuffleArray(g1Words).map(w => `
+                <button type="button" id="g1-vi-${w.id}" onclick="selectG1Vi('${w.id}')" class="match-card p-3 bg-white border-2 border-slate-200 hover:border-emerald-400 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-2xs text-left leading-snug">${w.vi}</button>
+            `).join('');
+        }
+        function selectG1Zh(id) {
+            if (g1Busy || g1MatchedIds.has(id)) return;
+            if (g1SelectedZh) { const p = document.getElementById(`g1-zh-${g1SelectedZh}`); if (p) p.classList.remove('border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200'); }
+            g1SelectedZh = id;
+            const el = document.getElementById(`g1-zh-${id}`); if (el) el.classList.add('border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200');
+            const w = g1Words.find(item => item.id === id); if (w) speakText(w.zh);
+            checkG1Pair();
+        }
+        function selectG1Vi(id) {
+            if (g1Busy || g1MatchedIds.has(id)) return;
+            if (g1SelectedVi) { const p = document.getElementById(`g1-vi-${g1SelectedVi}`); if (p) p.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200'); }
+            g1SelectedVi = id;
+            const el = document.getElementById(`g1-vi-${id}`); if (el) el.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+            checkG1Pair();
+        }
+        function checkG1Pair() {
+            if (!g1SelectedZh || !g1SelectedVi) return;
+            const zhId = g1SelectedZh, viId = g1SelectedVi;
+            const zhEl = document.getElementById(`g1-zh-${zhId}`), viEl = document.getElementById(`g1-vi-${viId}`);
+            if (zhId === viId) {
+                g1Busy = true; g1MatchedIds.add(zhId); updateG1Progress(); addHearts(1); playTingTingSound();
+                zhEl.classList.remove('border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200');
+                viEl.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+                zhEl.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'ring-2', 'ring-emerald-300');
+                viEl.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'ring-2', 'ring-emerald-300');
+                const wordObj = g1Words.find(w => w.id === zhId);
+                speakWordThreeTimes(wordObj, () => {
+                    zhEl.classList.add('card-vanish'); viEl.classList.add('card-vanish');
+                    setTimeout(() => {
+                        zhEl.style.visibility = 'hidden'; viEl.style.visibility = 'hidden';
+                        g1SelectedZh = null; g1SelectedVi = null; g1Busy = false;
+                        if (g1MatchedIds.size === g1Words.length) {
+                            playVictoryMusic(); spawnFloatingHearts(22); addHearts(5);
+                            document.getElementById('g1-board').classList.add('hidden');
+                            document.getElementById('g1-celebration').classList.remove('hidden');
+                            const stageNames = { 1: "Từ vựng Phần 1 (29 từ)", 2: "Từ vựng Phần 2 (18 từ)", 3: "Tổng hợp cả Bài 12 Quyển 2 (47 từ)" };
+                            document.getElementById('g1-mimi-msg').textContent = `Chị Mimi khen ngợi: Em đã ghép và đọc thuộc toàn bộ ${stageNames[g1Stage]}! ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}`;
+                            const nb = document.getElementById('g1-next-stage-btn');
+                            if (g1Stage < 3) { nb.classList.remove('hidden'); nb.textContent = g1Stage === 1 ? "Sang Phần 2: Từ vựng 2 (18 từ) →" : "Sang Phần 3: Tổng hợp 47 từ →"; }
+                            else nb.classList.add('hidden');
+                        }
+                    }, 650);
+                });
+            } else {
+                g1Busy = true; playTeTeSound();
+                zhEl.classList.add('card-shake', 'border-rose-500', 'bg-rose-50'); viEl.classList.add('card-shake', 'border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    zhEl.classList.remove('card-shake', 'border-rose-500', 'bg-rose-50', 'border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200');
+                    viEl.classList.remove('card-shake', 'border-rose-500', 'bg-rose-50', 'border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+                    g1SelectedZh = null; g1SelectedVi = null; g1Busy = false;
+                }, 500);
+            }
+        }
+        function nextGame1Stage() { if (g1Stage < 3) setGame1Stage(g1Stage + 1); }
+
+        const listeningState = {
+            2: { stage: 1, queue: [], index: 0, answered: false, activeColor: "bg-indigo-600 text-white", hoverColor: "hover:bg-indigo-50", borderHover: "hover:border-indigo-400 hover:bg-indigo-50/40" },
+            3: { stage: 1, queue: [], index: 0, answered: false, activeColor: "bg-amber-600 text-white", hoverColor: "hover:bg-amber-50", borderHover: "hover:border-amber-400 hover:bg-amber-50/40" },
+            4: { stage: 1, queue: [], index: 0, answered: false, activeColor: "bg-emerald-600 text-white", hoverColor: "hover:bg-emerald-50", borderHover: "hover:border-emerald-400 hover:bg-emerald-50/40" }
+        };
+
+        function setListeningStage(gameId, stage) {
+            const st = listeningState[gameId]; st.stage = stage;
+            [1, 2, 3].forEach(s => {
+                document.getElementById(`g${gameId}-stage-${s}`).className = s === stage
+                    ? `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${st.activeColor} shadow-sm transition`
+                    : `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 ${st.hoverColor} transition`;
+            });
+            resetListeningQuiz(gameId);
+        }
+
+        function resetListeningQuiz(gameId) {
+            const st = listeningState[gameId];
+            const base = st.stage === 1 ? vocabPart1 : (st.stage === 2 ? vocabPart2 : [...vocabPart1, ...vocabPart2]);
+            st.queue = shuffleArray(base); st.index = 0;
+            document.getElementById(`g${gameId}-celebration`).classList.add('hidden');
+            document.getElementById(`g${gameId}-quiz-area`).classList.remove('hidden');
+            loadListeningQuestion(gameId);
+        }
+
+        function loadListeningQuestion(gameId) {
+            const st = listeningState[gameId];
+            if (st.index >= st.queue.length) {
+                playVictoryMusic(); spawnFloatingHearts(22); addHearts(5);
+                document.getElementById(`g${gameId}-quiz-area`).classList.add('hidden');
+                document.getElementById(`g${gameId}-celebration`).classList.remove('hidden');
+                const stageNames = { 1: "Từ vựng Phần 1 (29 từ)", 2: "Từ vựng Phần 2 (18 từ)", 3: "Tổng hợp cả Bài 12 Quyển 2 (47 từ)" };
+                const skillNames = { 2: "phiên âm Pinyin", 3: "mặt Chữ Hán", 4: "nghĩa tiếng Việt" };
+                document.getElementById(`g${gameId}-mimi-msg`).textContent = `Chị Mimi khen ngợi: Em đã nghe và chọn chuẩn xác ${skillNames[gameId]} của toàn bộ ${stageNames[st.stage]}! ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}`;
+                const nb = document.getElementById(`g${gameId}-next-stage-btn`);
+                if (st.stage < 3) { nb.classList.remove('hidden'); nb.textContent = st.stage === 1 ? "Sang Phần 2: Từ vựng 2 (18 từ) →" : "Sang Phần 3: Tổng hợp 47 từ →"; }
+                else nb.classList.add('hidden');
+                return;
+            }
+            st.answered = false;
+            const currentWord = st.queue[st.index];
+            document.getElementById(`g${gameId}-progress-badge`).textContent = `Câu ${st.index + 1} / ${st.queue.length}`;
+            const hb = document.getElementById(`g${gameId}-hint-box`); hb.classList.add('hidden');
+            if (gameId === 2) hb.textContent = `Nghĩa tiếng Việt: ${currentWord.vi}`;
+            else if (gameId === 3) hb.textContent = `Pinyin: ${currentWord.py} — Nghĩa: ${currentWord.vi}`;
+            else hb.textContent = `Chữ Hán: ${currentWord.zh} (${currentWord.py})`;
+            document.getElementById(`g${gameId}-feedback`).classList.add('hidden');
+
+            const allWords = [...vocabPart1, ...vocabPart2];
+            const dist = shuffleArray(allWords.filter(w => gameId === 2 ? w.py !== currentWord.py : (gameId === 3 ? w.zh !== currentWord.zh : w.vi !== currentWord.vi))).slice(0, 3);
+            const opts = shuffleArray([currentWord, ...dist]);
+
+            document.getElementById(`g${gameId}-options-grid`).innerHTML = opts.map((opt, idx) => {
+                let label = opt.py, fontCls = "font-mono text-base sm:text-lg font-bold";
+                if (gameId === 3) { label = opt.zh; fontCls = "font-zh text-2xl sm:text-3xl font-extrabold"; }
+                else if (gameId === 4) { label = opt.vi; fontCls = "font-sans text-sm sm:text-base font-bold"; }
+                return `<button type="button" id="g${gameId}-opt-${idx}" onclick="selectListeningOption(${gameId}, ${idx}, '${opt.id}')" class="p-4 bg-white border-2 border-slate-200 ${st.borderHover} rounded-2xl ${fontCls} text-slate-800 shadow-2xs transition transform active:scale-95">${label}</button>`;
+            }).join('');
+
+            if (!document.getElementById(`game-panel-${gameId}`).classList.contains('hidden')) setTimeout(() => playListeningAudio(gameId), 250);
+        }
+
+        function playListeningAudio(gameId) { const cur = listeningState[gameId].queue[listeningState[gameId].index]; if (cur) speakText(cur.zh); }
+        function toggleListeningHint(gameId) { document.getElementById(`g${gameId}-hint-box`).classList.toggle('hidden'); }
+        function selectListeningOption(gameId, btnIdx, selectedId) {
+            const st = listeningState[gameId]; if (st.answered) return;
+            const currentWord = st.queue[st.index], btn = document.getElementById(`g${gameId}-opt-${btnIdx}`), fb = document.getElementById(`g${gameId}-feedback`);
+            fb.classList.remove('hidden', 'mimi-pop'); void fb.offsetWidth; fb.classList.add('mimi-pop');
+            if (selectedId === currentWord.id) {
+                st.answered = true; playTingTingSound(); spawnFloatingHearts(10); addHearts(1);
+                let fontCls = gameId === 3 ? "font-zh text-2xl sm:text-3xl font-extrabold" : (gameId === 4 ? "font-sans text-sm sm:text-base font-extrabold" : "font-mono text-base sm:text-lg font-extrabold");
+                btn.className = `p-4 bg-emerald-100 border-2 border-emerald-500 rounded-2xl ${fontCls} text-emerald-900 shadow-sm`;
+                fb.className = "mimi-pop max-w-2xl mx-auto rounded-2xl p-4 border-2 border-emerald-300 bg-emerald-50 text-left flex items-center justify-between gap-3";
+                fb.innerHTML = `<div><div class="font-extrabold text-emerald-800 text-sm">💖 Chính xác! Chị Mimi thả tim cho em nè!</div><div class="mt-1 flex flex-wrap items-baseline gap-2.5"><span class="font-zh text-2xl font-bold text-slate-900">${currentWord.zh}</span><span class="font-mono text-base font-bold text-indigo-700">${currentWord.py}</span><span class="text-sm text-slate-600">— ${currentWord.vi}</span></div></div><button onclick="nextListeningQuestion(${gameId})" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow shrink-0 transition">Câu tiếp theo →</button>`;
+            } else {
+                playTeTeSound(); btn.classList.add('card-shake', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+                fb.className = "mimi-pop max-w-2xl mx-auto rounded-2xl p-3.5 border-2 border-rose-300 bg-rose-50 text-left";
+                fb.innerHTML = `<div class="font-bold text-rose-800 text-xs sm:text-sm">👧🏻 Chị Mimi động viên: ${mimiEncouragements[Math.floor(Math.random() * mimiEncouragements.length)]}</div>`;
+                setTimeout(() => btn.classList.remove('card-shake'), 400);
+            }
+        }
+        function nextListeningQuestion(gameId) { listeningState[gameId].index++; loadListeningQuestion(gameId); }
+        function nextListeningStage(gameId) { if (listeningState[gameId].stage < 3) setListeningStage(gameId, listeningState[gameId].stage + 1); }
+
+        let g5TopicIdx = 0, g5QuestionIdx = 0, g5CompletedSet = new Set();
+        function normalizeZh(str) { return str.replace(/[\s\u3000，。！？、；：「」『』（）(),.!?;:'"“”‘’\-—…]/g, '').replace(/台/g, '臺').trim(); }
+        function renderG5TopicTabs() {
+            document.getElementById('g5-topic-tabs').innerHTML = grammarPoints.map((g, idx) => {
+                const isActive = idx === g5TopicIdx;
+                let solved = 0; for (let q = 0; q < g.examples.length; q++) if (g5CompletedSet.has(`${idx}-${q}`)) solved++;
+                return `<button onclick="selectG5Topic(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition border ${isActive ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-rose-50 hover:border-rose-300'}">Điểm ${g.id} (${solved}/10)</button>`;
+            }).join('');
+        }
+        function renderG5QuestionGrid() {
+            const totalQ = grammarPoints[g5TopicIdx].examples.length;
+            let solved = 0; for (let q = 0; q < totalQ; q++) if (g5CompletedSet.has(`${g5TopicIdx}-${q}`)) solved++;
+            document.getElementById('g5-topic-progress').textContent = `Chủ đề ${g5TopicIdx + 1}: ${solved}/${totalQ} câu`;
+            document.getElementById('g5-overall-badge').textContent = `Hoàn thành: ${g5CompletedSet.size} / 100 câu`;
+            document.getElementById('g5-q-grid').innerHTML = Array.from({ length: totalQ }, (_, qIdx) => {
+                const isCur = qIdx === g5QuestionIdx, isSol = g5CompletedSet.has(`${g5TopicIdx}-${qIdx}`);
+                let cls = 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50';
+                if (isCur) cls = 'bg-rose-600 text-white border-rose-700 shadow-sm ring-2 ring-rose-200';
+                else if (isSol) cls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                return `<button onclick="selectG5Question(${qIdx})" class="w-8 h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${cls}">${isSol && !isCur ? '✓' : qIdx + 1}</button>`;
+            }).join('');
+        }
+        function selectG5Topic(idx) { g5TopicIdx = idx; g5QuestionIdx = 0; loadGame5Question(); }
+        function selectG5Question(qIdx) { g5QuestionIdx = qIdx; loadGame5Question(); }
+        function prevG5Question() { if (g5QuestionIdx > 0) g5QuestionIdx--; else if (g5TopicIdx > 0) { g5TopicIdx--; g5QuestionIdx = 9; } loadGame5Question(); }
+        function nextG5Question() { if (g5QuestionIdx < 9) g5QuestionIdx++; else if (g5TopicIdx < 9) { g5TopicIdx++; g5QuestionIdx = 0; } loadGame5Question(); }
+        function loadGame5Question() {
+            const topic = grammarPoints[g5TopicIdx], q = topic.examples[g5QuestionIdx];
+            document.getElementById('g5-q-badge').textContent = `Câu ${g5QuestionIdx + 1} / 10`;
+            document.getElementById('g5-topic-title').textContent = topic.title;
+            const input = document.getElementById('g5-input'); input.value = ''; input.focus();
+            document.getElementById('g5-hints-container').classList.add('hidden');
+            document.getElementById('g5-hint-vi').classList.add('hidden');
+            document.getElementById('g5-hint-py').classList.add('hidden');
+            document.getElementById('g5-hint-vi').textContent = `🇻🇳 Nghĩa tiếng Việt: ${q.vi}`;
+            document.getElementById('g5-hint-py').textContent = `🔤 Pinyin: ${q.py}`;
+            document.getElementById('g5-feedback').classList.add('hidden');
+            renderG5TopicTabs(); renderG5QuestionGrid();
+            if (!document.getElementById('game-panel-5').classList.contains('hidden')) setTimeout(() => playCurrentG5Audio(1.0), 250);
+        }
+        function playCurrentG5Audio(r = null) { const q = grammarPoints[g5TopicIdx].examples[g5QuestionIdx]; if (q) speakText(q.zh, r); }
+        function toggleG5HintVi() {
+            const box = document.getElementById('g5-hints-container'), vi = document.getElementById('g5-hint-vi');
+            vi.classList.toggle('hidden'); box.classList.toggle('hidden', vi.classList.contains('hidden') && document.getElementById('g5-hint-py').classList.contains('hidden'));
+        }
+        function toggleG5HintPy() {
+            const box = document.getElementById('g5-hints-container'), py = document.getElementById('g5-hint-py');
+            py.classList.toggle('hidden'); box.classList.toggle('hidden', py.classList.contains('hidden') && document.getElementById('g5-hint-vi').classList.contains('hidden'));
+        }
+        function checkGame5Answer() {
+            const topic = grammarPoints[g5TopicIdx], q = topic.examples[g5QuestionIdx];
+            const userRaw = document.getElementById('g5-input').value, userNorm = normalizeZh(userRaw);
+            const fb = document.getElementById('g5-feedback');
+            fb.classList.remove('hidden', 'mimi-pop'); void fb.offsetWidth; fb.classList.add('mimi-pop');
+            if (!userNorm) {
+                playTeTeSound(); fb.className = "mimi-pop rounded-2xl p-4 border-2 border-amber-300 bg-amber-50";
+                fb.innerHTML = `<div class="font-bold text-amber-800 text-sm">👧🏻 Chị Mimi nhắc nhẹ: Em hãy gõ câu tiếng Trung vào ô trống trước khi bấm kiểm tra nhé!</div>`;
+                return;
+            }
+            if (userNorm === normalizeZh(q.zh) || userNorm === normalizeZh(q.simp || q.zh)) {
+                playTingTingSound(); spawnFloatingHearts(12);
+                const key = `${g5TopicIdx}-${g5QuestionIdx}`;
+                if (!g5CompletedSet.has(key)) { g5CompletedSet.add(key); addHearts(2); renderG5TopicTabs(); renderG5QuestionGrid(); }
+                let solved = 0; for (let i = 0; i < 10; i++) if (g5CompletedSet.has(`${g5TopicIdx}-${i}`)) solved++;
+                if (g5CompletedSet.size === 100 || solved === 10) {
+                    setTimeout(() => {
+                        playVictoryMusic(); spawnFloatingHearts(25);
+                        document.getElementById('g5-celebration').classList.remove('hidden');
+                        document.getElementById('g5-celeb-title').textContent = g5CompletedSet.size === 100 ? "🏆 SIÊU ĐỈNH! EM ĐÃ HOÀN THÀNH TRỌN VẸN 100/100 CÂU Q2 BÀI 12!" : `🎉 CHÚC MỪNG EM HOÀN THÀNH 10/10 CÂU CHỦ ĐỀ ${topic.id}!`;
+                        document.getElementById('g5-mimi-msg').textContent = `Chị Mimi khen ngợi: ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}`;
+                    }, 450);
+                }
+                fb.className = "mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50 space-y-2.5";
+                fb.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div class="font-extrabold text-emerald-800 text-sm sm:text-base">💖 Chuẩn xác 100%! ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}</div><button onclick="nextG5Question()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition">Câu tiếp theo →</button></div><div class="bg-white p-3 rounded-xl border border-emerald-200 space-y-1"><div class="font-zh text-xl font-bold text-slate-900">${q.zh}</div><div class="font-mono text-sm font-semibold text-sky-700">${q.py}</div><div class="text-sm text-slate-600">👉 ${q.vi}</div></div>`;
+            } else {
+                playTeTeSound();
+                fb.className = "mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-rose-300 bg-rose-50 space-y-2";
+                fb.innerHTML = `<div class="font-extrabold text-rose-800 text-sm">💪 Chị Mimi động viên: ${mimiEncouragements[Math.floor(Math.random() * mimiEncouragements.length)]}</div><div class="text-xs sm:text-sm text-rose-700">Câu em vừa gõ: <strong class="font-zh text-base">${userRaw}</strong></div>`;
+            }
+        }
+        function revealG5Answer() {
+            const q = grammarPoints[g5TopicIdx].examples[g5QuestionIdx], fb = document.getElementById('g5-feedback');
+            fb.classList.remove('hidden', 'mimi-pop'); void fb.offsetWidth; fb.classList.add('mimi-pop');
+            fb.className = "mimi-pop rounded-2xl p-4 border-2 border-sky-300 bg-sky-50 space-y-1";
+            fb.innerHTML = `<div class="text-xs font-bold uppercase text-sky-700">Đáp án chuẩn của câu này:</div><div class="font-zh text-xl font-bold text-slate-900">${q.zh}</div><div class="font-mono text-sm font-semibold text-sky-700">${q.py}</div><div class="text-sm text-slate-600">👉 ${q.vi}</div>`;
+            playCurrentG5Audio(1.0);
+        }
+
+        function switchGameTab(tabIdx) {
+            if (synth) synth.cancel();
+            [1, 2, 3, 4, 5].forEach(i => {
+                document.getElementById(`game-panel-${i}`).classList.toggle('hidden', i !== tabIdx);
+                document.getElementById(`game-tab-${i}`).className = i === tabIdx
+                    ? "px-3 py-1.5 rounded-xl transition-all bg-sky-600 text-white shadow-sm"
+                    : "px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100";
+            });
+            if (tabIdx === 2 || tabIdx === 3 || tabIdx === 4) playListeningAudio(tabIdx);
+            else if (tabIdx === 5) { playCurrentG5Audio(1.0); document.getElementById('g5-input').focus(); }
+        }
+        function setZoom(value) {
+            const zoomVal = Math.min(Math.max(parseInt(value) || 100, 80), 200);
+            document.documentElement.style.fontSize = (16 * zoomVal / 100) + 'px';
+            document.getElementById('zoom-slider').value = zoomVal; document.getElementById('zoom-val').textContent = zoomVal + '%';
+        }
+        function adjustZoom(delta) { setZoom((parseInt(document.getElementById('zoom-slider').value) || 100) + delta); }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            resetGame1();
+            resetListeningQuiz(2);
+            resetListeningQuiz(3);
+            resetListeningQuiz(4);
+            loadGame5Question();
+        });
+    </script>
+</body>
+</html>

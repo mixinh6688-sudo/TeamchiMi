@@ -1,0 +1,4272 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quyển 2 - Bài 8: Học công phu (第八課：學功夫) - TOCFL A1-A2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        zh: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            font-size: 16px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            min-width: 0;
+        }
+        .zh-word {
+            display: inline-block;
+            border-bottom: 1.5px dotted #0284c7;
+            cursor: pointer;
+            padding: 0 1px;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+        }
+        .zh-word:hover {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+        .speaking-active {
+            background-color: #fef3c7 !important;
+            border-left: 4px solid #f59e0b !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) scale(0.6) rotate(-10deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-90px) scale(1.25) rotate(10deg);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-200px) scale(1.5) rotate(-6deg);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUpHeart 1.8s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes popBounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .mimi-pop {
+            animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .tile-chip {
+            user-select: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .tile-chip:hover {
+            transform: translateY(-2px);
+        }
+        .tile-chip:active {
+            transform: scale(0.96);
+        }
+        .drop-zone-active {
+            border-color: #0284c7 !important;
+            background-color: #f0f9ff !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- STICKY TOP TOOLBAR (2 ROWS) -->
+    <header class="sticky top-0 z-40 bg-white shadow-md border-b border-slate-200 flex-none">
+        <!-- ROW 1: HEADER & AUDIO & VISIBILITY CONTROLS -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="bg-sky-600 text-white font-bold text-xs px-2.5 py-1 rounded-full shrink-0 shadow-sm">QUYỂN 2 • TOCFL A1-A2</span>
+                <h1 class="text-base sm:text-lg font-bold text-slate-800 truncate">
+                    第八課：學功夫 <span class="text-xs sm:text-sm font-normal text-slate-500 hidden md:inline">(Bài 8: Học công phu - võ thuật Trung Hoa)</span>
+                </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200">
+                    <span class="text-slate-500 hidden sm:inline">⚡ Tốc độ:</span>
+                    <select id="tts-rate" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer">
+                        <option value="0.75">0.75x (Chậm)</option>
+                        <option value="0.9" selected>0.9x (Vừa)</option>
+                        <option value="1.0">1.0x (Chuẩn thời sự)</option>
+                        <option value="1.15">1.15x (Nhanh)</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200 max-w-[140px] sm:max-w-[200px]">
+                    <span class="text-slate-500 hidden sm:inline">🗣️ Giọng:</span>
+                    <select id="tts-voice" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer truncate w-full">
+                        <option value="">Tự động chọn zh-TW</option>
+                    </select>
+                </div>
+
+                <button id="toggle-pinyin" onclick="togglePinyin()" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-medium transition-colors">
+                    🔤 Pinyin: <span id="pinyin-status">Hiện</span>
+                </button>
+                <button id="toggle-trans" onclick="toggleTrans()" class="bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-md font-medium transition-colors">
+                    🌐 Dịch: <span id="trans-status">Hiện</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ROW 2: TABS & ZOOM CONTROL -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <nav class="flex flex-wrap space-x-1 sm:space-x-2 text-xs sm:text-sm font-medium">
+                <button id="tab-btn-1" onclick="switchTab(1)" class="px-3 py-1.5 rounded-lg transition-all bg-sky-600 text-white font-semibold shadow-sm">
+                    Phần 1: Bài khóa 1 & 21 Từ vựng
+                </button>
+                <button id="tab-btn-2" onclick="switchTab(2)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all">
+                    Phần 2: Bài khóa 2 & 15 Từ vựng
+                </button>
+                <button id="tab-btn-3" onclick="switchTab(3)" class="px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all">
+                    Ngữ pháp trọng tâm (10 điểm × 10 ví dụ)
+                </button>
+                <button id="tab-btn-4" onclick="switchTab(4)" class="px-3 py-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-semibold transition-all">
+                    💖 Luyện tập Ghép câu cùng Chị Mimi
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200 text-xs">
+                <span class="text-slate-500 font-medium hidden lg:inline">Phóng to text:</span>
+                <button onclick="adjustZoom(-10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 active:bg-slate-200 text-slate-700">A-</button>
+                <input type="range" id="zoom-slider" min="80" max="300" step="10" value="100" oninput="setZoom(this.value)" class="w-16 sm:w-24 accent-sky-600 cursor-pointer">
+                <span id="zoom-val" class="w-10 text-center font-bold text-sky-700">100%</span>
+                <button onclick="adjustZoom(10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 active:bg-slate-200 text-slate-700">A+</button>
+                <div class="hidden sm:flex gap-1 ml-1">
+                    <button onclick="setZoom(100)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">100%</button>
+                    <button onclick="setZoom(150)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">150%</button>
+                    <button onclick="setZoom(200)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">200%</button>
+                    <button onclick="setZoom(300)" class="px-1.5 py-0.5 bg-white border border-slate-300 hover:bg-sky-50 hover:text-sky-600 rounded text-[10px] font-semibold">300%</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- INSTRUCTION BANNER -->
+    <div class="bg-gradient-to-r from-sky-600 to-sky-700 text-white py-2.5 px-4 text-center text-xs sm:text-sm font-medium shadow-inner flex-none">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center items-center gap-x-6 gap-y-1">
+            <span>🔊 Bấm nút <b class="bg-sky-800/60 px-1.5 py-0.5 rounded">▶</b> để nghe phát âm chuẩn Đài Loan</span>
+            <span>💡 Bấm vào <b>bất kỳ từ Hán nào</b> để xem từ điển tra cứu nhanh</span>
+            <span>💖 Vào tab <b>Luyện tập Ghép câu cùng Chị Mimi</b> để kéo thả ghép 100 câu ngữ pháp!</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: PHẦN 1 - BÀI KHÓA 1 & 21 TỪ VỰNG (6 VÍ DỤ / TỪ)              -->
+        <!-- =================================================================== -->
+        <div id="tab-content-1" class="tab-page space-y-8">
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">課文 (1) • Bài khóa 1</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">學太極拳 (Học Thái cực quyền)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="playDialogue('dialogue-1')" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                            ▶ Nghe cả bài khóa 1
+                        </button>
+                        <button onclick="stopAudio()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-semibold text-sm transition-colors">
+                            ⏹️ Dừng
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dialogue-1" class="space-y-4">
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="安同！安同！">
+                        <button onclick="speakSentence(this.parentElement, '安同！安同！')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Āntóng! Āntóng!</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: An Đồng! An Đồng!</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="東健！對不起，沒聽見你叫我。">
+                        <button onclick="speakSentence(this.parentElement, '東健！對不起，沒聽見你叫我。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Dōngjiàn! Duìbuqǐ, méi tīngjiàn nǐ jiào wǒ.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Đông Kiện! Xin lỗi, mình không nghe thấy cậu gọi mình.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="音樂那麼吵，你當然聽不見。">
+                        <button onclick="speakSentence(this.parentElement, '音樂那麼吵，你當然聽不見。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Yīnyuè nàme chǎo, nǐ dāngrán tīng bu jiàn.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Nhạc ồn như thế, đương nhiên cậu không nghe thấy rồi.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="有什麼事嗎？">
+                        <button onclick="speakSentence(this.parentElement, '有什麼事嗎？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Yǒu shénme shì ma?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Có chuyện gì thế?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="沒事，只是一到學校門口，就看見你推著腳踏車走過來。">
+                        <button onclick="speakSentence(this.parentElement, '沒事，只是一到學校門口，就看見你推著腳踏車走過來。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Méi shì, zhǐshì yí dào xuéxiào ménkǒu, jiù kànjiàn nǐ tuīzhe jiǎotàchē zǒu guòlái.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Không có gì, chỉ là vừa đến cổng trường thì nhìn thấy cậu đang dắt xe đạp đi tới.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="你下午要做什麼？">
+                        <button onclick="speakSentence(this.parentElement, '你下午要做什麼？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Nǐ xiàwǔ yào zuò shénme?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Buổi chiều cậu định làm gì?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="我要去體育館運動。對了，你現在還在學太極拳嗎？">
+                        <button onclick="speakSentence(this.parentElement, '我要去體育館運動。對了，你現在還在學太極拳嗎？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Wǒ yào qù tǐyùguǎn yùndòng. Duì le, nǐ xiànzài hái zài xué tàijíquán ma?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Mình định đến nhà thi đấu tập thể dục. À đúng rồi, dạo này cậu vẫn đang học Thái cực quyền à?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="是啊！我的師父說我有天分，學得不錯。">
+                        <button onclick="speakSentence(this.parentElement, '是啊！我的師父說我有天分，學得不錯。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Shì a! Wǒ de shīfu shuō wǒ yǒu tiānfèn, xué de búcuò.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Đúng vậy! Sư phụ của mình nói mình có năng khiếu, học khá tốt.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="你師父是台灣人吧？他說中文你聽得懂嗎？">
+                        <button onclick="speakSentence(this.parentElement, '你師父是台灣人吧？他說中文你聽得懂嗎？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Nǐ shīfu shì Táiwānrén ba? Tā shuō Zhōngwén nǐ tīng de dǒng ma?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Sư phụ cậu là người Đài Loan đúng không? Thầy nói tiếng Trung cậu có nghe hiểu không?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="剛開始我都聽不懂，可是現在沒問題了。">
+                        <button onclick="speakSentence(this.parentElement, '剛開始我都聽不懂，可是現在沒問題了。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Gāng kāishǐ wǒ dōu tīng bu dǒng, kěshì xiànzài méi wèntí le.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Lúc mới đầu mình đều nghe không hiểu, nhưng bây giờ thì không thành vấn đề rồi.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="太極拳難嗎？你學了多久了？">
+                        <button onclick="speakSentence(this.parentElement, '太極拳難嗎？你學了多久了？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Tàijíquán nán ma? Nǐ xué le duō jiǔ le?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Thái cực quyền có khó không? Cậu học được bao lâu rồi?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="不太容易，而且要很早起。我學了三個多月了，才學會了一點。">
+                        <button onclick="speakSentence(this.parentElement, '不太容易，而且要很早起。我學了三個多月了，才學會了一點。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Bú tài róngyì, érqiě yào hěn zǎo qǐ. Wǒ xué le sān ge duō yuè le, cái xuéhuì le yìdiǎn.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Không dễ lắm, hơn nữa còn phải dậy rất sớm. Mình học hơn ba tháng rồi mới học được một chút.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="可是太極拳的動作看起來慢慢的、輕輕的，應該很輕鬆。">
+                        <button onclick="speakSentence(this.parentElement, '可是太極拳的動作看起來慢慢的、輕輕的，應該很輕鬆。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Kěshì tàijíquán de dòngzuò kàn qǐlái mànmàn de, qīngqīng de, yīnggāi hěn qīngsōng.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Nhưng động tác của Thái cực quyền trông chầm chậm, nhè nhẹ, chắc là rất nhẹ nhàng thoải mái.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="那些動作好像很容易，但是剛開始的時候，我早上常常累得起不來，腿也痛得走不了路。">
+                        <button onclick="speakSentence(this.parentElement, '那些動作好像很容易，但是剛開始的時候，我早上常常累得起不來，腿也痛得走不了路。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Nàxiē dòngzuò hǎoxiàng hěn róngyì, dànshì gāng kāishǐ de shíhòu, wǒ zǎoshàng chángcháng lèi de qǐ bù lái, tuǐ yě tòng de zǒu bù liǎo lù.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Những động tác đó có vẻ rất dễ, nhưng lúc mới bắt đầu, buổi sáng mình thường mệt đến mức không dậy nổi, chân cũng đau đến nỗi không đi nổi.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="那你怎麼還學得下去？">
+                        <button onclick="speakSentence(this.parentElement, '那你怎麼還學得下去？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Nà nǐ zěnme hái xué de xiàqù?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Vậy sao cậu vẫn còn học tiếp được?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="雖然很累，可是這是我的興趣。">
+                        <button onclick="speakSentence(this.parentElement, '雖然很累，可是這是我的興趣。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Suīrán hěn lèi, kěshì zhè shì wǒ de xìngqù.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Tuy rất mệt, nhưng đây là sở thích của mình.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="你下午沒事吧？要不要跟我一起去運動？">
+                        <button onclick="speakSentence(this.parentElement, '你下午沒事吧？要不要跟我一起去運動？')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">東健 (Đông Kiện)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn: Nǐ xiàwǔ méi shì ba? Yàobùyào gēn wǒ yìqǐ qù yùndòng?</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện: Buổi chiều cậu rảnh chứ? Có muốn đi tập thể dục cùng mình không?</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="好啊！我先去圖書館借書，下午再跟你去運動。">
+                        <button onclick="speakSentence(this.parentElement, '好啊！我先去圖書館借書，下午再跟你去運動。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">安同 (An Đồng)</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Āntóng: Hǎo a! Wǒ xiān qù túshūguǎn jiè shū, xiàwǔ zài gēn nǐ qù yùndòng.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">An Đồng: Được thôi! Mình đến thư viện mượn sách trước, buổi chiều rồi đi tập thể dục với cậu.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOCABULARY PART 1 SECTION -->
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">生詞 (1) • Từ vựng 1</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">生詞（一） (21 Từ vựng Phần 1 — Mỗi từ 6 ví dụ)</h2>
+                    </div>
+                    <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Trình độ TOCFL A1-A2</span>
+                </div>
+
+                <div id="vocab-grid-1" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: PHẦN 2 - BÀI KHÓA 2 & 15 TỪ VỰNG (6 VÍ DỤ / TỪ)              -->
+        <!-- =================================================================== -->
+        <div id="tab-content-2" class="tab-page hidden space-y-8">
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">課文 (2) • Bài khóa 2</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">練太極拳的好處 (Lợi ích của việc luyện Thái cực quyền)</h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="playDialogue('dialogue-2')" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-sm transition-colors">
+                            ▶ Nghe cả bài khóa 2
+                        </button>
+                        <button onclick="stopAudio()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-semibold text-sm transition-colors">
+                            ⏹️ Dừng
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dialogue-2" class="space-y-4">
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="今天李東健跟馬安同在體育館運動的時候，安同一直跟他說學太極拳的好處，還問他有沒有興趣，下次練習的時候可以帶他一起去。">
+                        <button onclick="speakSentence(this.parentElement, '今天李東健跟馬安同在體育館運動的時候，安同一直跟他說學太極拳的好處，還問他有沒有興趣，下次練習的時候可以帶他一起去。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-sky-800 text-sm sm:text-base">Đoạn 1</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Jīntiān Lǐ Dōngjiàn gēn Mǎ Āntóng zài tǐyùguǎn yùndòng de shíhòu, Āntóng yìzhí gēn tā shuō xué tàijíquán de hǎochù, hái wèn tā yǒu méiyǒu xìngqù, xià cì liànxí de shíhòu kěyǐ dài tā yìqǐ qù.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Hôm nay lúc Lý Đông Kiện và Mã An Đồng tập thể dục ở nhà thi đấu, An Đồng cứ nói mãi với cậu ấy về những lợi ích của việc học Thái cực quyền, còn hỏi cậu ấy có hứng thú không, lần tập sau có thể dẫn cậu ấy cùng đi.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="東健想起安同剛開始學功夫的時候，常跟他抱怨，師父每次練習以前，都要大家先跑一千公尺，安同總是最後一個跑完，有的時候還跑不完。現在，東健發現安同的體力比三個月以前好多了，上了整天的課，安同還是很有精神。">
+                        <button onclick="speakSentence(this.parentElement, '東健想起安同剛開始學功夫的時候，常跟他抱怨，師父每次練習以前，都要大家先跑一千公尺，安同總是最後一個跑完，有的時候還跑不完。現在，東健發現安同的體力比三個月以前好多了，上了整天的課，安同還是很有精神。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-emerald-800 text-sm sm:text-base">Đoạn 2</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Dōngjiàn xiǎngqǐ Āntóng gāng kāishǐ xué gōngfu de shíhòu, cháng gēn tā bàoyuàn, shīfu měi cì liànxí yǐqián, dōu yào dàjiā xiān pǎo yìqiān gōngchǐ, Āntóng zǒngshì zuìhòu yí ge pǎo wán, yǒu de shíhòu hái pǎo bù wán. Xiànzài, Dōngjiàn fāxiàn Āntóng de tǐlì bǐ sān ge yuè yǐqián hǎo duō le, shàng le zhěng tiān de kè, Āntóng háishì hěn yǒu jīngshén.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Đông Kiện nhớ lại lúc An Đồng mới bắt đầu học võ, cậu ấy thường phàn nàn với mình rằng trước mỗi buổi tập sư phụ đều bắt mọi người chạy 1000 mét trước, An Đồng luôn là người chạy xong cuối cùng, có lúc còn chạy không hết. Bây giờ, Đông Kiện phát hiện thể lực của An Đồng tốt hơn ba tháng trước nhiều, học suốt cả ngày mà An Đồng vẫn rất tỉnh táo, tràn đầy tinh thần.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="李東健本來以為學功夫要花很多時間，安同可能沒有時間念書了，但是安同因為要多練習，每天下了課，就回宿舍念書、做功課，做完了功課，再去練習。雖然練習的時間不少，但是一點都沒影響安同的成績。">
+                        <button onclick="speakSentence(this.parentElement, '李東健本來以為學功夫要花很多時間，安同可能沒有時間念書了，但是安同因為要多練習，每天下了課，就回宿舍念書、做功課，做完了功課，再去練習。雖然練習的時間不少，但是一點都沒影響安同的成績。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-amber-800 text-sm sm:text-base">Đoạn 3</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Lǐ Dōngjiàn běnlái yǐwéi xué gōngfu yào huā hěn duō shíjiān, Āntóng kěnéng méiyǒu shíjiān niànshū le, dànshì Āntóng yīnwèi yào duō liànxí, měi tiān xià le kè, jiù huí sùshè niànshū, zuò gōngkè, zuò wán le gōngkè, zài qù liànxí. Suīrán liànxí de shíjiān bù shǎo, dànshì yìdiǎn dōu méi yǐngxiǎng Āntóng de chéngjī.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Lý Đông Kiện vốn dĩ tưởng học võ sẽ tốn rất nhiều thời gian, An Đồng có thể sẽ không có thời gian học bài nữa; nhưng An Đồng vì muốn luyện tập nhiều hơn nên mỗi ngày tan học là về ngay ký túc xá học bài, làm bài tập, làm xong bài tập rồi mới đi luyện tập. Tuy thời gian luyện tập không ít, nhưng một chút cũng không ảnh hưởng đến thành tích của An Đồng.</div>
+                        </div>
+                    </div>
+
+                    <div class="dialogue-line p-3 rounded-xl transition-all flex items-start gap-3 bg-slate-50/50 hover:bg-slate-50" data-text="李東健看馬安同學了太極拳以後，身體健康了，功課也進步了，覺得練太極拳的好處真不少，決定明天就跟安同說他也要學太極拳。">
+                        <button onclick="speakSentence(this.parentElement, '李東健看馬安同學了太極拳以後，身體健康了，功課也進步了，覺得練太極拳的好處真不少，決定明天就跟安同說他也要學太極拳。')" class="mt-1 w-8 h-8 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold transition-colors">▶</button>
+                        <div class="flex-1">
+                            <div class="font-bold text-indigo-800 text-sm sm:text-base">Đoạn 4</div>
+                            <div class="zh-text font-zh text-lg sm:text-xl font-medium text-slate-800 leading-relaxed"></div>
+                            <div class="pinyin-text text-sm text-sky-700 font-mono mt-0.5">Lǐ Dōngjiàn kàn Mǎ Āntóng xué le tàijíquán yǐhòu, shēntǐ jiànkāng le, gōngkè yě jìnbù le, juéde liàn tàijíquán de hǎochù zhēn bù shǎo, juédìng míngtiān jiù gēn Āntóng shuō tā yě yào xué tàijíquán.</div>
+                            <div class="trans-text text-sm text-slate-600 mt-0.5">Lý Đông Kiện thấy Mã An Đồng sau khi học Thái cực quyền thì cơ thể khỏe mạnh hơn, học tập cũng tiến bộ hơn, cảm thấy lợi ích của việc luyện Thái cực quyền thật sự không ít, liền quyết định ngày mai sẽ nói với An Đồng rằng cậu ấy cũng muốn học Thái cực quyền.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOCABULARY PART 2 SECTION -->
+            <section class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="mb-6 pb-4 border-b border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">生詞 (2) • Từ vựng 2</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">生詞（二） (15 Từ vựng Phần 2 — Mỗi từ 6 ví dụ)</h2>
+                    </div>
+                    <span class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Trình độ TOCFL A1-A2</span>
+                </div>
+
+                <div id="vocab-grid-2" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: NGỮ PHÁP TRỌNG TÂM (10 ĐIỂM x 10 VÍ DỤ = 100 VÍ DỤ)           -->
+        <!-- =================================================================== -->
+        <div id="tab-content-3" class="tab-page hidden space-y-8">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+                <div class="mb-6 pb-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-sky-600 uppercase tracking-wider bg-sky-50 px-2.5 py-1 rounded-md">Ngữ pháp trọng tâm</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">10 Điểm Ngữ Pháp Quyển 2 - Bài 8 (Mỗi chủ đề 10 ví dụ = 100 ví dụ)</h2>
+                        <p class="text-sm text-slate-500 mt-1">Nắm vững bổ ngữ khả năng「聽得懂 / 聽不見 / 跑不完」,「V + 得/不 + 了 (走不了路)」,「起不來 / 學得下去」, bổ ngữ trình độ「得」, trạng thái「V + 著」&「一...就...」, thời lượng「學了...才學會」, so sánh「比...多了」, chuyển ngoặt「本來...可是... / 雖然...可是...」, trình tự「先...再...」và các cụm từ giao tiếp trọng tâm.</p>
+                    </div>
+                    <button onclick="switchTab(4)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition flex items-center gap-2">
+                        <span>💖</span> Vào luyện tập ghép câu ngay
+                    </button>
+                </div>
+
+                <div id="grammar-container" class="space-y-8"></div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: LUYỆN TẬP GHÉP CÂU CÙNG CHỊ MIMI (100 CÂU)                   -->
+        <!-- =================================================================== -->
+        <div id="tab-content-4" class="tab-page hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-rose-200">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-rose-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-600 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+                            👧🏻
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Tương tác Kéo & Thả</span>
+                                <span class="text-xs font-semibold text-slate-500">100 câu ví dụ chuẩn Quyển 2 - Bài 8</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Luyện tập Ghép câu cùng Chị Mimi</h2>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl text-center">
+                            <div class="text-[11px] font-bold text-rose-500 uppercase">Số tim tích lũy</div>
+                            <div class="text-lg font-extrabold text-rose-600">❤️ <span id="heartCount">0</span></div>
+                        </div>
+                        <div class="bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-xl text-center">
+                            <div class="text-[11px] font-bold text-sky-600 uppercase">Hoàn thành</div>
+                            <div class="text-lg font-extrabold text-sky-800"><span id="completedCount">0</span>/100</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">1. Chọn chủ đề ngữ pháp muốn luyện tập (10 chủ đề):</label>
+                    <div id="practiceTopicTabs" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Chọn câu số (1 → 10 trong 10 ví dụ của chủ đề):</label>
+                        <span id="topicProgressBadge" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">Chủ đề 1: 0/10 câu</span>
+                    </div>
+                    <div id="questionNumberGrid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="mt-6 bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="currentQBadge" class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Câu 1 / 10</span>
+                            <span id="currentTopicTitle" class="ml-2 text-sm font-bold text-slate-700"></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="togglePreHint()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold text-xs rounded-lg border border-amber-300 transition">
+                                💡 Gợi ý cấu trúc
+                            </button>
+                            <button onclick="resetCurrentSentence()" class="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs rounded-lg border border-slate-300 transition">
+                                🔄 Làm lại câu này
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-sky-100 shadow-sm">
+                        <div class="text-xs font-bold text-sky-600 uppercase tracking-wider mb-1">Hãy sắp xếp các từ bên dưới thành câu tiếng Trung đúng với nghĩa sau:</div>
+                        <div id="promptViText" class="text-base sm:text-lg font-bold text-slate-900"></div>
+                        <div id="preHintBox" class="hidden mt-2 pt-2 border-t border-amber-100 text-xs sm:text-sm text-amber-800 bg-amber-50/70 p-2.5 rounded-lg"></div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                            <span>Khung ghép câu của bạn (Kéo thả thẻ từ vào đây hoặc bấm vào từ bên dưới):</span>
+                            <span class="text-[11px] font-normal text-slate-400">Bấm vào thẻ đã chọn để trả lại</span>
+                        </div>
+                        <div id="answerDropZone"
+                             ondragover="handleDragOver(event)"
+                             ondragleave="handleDragLeave(event)"
+                             ondrop="handleDropToAnswer(event)"
+                             class="min-h-[76px] p-3 bg-white rounded-xl border-2 border-dashed border-sky-300 flex flex-wrap items-center gap-2 transition">
+                            <span id="dropPlaceholder" class="text-slate-400 text-sm italic select-none">Thả hoặc bấm các mảnh từ vựng vào đây theo đúng trật tự ngữ pháp...</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Kho từ vựng cho sẵn:</div>
+                        <div id="wordBankZone"
+                             ondragover="handleDragOver(event)"
+                             ondrop="handleDropToBank(event)"
+                             class="min-h-[68px] p-3 bg-sky-50/60 rounded-xl border border-sky-200 flex flex-wrap items-center gap-2"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="prevQuestion()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">
+                                ← Câu trước
+                            </button>
+                            <button onclick="nextQuestion()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">
+                                Câu tiếp theo →
+                            </button>
+                        </div>
+
+                        <button onclick="checkUserSentence()" class="px-6 py-2.5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-bold text-sm sm:text-base rounded-xl shadow-md hover:shadow-lg transition transform active:scale-95">
+                            ✅ Kiểm tra kết quả
+                        </button>
+                    </div>
+
+                    <div id="mimiFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- DICTIONARY MODAL -->
+    <div id="dict-modal" onclick="if(event.target.id==='dict-modal') closeModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm hidden transition-opacity">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 max-w-lg w-full p-6 space-y-4 relative transform transition-all scale-95" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <span id="modal-word" class="font-zh text-3xl font-bold text-slate-800"></span>
+                        <button id="modal-audio-btn" class="w-9 h-9 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center font-bold text-base transition-colors">▶</button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span id="modal-pinyin" class="text-sky-700 font-mono font-semibold text-lg"></span>
+                        <span id="modal-pos" class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded font-medium"></span>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-bold p-1">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nghĩa tiếng Việt:</h4>
+                <div id="modal-meanings" class="space-y-2 text-slate-700 text-sm sm:text-base leading-relaxed font-medium"></div>
+            </div>
+
+            <div id="modal-note-box" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs sm:text-sm text-amber-900 space-y-1">
+                <div class="font-bold flex items-center gap-1.5 text-amber-800">
+                    <span>🇹🇼 Ghi chú văn hóa & Cách dùng tại Đài Loan:</span>
+                </div>
+                <div id="modal-note" class="leading-relaxed text-amber-900/90"></div>
+            </div>
+
+            <div class="pt-2 text-right">
+                <button onclick="closeModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-4 py-2 rounded-xl text-sm transition-colors">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const dictionary = {
+    "功夫": {
+        "pinyin": "gōngfu",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Võ công, công phu (võ thuật Trung Hoa).",
+            "2. Thời gian, công sức bỏ ra."
+        ],
+        "note": "學功夫 (học võ/công phu), 練功夫 (luyện võ)."
+    },
+    "叫": {
+        "pinyin": "jiào",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Gọi, kêu.",
+            "2. Tên là."
+        ],
+        "note": "沒聽見你叫我 (không nghe thấy bạn gọi tôi)."
+    },
+    "見": {
+        "pinyin": "jiàn",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Gặp, nhìn thấy."
+        ],
+        "note": "看見 (nhìn thấy), 見面 (gặp mặt)."
+    },
+    "推": {
+        "pinyin": "tuī",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Đẩy, dắt (xe)."
+        ],
+        "note": "推著腳踏車 (dắt/đẩy xe đạp)."
+    },
+    "體育館": {
+        "pinyin": "tǐyùguǎn",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Nhà thi đấu thể thao, phòng tập thể dục."
+        ],
+        "note": "去體育館運動 (đến nhà thi đấu vận động/tập thể dục)."
+    },
+    "太極拳": {
+        "pinyin": "tàijíquán",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Thái cực quyền."
+        ],
+        "note": "Môn võ thuật truyền thống nổi tiếng của Trung Hoa với động tác chậm rãi, nhẹ nhàng, rất phổ biến vào buổi sáng tại các công viên ở Đài Loan."
+    },
+    "師父": {
+        "pinyin": "shīfu",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Sư phụ, thầy dạy võ (hoặc thầy dạy nghề)."
+        ],
+        "note": "Phân biệt với 老師 (giáo viên ở trường học)."
+    },
+    "天分": {
+        "pinyin": "tiānfèn",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Năng khiếu, thiên phú, tư chất bẩm sinh."
+        ],
+        "note": "有天分 (có năng khiếu)."
+    },
+    "懂": {
+        "pinyin": "dǒng",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Hiểu."
+        ],
+        "note": "聽得懂 (nghe hiểu), 聽不懂 (nghe không hiểu)."
+    },
+    "起來": {
+        "pinyin": "qǐlái",
+        "pos": "Trợ từ / Bổ ngữ",
+        "meanings": [
+            "1. Đứng dậy, thức dậy.",
+            "2. Bổ ngữ xu hướng/kết quả đứng sau động từ/tính từ (看起来 - trông có vẻ, 想起 - nhớ ra)."
+        ],
+        "note": "累得起不來 (mệt đến mức không dậy nổi)."
+    },
+    "動作": {
+        "pinyin": "dòngzuò",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Động tác, hành động."
+        ],
+        "note": "太極拳的動作 (động tác của Thái cực quyền)."
+    },
+    "輕": {
+        "pinyin": "qīng",
+        "pos": "Tính từ",
+        "meanings": [
+            "1. Nhẹ, nhẹ nhàng."
+        ],
+        "note": "Trái nghĩa với 重 (nặng). 輕輕的 (nhè nhẹ)."
+    },
+    "腿": {
+        "pinyin": "tuǐ",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Chân, cẳng chân."
+        ],
+        "note": "腿痛 (đau chân)."
+    },
+    "了": {
+        "pinyin": "liǎo",
+        "pos": "Trợ từ / Bổ ngữ",
+        "meanings": [
+            "1. Xong, nổi, được (dùng trong bổ ngữ khả năng V + 得/不 + 了)."
+        ],
+        "note": "Phát âm là liǎo khi làm bổ ngữ khả năng: 走不了路 (không đi nổi)."
+    },
+    "下去": {
+        "pinyin": "xiàqù",
+        "pos": "Trợ từ / Bổ ngữ",
+        "meanings": [
+            "1. Tiếp tục (biểu thị hành động duy trì tiếp diễn)."
+        ],
+        "note": "學得下去 (học tiếp được), 學不下去了 (không học tiếp nổi nữa)."
+    },
+    "興趣": {
+        "pinyin": "xìngqù",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Hứng thú, sở thích."
+        ],
+        "note": "對...有興趣 (có hứng thú với...)."
+    },
+    "借": {
+        "pinyin": "jiè",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Mượn, cho mượn."
+        ],
+        "note": "去圖書館借書 (đến thư viện mượn sách), 借書給朋友 (cho bạn mượn sách)."
+    },
+    "有天分": {
+        "pinyin": "yǒu tiānfèn",
+        "pos": "Cụm từ",
+        "meanings": [
+            "1. Có năng khiếu, có thiên phú."
+        ],
+        "note": "很有天分 (rất có năng khiếu)."
+    },
+    "學會": {
+        "pinyin": "xuéhuì",
+        "pos": "Cụm từ",
+        "meanings": [
+            "1. Học được, học xong (đã nắm vững kỹ năng)."
+        ],
+        "note": "學會了一點 (học được một chút rồi)."
+    },
+    "起不來": {
+        "pinyin": "qǐ bù lái",
+        "pos": "Cụm từ",
+        "meanings": [
+            "1. Không dậy nổi, không đứng lên nổi."
+        ],
+        "note": "Dạng phủ định của bổ ngữ khả năng 起得來."
+    },
+    "走不了路": {
+        "pinyin": "zǒu bù liǎo lù",
+        "pos": "Cụm từ",
+        "meanings": [
+            "1. Không đi nổi, không thể đi bộ được."
+        ],
+        "note": "腿痛得走不了路 (chân đau đến mức không đi nổi)."
+    },
+    "好處": {
+        "pinyin": "hǎochù",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Điểm tốt, lợi ích."
+        ],
+        "note": "Trái nghĩa với 壞處 (điểm xấu, tác hại)."
+    },
+    "抱怨": {
+        "pinyin": "bàoyuàn",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Phàn nàn, than phiền."
+        ],
+        "note": "跟朋友抱怨 (than phiền với bạn)."
+    },
+    "公尺": {
+        "pinyin": "gōngchǐ",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Mét (đơn vị đo độ dài)."
+        ],
+        "note": "Tại Đài Loan dùng 公尺 (1000公尺 = 1公里 - kilômét)."
+    },
+    "總是": {
+        "pinyin": "zǒngshì",
+        "pos": "Phó từ",
+        "meanings": [
+            "1. Luôn luôn, lúc nào cũng."
+        ],
+        "note": "總是最後一個跑完 (luôn là người chạy xong cuối cùng)."
+    },
+    "完": {
+        "pinyin": "wán",
+        "pos": "Động từ / Tính từ",
+        "meanings": [
+            "1. Xong, hoàn tất; hết."
+        ],
+        "note": "做完功課 (làm xong bài tập), 跑不完 (chạy không hết/không xong)."
+    },
+    "體力": {
+        "pinyin": "tǐlì",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Thể lực, sức lực."
+        ],
+        "note": "體力比以前好多了 (thể lực tốt hơn trước đây nhiều)."
+    },
+    "整天": {
+        "pinyin": "zhěngtiān",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Cả ngày, suốt cả ngày."
+        ],
+        "note": "上了整天的課 (học suốt cả ngày)."
+    },
+    "精神": {
+        "pinyin": "jīngshén",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Tinh thần, sự tỉnh táo, sinh lực."
+        ],
+        "note": "很有精神 (rất có tinh thần/tỉnh táo)."
+    },
+    "本來": {
+        "pinyin": "běnlái",
+        "pos": "Phó từ",
+        "meanings": [
+            "1. Vốn dĩ, ban đầu."
+        ],
+        "note": "Thường đi kèm vế sau chuyển ngoặt với 可是 / 但是 / 後來."
+    },
+    "可能": {
+        "pinyin": "kěnéng",
+        "pos": "Động từ / Trợ từ / Tính từ",
+        "meanings": [
+            "1. Có thể, có khả năng, khả năng."
+        ],
+        "note": "Biểu thị sự suy đoán chưa chắc chắn 100%."
+    },
+    "回": {
+        "pinyin": "huí",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Quay về, trở lại."
+        ],
+        "note": "回宿舍 (về ký túc xá), 回家 (về nhà)."
+    },
+    "影響": {
+        "pinyin": "yǐngxiǎng",
+        "pos": "Danh từ / Động từ",
+        "meanings": [
+            "1. Ảnh hưởng, tác động."
+        ],
+        "note": "一點都沒影響成績 (một chút cũng không ảnh hưởng đến thành tích)."
+    },
+    "身體": {
+        "pinyin": "shēntǐ",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Cơ thể, sức khỏe."
+        ],
+        "note": "身體健康 (cơ thể khỏe mạnh)."
+    },
+    "練": {
+        "pinyin": "liàn",
+        "pos": "Động từ",
+        "meanings": [
+            "1. Luyện tập, rèn luyện."
+        ],
+        "note": "練功夫 (luyện võ), 練習 (luyện tập)."
+    },
+    "想起": {
+        "pinyin": "xiǎngqǐ",
+        "pos": "Cụm từ",
+        "meanings": [
+            "1. Nhớ ra, nghĩ đến."
+        ],
+        "note": "想起以前的事 (nhớ lại chuyện trước đây)."
+    },
+    "東健": {
+        "pinyin": "Dōngjiàn",
+        "pos": "Tên riêng",
+        "meanings": [
+            "1. Lý Đông Kiện (nhân vật chính)."
+        ],
+        "note": "Bạn của Mã An Đồng."
+    },
+    "安同": {
+        "pinyin": "Āntóng",
+        "pos": "Tên riêng",
+        "meanings": [
+            "1. Mã An Đồng (nhân vật chính)."
+        ],
+        "note": "Du học sinh đang học Thái cực quyền tại Đài Loan."
+    },
+    "腳踏車": {
+        "pinyin": "jiǎotàchē",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Xe đạp."
+        ],
+        "note": "Từ dùng phổ biến tại Đài Loan (ở Đại lục gọi là 自行車)."
+    },
+    "輕鬆": {
+        "pinyin": "qīngsōng",
+        "pos": "Tính từ",
+        "meanings": [
+            "1. Nhẹ nhàng, thoải mái, thư giãn."
+        ],
+        "note": "應該很輕鬆 (chắc là rất nhẹ nhàng)."
+    },
+    "圖書館": {
+        "pinyin": "túshūguǎn",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Thư viện."
+        ],
+        "note": "去圖書館借書 (đến thư viện mượn sách)."
+    },
+    "功課": {
+        "pinyin": "gōngkè",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Bài tập về nhà, bài vở."
+        ],
+        "note": "做功課 (làm bài tập), 功課進步 (học hành tiến bộ)."
+    },
+    "成績": {
+        "pinyin": "chéngjī",
+        "pos": "Danh từ",
+        "meanings": [
+            "1. Thành tích, điểm số."
+        ],
+        "note": "影響成績 (ảnh hưởng đến điểm số)."
+    }
+};
+
+        const vocabPart1 = [
+    {
+        "stt": 1,
+        "word": "功夫",
+        "pinyin": "gōngfu",
+        "pos": "Danh từ",
+        "meaning": "Võ công, công phu",
+        "examples": [
+            {
+                "zh": "我覺得功夫很有意思。",
+                "py": "Wǒ juéde gōngfu hěn yǒuyìsi.",
+                "vi": "Tôi cảm thấy công phu (võ thuật) rất thú vị."
+            },
+            {
+                "zh": "他每天早上練功夫。",
+                "py": "Tā měitiān zǎoshàng liàn gōngfu.",
+                "vi": "Mỗi sáng cậu ấy đều luyện võ."
+            },
+            {
+                "zh": "你想不想學功夫？",
+                "py": "Nǐ xiǎng bù xiǎng xué gōngfu?",
+                "vi": "Bạn có muốn học võ không?"
+            },
+            {
+                "zh": "功夫一點也不簡單。",
+                "py": "Gōngfu yìdiǎn yě bù jiǎndān.",
+                "vi": "Võ thuật một chút cũng không đơn giản."
+            },
+            {
+                "zh": "我哥哥的功夫很好。",
+                "py": "Wǒ gēge de gōngfu hěn hǎo.",
+                "vi": "Võ công của anh trai tôi rất giỏi."
+            },
+            {
+                "zh": "我們一起去看功夫表演吧！",
+                "py": "Wǒmen yìqǐ qù kàn gōngfu biǎoyǎn ba!",
+                "vi": "Chúng ta cùng đi xem biểu diễn võ thuật nhé!"
+            }
+        ]
+    },
+    {
+        "stt": 2,
+        "word": "叫",
+        "pinyin": "jiào",
+        "pos": "Động từ",
+        "meaning": "Gọi, kêu",
+        "examples": [
+            {
+                "zh": "對不起，沒聽見你叫我。",
+                "py": "Duìbuqǐ, méi tīngjiàn nǐ jiào wǒ.",
+                "vi": "Xin lỗi, tôi không nghe thấy bạn gọi tôi."
+            },
+            {
+                "zh": "你叫什麼名字？",
+                "py": "Nǐ jiào shénme míngzi?",
+                "vi": "Bạn tên là gì?"
+            },
+            {
+                "zh": "我叫東健，他叫安同。",
+                "py": "Wǒ jiào Dōngjiàn, tā jiào Āntóng.",
+                "vi": "Tôi tên là Đông Kiện, cậu ấy tên là An Đồng."
+            },
+            {
+                "zh": "你可以叫我小東。",
+                "py": "Nǐ kěyǐ jiào wǒ Xiǎodōng.",
+                "vi": "Bạn có thể gọi tôi là Tiểu Đông."
+            },
+            {
+                "zh": "誰在外面叫你？",
+                "py": "Shéi zài wàimiàn jiào nǐ?",
+                "vi": "Ai đang gọi bạn ở bên ngoài thế?"
+            },
+            {
+                "zh": "我聽見有人叫老師。",
+                "py": "Wǒ tīngjiàn yǒurén jiào lǎoshī.",
+                "vi": "Tôi nghe thấy có người gọi thầy giáo."
+            }
+        ]
+    },
+    {
+        "stt": 3,
+        "word": "見",
+        "pinyin": "jiàn",
+        "pos": "Động từ",
+        "meaning": "Gặp, nhìn thấy",
+        "examples": [
+            {
+                "zh": "就看見你推著腳踏車走過來。",
+                "py": "Jiù kànjiàn nǐ tuīzhe jiǎotàchē zǒu guòlái.",
+                "vi": "Thì nhìn thấy bạn đang dắt xe đạp đi tới."
+            },
+            {
+                "zh": "我今天早上見到老師了。",
+                "py": "Wǒ jīntiān zǎoshàng jiàndào lǎoshī le.",
+                "vi": "Sáng nay tôi đã gặp thầy giáo rồi."
+            },
+            {
+                "zh": "你有沒有見過他？",
+                "py": "Nǐ yǒu méiyǒu jiànguò tā?",
+                "vi": "Bạn đã từng gặp anh ấy chưa?"
+            },
+            {
+                "zh": "她常常在學校門口見朋友。",
+                "py": "Tā chángcháng zài xuéxiào ménkǒu jiàn péngyǒu.",
+                "vi": "Cô ấy thường gặp bạn bè ở cổng trường."
+            },
+            {
+                "zh": "我沒見過這本書。",
+                "py": "Wǒ méi jiànguò zhè běn shū.",
+                "vi": "Tôi chưa từng thấy cuốn sách này."
+            },
+            {
+                "zh": "你見過那位師父嗎？",
+                "py": "Nǐ jiànguò nà wèi shīfu ma?",
+                "vi": "Bạn đã từng gặp vị sư phụ đó chưa?"
+            }
+        ]
+    },
+    {
+        "stt": 4,
+        "word": "推",
+        "pinyin": "tuī",
+        "pos": "Động từ",
+        "meaning": "Đẩy, dắt (xe)",
+        "examples": [
+            {
+                "zh": "就看見你推著腳踏車走過來。",
+                "py": "Jiù kànjiàn nǐ tuīzhe jiǎotàchē zǒu guòlái.",
+                "vi": "Thì nhìn thấy bạn đang dắt xe đạp đi tới."
+            },
+            {
+                "zh": "他推門進來了。",
+                "py": "Tā tuī mén jìnlái le.",
+                "vi": "Cậu ấy đẩy cửa bước vào rồi."
+            },
+            {
+                "zh": "小朋友推椅子玩。",
+                "py": "Xiǎopéngyǒu tuī yǐzi wán.",
+                "vi": "Các bạn nhỏ đẩy ghế chơi đùa."
+            },
+            {
+                "zh": "別推我，我會跌倒。",
+                "py": "Bié tuī wǒ, wǒ huì diédǎo.",
+                "vi": "Đừng đẩy tôi, tôi sẽ bị ngã đấy."
+            },
+            {
+                "zh": "我推不動這台車。",
+                "py": "Wǒ tuī bù dòng zhè tái chē.",
+                "vi": "Tôi không đẩy nổi chiếc xe này."
+            },
+            {
+                "zh": "老師讓他們推箱子。",
+                "py": "Lǎoshī ràng tāmen tuī xiāngzi.",
+                "vi": "Thầy giáo bảo họ đẩy chiếc thùng."
+            }
+        ]
+    },
+    {
+        "stt": 5,
+        "word": "體育館",
+        "pinyin": "tǐyùguǎn",
+        "pos": "Danh từ",
+        "meaning": "Nhà thi đấu thể thao",
+        "examples": [
+            {
+                "zh": "我要去體育館運動。",
+                "py": "Wǒ yào qù tǐyùguǎn yùndòng.",
+                "vi": "Tôi muốn đến nhà thi đấu thể thao để tập thể dục."
+            },
+            {
+                "zh": "體育館裡有很多學生。",
+                "py": "Tǐyùguǎn lǐ yǒu hěn duō xuéshēng.",
+                "vi": "Trong nhà thi đấu thể thao có rất nhiều học sinh."
+            },
+            {
+                "zh": "我們常常在體育館打球。",
+                "py": "Wǒmen chángcháng zài tǐyùguǎn dǎqiú.",
+                "vi": "Chúng tôi thường chơi bóng ở nhà thi đấu."
+            },
+            {
+                "zh": "體育館很大，也很新。",
+                "py": "Tǐyùguǎn hěn dà, yě hěn xīn.",
+                "vi": "Nhà thi đấu rất lớn và cũng rất mới."
+            },
+            {
+                "zh": "他每天都去體育館。",
+                "py": "Tā měitiān dōu qù tǐyùguǎn.",
+                "vi": "Ngày nào cậu ấy cũng đến nhà thi đấu."
+            },
+            {
+                "zh": "你怎麼不去體育館？",
+                "py": "Nǐ zěnme bù qù tǐyùguǎn?",
+                "vi": "Sao bạn không đi nhà thi đấu?"
+            }
+        ]
+    },
+    {
+        "stt": 6,
+        "word": "太極拳",
+        "pinyin": "tàijíquán",
+        "pos": "Danh từ",
+        "meaning": "Thái cực quyền",
+        "examples": [
+            {
+                "zh": "我現在還在學太極拳。",
+                "py": "Wǒ xiànzài hái zài xué tàijíquán.",
+                "vi": "Bây giờ tôi vẫn đang học Thái cực quyền."
+            },
+            {
+                "zh": "你覺得太極拳難不難？",
+                "py": "Nǐ juéde tàijíquán nán bù nán?",
+                "vi": "Bạn thấy Thái cực quyền có khó không?"
+            },
+            {
+                "zh": "他們每天早上練太極拳。",
+                "py": "Tāmen měitiān zǎoshàng liàn tàijíquán.",
+                "vi": "Mỗi sáng họ đều luyện Thái cực quyền."
+            },
+            {
+                "zh": "太極拳看起來很輕鬆。",
+                "py": "Tàijíquán kàn qǐlái hěn qīngsōng.",
+                "vi": "Thái cực quyền trông có vẻ rất nhẹ nhàng."
+            },
+            {
+                "zh": "我想學太極拳，可是太早了。",
+                "py": "Wǒ xiǎng xué tàijíquán, kěshì tài zǎo le.",
+                "vi": "Tôi muốn học Thái cực quyền, nhưng phải dậy sớm quá."
+            },
+            {
+                "zh": "老師教我們太極拳的動作。",
+                "py": "Lǎoshī jiāo wǒmen tàijíquán de dòngzuò.",
+                "vi": "Thầy dạy chúng tôi các động tác của Thái cực quyền."
+            }
+        ]
+    },
+    {
+        "stt": 7,
+        "word": "師父",
+        "pinyin": "shīfu",
+        "pos": "Danh từ",
+        "meaning": "Sư phụ, thầy dạy võ",
+        "examples": [
+            {
+                "zh": "我的師父說我有天分。",
+                "py": "Wǒ de shīfu shuō wǒ yǒu tiānfèn.",
+                "vi": "Sư phụ của tôi nói tôi có năng khiếu."
+            },
+            {
+                "zh": "那位師父是從台灣來的。",
+                "py": "Nà wèi shīfu shì cóng Táiwān lái de.",
+                "vi": "Vị sư phụ đó đến từ Đài Loan."
+            },
+            {
+                "zh": "這位師父教太極拳教得很好。",
+                "py": "Zhè wèi shīfu jiāo tàijíquán jiāo de hěn hǎo.",
+                "vi": "Vị sư phụ này dạy Thái cực quyền rất giỏi."
+            },
+            {
+                "zh": "你想不想認識我的師父？",
+                "py": "Nǐ xiǎng bù xiǎng rènshì wǒ de shīfu?",
+                "vi": "Bạn có muốn làm quen với sư phụ của tôi không?"
+            },
+            {
+                "zh": "大家都很尊敬那位師父。",
+                "py": "Dàjiā dōu hěn zūnjìng nà wèi shīfu.",
+                "vi": "Mọi người đều rất kính trọng vị sư phụ đó."
+            },
+            {
+                "zh": "師父常常說：「慢慢來。」",
+                "py": "Shīfu chángcháng shuō: 'Mànmàn lái.'",
+                "vi": "Sư phụ thường nói: 'Cứ từ từ thôi.'"
+            }
+        ]
+    },
+    {
+        "stt": 8,
+        "word": "天分",
+        "pinyin": "tiānfèn",
+        "pos": "Danh từ",
+        "meaning": "Năng khiếu, thiên phú",
+        "examples": [
+            {
+                "zh": "我的師父說我有天分。",
+                "py": "Wǒ de shīfu shuō wǒ yǒu tiānfèn.",
+                "vi": "Sư phụ của tôi nói tôi có năng khiếu."
+            },
+            {
+                "zh": "他唱歌很有天分。",
+                "py": "Tā chànggē hěn yǒu tiānfèn.",
+                "vi": "Cậu ấy rất có năng khiếu ca hát."
+            },
+            {
+                "zh": "我弟弟畫畫有天分。",
+                "py": "Wǒ dìdi huàhuà yǒu tiānfèn.",
+                "vi": "Em trai tôi có năng khiếu vẽ tranh."
+            },
+            {
+                "zh": "不是每個人都有天分。",
+                "py": "Bú shì měi ge rén dōu yǒu tiānfèn.",
+                "vi": "Không phải ai cũng có năng khiếu bẩm sinh."
+            },
+            {
+                "zh": "你覺得學語言需要天分嗎？",
+                "py": "Nǐ juéde xué yǔyán xūyào tiānfèn ma?",
+                "vi": "Bạn thấy học ngoại ngữ có cần năng khiếu không?"
+            },
+            {
+                "zh": "有天分也要努力學習。",
+                "py": "Yǒu tiānfèn yě yào nǔlì xuéxí.",
+                "vi": "Có năng khiếu thì cũng phải chăm chỉ học tập."
+            }
+        ]
+    },
+    {
+        "stt": 9,
+        "word": "懂",
+        "pinyin": "dǒng",
+        "pos": "Động từ",
+        "meaning": "Hiểu",
+        "examples": [
+            {
+                "zh": "他說中文你聽得懂嗎？",
+                "py": "Tā shuō Zhōngwén nǐ tīng de dǒng ma?",
+                "vi": "Thầy ấy nói tiếng Trung bạn có nghe hiểu không?"
+            },
+            {
+                "zh": "我不懂你在說什麼。",
+                "py": "Wǒ bù dǒng nǐ zài shuō shénme.",
+                "vi": "Tôi không hiểu bạn đang nói gì."
+            },
+            {
+                "zh": "他聽得懂中文，也會說。",
+                "py": "Tā tīng de dǒng Zhōngwén, yě huì shuō.",
+                "vi": "Cậu ấy nghe hiểu tiếng Trung và cũng biết nói."
+            },
+            {
+                "zh": "你看得懂這本書嗎？",
+                "py": "Nǐ kàn de dǒng zhè běn shū ma?",
+                "vi": "Bạn có đọc hiểu cuốn sách này không?"
+            },
+            {
+                "zh": "我不太懂太極拳的動作。",
+                "py": "Wǒ bú tài dǒng tàijíquán de dòngzuò.",
+                "vi": "Tôi không hiểu rõ lắm các động tác Thái cực quyền."
+            },
+            {
+                "zh": "老師說話我都聽不懂。",
+                "py": "Lǎoshī shuōhuà wǒ dōu tīng bù dǒng.",
+                "vi": "Thầy giáo nói chuyện tôi đều nghe không hiểu."
+            }
+        ]
+    },
+    {
+        "stt": 10,
+        "word": "起來",
+        "pinyin": "qǐlái",
+        "pos": "Trợ từ",
+        "meaning": "Thức dậy, đứng dậy / Biểu thị xu hướng hoặc trạng thái bắt đầu",
+        "examples": [
+            {
+                "zh": "我早上常常累得起不來。",
+                "py": "Wǒ zǎoshàng chángcháng lèi de qǐ bù lái.",
+                "vi": "Buổi sáng tôi thường mệt đến mức không dậy nổi."
+            },
+            {
+                "zh": "今天太冷了，我起不來。",
+                "py": "Jīntiān tài lěng le, wǒ qǐ bù lái.",
+                "vi": "Hôm nay lạnh quá, tôi không dậy nổi."
+            },
+            {
+                "zh": "他六點就起來運動。",
+                "py": "Tā liù diǎn jiù qǐlái yùndòng.",
+                "vi": "6 giờ cậu ấy đã thức dậy tập thể dục rồi."
+            },
+            {
+                "zh": "你快起來，我們要遲到了！",
+                "py": "Nǐ kuài qǐlái, wǒmen yào chídào le!",
+                "vi": "Bạn mau dậy đi, chúng ta sắp muộn rồi!"
+            },
+            {
+                "zh": "我妹妹每天很早就起來。",
+                "py": "Wǒ mèimei měitiān hěn zǎo jiù qǐlái.",
+                "vi": "Em gái tôi ngày nào cũng thức dậy từ rất sớm."
+            },
+            {
+                "zh": "他病了，起不來上課。",
+                "py": "Tā bìng le, qǐ bù lái shàngkè.",
+                "vi": "Cậu ấy ốm rồi, không dậy nổi để đi học."
+            }
+        ]
+    },
+    {
+        "stt": 11,
+        "word": "動作",
+        "pinyin": "dòngzuò",
+        "pos": "Danh từ",
+        "meaning": "Động tác, hành động",
+        "examples": [
+            {
+                "zh": "太極拳的動作看起來慢慢的、輕輕的。",
+                "py": "Tàijíquán de dòngzuò kàn qǐlái mànmàn de, qīngqīng de.",
+                "vi": "Động tác của Thái cực quyền trông có vẻ chầm chậm, nhè nhẹ."
+            },
+            {
+                "zh": "這個動作你學會了嗎？",
+                "py": "Zhège dòngzuò nǐ xuéhuì le ma?",
+                "vi": "Động tác này bạn đã học được chưa?"
+            },
+            {
+                "zh": "老師教我們新的動作。",
+                "py": "Lǎoshī jiāo wǒmen xīn de dòngzuò.",
+                "vi": "Thầy dạy chúng tôi động tác mới."
+            },
+            {
+                "zh": "你做這個動作做得不錯。",
+                "py": "Nǐ zuò zhège dòngzuò zuò de búcuò.",
+                "vi": "Bạn làm động tác này khá tốt đấy."
+            },
+            {
+                "zh": "太難的動作我做不了。",
+                "py": "Tài nán de dòngzuò wǒ zuò bù liǎo.",
+                "vi": "Động tác khó quá tôi không làm nổi."
+            },
+            {
+                "zh": "我不喜歡這樣的動作。",
+                "py": "Wǒ bù xǐhuān zhèyàng de dòngzuò.",
+                "vi": "Tôi không thích động tác như thế này."
+            }
+        ]
+    },
+    {
+        "stt": 12,
+        "word": "輕",
+        "pinyin": "qīng",
+        "pos": "Tính từ",
+        "meaning": "Nhẹ, nhẹ nhàng",
+        "examples": [
+            {
+                "zh": "太極拳的動作看起來慢慢的、輕輕的。",
+                "py": "Tàijíquán de dòngzuò kàn qǐlái mànmàn de, qīngqīng de.",
+                "vi": "Động tác của Thái cực quyền trông có vẻ chầm chậm, nhè nhẹ."
+            },
+            {
+                "zh": "這張桌子很輕，我可以搬。",
+                "py": "Zhè zhāng zhuōzi hěn qīng, wǒ kěyǐ bān.",
+                "vi": "Chiếc bàn này rất nhẹ, tôi có thể khiêng được."
+            },
+            {
+                "zh": "請輕一點走路。",
+                "py": "Qǐng qīng yìdiǎn zǒulù.",
+                "vi": "Xin hãy bước đi nhẹ nhàng một chút."
+            },
+            {
+                "zh": "這本書比那本書輕。",
+                "py": "Zhè běn shū bǐ nà běn shū qīng.",
+                "vi": "Cuốn sách này nhẹ hơn cuốn sách kia."
+            },
+            {
+                "zh": "這個包太輕了，是空的嗎？",
+                "py": "Zhège bāo tài qīng le, shì kōng de ma?",
+                "vi": "Cái túi này nhẹ quá, bên trong rỗng à?"
+            },
+            {
+                "zh": "你的手很輕，不痛。",
+                "py": "Nǐ de shǒu hěn qīng, bú tòng.",
+                "vi": "Tay bạn rất nhẹ nhàng, không đau chút nào."
+            }
+        ]
+    },
+    {
+        "stt": 13,
+        "word": "腿",
+        "pinyin": "tuǐ",
+        "pos": "Danh từ",
+        "meaning": "Chân, cẳng chân",
+        "examples": [
+            {
+                "zh": "腿也痛得走不了路。",
+                "py": "Tuǐ yě tòng de zǒu bù liǎo lù.",
+                "vi": "Chân cũng đau đến mức không đi nổi."
+            },
+            {
+                "zh": "我今天走太多，腿好酸。",
+                "py": "Wǒ jīntiān zǒu tài duō, tuǐ hǎo suān.",
+                "vi": "Hôm nay tôi đi bộ nhiều quá, chân mỏi nhừ."
+            },
+            {
+                "zh": "你跌倒了嗎？你的腿還好嗎？",
+                "py": "Nǐ diédǎo le ma? Nǐ de tuǐ hái hǎo ma?",
+                "vi": "Bạn bị ngã à? Chân của bạn có sao không?"
+            },
+            {
+                "zh": "他腿很長，跑得快。",
+                "py": "Tā tuǐ hěn cháng, pǎo de kuài.",
+                "vi": "Chân cậu ấy rất dài nên chạy rất nhanh."
+            },
+            {
+                "zh": "我的右腿不太舒服。",
+                "py": "Wǒ de yòutuǐ bú tài shūfu.",
+                "vi": "Chân phải của tôi không được thoải mái lắm."
+            },
+            {
+                "zh": "她的腿很漂亮。",
+                "py": "Tā de tuǐ hěn piàoliang.",
+                "vi": "Đôi chân của cô ấy rất đẹp."
+            }
+        ]
+    },
+    {
+        "stt": 14,
+        "word": "了",
+        "pinyin": "liǎo",
+        "pos": "Trợ từ",
+        "meaning": "Xong, nổi, được (bổ ngữ khả năng)",
+        "examples": [
+            {
+                "zh": "腿也痛得走不了路。",
+                "py": "Tuǐ yě tòng de zǒu bù liǎo lù.",
+                "vi": "Chân cũng đau đến mức không đi nổi."
+            },
+            {
+                "zh": "我太累了，吃不了東西。",
+                "py": "Wǒ tài lèi le, chī bù liǎo dōngxi.",
+                "vi": "Tôi mệt quá rồi, không ăn nổi đồ ăn nữa."
+            },
+            {
+                "zh": "這本書太難，我看不了。",
+                "py": "Zhè běn shū tài nán, wǒ kàn bù liǎo.",
+                "vi": "Cuốn sách này khó quá, tôi không đọc nổi."
+            },
+            {
+                "zh": "他喝了三杯，喝不了了。",
+                "py": "Tā hē le sān bēi, hē bù liǎo le.",
+                "vi": "Anh ấy uống ba ly rồi, không uống nổi nữa."
+            },
+            {
+                "zh": "我寫不了這麼多字。",
+                "py": "Wǒ xiě bù liǎo zhème duō zì.",
+                "vi": "Tôi không viết nổi nhiều chữ như thế này."
+            },
+            {
+                "zh": "我一個人搬不了這張桌子。",
+                "py": "Wǒ yí ge rén bān bù liǎo zhè zhāng zhuōzi.",
+                "vi": "Một mình tôi không khiêng nổi chiếc bàn này."
+            }
+        ]
+    },
+    {
+        "stt": 15,
+        "word": "下去",
+        "pinyin": "xiàqù",
+        "pos": "Trợ từ",
+        "meaning": "Tiếp tục (duy trì hành động)",
+        "examples": [
+            {
+                "zh": "那你怎麼還學得下去？",
+                "py": "Nà nǐ zěnme hái xué de xiàqù?",
+                "vi": "Vậy sao bạn vẫn còn học tiếp được?"
+            },
+            {
+                "zh": "太難了，我學不下去了。",
+                "py": "Tài nán le, wǒ xué bù xiàqù le.",
+                "vi": "Khó quá rồi, tôi không học tiếp nổi nữa."
+            },
+            {
+                "zh": "這本書太無聊，我看不下去。",
+                "py": "Zhè běn shū tài wúliáo, wǒ kàn bù xiàqù.",
+                "vi": "Cuốn sách này chán quá, tôi không đọc tiếp nổi."
+            },
+            {
+                "zh": "他走累了，走不下去。",
+                "py": "Tā zǒu lèi le, zǒu bù xiàqù.",
+                "vi": "Cậu ấy đi mệt rồi, không đi tiếp nổi nữa."
+            },
+            {
+                "zh": "我們不能說下去了。",
+                "py": "Wǒmen bù néng shuō xiàqù le.",
+                "vi": "Chúng ta không thể nói tiếp nữa rồi."
+            },
+            {
+                "zh": "如果你不喜歡，就不要做下去。",
+                "py": "Rúguǒ nǐ bù xǐhuān, jiù bú yào zuò xiàqù.",
+                "vi": "Nếu bạn không thích thì đừng làm tiếp nữa."
+            }
+        ]
+    },
+    {
+        "stt": 16,
+        "word": "興趣",
+        "pinyin": "xìngqù",
+        "pos": "Danh từ",
+        "meaning": "Hứng thú, sở thích",
+        "examples": [
+            {
+                "zh": "這是我的興趣。",
+                "py": "Zhè shì wǒ de xìngqù.",
+                "vi": "Đây là sở thích của tôi."
+            },
+            {
+                "zh": "你對什麼有興趣？",
+                "py": "Nǐ duì shénme yǒu xìngqù?",
+                "vi": "Bạn có hứng thú với cái gì?"
+            },
+            {
+                "zh": "我對音樂很有興趣。",
+                "py": "Wǒ duì yīnyuè hěn yǒu xìngqù.",
+                "vi": "Tôi rất có hứng thú với âm nhạc."
+            },
+            {
+                "zh": "她對畫畫沒興趣。",
+                "py": "Tā duì huàhuà méi xìngqù.",
+                "vi": "Cô ấy không có hứng thú với vẽ tranh."
+            },
+            {
+                "zh": "我開始對中文有興趣了。",
+                "py": "Wǒ kāishǐ duì Zhōngwén yǒu xìngqù le.",
+                "vi": "Tôi bắt đầu có hứng thú với tiếng Trung rồi."
+            },
+            {
+                "zh": "這本書讓我有興趣學歷史。",
+                "py": "Zhè běn shū ràng wǒ yǒu xìngqù xué lìshǐ.",
+                "vi": "Cuốn sách này khiến tôi có hứng thú học lịch sử."
+            }
+        ]
+    },
+    {
+        "stt": 17,
+        "word": "借",
+        "pinyin": "jiè",
+        "pos": "Động từ",
+        "meaning": "Mượn, cho mượn",
+        "examples": [
+            {
+                "zh": "我先去圖書館借書。",
+                "py": "Wǒ xiān qù túshūguǎn jiè shū.",
+                "vi": "Tôi đến thư viện mượn sách trước đã."
+            },
+            {
+                "zh": "你可以借我一枝筆嗎？",
+                "py": "Nǐ kěyǐ jiè wǒ yì zhī bǐ ma?",
+                "vi": "Bạn có thể cho tôi mượn một cây bút không?"
+            },
+            {
+                "zh": "我明天還你，你先借我吧。",
+                "py": "Wǒ míngtiān huán nǐ, nǐ xiān jiè wǒ ba.",
+                "vi": "Ngày mai tôi trả bạn, bạn cho tôi mượn trước đi."
+            },
+            {
+                "zh": "老師說不可以借手機上課。",
+                "py": "Lǎoshī shuō bù kěyǐ jiè shǒujī shàngkè.",
+                "vi": "Thầy giáo nói không được mượn điện thoại trong giờ học."
+            },
+            {
+                "zh": "你要不要去圖書館借電影？",
+                "py": "Nǐ yào bù yào qù túshūguǎn jiè diànyǐng?",
+                "vi": "Bạn có muốn đến thư viện mượn phim không?"
+            },
+            {
+                "zh": "她常常借書給朋友看。",
+                "py": "Tā chángcháng jiè shū gěi péngyǒu kàn.",
+                "vi": "Cô ấy thường cho bạn bè mượn sách đọc."
+            }
+        ]
+    },
+    {
+        "stt": 18,
+        "word": "有天分",
+        "pinyin": "yǒu tiānfèn",
+        "pos": "Cụm từ",
+        "meaning": "Có năng khiếu",
+        "examples": [
+            {
+                "zh": "我的師父說我有天分。",
+                "py": "Wǒ de shīfu shuō wǒ yǒu tiānfèn.",
+                "vi": "Sư phụ của tôi nói tôi có năng khiếu."
+            },
+            {
+                "zh": "你唱歌真的有天分。",
+                "py": "Nǐ chànggē zhēn de yǒu tiānfèn.",
+                "vi": "Bạn hát thật sự có năng khiếu đấy."
+            },
+            {
+                "zh": "他從小就有天分。",
+                "py": "Tā cóng xiǎo jiù yǒu tiānfèn.",
+                "vi": "Cậu ấy từ nhỏ đã có năng khiếu rồi."
+            },
+            {
+                "zh": "妹妹畫畫有天分也很努力。",
+                "py": "Mèimei huàhuà yǒu tiānfèn yě hěn nǔlì.",
+                "vi": "Em gái vẽ tranh vừa có năng khiếu lại vừa chăm chỉ."
+            },
+            {
+                "zh": "不是每個人都有天分。",
+                "py": "Bú shì měi ge rén dōu yǒu tiānfèn.",
+                "vi": "Không phải ai cũng có năng khiếu."
+            },
+            {
+                "zh": "如果你有天分，就要好好學。",
+                "py": "Rúguǒ nǐ yǒu tiānfèn, jiù yào hǎohǎo xué.",
+                "vi": "Nếu bạn có năng khiếu thì phải học cho thật tốt."
+            }
+        ]
+    },
+    {
+        "stt": 19,
+        "word": "學會",
+        "pinyin": "xuéhuì",
+        "pos": "Cụm từ",
+        "meaning": "Học được, học xong (đã nắm vững kỹ năng)",
+        "examples": [
+            {
+                "zh": "我學了三個多月了，才學會了一點。",
+                "py": "Wǒ xué le sān ge duō yuè le, cái xuéhuì le yìdiǎn.",
+                "vi": "Tôi học hơn ba tháng rồi mới học được một chút."
+            },
+            {
+                "zh": "你什麼時候學會游泳的？",
+                "py": "Nǐ shénme shíhòu xuéhuì yóuyǒng de?",
+                "vi": "Bạn học biết bơi từ khi nào thế?"
+            },
+            {
+                "zh": "我還沒學會這個動作。",
+                "py": "Wǒ hái méi xuéhuì zhège dòngzuò.",
+                "vi": "Tôi vẫn chưa học thuộc động tác này."
+            },
+            {
+                "zh": "他很快就學會了怎麼做。",
+                "py": "Tā hěn kuài jiù xuéhuì le zěnme zuò.",
+                "vi": "Cậu ấy rất nhanh đã học được cách làm."
+            },
+            {
+                "zh": "妹妹學會了用電腦。",
+                "py": "Mèimei xuéhuì le yòng diànnǎo.",
+                "vi": "Em gái đã học biết cách dùng máy tính rồi."
+            },
+            {
+                "zh": "我們一起學會中文吧。",
+                "py": "Wǒmen yìqǐ xuéhuì Zhōngwén ba.",
+                "vi": "Chúng ta hãy cùng nhau học giỏi tiếng Trung nhé."
+            }
+        ]
+    },
+    {
+        "stt": 20,
+        "word": "起不來",
+        "pinyin": "qǐ bù lái",
+        "pos": "Cụm từ",
+        "meaning": "Không dậy nổi",
+        "examples": [
+            {
+                "zh": "我早上常常累得起不來。",
+                "py": "Wǒ zǎoshàng chángcháng lèi de qǐ bù lái.",
+                "vi": "Buổi sáng tôi thường mệt đến mức không dậy nổi."
+            },
+            {
+                "zh": "今天太冷了，我起不來。",
+                "py": "Jīntiān tài lěng le, wǒ qǐ bù lái.",
+                "vi": "Hôm nay lạnh quá, tôi không dậy nổi."
+            },
+            {
+                "zh": "他昨天睡太晚，早上起不來。",
+                "py": "Tā zuótiān shuì tài wǎn, zǎoshàng qǐ bù lái.",
+                "vi": "Hôm qua cậu ấy ngủ muộn quá nên sáng không dậy nổi."
+            },
+            {
+                "zh": "我每天六點就起床，不會起不來。",
+                "py": "Wǒ měitiān liù diǎn jiù qǐchuáng, bú huì qǐ bù lái.",
+                "vi": "Ngày nào 6 giờ tôi cũng dậy rồi, không bao giờ không dậy nổi."
+            },
+            {
+                "zh": "太累的時候，我真的起不來。",
+                "py": "Tài lèi de shíhòu, wǒ zhēn de qǐ bù lái.",
+                "vi": "Lúc quá mệt, tôi thật sự không dậy nổi."
+            },
+            {
+                "zh": "如果鬧鐘不響，我會起不來。",
+                "py": "Rúguǒ nàozhōng bù xiǎng, wǒ huì qǐ bù lái.",
+                "vi": "Nếu đồng hồ báo thức không reo thì tôi sẽ không dậy nổi."
+            }
+        ]
+    },
+    {
+        "stt": 21,
+        "word": "走不了路",
+        "pinyin": "zǒu bù liǎo lù",
+        "pos": "Cụm từ",
+        "meaning": "Không đi nổi (không thể đi được)",
+        "examples": [
+            {
+                "zh": "腿也痛得走不了路。",
+                "py": "Tuǐ yě tòng de zǒu bù liǎo lù.",
+                "vi": "Chân cũng đau đến mức không đi nổi."
+            },
+            {
+                "zh": "昨天爬山太久，我今天走不了路。",
+                "py": "Zuótiān pá shān tài jiǔ, wǒ jīntiān zǒu bù liǎo lù.",
+                "vi": "Hôm qua leo núi lâu quá, hôm nay tôi không đi nổi nữa."
+            },
+            {
+                "zh": "他腳受傷了，現在走不了路。",
+                "py": "Tā jiǎo shòushāng le, xiànzài zǒu bù liǎo lù.",
+                "vi": "Chân cậu ấy bị thương rồi, bây giờ không đi lại được."
+            },
+            {
+                "zh": "媽媽太累了，說她走不了路了。",
+                "py": "Māma tài lèi le, shuō tā zǒu bù liǎo lù le.",
+                "vi": "Mẹ mệt quá rồi, nói rằng mẹ không đi nổi nữa."
+            },
+            {
+                "zh": "你再吃這麼多，就要走不了路了！",
+                "py": "Nǐ zài chī zhème duō, jiù yào zǒu bù liǎo lù le!",
+                "vi": "Bạn mà ăn nhiều thêm nữa là sắp không đi nổi luôn đấy!"
+            },
+            {
+                "zh": "天氣太熱，我快走不了路了。",
+                "py": "Tiānqì tài rè, wǒ kuài zǒu bù liǎo lù le.",
+                "vi": "Trời nóng quá, tôi sắp không bước đi nổi nữa rồi."
+            }
+        ]
+    }
+];
+
+        const vocabPart2 = [
+    {
+        "stt": 1,
+        "word": "好處",
+        "pinyin": "hǎochù",
+        "pos": "Danh từ",
+        "meaning": "Điểm tốt, lợi ích",
+        "examples": [
+            {
+                "zh": "學太極拳的好處真不少。",
+                "py": "Xué tàijíquán de hǎochù zhēn bù shǎo.",
+                "vi": "Lợi ích của việc học Thái cực quyền thật sự không ít."
+            },
+            {
+                "zh": "喝水有很多好處。",
+                "py": "Hē shuǐ yǒu hěn duō hǎochù.",
+                "vi": "Uống nước có rất nhiều lợi ích."
+            },
+            {
+                "zh": "運動對身體有好處。",
+                "py": "Yùndòng duì shēntǐ yǒu hǎochù.",
+                "vi": "Tập thể dục có lợi cho sức khỏe."
+            },
+            {
+                "zh": "這份工作有什麼好處？",
+                "py": "Zhè fèn gōngzuò yǒu shénme hǎochù?",
+                "vi": "Công việc này có điểm tốt gì?"
+            },
+            {
+                "zh": "早睡早起有很多好處。",
+                "py": "Zǎo shuì zǎo qǐ yǒu hěn duō hǎochù.",
+                "vi": "Ngủ sớm dậy sớm có rất nhiều lợi ích."
+            },
+            {
+                "zh": "他說學中文有很多好處。",
+                "py": "Tā shuō xué Zhōngwén yǒu hěn duō hǎochù.",
+                "vi": "Anh ấy nói học tiếng Trung có rất nhiều lợi ích."
+            }
+        ]
+    },
+    {
+        "stt": 2,
+        "word": "抱怨",
+        "pinyin": "bàoyuàn",
+        "pos": "Động từ",
+        "meaning": "Phàn nàn, than phiền",
+        "examples": [
+            {
+                "zh": "安同剛開始學功夫的時候，常跟他抱怨。",
+                "py": "Āntóng gāng kāishǐ xué gōngfu de shíhòu, cháng gēn tā bàoyuàn.",
+                "vi": "Lúc An Đồng mới bắt đầu học võ, cậu ấy thường phàn nàn với Đông Kiện."
+            },
+            {
+                "zh": "你不要一直抱怨。",
+                "py": "Nǐ bú yào yìzhí bàoyuàn.",
+                "vi": "Bạn đừng phàn nàn mãi nữa."
+            },
+            {
+                "zh": "她每天都抱怨工作太多。",
+                "py": "Tā měitiān dōu bàoyuàn gōngzuò tài duō.",
+                "vi": "Ngày nào cô ấy cũng than phiền công việc quá nhiều."
+            },
+            {
+                "zh": "我們不應該抱怨老師。",
+                "py": "Wǒmen bù yīnggāi bàoyuàn lǎoshī.",
+                "vi": "Chúng ta không nên phàn nàn thầy cô."
+            },
+            {
+                "zh": "他抱怨今天的天氣太熱。",
+                "py": "Tā bàoyuàn jīntiān de tiānqì tài rè.",
+                "vi": "Cậu ấy than phiền thời tiết hôm nay nóng quá."
+            },
+            {
+                "zh": "媽媽常抱怨我不早起。",
+                "py": "Māma cháng bàoyuàn wǒ bù zǎoqǐ.",
+                "vi": "Mẹ thường phàn nàn tôi không chịu dậy sớm."
+            }
+        ]
+    },
+    {
+        "stt": 3,
+        "word": "公尺",
+        "pinyin": "gōngchǐ",
+        "pos": "Danh từ",
+        "meaning": "Mét (đơn vị đo độ dài)",
+        "examples": [
+            {
+                "zh": "師父每次練習以前，都要大家先跑一千公尺。",
+                "py": "Shīfu měi cì liànxí yǐqián, dōu yào dàjiā xiān pǎo yìqiān gōngchǐ.",
+                "vi": "Mỗi lần trước khi luyện tập, sư phụ đều yêu cầu mọi người chạy 1000 mét trước."
+            },
+            {
+                "zh": "我今天跑了一百公尺。",
+                "py": "Wǒ jīntiān pǎo le yìbǎi gōngchǐ.",
+                "vi": "Hôm nay tôi đã chạy được 100 mét."
+            },
+            {
+                "zh": "這條路有五百公尺長。",
+                "py": "Zhè tiáo lù yǒu wǔbǎi gōngchǐ cháng.",
+                "vi": "Con đường này dài 500 mét."
+            },
+            {
+                "zh": "學校離這裡三百公尺。",
+                "py": "Xuéxiào lí zhèlǐ sānbǎi gōngchǐ.",
+                "vi": "Trường học cách đây 300 mét."
+            },
+            {
+                "zh": "公園在五十公尺外。",
+                "py": "Gōngyuán zài wǔshí gōngchǐ wài.",
+                "vi": "Công viên ở cách đây 50 mét."
+            },
+            {
+                "zh": "你可以走一千公尺嗎？",
+                "py": "Nǐ kěyǐ zǒu yìqiān gōngchǐ ma?",
+                "vi": "Bạn có thể đi bộ 1000 mét không?"
+            }
+        ]
+    },
+    {
+        "stt": 4,
+        "word": "總是",
+        "pinyin": "zǒngshì",
+        "pos": "Phó từ",
+        "meaning": "Luôn luôn, lúc nào cũng",
+        "examples": [
+            {
+                "zh": "安同總是最後一個跑完。",
+                "py": "Āntóng zǒngshì zuìhòu yí ge pǎo wán.",
+                "vi": "An Đồng luôn là người chạy xong cuối cùng."
+            },
+            {
+                "zh": "他上課總是遲到。",
+                "py": "Tā shàngkè zǒngshì chídào.",
+                "vi": "Cậu ấy đi học lúc nào cũng đến muộn."
+            },
+            {
+                "zh": "你總是笑，很開心。",
+                "py": "Nǐ zǒngshì xiào, hěn kāixīn.",
+                "vi": "Bạn lúc nào cũng cười, trông rất vui vẻ."
+            },
+            {
+                "zh": "她總是做很多功課。",
+                "py": "Tā zǒngshì zuò hěn duō gōngkè.",
+                "vi": "Cô ấy luôn làm rất nhiều bài tập."
+            },
+            {
+                "zh": "我們老師總是很早到。",
+                "py": "Wǒmen lǎoshī zǒngshì hěn zǎo dào.",
+                "vi": "Thầy giáo của chúng tôi luôn đến rất sớm."
+            },
+            {
+                "zh": "我弟弟總是玩手機。",
+                "py": "Wǒ dìdi zǒngshì wán shǒujī.",
+                "vi": "Em trai tôi lúc nào cũng chơi điện thoại."
+            }
+        ]
+    },
+    {
+        "stt": 5,
+        "word": "完",
+        "pinyin": "wán",
+        "pos": "Động từ / Tính từ",
+        "meaning": "Xong, hoàn tất; hết",
+        "examples": [
+            {
+                "zh": "有的時候還跑不完。",
+                "py": "Yǒu de shíhòu hái pǎo bù wán.",
+                "vi": "Có lúc còn chạy không hết quãng đường."
+            },
+            {
+                "zh": "我做完功課了。",
+                "py": "Wǒ zuò wán gōngkè le.",
+                "vi": "Tôi làm xong bài tập rồi."
+            },
+            {
+                "zh": "他吃完飯了沒？",
+                "py": "Tā chī wán fàn le méi?",
+                "vi": "Cậu ấy đã ăn xong cơm chưa?"
+            },
+            {
+                "zh": "我們還沒寫完作業。",
+                "py": "Wǒmen hái méi xiě wán zuòyè.",
+                "vi": "Chúng tôi vẫn chưa viết xong bài tập."
+            },
+            {
+                "zh": "這本書我看完了。",
+                "py": "Zhè běn shū wǒ kàn wán le.",
+                "vi": "Cuốn sách này tôi đã đọc xong rồi."
+            },
+            {
+                "zh": "請用完再還給我。",
+                "py": "Qǐng yòng wán zài huán gěi wǒ.",
+                "vi": "Xin hãy dùng xong rồi mới trả lại cho tôi."
+            }
+        ]
+    },
+    {
+        "stt": 6,
+        "word": "體力",
+        "pinyin": "tǐlì",
+        "pos": "Danh từ",
+        "meaning": "Thể lực",
+        "examples": [
+            {
+                "zh": "東健發現安同的體力比三個月以前好多了。",
+                "py": "Dōngjiàn fāxiàn Āntóng de tǐlì bǐ sān ge yuè yǐqián hǎo duō le.",
+                "vi": "Đông Kiện phát hiện thể lực của An Đồng tốt hơn ba tháng trước nhiều."
+            },
+            {
+                "zh": "我今天沒什麼體力。",
+                "py": "Wǒ jīntiān méi shénme tǐlì.",
+                "vi": "Hôm nay tôi không có sức lực gì cả."
+            },
+            {
+                "zh": "他運動以後體力變好了。",
+                "py": "Tā yùndòng yǐhòu tǐlì biàn hǎo le.",
+                "vi": "Sau khi tập thể dục thể lực của cậu ấy trở nên tốt hơn."
+            },
+            {
+                "zh": "你要多休息，才有體力。",
+                "py": "Nǐ yào duō xiūxi, cái yǒu tǐlì.",
+                "vi": "Bạn phải nghỉ ngơi nhiều thì mới có thể lực."
+            },
+            {
+                "zh": "運動可以增加體力。",
+                "py": "Yùndòng kěyǐ zēngjiā tǐlì.",
+                "vi": "Vận động có thể tăng cường thể lực."
+            },
+            {
+                "zh": "她的體力很好，可以跑很久。",
+                "py": "Tā de tǐlì hěn hǎo, kěyǐ pǎo hěn jiǔ.",
+                "vi": "Thể lực của cô ấy rất tốt, có thể chạy rất lâu."
+            }
+        ]
+    },
+    {
+        "stt": 7,
+        "word": "整天",
+        "pinyin": "zhěngtiān",
+        "pos": "Danh từ",
+        "meaning": "Cả ngày, suốt cả ngày",
+        "examples": [
+            {
+                "zh": "上了整天的課，安同還是很有精神。",
+                "py": "Shàng le zhěngtiān de kè, Āntóng háishì hěn yǒu jīngshén.",
+                "vi": "Học suốt cả ngày mà An Đồng vẫn rất tỉnh táo, tràn đầy tinh thần."
+            },
+            {
+                "zh": "他整天都在學校。",
+                "py": "Tā zhěngtiān dōu zài xuéxiào.",
+                "vi": "Cậu ấy ở trường suốt cả ngày."
+            },
+            {
+                "zh": "我整天沒吃飯。",
+                "py": "Wǒ zhěngtiān méi chī fàn.",
+                "vi": "Tôi cả ngày chưa ăn cơm."
+            },
+            {
+                "zh": "媽媽整天工作，很累。",
+                "py": "Māma zhěngtiān gōngzuò, hěn lèi.",
+                "vi": "Mẹ làm việc cả ngày nên rất mệt."
+            },
+            {
+                "zh": "你整天看電視嗎？",
+                "py": "Nǐ zhěngtiān kàn diànshì ma?",
+                "vi": "Bạn xem TV suốt cả ngày à?"
+            },
+            {
+                "zh": "弟弟整天玩電腦。",
+                "py": "Dìdi zhěngtiān wán diànnǎo.",
+                "vi": "Em trai chơi máy tính suốt cả ngày."
+            }
+        ]
+    },
+    {
+        "stt": 8,
+        "word": "精神",
+        "pinyin": "jīngshén",
+        "pos": "Danh từ",
+        "meaning": "Tinh thần, sự tỉnh táo",
+        "examples": [
+            {
+                "zh": "安同還是很有精神。",
+                "py": "Āntóng háishì hěn yǒu jīngshén.",
+                "vi": "An Đồng vẫn rất có tinh thần."
+            },
+            {
+                "zh": "我今天沒有精神。",
+                "py": "Wǒ jīntiān méiyǒu jīngshén.",
+                "vi": "Hôm nay tôi không có tinh thần (uể oải)."
+            },
+            {
+                "zh": "你怎麼看起來沒精神？",
+                "py": "Nǐ zěnme kàn qǐlái méi jīngshén?",
+                "vi": "Sao trông bạn có vẻ thiếu sức sống thế?"
+            },
+            {
+                "zh": "她吃了飯以後精神好多了。",
+                "py": "Tā chī le fàn yǐhòu jīngshén hǎo duō le.",
+                "vi": "Cô ấy ăn cơm xong thì tinh thần phấn chấn hơn hẳn."
+            },
+            {
+                "zh": "上課要有精神才聽得懂。",
+                "py": "Shàngkè yào yǒu jīngshén cái tīng de dǒng.",
+                "vi": "Lên lớp phải tỉnh táo mới nghe hiểu bài được."
+            },
+            {
+                "zh": "這杯咖啡讓我有精神。",
+                "py": "Zhè bēi kāfēi ràng wǒ yǒu jīngshén.",
+                "vi": "Ly cà phê này giúp tôi tỉnh táo hơn."
+            }
+        ]
+    },
+    {
+        "stt": 9,
+        "word": "本來",
+        "pinyin": "běnlái",
+        "pos": "Phó từ",
+        "meaning": "Vốn dĩ, ban đầu",
+        "examples": [
+            {
+                "zh": "李東健本來以為學功夫要花很多時間。",
+                "py": "Lǐ Dōngjiàn běnlái yǐwéi xué gōngfu yào huā hěn duō shíjiān.",
+                "vi": "Lý Đông Kiện vốn dĩ tưởng học võ sẽ tốn rất nhiều thời gian."
+            },
+            {
+                "zh": "我本來要去，可是下雨了。",
+                "py": "Wǒ běnlái yào qù, kěshì xiàyǔ le.",
+                "vi": "Tôi vốn định đi, nhưng trời lại đổ mưa."
+            },
+            {
+                "zh": "他本來不喜歡看書，現在愛看了。",
+                "py": "Tā běnlái bù xǐhuān kàn shū, xiànzài ài kàn le.",
+                "vi": "Cậu ấy vốn không thích đọc sách, giờ lại thích đọc rồi."
+            },
+            {
+                "zh": "我們本來在圖書館。",
+                "py": "Wǒmen běnlái zài túshūguǎn.",
+                "vi": "Ban đầu chúng tôi ở trong thư viện."
+            },
+            {
+                "zh": "這本來是我的書。",
+                "py": "Zhè běnlái shì wǒ de shū.",
+                "vi": "Đây vốn dĩ là sách của tôi."
+            },
+            {
+                "zh": "媽媽本來說不去，後來去了。",
+                "py": "Māma běnlái shuō bú qù, hòulái qù le.",
+                "vi": "Mẹ ban đầu nói không đi, sau đó lại đi."
+            }
+        ]
+    },
+    {
+        "stt": 10,
+        "word": "可能",
+        "pinyin": "kěnéng",
+        "pos": "Động từ / Trợ từ / Tính từ",
+        "meaning": "Có thể, có khả năng, khả năng",
+        "examples": [
+            {
+                "zh": "安同可能沒有時間念書了。",
+                "py": "Āntóng kěnéng méiyǒu shíjiān niànshū le.",
+                "vi": "An Đồng có thể sẽ không có thời gian học bài nữa."
+            },
+            {
+                "zh": "今天可能會下雨。",
+                "py": "Jīntiān kěnéng huì xiàyǔ.",
+                "vi": "Hôm nay có khả năng sẽ mưa."
+            },
+            {
+                "zh": "我可能去不了。",
+                "py": "Wǒ kěnéng qù bù liǎo.",
+                "vi": "Tôi có lẽ không đi được rồi."
+            },
+            {
+                "zh": "他可能生病了。",
+                "py": "Tā kěnéng shēngbìng le.",
+                "vi": "Cậu ấy có thể bị ốm rồi."
+            },
+            {
+                "zh": "我們明天可能沒有課。",
+                "py": "Wǒmen míngtiān kěnéng méiyǒu kè.",
+                "vi": "Ngày mai chúng tôi có thể không có tiết học."
+            },
+            {
+                "zh": "你可能聽錯了。",
+                "py": "Nǐ kěnéng tīng cuò le.",
+                "vi": "Có lẽ bạn nghe nhầm rồi."
+            }
+        ]
+    },
+    {
+        "stt": 11,
+        "word": "回",
+        "pinyin": "huí",
+        "pos": "Động từ",
+        "meaning": "Quay về, trở lại",
+        "examples": [
+            {
+                "zh": "下了課，就回宿舍念書。",
+                "py": "Xià le kè, jiù huí sùshè niànshū.",
+                "vi": "Tan học xong là về ký túc xá học bài ngay."
+            },
+            {
+                "zh": "你什麼時候回家？",
+                "py": "Nǐ shénme shíhòu huí jiā?",
+                "vi": "Khi nào bạn về nhà?"
+            },
+            {
+                "zh": "他回國了。",
+                "py": "Tā huí guó le.",
+                "vi": "Anh ấy về nước rồi."
+            },
+            {
+                "zh": "我明天回來。",
+                "py": "Wǒ míngtiān huílái.",
+                "vi": "Ngày mai tôi sẽ quay lại."
+            },
+            {
+                "zh": "請回教室。",
+                "py": "Qǐng huí jiàoshì.",
+                "vi": "Xin mời quay về lớp học."
+            },
+            {
+                "zh": "她回房間睡覺了。",
+                "py": "Tā huí fángjiān shuìjiào le.",
+                "vi": "Cô ấy về phòng đi ngủ rồi."
+            }
+        ]
+    },
+    {
+        "stt": 12,
+        "word": "影響",
+        "pinyin": "yǐngxiǎng",
+        "pos": "Danh từ / Động từ",
+        "meaning": "Ảnh hưởng, tác động",
+        "examples": [
+            {
+                "zh": "雖然練習的時間不少，但是一點都沒影響安同的成績。",
+                "py": "Suīrán liànxí de shíjiān bù shǎo, dànshì yìdiǎn dōu méi yǐngxiǎng Āntóng de chéngjì.",
+                "vi": "Tuy thời gian luyện tập không ít, nhưng một chút cũng không ảnh hưởng đến thành tích của An Đồng."
+            },
+            {
+                "zh": "天氣會影響心情。",
+                "py": "Tiānqì huì yǐngxiǎng xīnqíng.",
+                "vi": "Thời tiết sẽ ảnh hưởng đến tâm trạng."
+            },
+            {
+                "zh": "你不要讓別人影響你。",
+                "py": "Nǐ bú yào ràng biérén yǐngxiǎng nǐ.",
+                "vi": "Bạn đừng để người khác làm ảnh hưởng đến mình."
+            },
+            {
+                "zh": "手機聲音會影響我看書。",
+                "py": "Shǒujī shēngyīn huì yǐngxiǎng wǒ kàn shū.",
+                "vi": "Tiếng điện thoại sẽ ảnh hưởng đến việc đọc sách của tôi."
+            },
+            {
+                "zh": "這件事對我沒什麼影響。",
+                "py": "Zhè jiàn shì duì wǒ méi shénme yǐngxiǎng.",
+                "vi": "Chuyện này chẳng có ảnh hưởng gì đối với tôi cả."
+            },
+            {
+                "zh": "他很容易被影響。",
+                "py": "Tā hěn róngyì bèi yǐngxiǎng.",
+                "vi": "Cậu ấy rất dễ bị tác động."
+            }
+        ]
+    },
+    {
+        "stt": 13,
+        "word": "身體",
+        "pinyin": "shēntǐ",
+        "pos": "Danh từ",
+        "meaning": "Cơ thể, sức khỏe",
+        "examples": [
+            {
+                "zh": "馬安同學了太極拳以後，身體健康了。",
+                "py": "Mǎ Āntóng xué le tàijíquán yǐhòu, shēntǐ jiànkāng le.",
+                "vi": "Sau khi Mã An Đồng học Thái cực quyền, sức khỏe đã tốt lên."
+            },
+            {
+                "zh": "你身體怎麼樣？",
+                "py": "Nǐ shēntǐ zěnmeyàng?",
+                "vi": "Sức khỏe của bạn dạo này thế nào?"
+            },
+            {
+                "zh": "他的身體不太好。",
+                "py": "Tā de shēntǐ bú tài hǎo.",
+                "vi": "Sức khỏe của cậu ấy không được tốt lắm."
+            },
+            {
+                "zh": "運動對身體很好。",
+                "py": "Yùndòng duì shēntǐ hěn hǎo.",
+                "vi": "Tập thể dục rất tốt cho cơ thể."
+            },
+            {
+                "zh": "我今天身體不舒服。",
+                "py": "Wǒ jīntiān shēntǐ bù shūfu.",
+                "vi": "Hôm nay người tôi thấy không khỏe."
+            },
+            {
+                "zh": "要多睡覺，身體才會好。",
+                "py": "Yào duō shuìjiào, shēntǐ cái huì hǎo.",
+                "vi": "Phải ngủ nhiều thì sức khỏe mới tốt được."
+            }
+        ]
+    },
+    {
+        "stt": 14,
+        "word": "練",
+        "pinyin": "liàn",
+        "pos": "Động từ",
+        "meaning": "Luyện tập, rèn luyện",
+        "examples": [
+            {
+                "zh": "做完了功課，再去練習。",
+                "py": "Zuò wán le gōngkè, zài qù liànxí.",
+                "vi": "Làm xong bài tập rồi mới đi luyện tập."
+            },
+            {
+                "zh": "我每天練中文。",
+                "py": "Wǒ měitiān liàn Zhōngwén.",
+                "vi": "Ngày nào tôi cũng luyện tiếng Trung."
+            },
+            {
+                "zh": "她正在練鋼琴。",
+                "py": "Tā zhèngzài liàn gāngqín.",
+                "vi": "Cô ấy đang luyện đàn piano."
+            },
+            {
+                "zh": "你練太極拳練了多久？",
+                "py": "Nǐ liàn tàijíquán liàn le duō jiǔ?",
+                "vi": "Bạn luyện Thái cực quyền được bao lâu rồi?"
+            },
+            {
+                "zh": "他常常練跑步。",
+                "py": "Tā chángcháng liàn pǎobù.",
+                "vi": "Cậu ấy thường xuyên luyện chạy bộ."
+            },
+            {
+                "zh": "你應該多練一點。",
+                "py": "Nǐ yīnggāi duō liàn yìdiǎn.",
+                "vi": "Bạn nên luyện tập nhiều thêm một chút."
+            }
+        ]
+    },
+    {
+        "stt": 15,
+        "word": "想起",
+        "pinyin": "xiǎngqǐ",
+        "pos": "Cụm từ",
+        "meaning": "Nhớ ra, nghĩ đến",
+        "examples": [
+            {
+                "zh": "東健想起安同剛開始學功夫的時候。",
+                "py": "Dōngjiàn xiǎngqǐ Āntóng gāng kāishǐ xué gōngfu de shíhòu.",
+                "vi": "Đông Kiện nhớ lại lúc An Đồng mới bắt đầu học võ."
+            },
+            {
+                "zh": "我想起那部電影了。",
+                "py": "Wǒ xiǎngqǐ nà bù diànyǐng le.",
+                "vi": "Tôi nhớ ra bộ phim đó rồi."
+            },
+            {
+                "zh": "你還想不起來他的名字嗎？",
+                "py": "Nǐ hái xiǎng bù qǐlái tā de míngzi ma?",
+                "vi": "Bạn vẫn chưa nhớ ra tên của anh ấy à?"
+            },
+            {
+                "zh": "她一聽到歌就想起以前的事。",
+                "py": "Tā yì tīngdào gē jiù xiǎngqǐ yǐqián de shì.",
+                "vi": "Cô ấy vừa nghe thấy bài hát là lại nhớ về chuyện trước đây."
+            },
+            {
+                "zh": "我突然想起我有事要做。",
+                "py": "Wǒ tūrán xiǎngqǐ wǒ yǒu shì yào zuò.",
+                "vi": "Tôi chợt nhớ ra mình có việc phải làm."
+            },
+            {
+                "zh": "你有時候會想起家人嗎？",
+                "py": "Nǐ yǒushíhòu huì xiǎngqǐ jiārén ma?",
+                "vi": "Đôi khi bạn có nhớ đến gia đình không?"
+            }
+        ]
+    }
+];
+
+        const grammarPoints = [
+    {
+        "id": 1,
+        "title": "1. Bổ ngữ khả năng「V + 得 / 不 + 懂 / 見 / 完」(Nghe hiểu / Nhìn thấy / Làm xong...)",
+        "explain": "Dùng bổ ngữ khả năng「V + 得 + Kết quả」(khẳng định) hoặc「V + 不 + Kết quả」(phủ định) để biểu thị có đủ khả năng thực hiện đạt kết quả hay không.",
+        "structures": [
+            "Khẳng định: Động từ + 得 + 懂 / 見 / 完",
+            "Phủ định: Động từ + 不 + 懂 / 見 / 完"
+        ],
+        "examples": [
+            {
+                "zh": "音樂那麼吵，你當然聽不見。",
+                "simp": "音乐那么吵，你当然听不见。",
+                "py": "Yīnyuè nàme chǎo, nǐ dāngrán tīng bu jiàn.",
+                "vi": "Nhạc ồn như thế, đương nhiên bạn không nghe thấy rồi.",
+                "tokens": [
+                    "音樂那麼吵，",
+                    "你當然",
+                    "聽不見",
+                    "。"
+                ]
+            },
+            {
+                "zh": "他說中文你聽得懂嗎？",
+                "simp": "他说中文你听得懂吗？",
+                "py": "Tā shuō Zhōngwén nǐ tīng de dǒng ma?",
+                "vi": "Thầy ấy nói tiếng Trung bạn có nghe hiểu không?",
+                "tokens": [
+                    "他說中文",
+                    "你",
+                    "聽得懂",
+                    "嗎？"
+                ]
+            },
+            {
+                "zh": "剛開始我都聽不懂，可是現在沒問題了。",
+                "simp": "刚开始我都听不懂，可是现在没问题了。",
+                "py": "Gāng kāishǐ wǒ dōu tīng bu dǒng, kěshì xiànzài méi wèntí le.",
+                "vi": "Lúc mới đầu tôi đều nghe không hiểu, nhưng bây giờ không thành vấn đề rồi.",
+                "tokens": [
+                    "剛開始",
+                    "我都聽不懂，",
+                    "可是現在",
+                    "沒問題了。"
+                ]
+            },
+            {
+                "zh": "師父每次練習以前，都要大家先跑一千公尺，安同有的時候還跑不完。",
+                "simp": "师父每次练习以前，都要大家先跑一千公尺，安同有的时候还跑不完。",
+                "py": "Shīfu měi cì liànxí yǐqián, dōu yào dàjiā xiān pǎo yìqiān gōngchǐ, Āntóng yǒu de shíhòu hái pǎo bù wán.",
+                "vi": "Trước mỗi buổi tập sư phụ đều bảo mọi người chạy 1000m, có lúc An Đồng còn chạy không hết.",
+                "tokens": [
+                    "師父每次練習以前，",
+                    "都要大家先跑一千公尺，",
+                    "安同有的時候",
+                    "還跑不完。"
+                ]
+            },
+            {
+                "zh": "你看得懂這本中文書嗎？",
+                "simp": "你看得懂这本中文书吗？",
+                "py": "Nǐ kàn de dǒng zhè běn Zhōngwén shū ma?",
+                "vi": "Bạn có đọc hiểu cuốn sách tiếng Trung này không?",
+                "tokens": [
+                    "你",
+                    "看得懂",
+                    "這本中文書",
+                    "嗎？"
+                ]
+            },
+            {
+                "zh": "那個地方太遠了，我看不見。",
+                "simp": "那个地方太远了，我看不见。",
+                "py": "Nàge dìfāng tài yuǎn le, wǒ kàn bu jiàn.",
+                "vi": "Chỗ đó xa quá, tôi không nhìn thấy.",
+                "tokens": [
+                    "那個地方",
+                    "太遠了，",
+                    "我",
+                    "看不見。"
+                ]
+            },
+            {
+                "zh": "今天的功課太多了，我可能做不完。",
+                "simp": "今天的功课太多了，我可能做不完。",
+                "py": "Jīntiān de gōngkè tài duō le, wǒ kěnéng zuò bù wán.",
+                "vi": "Bài tập hôm nay nhiều quá, tôi có lẽ làm không xong.",
+                "tokens": [
+                    "今天的功課",
+                    "太多了，",
+                    "我可能",
+                    "做不完。"
+                ]
+            },
+            {
+                "zh": "你放心，這些飯我吃得完。",
+                "simp": "你放心，这些饭我吃得完。",
+                "py": "Nǐ fàngxīn, zhèxiē fàn wǒ chī de wán.",
+                "vi": "Bạn yên tâm, chỗ cơm này tôi ăn hết được.",
+                "tokens": [
+                    "你放心，",
+                    "這些飯",
+                    "我",
+                    "吃得完。"
+                ]
+            },
+            {
+                "zh": "老師說話說得太快，我聽不懂。",
+                "simp": "老师说话说得太快，我听不懂。",
+                "py": "Lǎoshī shuōhuà shuō de tài kuài, wǒ tīng bu dǒng.",
+                "vi": "Thầy giáo nói nhanh quá, tôi nghe không hiểu.",
+                "tokens": [
+                    "老師說話",
+                    "說得太快，",
+                    "我",
+                    "聽不懂。"
+                ]
+            },
+            {
+                "zh": "我們一個小時一定寫得完功課。",
+                "simp": "我们一个小时一定写得完功课。",
+                "py": "Wǒmen yí ge xiǎoshí yídìng xiě de wán gōngkè.",
+                "vi": "Chúng tôi một tiếng đồng hồ nhất định viết xong bài tập.",
+                "tokens": [
+                    "我們一個小時",
+                    "一定",
+                    "寫得完",
+                    "功課。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "2. Bổ ngữ khả năng với「了 (liǎo)」:「V + 得 / 不 + 了」(Làm nổi / Không làm nổi)",
+        "explain": "「了 (liǎo)」đứng sau「得 / 不」biểu thị có khả năng thực hiện hay hoàn thành động tác đó hay không ('nổi / được').",
+        "structures": [
+            "Khẳng định: Động từ + 得 + 了 (liǎo)",
+            "Phủ định: Động từ + 不 + 了 (liǎo)"
+        ],
+        "examples": [
+            {
+                "zh": "腿也痛得走不了路。",
+                "simp": "腿也痛得走不了路。",
+                "py": "Tuǐ yě tòng de zǒu bù liǎo lù.",
+                "vi": "Chân cũng đau đến mức không đi nổi.",
+                "tokens": [
+                    "腿",
+                    "也痛得",
+                    "走不了",
+                    "路。"
+                ]
+            },
+            {
+                "zh": "我太累了，吃不了東西。",
+                "simp": "我太累了，吃不了东西。",
+                "py": "Wǒ tài lèi le, chī bù liǎo dōngxi.",
+                "vi": "Tôi mệt quá rồi, không ăn nổi đồ ăn nữa.",
+                "tokens": [
+                    "我太累了，",
+                    "吃不了",
+                    "東西",
+                    "。"
+                ]
+            },
+            {
+                "zh": "這本書太難，我看不了。",
+                "simp": "这本书太难，我看不了。",
+                "py": "Zhè běn shū tài nán, wǒ kàn bù liǎo.",
+                "vi": "Cuốn sách này khó quá, tôi không đọc nổi.",
+                "tokens": [
+                    "這本書",
+                    "太難，",
+                    "我",
+                    "看不了。"
+                ]
+            },
+            {
+                "zh": "我一個人搬不了這張桌子。",
+                "simp": "我一个人搬不了这张桌子。",
+                "py": "Wǒ yí ge rén bān bù liǎo zhè zhāng zhuōzi.",
+                "vi": "Một mình tôi không khiêng nổi chiếc bàn này.",
+                "tokens": [
+                    "我一個人",
+                    "搬不了",
+                    "這張",
+                    "桌子。"
+                ]
+            },
+            {
+                "zh": "今天下午我有事，可能去不了體育館。",
+                "simp": "今天下午我有事，可能去不了体育馆。",
+                "py": "Jīntiān xiàwǔ wǒ yǒu shì, kěnéng qù bù liǎo tǐyùguǎn.",
+                "vi": "Chiều nay tôi có việc, có lẽ không đi nhà thi đấu được.",
+                "tokens": [
+                    "今天下午我有事，",
+                    "可能",
+                    "去不了",
+                    "體育館。"
+                ]
+            },
+            {
+                "zh": "我寫不了這麼多中文字。",
+                "simp": "我写不了这么多中文字。",
+                "py": "Wǒ xiě bù liǎo zhème duō Zhōngwén zì.",
+                "vi": "Tôi không viết nổi nhiều chữ Hán như thế này.",
+                "tokens": [
+                    "我",
+                    "寫不了",
+                    "這麼多",
+                    "中文字。"
+                ]
+            },
+            {
+                "zh": "太極拳的動作很輕，我學得了。",
+                "simp": "太极拳的动作很轻，我学得了。",
+                "py": "Tàijíquán de dòngzuò hěn qīng, wǒ xué de liǎo.",
+                "vi": "Động tác Thái cực quyền rất nhẹ nhàng, tôi học được.",
+                "tokens": [
+                    "太極拳的動作",
+                    "很輕，",
+                    "我",
+                    "學得了。"
+                ]
+            },
+            {
+                "zh": "他喝了三杯咖啡，喝不了了。",
+                "simp": "他喝了三杯咖啡，喝不了了。",
+                "py": "Tā hē le sān bēi kāfēi, hē bù liǎo le.",
+                "vi": "Anh ấy uống ba ly cà phê rồi, không uống nổi nữa.",
+                "tokens": [
+                    "他喝了三杯咖啡，",
+                    "喝不了",
+                    "了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "外面下大雨，我們現在走不了。",
+                "simp": "外面下大雨，我们现在走不了。",
+                "py": "Wàimiàn xià dàyǔ, wǒmen xiànzài zǒu bù liǎo.",
+                "vi": "Bên ngoài trời mưa to, bây giờ chúng ta chưa đi được.",
+                "tokens": [
+                    "外面下大雨，",
+                    "我們現在",
+                    "走不了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "這些動作不難，大家一定做得了承。",
+                "simp": "这些动作不难，大家一定做得了承。",
+                "py": "Zhèxiē dòngzuò bù nán, dàjiā yídìng zuò de liǎo.",
+                "vi": "Mấy động tác này không khó, mọi người nhất định làm được.",
+                "tokens": [
+                    "這些動作",
+                    "不難，",
+                    "大家一定",
+                    "做得了。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "3. Bổ ngữ xu hướng「起來 (qǐlái)」&「下去 (xiàqù)」(Dậy nổi / Tiếp tục được)",
+        "explain": "「起來」biểu thị hướng đi lên hoặc bắt đầu trạng thái;「下去」biểu thị hành động duy trì tiếp diễn. Kết hợp「得/不」tạo thành「起不來」(không dậy nổi),「學得下去」(học tiếp được).",
+        "structures": [
+            "Động từ + 起來 / 起得來 / 起不來",
+            "Động từ + 下去 / 得下去 / 不下去"
+        ],
+        "examples": [
+            {
+                "zh": "我早上常常累得起不來。",
+                "simp": "我早上常常累得起不来。",
+                "py": "Wǒ zǎoshàng chángcháng lèi de qǐ bù lái.",
+                "vi": "Buổi sáng tôi thường mệt đến mức không dậy nổi.",
+                "tokens": [
+                    "我早上",
+                    "常常",
+                    "累得",
+                    "起不來。"
+                ]
+            },
+            {
+                "zh": "那你怎麼還學得下去？",
+                "simp": "那你怎么还学得下去？",
+                "py": "Nà nǐ zěnme hái xué de xiàqù?",
+                "vi": "Vậy sao bạn vẫn còn học tiếp được?",
+                "tokens": [
+                    "那你",
+                    "怎麼還",
+                    "學得下去",
+                    "？"
+                ]
+            },
+            {
+                "zh": "太極拳的動作看起來慢慢的、輕輕的。",
+                "simp": "太极拳的动作看起来慢慢的、轻轻的。",
+                "py": "Tàijíquán de dòngzuò kàn qǐlái mànmàn de, qīngqīng de.",
+                "vi": "Động tác của Thái cực quyền trông có vẻ chầm chậm, nhè nhẹ.",
+                "tokens": [
+                    "太極拳的動作",
+                    "看起來",
+                    "慢慢的、",
+                    "輕輕的。"
+                ]
+            },
+            {
+                "zh": "太難了，我學不下去了。",
+                "simp": "太难了，我学不下去了。",
+                "py": "Tài nán le, wǒ xué bù xiàqù le.",
+                "vi": "Khó quá rồi, tôi không học tiếp nổi nữa.",
+                "tokens": [
+                    "太難了，",
+                    "我",
+                    "學不下去",
+                    "了。"
+                ]
+            },
+            {
+                "zh": "東健想起安同剛開始學功夫的時候。",
+                "simp": "东健想起安同刚开始学功夫的时候。",
+                "py": "Dōngjiàn xiǎngqǐ Āntóng gāng kāishǐ xué gōngfu de shíhòu.",
+                "vi": "Đông Kiện nhớ lại lúc An Đồng mới bắt đầu học võ.",
+                "tokens": [
+                    "東健",
+                    "想起",
+                    "安同剛開始",
+                    "學功夫的時候。"
+                ]
+            },
+            {
+                "zh": "這本書太無聊，我看不下去。",
+                "simp": "这本书太无聊，我看不下去。",
+                "py": "Zhè běn shū tài wúliáo, wǒ kàn bù xiàqù.",
+                "vi": "Cuốn sách này chán quá, tôi không đọc tiếp nổi.",
+                "tokens": [
+                    "這本書",
+                    "太無聊，",
+                    "我",
+                    "看不下去。"
+                ]
+            },
+            {
+                "zh": "今天太冷了，我早上起不來。",
+                "simp": "今天太冷了，我早上起不来。",
+                "py": "Jīntiān tài lěng le, wǒ zǎoshàng qǐ bù lái.",
+                "vi": "Hôm nay lạnh quá, buổi sáng tôi không dậy nổi.",
+                "tokens": [
+                    "今天太冷了，",
+                    "我早上",
+                    "起不來",
+                    "。"
+                ]
+            },
+            {
+                "zh": "如果你對功夫有興趣，就一定練得下去。",
+                "simp": "如果你对功夫有兴趣，就一定练得下去。",
+                "py": "Rúguǒ nǐ duì gōngfu yǒu xìngqù, jiù yídìng liàn de xiàqù.",
+                "vi": "Nếu bạn có hứng thú với võ thuật thì nhất định sẽ luyện tiếp được.",
+                "tokens": [
+                    "如果你對功夫有興趣，",
+                    "就一定",
+                    "練得下去",
+                    "。"
+                ]
+            },
+            {
+                "zh": "你怎麼看起來沒精神？",
+                "simp": "你怎么看起来没精神？",
+                "py": "Nǐ zěnme kàn qǐlái méi jīngshén?",
+                "vi": "Sao trông bạn có vẻ thiếu tinh thần thế?",
+                "tokens": [
+                    "你怎麼",
+                    "看起來",
+                    "沒精神",
+                    "？"
+                ]
+            },
+            {
+                "zh": "他走累了，真的走不下去了。",
+                "simp": "他走累了，真的走不下去了。",
+                "py": "Tā zǒu lèi le, zhēn de zǒu bù xiàqù le.",
+                "vi": "Cậu ấy đi mệt rồi, thật sự không đi tiếp nổi nữa.",
+                "tokens": [
+                    "他走累了，",
+                    "真的",
+                    "走不下去",
+                    "了。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "4. Bổ ngữ trình độ với「得 (de)」(Mức độ đến nỗi...)",
+        "explain": "Tính từ / Động từ +「得」+ Cụm từ/Mệnh đề biểu thị mức độ cao dẫn đến kết quả hoặc trạng thái cụ thể.",
+        "structures": [
+            "Tính từ + 得 + Kết quả / Mức độ (累得起不來 / 痛得走不了路)",
+            "Động từ + 得 + Đánh giá (學得不錯 / 教得很好)"
+        ],
+        "examples": [
+            {
+                "zh": "我的師父說我有天分，學得不錯。",
+                "simp": "我的师父说我有天分，学得不错。",
+                "py": "Wǒ de shīfu shuō wǒ yǒu tiānfèn, xué de búcuò.",
+                "vi": "Sư phụ của tôi nói tôi có năng khiếu, học khá tốt.",
+                "tokens": [
+                    "我的師父說",
+                    "我有天分，",
+                    "學得",
+                    "不錯。"
+                ]
+            },
+            {
+                "zh": "我早上常常累得起不來。",
+                "simp": "我早上常常累得起不来。",
+                "py": "Wǒ zǎoshàng chángcháng lèi de qǐ bù lái.",
+                "vi": "Buổi sáng tôi thường mệt đến mức không dậy nổi.",
+                "tokens": [
+                    "我早上",
+                    "常常",
+                    "累得",
+                    "起不來。"
+                ]
+            },
+            {
+                "zh": "腿也痛得走不了路。",
+                "simp": "腿也痛得走不了路。",
+                "py": "Tuǐ yě tòng de zǒu bù liǎo lù.",
+                "vi": "Chân cũng đau đến mức không đi nổi.",
+                "tokens": [
+                    "腿也",
+                    "痛得",
+                    "走不了路",
+                    "。"
+                ]
+            },
+            {
+                "zh": "這位師父教太極拳教得很好。",
+                "simp": "这位师父教太极拳教得很好。",
+                "py": "Zhè wèi shīfu jiāo tàijíquán jiāo de hěn hǎo.",
+                "vi": "Vị sư phụ này dạy Thái cực quyền rất giỏi.",
+                "tokens": [
+                    "這位師父",
+                    "教太極拳",
+                    "教得",
+                    "很好。"
+                ]
+            },
+            {
+                "zh": "他跑得太快，我追不上。",
+                "simp": "他跑得太快，我追不上。",
+                "py": "Tā pǎo de tài kuài, wǒ zhuī bu shàng.",
+                "vi": "Cậu ấy chạy nhanh quá, tôi đuổi không kịp.",
+                "tokens": [
+                    "他跑得",
+                    "太快，",
+                    "我",
+                    "追不上。"
+                ]
+            },
+            {
+                "zh": "昨天我們玩得非常開心。",
+                "simp": "昨天我们玩得非常开心。",
+                "py": "Zuótiān wǒmen wán de fēicháng kāixīn.",
+                "vi": "Hôm qua chúng tôi chơi rất vui vẻ.",
+                "tokens": [
+                    "昨天我們",
+                    "玩得",
+                    "非常",
+                    "開心。"
+                ]
+            },
+            {
+                "zh": "他每天練功練得很認真。",
+                "simp": "他每天练功练得很认真。",
+                "py": "Tā měitiān liàngōng liàn de hěn rènzhēn.",
+                "vi": "Ngày nào cậu ấy cũng luyện võ rất chăm chỉ.",
+                "tokens": [
+                    "他每天",
+                    "練功",
+                    "練得",
+                    "很認真。"
+                ]
+            },
+            {
+                "zh": "安同現在中文說得越來越流利了。",
+                "simp": "安同现在中文说得越来越流利了。",
+                "py": "Āntóng xiànzài Zhōngwén shuō de yuèláiyuè liúlì le.",
+                "vi": "An Đồng bây giờ nói tiếng Trung ngày càng lưu loát rồi.",
+                "tokens": [
+                    "安同現在",
+                    "中文說得",
+                    "越來越",
+                    "流利了。"
+                ]
+            },
+            {
+                "zh": "他高興得跳起來了。",
+                "simp": "他高兴得跳起来了。",
+                "py": "Tā gāoxìng de tiào qǐlái le.",
+                "vi": "Cậu ấy vui mừng đến mức nhảy cẫng lên.",
+                "tokens": [
+                    "他",
+                    "高興得",
+                    "跳起來",
+                    "了。"
+                ]
+            },
+            {
+                "zh": "你做這個動作做得真標準。",
+                "simp": "你做这个动作做得真标准。",
+                "py": "Nǐ zuò zhège dòngzuò zuò de zhēn biāozhǔn.",
+                "vi": "Bạn làm động tác này thật sự rất chuẩn.",
+                "tokens": [
+                    "你做這個動作",
+                    "做得",
+                    "真",
+                    "標準。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "5. Trạng thái tiếp diễn「V + 著 (zhe)」& Hành động nối tiếp「一...就...」",
+        "explain": "「V + 著」biểu thị trạng thái đang duy trì trong khi thực hiện hành động khác (推著腳踏車走過來).「一...就...」diễn đạt hai hành động xảy ra nối tiếp ngay lập tức.",
+        "structures": [
+            "Chủ ngữ + Động từ 1 + 著 + Tân ngữ + Động từ 2",
+            "Chủ ngữ + 一 + Động từ 1，就 + Động từ 2"
+        ],
+        "examples": [
+            {
+                "zh": "一到學校門口，就看見你推著腳踏車走過來。",
+                "simp": "一到学校门口，就看见你推着脚踏车走过来。",
+                "py": "Yí dào xuéxiào ménkǒu, jiù kànjiàn nǐ tuīzhe jiǎotàchē zǒu guòlái.",
+                "vi": "Vừa đến cổng trường thì nhìn thấy bạn đang dắt xe đạp đi tới.",
+                "tokens": [
+                    "一到學校門口，",
+                    "就看見你",
+                    "推著腳踏車",
+                    "走過來。"
+                ]
+            },
+            {
+                "zh": "他拿著書走進圖書館。",
+                "simp": "他拿着书走进图书馆。",
+                "py": "Tā názhe shū zǒu jìn túshūguǎn.",
+                "vi": "Cậu ấy cầm sách bước vào thư viện.",
+                "tokens": [
+                    "他",
+                    "拿著書",
+                    "走進",
+                    "圖書館。"
+                ]
+            },
+            {
+                "zh": "老師站著講課，學生坐著聽課。",
+                "simp": "老师站着讲课，学生坐着听课。",
+                "py": "Lǎoshī zhànzhe jiǎngkè, xuéshēng zuòzhe tīngkè.",
+                "vi": "Thầy giáo đứng giảng bài, học sinh ngồi nghe giảng.",
+                "tokens": [
+                    "老師",
+                    "站著講課，",
+                    "學生",
+                    "坐著聽課。"
+                ]
+            },
+            {
+                "zh": "他一回到宿舍就開始做功課。",
+                "simp": "他一回到宿舍就开始做功课。",
+                "py": "Tā yì huí dào sùshè jiù kāishǐ zuò gōngkè.",
+                "vi": "Cậu ấy vừa về đến ký túc xá liền bắt đầu làm bài tập.",
+                "tokens": [
+                    "他",
+                    "一回到宿舍",
+                    "就開始",
+                    "做功課。"
+                ]
+            },
+            {
+                "zh": "我一運動完就覺得很有精神。",
+                "simp": "我一运动完就觉得很有精神。",
+                "py": "Wǒ yí yùndòng wán jiù juéde hěn yǒu jīngshén.",
+                "vi": "Tôi vừa tập thể dục xong là thấy rất tỉnh táo, phấn chấn.",
+                "tokens": [
+                    "我",
+                    "一運動完",
+                    "就覺得",
+                    "很有精神。"
+                ]
+            },
+            {
+                "zh": "她一聽到音樂就想起以前的事。",
+                "simp": "她一听到音乐就想起以前的事。",
+                "py": "Tā yì tīngdào yīnyuè jiù xiǎngqǐ yǐqián de shì.",
+                "vi": "Cô ấy vừa nghe thấy tiếng nhạc liền nhớ lại chuyện trước đây.",
+                "tokens": [
+                    "她",
+                    "一聽到音樂",
+                    "就想起",
+                    "以前的事。"
+                ]
+            },
+            {
+                "zh": "他笑著跟大家打招呼。",
+                "simp": "他笑着跟大家打招呼。",
+                "py": "Tā xiàozhe gēn dàjiā dǎzhāohū.",
+                "vi": "Cậu ấy mỉm cười chào hỏi mọi người.",
+                "tokens": [
+                    "他",
+                    "笑著",
+                    "跟大家",
+                    "打招呼。"
+                ]
+            },
+            {
+                "zh": "你一練太極拳，身體就會變好。",
+                "simp": "你一练太极拳，身体就会变好。",
+                "py": "Nǐ yí liàn tàijíquán, shēntǐ jiù huì biàn hǎo.",
+                "vi": "Bạn hễ tập Thái cực quyền là sức khỏe sẽ tốt lên ngay.",
+                "tokens": [
+                    "你",
+                    "一練太極拳，",
+                    "身體就會",
+                    "變好。"
+                ]
+            },
+            {
+                "zh": "門口站著很多等著運動的學生。",
+                "simp": "门口站着很多等着运动的学生。",
+                "py": "Ménkǒu zhànzhe hěn duō děngzhe yùndòng de xuéshēng.",
+                "vi": "Trước cửa đứng rất nhiều học sinh đang đợi tập thể dục.",
+                "tokens": [
+                    "門口",
+                    "站著很多",
+                    "等著運動的",
+                    "學生。"
+                ]
+            },
+            {
+                "zh": "他背著書包跑去體育館。",
+                "simp": "他背着书包跑去体育馆。",
+                "py": "Tā bēizhe shūbāo pǎo qù tǐyùguǎn.",
+                "vi": "Cậu ấy đeo ba lô chạy đến nhà thi đấu.",
+                "tokens": [
+                    "他",
+                    "背著書包",
+                    "跑去",
+                    "體育館。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "6. Biểu thị thời lượng & sự muộn màng「學了...才學會」(Học mất bao lâu mới biết)",
+        "explain": "「Động từ + 了 + Khoảng thời gian」nêu thời lượng hành động đã diễn ra. Phó từ「才 (cái)」biểu thị sự việc diễn ra muộn, chậm hoặc tốn nhiều công sức hơn mong đợi.",
+        "structures": [
+            "Chủ ngữ + Động từ + 了 + Khoảng thời gian + 了，才 + Động từ + Kết quả"
+        ],
+        "examples": [
+            {
+                "zh": "我學了三個多月了，才學會了一點。",
+                "simp": "我学了三个多月了，才学会了一点。",
+                "py": "Wǒ xué le sān ge duō yuè le, cái xuéhuì le yìdiǎn.",
+                "vi": "Tôi học hơn ba tháng rồi mới học được một chút.",
+                "tokens": [
+                    "我學了",
+                    "三個多月了，",
+                    "才學會了",
+                    "一點。"
+                ]
+            },
+            {
+                "zh": "他每天晚上十一點才回宿舍。",
+                "simp": "他每天晚上十一点才回宿舍。",
+                "py": "Tā měitiān wǎnshàng shíyī diǎn cái huí sùshè.",
+                "vi": "Tối nào cậu ấy cũng 11 giờ mới về ký túc xá.",
+                "tokens": [
+                    "他每天晚上",
+                    "十一點",
+                    "才",
+                    "回宿舍。"
+                ]
+            },
+            {
+                "zh": "安同總是最後一個才跑完一千公尺。",
+                "simp": "安同总是最后一个才跑完一千公尺。",
+                "py": "Āntóng zǒngshì zuìhòu yí ge cái pǎo wán yìqiān gōngchǐ.",
+                "vi": "An Đồng luôn là người cuối cùng mới chạy xong 1000 mét.",
+                "tokens": [
+                    "安同總是",
+                    "最後一個",
+                    "才跑完",
+                    "一千公尺。"
+                ]
+            },
+            {
+                "zh": "這套功夫我練了半年才會。",
+                "simp": "这套功夫我练了半年才会。",
+                "py": "Zhè tào gōngfu wǒ liàn le bàn nián cái huì.",
+                "vi": "Bài võ này tôi luyện nửa năm mới biết làm.",
+                "tokens": [
+                    "這套功夫",
+                    "我練了",
+                    "半年",
+                    "才會。"
+                ]
+            },
+            {
+                "zh": "昨天功課太多，我做到十二點才睡覺。",
+                "simp": "昨天功课太多，我做到十二点才睡觉。",
+                "py": "Zuótiān gōngkè tài duō, wǒ zuò dào shí'èr diǎn cái shuìjiào.",
+                "vi": "Hôm qua bài tập nhiều quá, tôi làm đến 12 giờ mới đi ngủ.",
+                "tokens": [
+                    "昨天功課太多，",
+                    "我做到十二點",
+                    "才",
+                    "睡覺。"
+                ]
+            },
+            {
+                "zh": "你學太極拳學了多久了？",
+                "simp": "你学太极拳学了多久了？",
+                "py": "Nǐ xué tàijíquán xué le duō jiǔ le?",
+                "vi": "Bạn học Thái cực quyền được bao lâu rồi?",
+                "tokens": [
+                    "你學太極拳",
+                    "學了",
+                    "多久了",
+                    "？"
+                ]
+            },
+            {
+                "zh": "他學中文學了一年多了，現在聽得懂很多。",
+                "simp": "他学中文学了一年多了，现在听得懂很多。",
+                "py": "Tā xué Zhōngwén xué le yì nián duō le, xiànzài tīng de dǒng hěn duō.",
+                "vi": "Cậu ấy học tiếng Trung hơn một năm rồi, giờ nghe hiểu được rất nhiều.",
+                "tokens": [
+                    "他學中文",
+                    "學了一年多了，",
+                    "現在",
+                    "聽得懂很多。"
+                ]
+            },
+            {
+                "zh": "你怎麼現在才來體育館？",
+                "simp": "你怎么现在才来体育馆？",
+                "py": "Nǐ zěnme xiànzài cái lái tǐyùguǎn?",
+                "vi": "Sao bây giờ bạn mới đến nhà thi đấu thế?",
+                "tokens": [
+                    "你怎麼",
+                    "現在",
+                    "才來",
+                    "體育館？"
+                ]
+            },
+            {
+                "zh": "要多休息，身體才會有體力。",
+                "simp": "要多休息，身体才会有体力。",
+                "py": "Yào duō xiūxi, shēntǐ cái huì yǒu tǐlì.",
+                "vi": "Phải nghỉ ngơi nhiều thì cơ thể mới có thể lực.",
+                "tokens": [
+                    "要多休息，",
+                    "身體",
+                    "才會有",
+                    "體力。"
+                ]
+            },
+            {
+                "zh": "他跑了二十分鐘才跑完。",
+                "simp": "他跑了二十分钟才跑完。",
+                "py": "Tā pǎo le èrshí fēnzhōng cái pǎo wán.",
+                "vi": "Cậu ấy chạy mất 20 phút mới chạy xong.",
+                "tokens": [
+                    "他跑了",
+                    "二十分鐘",
+                    "才",
+                    "跑完。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "7. So sánh vượt trội「A 比 B + Tính từ + 多了」(Hơn nhiều lắm)",
+        "explain": "Dùng「A 比 B + Tính từ + 多了」để nhấn mạnh mức độ chênh lệch lớn giữa A và B ('hơn rất nhiều').",
+        "structures": [
+            "A + 比 + B + Tính từ + 多了"
+        ],
+        "examples": [
+            {
+                "zh": "安同的體力比三個月以前好多了。",
+                "simp": "安同的体力比三个月以前好多了。",
+                "py": "Āntóng de tǐlì bǐ sān ge yuè yǐqián hǎo duō le.",
+                "vi": "Thể lực của An Đồng tốt hơn ba tháng trước nhiều.",
+                "tokens": [
+                    "安同的體力",
+                    "比",
+                    "三個月以前",
+                    "好多了。"
+                ]
+            },
+            {
+                "zh": "他現在的中文比剛來台灣的時候好多了。",
+                "simp": "他现在的中文比刚来台湾的时候好多了。",
+                "py": "Tā xiànzài de Zhōngwén bǐ gāng lái Táiwān de shíhòu hǎo duō le.",
+                "vi": "Tiếng Trung hiện tại của cậu ấy tốt hơn hồi mới đến Đài Loan nhiều.",
+                "tokens": [
+                    "他現在的中文",
+                    "比剛來台灣的時候",
+                    "好多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "這張桌子比那張輕多了。",
+                "simp": "这张桌子比那张轻多了。",
+                "py": "Zhè zhāng zhuōzi bǐ nà zhāng qīng duō le.",
+                "vi": "Chiếc bàn này nhẹ hơn chiếc kia nhiều.",
+                "tokens": [
+                    "這張桌子",
+                    "比那張",
+                    "輕多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "練太極拳以後，他的精神比以前好多了。",
+                "simp": "练太极拳以后，他的精神比以前好多了。",
+                "py": "Liàn tàijíquán yǐhòu, tā de jīngshén bǐ yǐqián hǎo duō le.",
+                "vi": "Sau khi luyện Thái cực quyền, tinh thần cậu ấy tốt hơn trước đây nhiều.",
+                "tokens": [
+                    "練太極拳以後，",
+                    "他的精神",
+                    "比以前",
+                    "好多了。"
+                ]
+            },
+            {
+                "zh": "今天的動作比昨天的容易多了。",
+                "simp": "今天的动作比昨天的容易多了。",
+                "py": "Jīntiān de dòngzuò bǐ zuótiān de róngyì duō le.",
+                "vi": "Động tác hôm nay dễ hơn hôm qua nhiều.",
+                "tokens": [
+                    "今天的動作",
+                    "比昨天的",
+                    "容易多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "學校的新體育館比舊的大多了。",
+                "simp": "学校的新体育馆比旧的大多了。",
+                "py": "Xuéxiào de xīn tǐyùguǎn bǐ jiù de dà duō le.",
+                "vi": "Nhà thi đấu mới của trường lớn hơn nhà thi đấu cũ nhiều.",
+                "tokens": [
+                    "學校的新體育館",
+                    "比舊的",
+                    "大多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "這本書比那本有意思多了。",
+                "simp": "这本书比那本有意思多了。",
+                "py": "Zhè běn shū bǐ nà běn yǒuyìsi duō le.",
+                "vi": "Cuốn sách này thú vị hơn cuốn kia nhiều.",
+                "tokens": [
+                    "這本書",
+                    "比那本",
+                    "有意思多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "我今天的腿比昨天舒服多了。",
+                "simp": "我今天的腿比昨天舒服多了。",
+                "py": "Wǒ jīntiān de tuǐ bǐ zuótiān shūfu duō le.",
+                "vi": "Chân tôi hôm nay dễ chịu hơn hôm qua nhiều.",
+                "tokens": [
+                    "我今天的腿",
+                    "比昨天",
+                    "舒服多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "他跑得比我快多了。",
+                "simp": "他跑得比我快多了。",
+                "py": "Tā pǎo de bǐ wǒ kuài duō le.",
+                "vi": "Cậu ấy chạy nhanh hơn tôi nhiều.",
+                "tokens": [
+                    "他跑得",
+                    "比我",
+                    "快多了",
+                    "。"
+                ]
+            },
+            {
+                "zh": "現在的天氣比上個月涼快多了。",
+                "simp": "现在的天气比上个月凉快多了。",
+                "py": "Xiànzài de tiānqì bǐ shàng ge yuè liángkuai duō le.",
+                "vi": "Thời tiết bây giờ mát mẻ hơn tháng trước nhiều.",
+                "tokens": [
+                    "現在的天氣",
+                    "比上個月",
+                    "涼快多了",
+                    "。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "8. Vốn dĩ & Chuyển ngoặt「本來 (běnlái)...，可是 / 但是...」&「雖然...可是/但是...」",
+        "explain": "「本來」diễn tả suy nghĩ hoặc dự định ban đầu, sau đó thực tế thay đổi (dùng kèm 可是 / 但是 / 後來).「雖然...可是/但是...」biểu thị sự tương phản.",
+        "structures": [
+            "本來 + Suy nghĩ/Dự định ban đầu，可是 / 但是 + Thực tế",
+            "雖然 + Vế 1，可是 / 但是 + Vế 2"
+        ],
+        "examples": [
+            {
+                "zh": "李東健本來以為學功夫要花很多時間。",
+                "simp": "李东健本来以为学功夫要花很多时间。",
+                "py": "Lǐ Dōngjiàn běnlái yǐwéi xué gōngfu yào huā hěn duō shíjiān.",
+                "vi": "Lý Đông Kiện vốn dĩ tưởng học võ sẽ tốn rất nhiều thời gian.",
+                "tokens": [
+                    "李東健",
+                    "本來以為",
+                    "學功夫",
+                    "要花很多時間。"
+                ]
+            },
+            {
+                "zh": "雖然很累，可是這是我的興趣。",
+                "simp": "虽然很累，可是这是我的兴趣。",
+                "py": "Suīrán hěn lèi, kěshì zhè shì wǒ de xìngqù.",
+                "vi": "Tuy rất mệt, nhưng đây là sở thích của tôi.",
+                "tokens": [
+                    "雖然",
+                    "很累，",
+                    "可是這是",
+                    "我的興趣。"
+                ]
+            },
+            {
+                "zh": "雖然練習的時間不少，但是一點都沒影響安同的成績。",
+                "simp": "虽然练习的时间不少，但是一点都没影响安同的成绩。",
+                "py": "Suīrán liànxí de shíjiān bù shǎo, dànshì yìdiǎn dōu méi yǐngxiǎng Āntóng de chéngjì.",
+                "vi": "Tuy thời gian luyện tập không ít, nhưng một chút cũng không ảnh hưởng thành tích của An Đồng.",
+                "tokens": [
+                    "雖然練習的時間不少，",
+                    "但是",
+                    "一點都沒影響",
+                    "安同的成績。"
+                ]
+            },
+            {
+                "zh": "我本來要去圖書館借書，可是下雨了。",
+                "simp": "我本来要去图书馆借书，可是下雨了。",
+                "py": "Wǒ běnlái yào qù túshūguǎn jiè shū, kěshì xiàyǔ le.",
+                "vi": "Tôi vốn định đến thư viện mượn sách, nhưng trời lại mưa.",
+                "tokens": [
+                    "我本來要去",
+                    "圖書館借書，",
+                    "可是",
+                    "下雨了。"
+                ]
+            },
+            {
+                "zh": "他本來不喜歡運動，現在每天都去體育館。",
+                "simp": "他本来不喜欢运动，现在每天都去体育馆。",
+                "py": "Tā běnlái bù xǐhuān yùndòng, xiànzài měitiān dōu qù tǐyùguǎn.",
+                "vi": "Cậu ấy vốn không thích vận động, giờ ngày nào cũng đến nhà thi đấu.",
+                "tokens": [
+                    "他本來",
+                    "不喜歡運動，",
+                    "現在每天都去",
+                    "體育館。"
+                ]
+            },
+            {
+                "zh": "媽媽本來說不去，後來還是去了。",
+                "simp": "妈妈本来说不去，后来还是去了。",
+                "py": "Māma běnlái shuō bú qù, hòulái háishì qù le.",
+                "vi": "Mẹ ban đầu nói không đi, sau đó vẫn đi.",
+                "tokens": [
+                    "媽媽",
+                    "本來說不去，",
+                    "後來",
+                    "還是去了。"
+                ]
+            },
+            {
+                "zh": "雖然太極拳很難，但是好處真不少。",
+                "simp": "虽然太极拳很难，但是好处真不少。",
+                "py": "Suīrán tàijíquán hěn nán, dànshì hǎochù zhēn bù shǎo.",
+                "vi": "Tuy Thái cực quyền rất khó, nhưng lợi ích thật sự không ít.",
+                "tokens": [
+                    "雖然太極拳",
+                    "很難，",
+                    "但是",
+                    "好處真不少。"
+                ]
+            },
+            {
+                "zh": "雖然上了整天的課，安同還是很有精神。",
+                "simp": "虽然上了整天的课，安同还是很有精神。",
+                "py": "Suīrán shàng le zhěngtiān de kè, Āntóng háishì hěn yǒu jīngshén.",
+                "vi": "Tuy học suốt cả ngày, An Đồng vẫn rất có tinh thần.",
+                "tokens": [
+                    "雖然上了",
+                    "整天的課，",
+                    "安同還是",
+                    "很有精神。"
+                ]
+            },
+            {
+                "zh": "他本來對功夫沒興趣，看了表演以後就想學了。",
+                "simp": "他本来对功夫没兴趣，看了表演以后就想学了。",
+                "py": "Tā běnlái duì gōngfu méi xìngqù, kàn le biǎoyǎn yǐhòu jiù xiǎng xué le.",
+                "vi": "Cậu ấy vốn không có hứng thú với võ thuật, xem biểu diễn xong liền muốn học.",
+                "tokens": [
+                    "他本來對功夫沒興趣，",
+                    "看了表演以後",
+                    "就",
+                    "想學了。"
+                ]
+            },
+            {
+                "zh": "雖然早上要很早起，可是我還是每天去練拳。",
+                "simp": "虽然早上要很早起，可是我还是每天去练拳。",
+                "py": "Suīrán zǎoshàng yào hěn zǎo qǐ, kěshì wǒ háishì měitiān qù liànquán.",
+                "vi": "Tuy buổi sáng phải dậy rất sớm, nhưng tôi vẫn đi luyện quyền mỗi ngày.",
+                "tokens": [
+                    "雖然早上",
+                    "要很早起，",
+                    "可是我還是",
+                    "每天去練拳。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "title": "9. Trình tự hành động「先 (xiān)...，再 (zài)...」(Làm việc A trước, rồi mới làm việc B)",
+        "explain": "Dùng phó từ「先」ở vế trước và「再」ở vế sau để diễn tả trình tự thực hiện hai hành động trong tương lai hoặc thói quen.",
+        "structures": [
+            "Chủ ngữ + 先 + Hành động 1，再 + Hành động 2"
+        ],
+        "examples": [
+            {
+                "zh": "我先去圖書館借書，下午再跟你去運動。",
+                "simp": "我先去图书馆借书，下午再跟你去运动。",
+                "py": "Wǒ xiān qù túshūguǎn jiè shū, xiàwǔ zài gēn nǐ qù yùndòng.",
+                "vi": "Tôi đi thư viện mượn sách trước, chiều rồi đi tập thể dục với bạn.",
+                "tokens": [
+                    "我先去",
+                    "圖書館借書，",
+                    "下午再",
+                    "跟你去運動。"
+                ]
+            },
+            {
+                "zh": "每天下了課，安同就回宿舍念書，做完了功課，再去練習。",
+                "simp": "每天下了课，安同就回宿舍念书，做完了功课，再去练习。",
+                "py": "Měitiān xià le kè, Āntóng jiù huí sùshè niànshū, zuò wán le gōngkè, zài qù liànxí.",
+                "vi": "Mỗi ngày tan học An Đồng liền về ký túc xá học bài, làm xong bài tập rồi mới đi luyện tập.",
+                "tokens": [
+                    "每天下了課，",
+                    "安同就回宿舍念書，",
+                    "做完了功課，",
+                    "再去練習。"
+                ]
+            },
+            {
+                "zh": "師父每次練習以前，都要大家先跑一千公尺。",
+                "simp": "师父每次练习以前，都要大家先跑一千公尺。",
+                "py": "Shīfu měi cì liànxí yǐqián, dōu yào dàjiā xiān pǎo yìqiān gōngchǐ.",
+                "vi": "Mỗi lần trước khi luyện tập, sư phụ đều bảo mọi người chạy 1000 mét trước.",
+                "tokens": [
+                    "師父每次練習以前，",
+                    "都要大家",
+                    "先跑",
+                    "一千公尺。"
+                ]
+            },
+            {
+                "zh": "你先休息一下，再繼續練功夫吧。",
+                "simp": "你先休息一下，再继续练功夫吧。",
+                "py": "Nǐ xiān xiūxi yíxià, zài jìxù liàn gōngfu ba.",
+                "vi": "Bạn nghỉ ngơi một lát trước rồi hãy tiếp tục luyện võ nhé.",
+                "tokens": [
+                    "你先",
+                    "休息一下，",
+                    "再繼續",
+                    "練功夫吧。"
+                ]
+            },
+            {
+                "zh": "請用完這本書再還給我。",
+                "simp": "请用完这本书再还给我。",
+                "py": "Qǐng yòng wán zhè běn shū zài huán gěi wǒ.",
+                "vi": "Xin hãy dùng xong cuốn sách này rồi mới trả lại cho tôi.",
+                "tokens": [
+                    "請用完",
+                    "這本書",
+                    "再",
+                    "還給我。"
+                ]
+            },
+            {
+                "zh": "我們先吃飯，再去體育館打球。",
+                "simp": "我们先吃饭，再去体育馆打球。",
+                "py": "Wǒmen xiān chīfàn, zài qù tǐyùguǎn dǎqiú.",
+                "vi": "Chúng ta ăn cơm trước rồi hãy đến nhà thi đấu đánh bóng.",
+                "tokens": [
+                    "我們",
+                    "先吃飯，",
+                    "再去",
+                    "體育館打球。"
+                ]
+            },
+            {
+                "zh": "你先看懂動作，再跟著師父做。",
+                "simp": "你先看懂动作，再跟着师父做。",
+                "py": "Nǐ xiān kàn dǒng dòngzuò, zài gēnzhe shīfu zuò.",
+                "vi": "Bạn xem hiểu động tác trước rồi hãy làm theo sư phụ.",
+                "tokens": [
+                    "你先",
+                    "看懂動作，",
+                    "再跟著",
+                    "師父做。"
+                ]
+            },
+            {
+                "zh": "我先回家放下書包，再去找你。",
+                "simp": "我先回家放下书包，再去找你。",
+                "py": "Wǒ xiān huí jiā fàngxià shūbāo, zài qù zhǎo nǐ.",
+                "vi": "Tôi về nhà cất cặp sách trước rồi mới đi tìm bạn.",
+                "tokens": [
+                    "我先回家",
+                    "放下書包，",
+                    "再",
+                    "去找你。"
+                ]
+            },
+            {
+                "zh": "他總是先寫完作業，再玩電腦。",
+                "simp": "他总是先写完作业，再玩电脑。",
+                "py": "Tā zǒngshì xiān xiě wán zuòyè, zài wán diànnǎo.",
+                "vi": "Cậu ấy luôn làm xong bài tập trước rồi mới chơi máy tính.",
+                "tokens": [
+                    "他總是",
+                    "先寫完作業，",
+                    "再",
+                    "玩電腦。"
+                ]
+            },
+            {
+                "zh": "明天我先問問師父，再告訴你。",
+                "simp": "明天我先问问师父，再告诉你。",
+                "py": "Míngtiān wǒ xiān wènwen shīfu, zài gàosu nǐ.",
+                "vi": "Ngày mai tôi hỏi thử sư phụ trước rồi mới báo cho bạn.",
+                "tokens": [
+                    "明天我",
+                    "先問問師父，",
+                    "再",
+                    "告訴你。"
+                ]
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "title": "10. Từ vựng trọng tâm Bài 8: 對...有興趣 / 一點都沒 / 總是 / 好處 / 影響",
+        "explain": "Tổng hợp các cấu trúc giao tiếp và biểu đạt lợi ích sức khỏe của việc luyện tập Thái cực quyền trong Bài 8 Quyển 2.",
+        "structures": [
+            "對 + Danh từ / Động từ + 有 / 沒 + 興趣",
+            "一點都 + 沒 / 不 + Động từ / Tính từ"
+        ],
+        "examples": [
+            {
+                "zh": "一點都沒影響安同的成績。",
+                "simp": "一点都没影响安同的成绩。",
+                "py": "Yìdiǎn dōu méi yǐngxiǎng Āntóng de chéngjì.",
+                "vi": "Một chút cũng không ảnh hưởng đến thành tích của An Đồng.",
+                "tokens": [
+                    "一點都",
+                    "沒影響",
+                    "安同的",
+                    "成績。"
+                ]
+            },
+            {
+                "zh": "李東健覺得練太極拳的好處真不少。",
+                "simp": "李东健觉得练太极拳的好处真不少。",
+                "py": "Lǐ Dōngjiàn juéde liàn tàijíquán de hǎochù zhēn bù shǎo.",
+                "vi": "Lý Đông Kiện cảm thấy lợi ích của việc luyện Thái cực quyền thật sự không ít.",
+                "tokens": [
+                    "李東健覺得",
+                    "練太極拳的",
+                    "好處",
+                    "真不少。"
+                ]
+            },
+            {
+                "zh": "馬安同學了太極拳以後，身體健康了，功課也進步了。",
+                "simp": "马安同学了太极拳以后，身体健康了，功课也进步了。",
+                "py": "Mǎ Āntóng xué le tàijíquán yǐhòu, shēntǐ jiànkāng le, gōngkè yě jìnbù le.",
+                "vi": "Sau khi Mã An Đồng học Thái cực quyền, sức khỏe tốt lên, học tập cũng tiến bộ.",
+                "tokens": [
+                    "馬安同學了太極拳以後，",
+                    "身體健康了，",
+                    "功課也",
+                    "進步了。"
+                ]
+            },
+            {
+                "zh": "你對學功夫有沒有興趣？",
+                "simp": "你对学功夫有没有兴趣？",
+                "py": "Nǐ duì xué gōngfu yǒu méiyǒu xìngqù?",
+                "vi": "Bạn có hứng thú với việc học võ thuật không?",
+                "tokens": [
+                    "你",
+                    "對學功夫",
+                    "有沒有",
+                    "興趣？"
+                ]
+            },
+            {
+                "zh": "安同總是最後一個跑完一千公尺。",
+                "simp": "安同总是最后一个跑完一千公尺。",
+                "py": "Āntóng zǒngshì zuìhòu yí ge pǎo wán yìqiān gōngchǐ.",
+                "vi": "An Đồng luôn là người chạy xong 1000 mét cuối cùng.",
+                "tokens": [
+                    "安同總是",
+                    "最後一個",
+                    "跑完",
+                    "一千公尺。"
+                ]
+            },
+            {
+                "zh": "上了整天的課，安同還是很有精神。",
+                "simp": "上了整天的课，安同还是很有精神。",
+                "py": "Shàng le zhěngtiān de kè, Āntóng háishì hěn yǒu jīngshén.",
+                "vi": "Học suốt cả ngày mà An Đồng vẫn rất tỉnh táo, tràn đầy tinh thần.",
+                "tokens": [
+                    "上了",
+                    "整天的課，",
+                    "安同還是",
+                    "很有精神。"
+                ]
+            },
+            {
+                "zh": "功夫一點也不簡單，需要每天練習。",
+                "simp": "功夫一点也不简单，需要每天练习。",
+                "py": "Gōngfu yìdiǎn yě bù jiǎndān, xūyào měitiān liànxí.",
+                "vi": "Võ thuật một chút cũng không đơn giản, cần luyện tập mỗi ngày.",
+                "tokens": [
+                    "功夫",
+                    "一點也不簡單，",
+                    "需要",
+                    "每天練習。"
+                ]
+            },
+            {
+                "zh": "這件事對我一點影響都沒有。",
+                "simp": "这件事对我一点影响都没有。",
+                "py": "Zhè jiàn shì duì wǒ yìdiǎn yǐngxiǎng dōu méiyǒu.",
+                "vi": "Chuyện này đối với tôi một chút ảnh hưởng cũng không có.",
+                "tokens": [
+                    "這件事",
+                    "對我",
+                    "一點影響",
+                    "都沒有。"
+                ]
+            },
+            {
+                "zh": "你不要總是跟別人抱怨工作太累。",
+                "simp": "你不要总是跟别人抱怨工作太累。",
+                "py": "Nǐ bú yào zǒngshì gēn biérén bàoyuàn gōngzuò tài lèi.",
+                "vi": "Bạn đừng lúc nào cũng phàn nàn với người khác là công việc quá mệt.",
+                "tokens": [
+                    "你不要",
+                    "總是跟別人",
+                    "抱怨",
+                    "工作太累。"
+                ]
+            },
+            {
+                "zh": "東健決定明天就跟安同說他也要學太極拳。",
+                "simp": "东健决定明天就跟安同说他也要学太极拳。",
+                "py": "Dōngjiàn juédìng míngtiān jiù gēn Āntóng shuō tā yě yào xué tàijíquán.",
+                "vi": "Đông Kiện quyết định ngày mai sẽ nói với An Đồng rằng cậu ấy cũng muốn học Thái cực quyền.",
+                "tokens": [
+                    "東健決定",
+                    "明天就跟安同說",
+                    "他也要",
+                    "學太極拳。"
+                ]
+            }
+        ]
+    }
+];
+
+        const mimiPraises = [
+            "Ting ting! Xuất sắc quá em ơi, chị Mimi thả tim rần rần cho em nè! 💖",
+            "Chuẩn không cần chỉnh! Em ghép câu mượt mà như người Đài Loan bản xứ luôn đó!",
+            "Chị Mimi vỗ tay rào rào! Ngữ pháp Quyển 2 Bài 8 này không làm khó được em rồi!",
+            "Quá đỉnh! Một trái tim lấp lánh dành tặng cho sự thông minh của em! ✨",
+            "Tuyệt vời ông mặt trời! Em nắm chắc bổ ngữ khả năng và từ vựng Thái cực quyền rồi đấy!",
+            "Chị Mimi tự hào về em quá! Tiếp tục giữ vững phong độ đỉnh cao này nhé!",
+            "Đúng 100%! Não bộ ngôn ngữ của em đang hoạt động siêu tốc độ luôn!",
+            "Giỏi quá đi mất! Chị Mimi gửi ngàn nụ hôn gió và tim hồng cho em nè! 💕",
+            "Không sai một chữ nào! Em học tập trung và tiến bộ nhanh thật sự!",
+            "BINGO! Câu trả lời hoàn hảo đến từng dấu câu luôn em ơi!"
+        ];
+
+        const mimiEncouragements = [
+            "Tè tè! Suýt chút nữa là đúng rồi em ơi, chị Mimi ở đây cổ vũ em thử lại nè!",
+            "Không sao đâu em! Sai một chút giúp mình nhớ lâu hơn, cùng chị Mimi xếp lại nhé!",
+            "Cố lên em ơi! Chỉ lệch một xíu trật tự thôi, em kiểm tra lại vị trí '得 / 不 / 起來 / 下去 / 比...多了' nha!",
+            "Chị Mimi vỗ vai động viên em nè! Bình tĩnh nhìn lại nghĩa tiếng Việt rồi ghép lại nhé!",
+            "Đừng nản lòng nhé! Học ngoại ngữ ai cũng từng ghép nhầm, thử lại lần nữa nào!",
+            "Suýt đúng rồi đó! Em xem lại xem '本來...可是' và '先...再' đặt đúng vị trí chưa nhé, chị Mimi tin em!",
+            "Tè tè nhẹ một cái thôi! Em bấm xem gợi ý cấu trúc của chị Mimi rồi thử lại nha!",
+            "Không hề gì! Mỗi lần sửa sai là một lần em hiểu sâu ngữ pháp hơn đó!"
+        ];
+
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTingTingSound() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            [987.77, 1318.51].forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+                gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.16 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.16 + 0.55);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.16);
+                osc.stop(now + idx * 0.16 + 0.56);
+            });
+        }
+
+        function playTeTeSound() {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            [174.61, 146.83].forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+                gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.22 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.22 + 0.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.22);
+                osc.stop(now + idx * 0.22 + 0.22);
+            });
+        }
+
+        function spawnFloatingHearts() {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+            for (let i = 0; i < 14; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (15 + Math.random() * 70) + 'vw';
+                heart.style.top = (55 + Math.random() * 25) + 'vh';
+                heart.style.fontSize = (20 + Math.random() * 18) + 'px';
+                heart.style.animationDelay = (Math.random() * 0.35) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2200);
+            }
+        }
+
+        const dictKeys = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+
+        function tokenizeToHTML(text) {
+            let result = "";
+            let i = 0;
+            while (i < text.length) {
+                let matched = false;
+                for (const key of dictKeys) {
+                    if (text.substr(i, key.length) === key) {
+                        result += `<span class="zh-word" onclick="openDictModal('${key}')">${key}</span>`;
+                        i += key.length;
+                        matched = true;
+                        break;
+                    }
+                }
+                if (!matched) {
+                    const char = text[i];
+                    if (/[\u4e00-\u9fa5]/.test(char)) {
+                        result += `<span class="zh-word" onclick="openDictModal('${char}')">${char}</span>`;
+                    } else {
+                        result += char;
+                    }
+                    i++;
+                }
+            }
+            return result;
+        }
+
+        function renderDialogues() {
+            document.querySelectorAll('.dialogue-line').forEach(line => {
+                const text = line.getAttribute('data-text');
+                const zhContainer = line.querySelector('.zh-text');
+                if (zhContainer) zhContainer.innerHTML = tokenizeToHTML(text);
+            });
+        }
+
+        function escapeAttr(str) {
+            return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function renderVocabCards(vocabList, gridId) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = vocabList.map(item => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 hover:border-sky-300 transition-colors">
+                    <div class="flex items-start justify-between border-b border-slate-200/60 pb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-bold text-slate-400">#${item.stt}</span>
+                            <span class="font-zh text-2xl font-bold text-slate-800">${tokenizeToHTML(item.word)}</span>
+                            <button onclick="speakText('${escapeAttr(item.word)}')" class="w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center font-bold text-xs transition-colors">🔊</button>
+                        </div>
+                        <span class="bg-sky-100 text-sky-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">${item.pos}</span>
+                    </div>
+
+                    <div>
+                        <div class="text-sky-700 font-mono text-sm font-semibold">${item.pinyin}</div>
+                        <div class="text-slate-700 font-medium text-sm mt-0.5">${item.meaning}</div>
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-200/50 text-xs sm:text-sm">
+                        ${item.examples.map((ex, idx) => `
+                            <div class="flex items-start gap-2 group">
+                                <button onclick="speakSentence(this.parentElement, '${escapeAttr(ex.zh)}')" class="mt-0.5 text-sky-600 hover:text-sky-800 font-bold shrink-0">▶</button>
+                                <div>
+                                    <div class="font-zh text-slate-800 leading-snug"><span class="text-[11px] font-bold text-slate-400 mr-1">${idx + 1}.</span>${tokenizeToHTML(ex.zh)}</div>
+                                    <div class="pinyin-text text-sky-700 font-mono text-[11px]">${ex.py}</div>
+                                    <div class="trans-text text-slate-500 text-[12px]">${ex.vi}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderGrammar() {
+            const container = document.getElementById('grammar-container');
+            container.innerHTML = grammarPoints.map((g, gIdx) => `
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4 hover:border-sky-200 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg sm:text-xl font-bold text-sky-800 flex items-center gap-2">
+                            <span>${g.title}</span>
+                        </h3>
+                        <button onclick="jumpToPractice(${gIdx})" class="px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-lg text-xs font-bold transition">
+                            💖 Luyện 10 câu chủ đề này
+                        </button>
+                    </div>
+                    
+                    <p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${g.explain}</p>
+
+                    <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3 text-xs sm:text-sm font-mono text-sky-900 space-y-1">
+                        <div class="font-bold text-sky-700 uppercase tracking-wider text-[10px]">Cấu trúc:</div>
+                        ${g.structures.map(s => `<div>• ${s}</div>`).join('')}
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">10 Ví dụ mẫu thực hành:</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${g.examples.map((ex, eIdx) => `
+                                <div class="bg-white border border-slate-200/80 rounded-xl p-3 flex items-start gap-3 shadow-2xs">
+                                    <button onclick="speakSentence(this.parentElement, '${escapeAttr(ex.zh)}')" class="mt-1 w-7 h-7 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center shrink-0 font-bold text-xs transition-colors">▶</button>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-[11px] font-bold text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded">#${eIdx + 1}</span>
+                                            <span class="font-zh text-base sm:text-lg font-medium text-slate-800">${tokenizeToHTML(ex.zh)}</span>
+                                        </div>
+                                        <div class="pinyin-text text-xs sm:text-sm text-sky-700 font-mono mt-0.5">${ex.py}</div>
+                                        <div class="trans-text text-xs sm:text-sm text-slate-600 mt-0.5">${ex.vi}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let currentTopicIdx = 0, currentQuestionIdx = 0, bankTiles = [], answerTiles = [], completedSet = new Set(), heartScore = 0, draggedInfo = null;
+
+        function jumpToPractice(topicIdx) {
+            currentTopicIdx = topicIdx;
+            currentQuestionIdx = 0;
+            switchTab(4);
+            loadPracticeQuestion();
+        }
+
+        function renderPracticeTopicTabs() {
+            const container = document.getElementById('practiceTopicTabs');
+            container.innerHTML = grammarPoints.map((g, idx) => {
+                const isActive = idx === currentTopicIdx;
+                let solvedInTopic = 0;
+                for (let q = 0; q < g.examples.length; q++) if (completedSet.has(`${idx}-${q}`)) solvedInTopic++;
+                return `
+                    <button onclick="selectPracticeTopic(${idx})"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
+                            isActive ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:border-sky-300'
+                        }">
+                        Điểm ${g.id} (${solvedInTopic}/10)
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderQuestionNumberGrid() {
+            const container = document.getElementById('questionNumberGrid');
+            const totalQ = grammarPoints[currentTopicIdx].examples.length;
+            let solvedInTopic = 0;
+            for (let q = 0; q < totalQ; q++) if (completedSet.has(`${currentTopicIdx}-${q}`)) solvedInTopic++;
+            document.getElementById('topicProgressBadge').textContent = `Chủ đề ${currentTopicIdx + 1}: ${solvedInTopic}/${totalQ} câu`;
+
+            container.innerHTML = Array.from({ length: totalQ }, (_, qIdx) => {
+                const isCurrent = qIdx === currentQuestionIdx;
+                const isSolved = completedSet.has(`${currentTopicIdx}-${qIdx}`);
+                let cls = 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50';
+                if (isCurrent) cls = 'bg-rose-500 text-white border-rose-600 shadow-sm ring-2 ring-rose-200';
+                else if (isSolved) cls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                return `
+                    <button onclick="selectPracticeQuestion(${qIdx})"
+                        class="w-8 h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${cls}">
+                        ${isSolved && !isCurrent ? '✓' : qIdx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPracticeTopic(idx) { currentTopicIdx = idx; currentQuestionIdx = 0; loadPracticeQuestion(); }
+        function selectPracticeQuestion(qIdx) { currentQuestionIdx = qIdx; loadPracticeQuestion(); }
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) { currentQuestionIdx--; loadPracticeQuestion(); }
+            else if (currentTopicIdx > 0) { currentTopicIdx--; currentQuestionIdx = grammarPoints[currentTopicIdx].examples.length - 1; loadPracticeQuestion(); }
+        }
+        function nextQuestion() {
+            const maxQ = grammarPoints[currentTopicIdx].examples.length - 1;
+            if (currentQuestionIdx < maxQ) { currentQuestionIdx++; loadPracticeQuestion(); }
+            else if (currentTopicIdx < grammarPoints.length - 1) { currentTopicIdx++; currentQuestionIdx = 0; loadPracticeQuestion(); }
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            if (copy.length > 1 && copy.join('') === arr.join('')) [copy[0], copy[1]] = [copy[1], copy[0]];
+            return copy;
+        }
+
+        function loadPracticeQuestion() {
+            const topic = grammarPoints[currentTopicIdx], question = topic.examples[currentQuestionIdx];
+            document.getElementById('currentQBadge').textContent = `Câu ${currentQuestionIdx + 1} / ${topic.examples.length}`;
+            document.getElementById('currentTopicTitle').textContent = topic.title;
+            document.getElementById('promptViText').textContent = `"${question.vi}"`;
+
+            const hintBox = document.getElementById('preHintBox');
+            hintBox.classList.add('hidden');
+            hintBox.innerHTML = `<strong>Công thức gợi ý:</strong> ${topic.structures.join(' | ')}<br><span class="text-xs text-amber-700">${topic.explain}</span>`;
+
+            document.getElementById('mimiFeedbackBox').classList.add('hidden');
+
+            const tokens = question.tokens || question.zh.split('');
+            bankTiles = shuffleArray(tokens).map((text, idx) => ({ id: `t-${idx}-${Math.random()}`, text }));
+            answerTiles = [];
+
+            renderPracticeTopicTabs();
+            renderQuestionNumberGrid();
+            renderTiles();
+        }
+
+        function resetCurrentSentence() { loadPracticeQuestion(); }
+        function togglePreHint() { document.getElementById('preHintBox').classList.toggle('hidden'); }
+
+        function renderTiles() {
+            const answerZone = document.getElementById('answerDropZone'), bankZone = document.getElementById('wordBankZone');
+            if (answerTiles.length === 0) {
+                answerZone.innerHTML = `<span id="dropPlaceholder" class="text-slate-400 text-sm italic select-none">Thả hoặc bấm các mảnh từ vựng vào đây theo đúng trật tự ngữ pháp...</span>`;
+            } else {
+                answerZone.innerHTML = answerTiles.map((tile, idx) => `
+                    <button type="button" draggable="true" ondragstart="handleDragStart(event, 'answer', ${idx})" ondragover="handleDragOver(event)" ondrop="handleDropOnAnswerTile(event, ${idx})" onclick="moveAnswerToBank(${idx})"
+                        class="tile-chip px-3.5 py-2 bg-sky-600 text-white font-zh font-bold text-base sm:text-lg rounded-xl shadow-sm hover:bg-sky-700 cursor-pointer">${tile.text}</button>
+                `).join('');
+            }
+            bankZone.innerHTML = bankTiles.map((tile, idx) => `
+                <button type="button" draggable="true" ondragstart="handleDragStart(event, 'bank', ${idx})" onclick="moveBankToAnswer(${idx})"
+                    class="tile-chip px-3.5 py-2 bg-white text-slate-800 border-2 border-sky-200 font-zh font-bold text-base sm:text-lg rounded-xl shadow-sm hover:border-sky-500 hover:text-sky-800 cursor-pointer">${tile.text}</button>
+            `).join('');
+        }
+
+        function moveBankToAnswer(bankIdx) { const [tile] = bankTiles.splice(bankIdx, 1); if (tile) { answerTiles.push(tile); renderTiles(); } }
+        function moveAnswerToBank(ansIdx) { const [tile] = answerTiles.splice(ansIdx, 1); if (tile) { bankTiles.push(tile); renderTiles(); } }
+        function handleDragStart(e, source, index) { draggedInfo = { source, index }; e.dataTransfer.effectAllowed = 'move'; }
+        function handleDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; const zone = document.getElementById('answerDropZone'); if (zone) zone.classList.add('drop-zone-active'); }
+        function handleDragLeave(e) { const zone = document.getElementById('answerDropZone'); if (zone) zone.classList.remove('drop-zone-active'); }
+        function handleDropToAnswer(e) {
+            e.preventDefault(); handleDragLeave(e); if (!draggedInfo) return;
+            if (draggedInfo.source === 'bank') moveBankToAnswer(draggedInfo.index);
+            else if (draggedInfo.source === 'answer') { const [tile] = answerTiles.splice(draggedInfo.index, 1); if (tile) answerTiles.push(tile); renderTiles(); }
+            draggedInfo = null;
+        }
+        function handleDropOnAnswerTile(e, targetIdx) {
+            e.preventDefault(); e.stopPropagation(); handleDragLeave(e); if (!draggedInfo) return;
+            if (draggedInfo.source === 'bank') { const [tile] = bankTiles.splice(draggedInfo.index, 1); if (tile) answerTiles.splice(targetIdx, 0, tile); }
+            else if (draggedInfo.source === 'answer') { const [tile] = answerTiles.splice(draggedInfo.index, 1); if (tile) answerTiles.splice(targetIdx, 0, tile); }
+            draggedInfo = null; renderTiles();
+        }
+        function handleDropToBank(e) {
+            e.preventDefault(); handleDragLeave(e); if (!draggedInfo) return;
+            if (draggedInfo.source === 'answer') moveAnswerToBank(draggedInfo.index);
+            draggedInfo = null;
+        }
+
+        function checkUserSentence() {
+            const topic = grammarPoints[currentTopicIdx], question = topic.examples[currentQuestionIdx];
+            const userStr = answerTiles.map(t => t.text).join('').trim(), targetStr = question.zh.trim();
+            const feedbackBox = document.getElementById('mimiFeedbackBox');
+            feedbackBox.classList.remove('hidden', 'mimi-pop'); void feedbackBox.offsetWidth; feedbackBox.classList.add('mimi-pop');
+
+            if (answerTiles.length === 0) {
+                playTeTeSound();
+                feedbackBox.className = 'mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-amber-300 bg-amber-50 space-y-2';
+                feedbackBox.innerHTML = `<div class="flex items-center gap-3"><span class="text-3xl">👧🏻</span><div><div class="font-bold text-amber-800 text-sm sm:text-base">Chị Mimi nhắc nhẹ nè:</div><p class="text-sm text-amber-900">Em chưa chọn mảnh từ vựng nào vào khung ghép câu cả! Hãy bấm hoặc kéo thả các từ bên trên vào khung trước khi kiểm tra nhé!</p></div></div>`;
+                return;
+            }
+
+            if (userStr === targetStr) {
+                playTingTingSound(); spawnFloatingHearts(); speakText(question.zh);
+                const key = `${currentTopicIdx}-${currentQuestionIdx}`;
+                if (!completedSet.has(key)) {
+                    completedSet.add(key); heartScore++;
+                    document.getElementById('heartCount').textContent = heartScore;
+                    document.getElementById('completedCount').textContent = completedSet.size;
+                    renderPracticeTopicTabs(); renderQuestionNumberGrid();
+                }
+                const praise = mimiPraises[Math.floor(Math.random() * mimiPraises.length)];
+                feedbackBox.className = 'mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50/90 space-y-3';
+                feedbackBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 text-white flex items-center justify-center text-2xl shadow shrink-0">👧🏻</div>
+                        <div class="flex-grow">
+                            <div class="font-extrabold text-emerald-800 text-sm sm:text-base">💖 Chị Mimi khen ngợi:</div>
+                            <p class="text-sm sm:text-base font-semibold text-emerald-900 mt-0.5">${praise}</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-emerald-200 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-emerald-700 uppercase">Đáp án chuẩn xác:</span>
+                            <button onclick="speakText('${escapeAttr(question.zh)}')" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg transition">▶ Nghe lại phát âm</button>
+                        </div>
+                        <div class="text-lg sm:text-xl font-bold text-slate-900 font-zh">${question.zh}</div>
+                        <div class="text-sm font-semibold text-sky-700 font-mono">${question.py}</div>
+                        <div class="text-sm text-slate-600">👉 ${question.vi}</div>
+                    </div>
+                `;
+            } else {
+                playTeTeSound();
+                const encourage = mimiEncouragements[Math.floor(Math.random() * mimiEncouragements.length)];
+                feedbackBox.className = 'mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-rose-300 bg-rose-50/90 space-y-3';
+                feedbackBox.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-2xl shadow shrink-0">👧🏻</div>
+                        <div class="flex-grow">
+                            <div class="font-extrabold text-rose-800 text-sm sm:text-base">💪 Chị Mimi động viên em nè:</div>
+                            <p class="text-sm sm:text-base font-semibold text-rose-900 mt-0.5">${encourage}</p>
+                            <div class="mt-2 text-xs text-rose-700 bg-white/80 px-3 py-1.5 rounded-lg border border-rose-200 inline-block">Câu em vừa ghép: <strong class="font-zh text-sm">${userStr}</strong></div>
+                        </div>
+                    </div>
+                    <div class="pt-1">
+                        <button onclick="revealCorrectAnswer()" class="px-3.5 py-1.5 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs rounded-lg border border-slate-300 transition">👀 Xem đáp án chuẩn (Pinyin & Dịch)</button>
+                    </div>
+                    <div id="revealedAnswerBox" class="hidden p-3.5 bg-white rounded-xl border border-sky-200 space-y-1">
+                        <div class="text-xs font-bold text-sky-700 uppercase">Đáp án chuẩn tham khảo:</div>
+                        <div class="text-lg font-bold text-slate-900 font-zh">${question.zh}</div>
+                        <div class="text-sm font-semibold text-sky-700 font-mono">${question.py}</div>
+                        <div class="text-sm text-slate-600">👉 ${question.vi}</div>
+                    </div>
+                `;
+            }
+        }
+
+        function revealCorrectAnswer() {
+            const box = document.getElementById('revealedAnswerBox');
+            if (box) { box.classList.remove('hidden'); speakText(grammarPoints[currentTopicIdx].examples[currentQuestionIdx].zh); }
+        }
+
+        let synth = window.speechSynthesis, voices = [], currentDialogueTimeout = null, isDialoguePlaying = false;
+
+        function populateVoiceList() {
+            if (!synth) return; voices = synth.getVoices();
+            const voiceSelect = document.getElementById('tts-voice');
+            voiceSelect.innerHTML = '<option value="">Tự động chọn zh-TW (Đài Loan)</option>';
+            const zhVoices = voices.filter(v => v.lang.startsWith('zh'));
+            zhVoices.sort((a, b) => {
+                const aTW = a.lang.includes('TW') || a.name.includes('Taiwan') || a.name.includes('Meijia') || a.name.includes('HsiaoChen');
+                const bTW = b.lang.includes('TW') || b.name.includes('Taiwan') || b.name.includes('Meijia') || b.name.includes('HsiaoChen');
+                return (aTW ? -1 : 1) - (bTW ? -1 : 1);
+            });
+            zhVoices.forEach(voice => {
+                const option = document.createElement('option');
+                option.value = voice.name; option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.lang.includes('TW') || voice.name.includes('Taiwan') || voice.name.includes('Meijia')) option.selected = true;
+                voiceSelect.appendChild(option);
+            });
+        }
+        if (synth) { populateVoiceList(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = populateVoiceList; }
+
+        function speakText(text, callback) {
+            if (!synth) return; synth.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = parseFloat(document.getElementById('tts-rate').value) || 0.9;
+            const selectedVoiceName = document.getElementById('tts-voice').value;
+            if (selectedVoiceName) { const v = voices.find(item => item.name === selectedVoiceName); if (v) utterance.voice = v; }
+            else {
+                const tw = voices.find(v => (v.lang === 'zh-TW' || v.name.includes('Taiwan') || v.name.includes('Meijia') || v.name.includes('HsiaoChen')) && v.lang.startsWith('zh'));
+                const anyZh = voices.find(v => v.lang.startsWith('zh'));
+                if (tw) utterance.voice = tw; else if (anyZh) utterance.voice = anyZh;
+            }
+            utterance.onend = () => { if (callback) callback(); };
+            utterance.onerror = () => { if (callback) callback(); };
+            synth.speak(utterance);
+        }
+
+        function clearSpeakingHighlights() { document.querySelectorAll('.speaking-active').forEach(el => el.classList.remove('speaking-active')); }
+        function speakSentence(containerEl, text) { stopAudio(); clearSpeakingHighlights(); if (containerEl) containerEl.classList.add('speaking-active'); speakText(text, clearSpeakingHighlights); }
+
+        function playDialogue(dialogueId) {
+            stopAudio(); isDialoguePlaying = true;
+            const lines = Array.from(document.querySelectorAll(`#${dialogueId} .dialogue-line`));
+            let index = 0;
+            function playNextLine() {
+                if (!isDialoguePlaying || index >= lines.length) { isDialoguePlaying = false; clearSpeakingHighlights(); return; }
+                clearSpeakingHighlights();
+                const currentLine = lines[index];
+                currentLine.classList.add('speaking-active');
+                currentLine.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                const text = currentLine.getAttribute('data-text'); index++;
+                speakText(text, () => { if (isDialoguePlaying) currentDialogueTimeout = setTimeout(playNextLine, 400); });
+            }
+            playNextLine();
+        }
+
+        function stopAudio() { isDialoguePlaying = false; if (currentDialogueTimeout) clearTimeout(currentDialogueTimeout); if (synth) synth.cancel(); clearSpeakingHighlights(); }
+
+        function openDictModal(word) {
+            stopAudio();
+            const modal = document.getElementById('dict-modal');
+            const data = dictionary[word] || { pinyin: "", pos: "Từ đơn", meanings: ["Từ vựng trong bài."], note: "Giáo trình TOCFL A1-A2 Đài Loan." };
+            document.getElementById('modal-word').textContent = word;
+            document.getElementById('modal-pinyin').textContent = data.pinyin || "";
+            document.getElementById('modal-pos').textContent = data.pos || "Danh từ";
+            document.getElementById('modal-meanings').innerHTML = data.meanings.map(m => `<div>${m}</div>`).join('');
+            document.getElementById('modal-note').textContent = data.note || "";
+            document.getElementById('modal-audio-btn').onclick = () => speakText(word);
+            modal.classList.remove('hidden'); speakText(word);
+        }
+
+        function closeModal() { document.getElementById('dict-modal').classList.add('hidden'); stopAudio(); }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        let pinyinVisible = true, transVisible = true;
+        function togglePinyin() {
+            pinyinVisible = !pinyinVisible;
+            document.getElementById('pinyin-status').textContent = pinyinVisible ? "Hiện" : "Ẩn";
+            document.querySelectorAll('.pinyin-text').forEach(el => el.style.display = pinyinVisible ? 'block' : 'none');
+        }
+        function toggleTrans() {
+            transVisible = !transVisible;
+            document.getElementById('trans-status').textContent = transVisible ? "Hiện" : "Ẩn";
+            document.querySelectorAll('.trans-text').forEach(el => el.style.display = transVisible ? 'block' : 'none');
+        }
+        function setZoom(value) {
+            const zoomVal = Math.min(Math.max(parseInt(value) || 100, 80), 300);
+            document.documentElement.style.fontSize = (16 * zoomVal / 100) + 'px';
+            document.getElementById('zoom-slider').value = zoomVal;
+            document.getElementById('zoom-val').textContent = zoomVal + '%';
+            localStorage.setItem('tocfl_q2_lesson8_zoom', zoomVal);
+        }
+        function adjustZoom(delta) { setZoom((parseInt(document.getElementById('zoom-slider').value) || 100) + delta); }
+
+        function switchTab(tabIndex) {
+            stopAudio();
+            document.querySelectorAll('.tab-page').forEach(page => page.classList.add('hidden'));
+            document.getElementById(`tab-content-${tabIndex}`).classList.remove('hidden');
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                if (i === 4) {
+                    btn.className = tabIndex === 4
+                        ? "px-3 py-1.5 rounded-lg transition-all bg-rose-600 text-white font-semibold shadow-sm"
+                        : "px-3 py-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 font-semibold transition-all";
+                } else {
+                    btn.className = tabIndex === i
+                        ? "px-3 py-1.5 rounded-lg transition-all bg-sky-600 text-white font-semibold shadow-sm"
+                        : "px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-all font-medium";
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedZoom = localStorage.getItem('tocfl_q2_lesson8_zoom');
+            if (savedZoom) setZoom(savedZoom);
+            renderDialogues();
+            renderVocabCards(vocabPart1, 'vocab-grid-1');
+            renderVocabCards(vocabPart2, 'vocab-grid-2');
+            renderGrammar();
+            loadPracticeQuestion();
+        });
+    </script>
+</body>
+</html>
