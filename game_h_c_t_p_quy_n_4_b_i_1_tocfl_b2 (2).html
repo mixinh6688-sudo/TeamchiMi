@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Học Tập Quyển 4 - Bài 1: 第一課：十七歲還是二十五歲？ (TOCFL B2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        zh: ['Noto Sans TC', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { font-size: 16px; overflow-wrap: anywhere; word-break: break-word; }
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; min-width: 0; }
+        @keyframes floatUpHeart {
+            0% { transform: translateY(0) scale(0.6) rotate(-10deg); opacity: 1; }
+            50% { transform: translateY(-90px) scale(1.25) rotate(10deg); opacity: 0.95; }
+            100% { transform: translateY(-210px) scale(1.5) rotate(-6deg); opacity: 0; }
+        }
+        .floating-heart { position: fixed; pointer-events: none; z-index: 9999; animation: floatUpHeart 1.9s ease-out forwards; user-select: none; }
+        @keyframes popBounce {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .mimi-pop { animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        @keyframes matchVanish {
+            0% { transform: scale(1); opacity: 1; background-color: #d1fae5; border-color: #10b981; }
+            50% { transform: scale(1.05); opacity: 0.9; background-color: #a7f3d0; border-color: #059669; }
+            100% { transform: scale(0.75); opacity: 0; }
+        }
+        .card-vanish { animation: matchVanish 0.65s ease-in-out forwards; pointer-events: none; }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .card-shake { animation: shakeError 0.35s ease-in-out; }
+        .match-card { transition: all 0.18s ease; user-select: none; }
+        .match-card:hover:not(.card-matched):not(.card-vanish) { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <header class="sticky top-0 z-40 bg-white shadow-md border-b border-slate-200 flex-none">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="bg-gradient-to-r from-rose-500 to-pink-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shrink-0 shadow-sm">GAME • TOCFL B2</span>
+                <h1 class="text-base sm:text-lg font-bold text-slate-800 truncate">
+                    第一課：十七歲還是二十五歲？ <span class="text-xs sm:text-sm font-normal text-slate-500 hidden md:inline">(Bộ 5 Game ôn luyện Quyển 4 - Bài 1)</span>
+                </h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200">
+                    <span class="text-slate-500 hidden sm:inline">⚡ Tốc độ:</span>
+                    <select id="tts-rate" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer">
+                        <option value="0.75">0.75x (Chậm)</option>
+                        <option value="0.9" selected>0.9x (Vừa)</option>
+                        <option value="1.0">1.0x (Chuẩn)</option>
+                        <option value="1.15">1.15x (Nhanh)</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200 max-w-[150px] sm:max-w-[210px]">
+                    <span class="text-slate-500 hidden sm:inline">🗣️ Giọng:</span>
+                    <select id="tts-voice" class="bg-transparent font-medium text-slate-700 outline-none cursor-pointer truncate w-full">
+                        <option value="">Tự động chọn zh-TW</option>
+                    </select>
+                </div>
+                <div class="bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1 rounded-md font-extrabold flex items-center gap-1 shadow-2xs">
+                    <span>❤️</span> <span id="global-hearts">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+            <nav class="flex flex-wrap gap-1.5 text-xs sm:text-sm font-semibold">
+                <button id="game-tab-1" onclick="switchGameTab(1)" class="px-3 py-1.5 rounded-xl transition-all bg-sky-600 text-white shadow-sm">🧩 Game 1: Ghép Chữ &amp; Nghĩa</button>
+                <button id="game-tab-2" onclick="switchGameTab(2)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">🎧 Game 2: Nghe &amp; Chọn Pinyin</button>
+                <button id="game-tab-3" onclick="switchGameTab(3)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">🀄 Game 3: Nghe &amp; Chọn Chữ Hán</button>
+                <button id="game-tab-4" onclick="switchGameTab(4)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">🇻🇳 Game 4: Nghe &amp; Chọn Nghĩa Việt</button>
+                <button id="game-tab-5" onclick="switchGameTab(5)" class="px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100">📝 Game 5: Đục lỗ Ngữ pháp (100 câu)</button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-lg border border-slate-200 text-xs">
+                <span class="text-slate-500 font-medium hidden lg:inline">Cỡ chữ:</span>
+                <button onclick="adjustZoom(-10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 text-slate-700">A-</button>
+                <input type="range" id="zoom-slider" min="80" max="200" step="10" value="100" oninput="setZoom(this.value)" class="w-16 sm:w-20 accent-sky-600 cursor-pointer">
+                <span id="zoom-val" class="w-9 text-center font-bold text-sky-700">100%</span>
+                <button onclick="adjustZoom(10)" class="w-6 h-6 flex items-center justify-center font-bold bg-white rounded border border-slate-300 hover:bg-slate-50 text-slate-700">A+</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 space-y-6">
+        <!-- GAME 1 -->
+        <section id="game-panel-1" class="space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md">Game 1 • Nhận mặt chữ &amp; Nghĩa</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Ghép Chữ Hán &amp; Nghĩa Tiếng Việt</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Chọn 1 thẻ Chữ Hán và 1 thẻ Nghĩa tương ứng. Khi ghép đúng, từ đó sẽ tự động <b>đọc to 3 lần</b> rồi biến mất!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g1-progress-badge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Đã ghép: 0 / 26 từ</span>
+                        <button onclick="resetGame1()" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Chơi lại phần này</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g1-stage-1" onclick="setGame1Stage(1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (26 từ)</button>
+                    <button id="g1-stage-2" onclick="setGame1Stage(2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">Phần 2: Từ vựng 2 (44 từ)</button>
+                    <button id="g1-stage-3" onclick="setGame1Stage(3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition">Phần 3: Tổng hợp Từ vựng 1 &amp; 2 (70 từ)</button>
+                </div>
+                <div id="g1-reading-banner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 mimi-pop">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl animate-bounce">🔊</span>
+                        <div>
+                            <div class="text-xs font-bold text-amber-700 uppercase">Đang đọc phát âm 3 lần để khắc sâu trí nhớ:</div>
+                            <div class="flex items-baseline gap-2.5 mt-0.5">
+                                <span id="g1-read-zh" class="font-zh text-2xl font-extrabold text-slate-900"></span>
+                                <span id="g1-read-py" class="font-mono text-sm font-bold text-sky-700"></span>
+                                <span id="g1-read-vi" class="text-sm font-semibold text-slate-700"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="g1-read-count" class="bg-amber-500 text-white font-extrabold text-xs px-3 py-1 rounded-full shadow-sm">Lần 1 / 3</span>
+                </div>
+                <div id="g1-board" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                    <div class="bg-slate-50 rounded-2xl p-3.5 sm:p-4 border border-slate-200 space-y-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700 flex items-center justify-between pb-1 border-b border-slate-200"><span>🀄 Cột Chữ Hán (Phồn thể)</span><span class="text-[11px] font-normal text-slate-400">Bấm chọn 1 thẻ</span></div>
+                        <div id="g1-zh-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-3.5 sm:p-4 border border-slate-200 space-y-2.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 flex items-center justify-between pb-1 border-b border-slate-200"><span>🇻🇳 Cột Nghĩa Tiếng Việt</span><span class="text-[11px] font-normal text-slate-400">Bấm ghép nghĩa tương ứng</span></div>
+                        <div id="g1-vi-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+                </div>
+                <div id="g1-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border-2 border-rose-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🎉👧🏻💖</div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-rose-700">Chúc mừng em đã hoàn thành xuất sắc!</h3>
+                    <p id="g1-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="resetGame1()" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button>
+                        <button id="g1-next-stage-btn" onclick="nextGame1Stage()" class="px-5 py-2.5 bg-gradient-to-r from-sky-600 to-blue-600 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 2 -->
+        <section id="game-panel-2" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div><span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">Game 2 • Luyện Nghe &amp; Thanh Điệu Pinyin</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Âm Thanh &amp; Chọn Pinyin Chuẩn</h2></div>
+                    <div class="flex items-center gap-2"><span id="g2-progress-badge" class="bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Câu 1 / 26</span><button onclick="resetListeningQuiz(2)" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Làm lại từ đầu</button></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g2-stage-1" onclick="setListeningStage(2, 1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (26 từ)</button>
+                    <button id="g2-stage-2" onclick="setListeningStage(2, 2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 transition">Phần 2: Từ vựng 2 (44 từ)</button>
+                    <button id="g2-stage-3" onclick="setListeningStage(2, 3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-indigo-50 transition">Phần 3: Tổng hợp (70 từ)</button>
+                </div>
+                <div id="g2-quiz-area" class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200 space-y-6 text-center">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm nút loa bên dưới để nghe từ vựng:</div>
+                        <button onclick="playListeningAudio(2)" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-sky-600 text-white flex items-center justify-center text-3xl shadow-lg hover:scale-105 active:scale-95 transition transform">🔊</button>
+                        <div class="flex justify-center gap-2 pt-1"><button onclick="playListeningAudio(2)" class="px-3 py-1 bg-white hover:bg-slate-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-bold transition">🔁 Nghe lại</button><button onclick="toggleListeningHint(2)" class="px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition">💡 Gợi ý nghĩa tiếng Việt</button></div>
+                        <div id="g2-hint-box" class="hidden text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl inline-block"></div>
+                    </div>
+                    <div id="g2-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"></div>
+                    <div id="g2-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-4 border-2 text-left space-y-2"></div>
+                </div>
+                <div id="g2-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-indigo-50 via-sky-50 to-rose-50 border-2 border-indigo-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🎧👧🏻🌟</div><h3 class="text-xl sm:text-2xl font-extrabold text-indigo-800">Tuyệt vời! Em đã hoàn thành xuất sắc phần nghe Pinyin!</h3><p id="g2-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2"><button onclick="resetListeningQuiz(2)" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button><button id="g2-next-stage-btn" onclick="nextListeningStage(2)" class="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-sky-600 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 3 -->
+        <section id="game-panel-3" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div><span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Game 3 • Luyện Nghe &amp; Nhận Diện Mặt Chữ Hán</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Âm Thanh &amp; Chọn Chữ Hán Chuẩn</h2></div>
+                    <div class="flex items-center gap-2"><span id="g3-progress-badge" class="bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Câu 1 / 26</span><button onclick="resetListeningQuiz(3)" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Làm lại từ đầu</button></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g3-stage-1" onclick="setListeningStage(3, 1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (26 từ)</button>
+                    <button id="g3-stage-2" onclick="setListeningStage(3, 2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Phần 2: Từ vựng 2 (44 từ)</button>
+                    <button id="g3-stage-3" onclick="setListeningStage(3, 3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-50 transition">Phần 3: Tổng hợp (70 từ)</button>
+                </div>
+                <div id="g3-quiz-area" class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200 space-y-6 text-center">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm nút loa bên dưới để nghe từ vựng:</div>
+                        <button onclick="playListeningAudio(3)" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center text-3xl shadow-lg hover:scale-105 active:scale-95 transition transform">🔊</button>
+                        <div class="flex justify-center gap-2 pt-1"><button onclick="playListeningAudio(3)" class="px-3 py-1 bg-white hover:bg-slate-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition">🔁 Nghe lại</button><button onclick="toggleListeningHint(3)" class="px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg text-xs font-bold transition">💡 Gợi ý Pinyin &amp; Nghĩa</button></div>
+                        <div id="g3-hint-box" class="hidden text-sm font-semibold text-sky-800 bg-sky-50 border border-sky-200 px-4 py-2 rounded-xl inline-block"></div>
+                    </div>
+                    <div id="g3-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"></div>
+                    <div id="g3-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-4 border-2 text-left space-y-2"></div>
+                </div>
+                <div id="g3-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🀄👧🏻✨</div><h3 class="text-xl sm:text-2xl font-extrabold text-amber-800">Xuất sắc! Em đã nhận diện chuẩn xác toàn bộ Chữ Hán!</h3><p id="g3-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2"><button onclick="resetListeningQuiz(3)" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button><button id="g3-next-stage-btn" onclick="nextListeningStage(3)" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 4 -->
+        <section id="game-panel-4" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div><span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Game 4 • Phản Xạ Nghe Hiểu Nghĩa Tiếng Việt</span><h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Nghe Âm Thanh &amp; Chọn Nghĩa Tiếng Việt</h2></div>
+                    <div class="flex items-center gap-2"><span id="g4-progress-badge" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Câu 1 / 26</span><button onclick="resetListeningQuiz(4)" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition">🔄 Làm lại từ đầu</button></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Chọn phần luyện tập:</span>
+                    <button id="g4-stage-1" onclick="setListeningStage(4, 1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">Phần 1: Từ vựng 1 (26 từ)</button>
+                    <button id="g4-stage-2" onclick="setListeningStage(4, 2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">Phần 2: Từ vựng 2 (44 từ)</button>
+                    <button id="g4-stage-3" onclick="setListeningStage(4, 3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition">Phần 3: Tổng hợp (70 từ)</button>
+                </div>
+                <div id="g4-quiz-area" class="bg-slate-50 rounded-2xl p-5 sm:p-8 border border-slate-200 space-y-6 text-center">
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Bấm nút loa bên dưới để nghe từ vựng:</div>
+                        <button onclick="playListeningAudio(4)" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-3xl shadow-lg hover:scale-105 active:scale-95 transition transform">🔊</button>
+                        <div class="flex justify-center gap-2 pt-1"><button onclick="playListeningAudio(4)" class="px-3 py-1 bg-white hover:bg-slate-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-bold transition">🔁 Nghe lại</button><button onclick="toggleListeningHint(4)" class="px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-xs font-bold transition">💡 Gợi ý Chữ Hán &amp; Pinyin</button></div>
+                        <div id="g4-hint-box" class="hidden text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl inline-block"></div>
+                    </div>
+                    <div id="g4-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto"></div>
+                    <div id="g4-feedback" class="hidden max-w-2xl mx-auto rounded-2xl p-4 border-2 text-left space-y-2"></div>
+                </div>
+                <div id="g4-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-emerald-50 via-teal-50 to-rose-50 border-2 border-emerald-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🇻🇳👧🏻💖</div><h3 class="text-xl sm:text-2xl font-extrabold text-emerald-800">Tuyệt vời! Em đã nghe hiểu nghĩa tiếng Việt chuẩn xác 100%!</h3><p id="g4-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2"><button onclick="resetListeningQuiz(4)" class="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition">🔄 Luyện lại phần này</button><button id="g4-next-stage-btn" onclick="nextListeningStage(4)" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm rounded-xl shadow-md transition">Tiếp tục phần tiếp theo →</button></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 5: 100 CÂU ĐỤC LỖ TỪ VÍ DỤ NGỮ PHÁP (RÈN CẢ NGỮ PHÁP & TỪ VỰNG, KHÔNG DỄ ĐOÁN) -->
+        <section id="game-panel-5" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-md">Game 5 • Đục lỗ Ngữ pháp &amp; Từ vựng TOCFL B2 (100 câu ví dụ)</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Đục Lỗ 100 Câu Ví Dụ Ngữ Pháp Trọng Tâm (Rèn Từ Vựng &amp; Ngữ Pháp)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Đề trộn xen kẽ chỗ trống giữa từ khóa ngữ pháp và từ vựng chủ chốt trong 100 câu ví dụ ngữ pháp — không thể đoán mò, có giải thích chi tiết ngay khi chọn!</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="g5-overall-badge" class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">Hoàn thành: 0 / 100 câu</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">1. Chọn chủ điểm ngữ pháp (10 chủ điểm × 10 câu):</label>
+                    <div id="g5-topic-tabs" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Chọn câu số (1 → 10):</label>
+                        <span id="g5-topic-progress" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">Chủ đề 1: 0/10 câu</span>
+                    </div>
+                    <div id="g5-q-grid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div id="g5-workspace" class="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="g5-q-badge" class="bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Câu 1 / 10</span>
+                            <span id="g5-topic-title" class="ml-2 text-sm font-bold text-slate-700"></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleG5HintVi()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold text-xs rounded-lg border border-amber-300 transition">🌐 Gợi ý nghĩa tiếng Việt</button>
+                            <button onclick="playCurrentG5Audio(1.0)" class="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 font-semibold text-xs rounded-lg border border-sky-300 transition">🔊 Nghe câu hoàn chỉnh</button>
+                            <button onclick="playCurrentG5Audio(0.75)" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs rounded-lg transition">🐢 Nghe chậm</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-sky-100 shadow-sm space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-rose-600">Đọc kỹ ngữ cảnh và chọn đáp án đúng nhất (A, B hoặc C):</div>
+                        <div id="g5-sentence" class="font-zh text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed"></div>
+                        <div id="g5-hint-vi" class="hidden text-sm text-amber-800 bg-amber-50 border border-amber-200 p-2.5 rounded-lg font-semibold"></div>
+                    </div>
+
+                    <div id="g5-options-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="prevG5Question()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">← Câu trước</button>
+                        <button onclick="nextG5Question()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition">Câu tiếp theo →</button>
+                    </div>
+
+                    <div id="g5-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-3"></div>
+                </div>
+
+                <div id="g5-celebration" class="hidden rounded-2xl p-6 bg-gradient-to-r from-amber-50 via-rose-50 to-sky-50 border-2 border-rose-300 text-center space-y-4 mimi-pop">
+                    <div class="text-5xl">🏆👧🏻🎶</div>
+                    <h3 id="g5-celeb-title" class="text-xl sm:text-2xl font-extrabold text-rose-700">Chúc mừng em đã hoàn thành xuất sắc!</h3>
+                    <p id="g5-mimi-msg" class="text-base sm:text-lg font-semibold text-slate-800 max-w-2xl mx-auto"></p>
+                    <button onclick="document.getElementById('g5-celebration').classList.add('hidden')" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-xl shadow transition">Tiếp tục luyện tập →</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const vocabPart1 = [{"id": "v1_1", "zh": "小玲", "py": "Xiǎolíng", "vi": "Tiểu Linh (tên nữ)"}, {"id": "v1_2", "zh": "阿建", "py": "Ājiàn", "vi": "A Kiến (tên nam)"}, {"id": "v1_3", "zh": "聊天室", "py": "liáotiānshì", "vi": "phòng chat"}, {"id": "v1_4", "zh": "上班族", "py": "shàngbānzú", "vi": "dân văn phòng, người đi làm"}, {"id": "v1_5", "zh": "與其", "py": "yǔqí", "vi": "thà..., thay vì..."}, {"id": "v1_6", "zh": "冷清", "py": "lěngqīng", "vi": "vắng vẻ, lạnh lẽo, hiu quạnh"}, {"id": "v1_7", "zh": "高就", "py": "gāojiù", "vi": "công tác ở đâu (kính ngữ)"}, {"id": "v1_8", "zh": "部門", "py": "bùmén", "vi": "bộ phận, phòng ban"}, {"id": "v1_9", "zh": "厲害", "py": "lìhài", "vi": "lợi hại, giỏi giang, cừ khôi"}, {"id": "v1_10", "zh": "加班", "py": "jiābān", "vi": "tăng ca, làm thêm giờ"}, {"id": "v1_11", "zh": "類", "py": "lèi", "vi": "loại, thể loại"}, {"id": "v1_12", "zh": "恐怖片", "py": "kǒngbùpiàn", "vi": "phim kinh dị"}, {"id": "v1_13", "zh": "愛情片", "py": "àiqíngpiàn", "vi": "phim tình cảm"}, {"id": "v1_14", "zh": "嚇", "py": "xià", "vi": "dọa, làm giật mình"}, {"id": "v1_15", "zh": "哭", "py": "kū", "vi": "khóc"}, {"id": "v1_16", "zh": "上癮", "py": "shàngyǐn", "vi": "nghiện, ghiền"}, {"id": "v1_17", "zh": "刺激", "py": "cìjī", "vi": "kích thích, gay cấn, hồi hộp"}, {"id": "v1_18", "zh": "簡直", "py": "jiǎnzhí", "vi": "quả thực, thật là, chẳng khác nào"}, {"id": "v1_19", "zh": "膽子", "py": "dǎnzi", "vi": "gan, lòng can đảm"}, {"id": "v1_20", "zh": "部", "py": "bù", "vi": "bộ (lượng từ cho phim, tác phẩm)"}, {"id": "v1_21", "zh": "限制級", "py": "xiànzhìjí", "vi": "phim giới hạn độ tuổi (18+)"}, {"id": "v1_22", "zh": "電影院", "py": "diànyǐngyuàn", "vi": "rạp chiếu phim"}, {"id": "v1_23", "zh": "呃", "py": "è", "vi": "ờ..., ừm... (lúng túng)"}, {"id": "v1_24", "zh": "建設公司", "py": "jiànshè gōngsī", "vi": "công ty xây dựng"}, {"id": "v1_25", "zh": "業務經理", "py": "yèwù jīnglǐ", "vi": "trưởng phòng kinh doanh"}, {"id": "v1_26", "zh": "室內設計", "py": "shìnèi shèjì", "vi": "thiết kế nội thất"}];
+        const vocabPart2 = [{"id": "v2_1", "zh": "溫暖", "py": "wēnnuǎn", "vi": "ấm áp"}, {"id": "v2_2", "zh": "目前", "py": "mùqián", "vi": "hiện tại, trước mắt"}, {"id": "v2_3", "zh": "所", "py": "suǒ", "vi": "ngôi (lượng từ trường học)"}, {"id": "v2_4", "zh": "就讀", "py": "jiùdú", "vi": "theo học"}, {"id": "v2_5", "zh": "不至於", "py": "bùzhìyú", "vi": "không đến nỗi, không đến mức"}, {"id": "v2_6", "zh": "但", "py": "dàn", "vi": "nhưng (trang trọng)"}, {"id": "v2_7", "zh": "放學", "py": "fàngxué", "vi": "tan học"}, {"id": "v2_8", "zh": "後", "py": "hòu", "vi": "sau khi (trang trọng)"}, {"id": "v2_9", "zh": "解決", "py": "jiějué", "vi": "giải quyết, tự lo liệu"}, {"id": "v2_10", "zh": "寂寞", "py": "jímò", "vi": "cô đơn, tịch mịch"}, {"id": "v2_11", "zh": "網友", "py": "wǎngyǒu", "vi": "bạn mạng, cư dân mạng"}, {"id": "v2_12", "zh": "陪伴", "py": "péibàn", "vi": "bầu bạn, ở bên cạnh"}, {"id": "v2_13", "zh": "電腦", "py": "diànnǎo", "vi": "máy tính"}, {"id": "v2_14", "zh": "進入", "py": "jìnrù", "vi": "bước vào, đi vào"}, {"id": "v2_15", "zh": "線上", "py": "xiànshàng", "vi": "trực tuyến, online"}, {"id": "v2_16", "zh": "感情", "py": "gǎnqíng", "vi": "tình cảm"}, {"id": "v2_17", "zh": "小氣", "py": "xiǎoqì", "vi": "keo kiệt, bủn xỉn"}, {"id": "v2_18", "zh": "時", "py": "shí", "vi": "khi, lúc (trang trọng)"}, {"id": "v2_19", "zh": "往往", "py": "wǎngwǎng", "vi": "thường thường, hay"}, {"id": "v2_20", "zh": "打氣", "py": "dǎqì", "vi": "cổ vũ, khích lệ"}, {"id": "v2_21", "zh": "安慰", "py": "ānwèi", "vi": "an ủi"}, {"id": "v2_22", "zh": "心裡", "py": "xīnlǐ", "vi": "trong lòng"}, {"id": "v2_23", "zh": "大膽", "py": "dàdǎn", "vi": "mạnh dạn, táo bạo"}, {"id": "v2_24", "zh": "紓解", "py": "shūjiě", "vi": "giải tỏa, làm dịu"}, {"id": "v2_25", "zh": "轉換", "py": "zhuǎnhuàn", "vi": "chuyển đổi, thay đổi"}, {"id": "v2_26", "zh": "虛擬", "py": "xūnǐ", "vi": "ảo (thế giới ảo)"}, {"id": "v2_27", "zh": "現實", "py": "xiànshí", "vi": "hiện thực, thực tế"}, {"id": "v2_28", "zh": "心理", "py": "xīnlǐ", "vi": "tâm lý"}, {"id": "v2_29", "zh": "即使", "py": "jíshǐ", "vi": "cho dù, ngay cả khi"}, {"id": "v2_30", "zh": "責備", "py": "zébèi", "vi": "trách mắng, khiển trách"}, {"id": "v2_31", "zh": "期待", "py": "qídài", "vi": "kỳ vọng, mong đợi"}, {"id": "v2_32", "zh": "喘氣", "py": "chuǎnqì", "vi": "thở dốc, hít thở"}, {"id": "v2_33", "zh": "自在", "py": "zìzài", "vi": "tự tại, thoải mái"}, {"id": "v2_34", "zh": "交友", "py": "jiāoyǒu", "vi": "kết bạn"}, {"id": "v2_35", "zh": "暴力", "py": "bàolì", "vi": "bạo lực"}, {"id": "v2_36", "zh": "點", "py": "diǎn", "vi": "nhấn, bấm, click"}, {"id": "v2_37", "zh": "懂得", "py": "dǒngde", "vi": "hiểu biết, biết cách"}, {"id": "v2_38", "zh": "陷阱", "py": "xiànjǐng", "vi": "cái bẫy, cạm bẫy"}, {"id": "v2_39", "zh": "明星高中", "py": "míngxīng gāozhōng", "vi": "trường THPT danh tiếng"}, {"id": "v2_40", "zh": "早出晚歸", "py": "zǎochū wǎnguī", "vi": "đi sớm về muộn"}, {"id": "v2_41", "zh": "打開", "py": "dǎkāi", "vi": "mở ra, bật lên"}, {"id": "v2_42", "zh": "喘不過氣", "py": "chuǎnbúguò qì", "vi": "ngạt thở, không thở nổi"}, {"id": "v2_43", "zh": "躲進", "py": "duǒjìn", "vi": "trốn vào, nấp vào"}, {"id": "v2_44", "zh": "掉進", "py": "diàojìn", "vi": "rơi vào, sa vào"}];
+        const g5Topics = [{"id": 1, "title": "I. 與其 A⋯⋯不如 B⋯⋯", "questions": [{"zh": "恐怖片那麼恐怖，與其看恐怖片，不如看愛情片。", "blanked": "恐怖片那麼恐怖，與其看恐怖片，不如看______。", "ans": "愛情片", "opts": ["恐怖片", "線上遊戲", "愛情片"], "py": "Kǒngbùpiàn nàme kǒngbù, yǔqí kàn kǒngbùpiàn, bùrú kàn àiqíngpiàn.", "vi": "Phim kinh dị đáng sợ thế, thà xem phim kinh dị thì chi bằng xem phim tình cảm.", "explain": "Đáp án đúng là <b>愛情片</b> (àiqíngpiàn — <i>phim tình cảm</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✗ Sai) | (B) 線上遊戲 [xiànshàng yóuxì]: game online (✗ Sai) | (C) 愛情片 [àiqíngpiàn]: phim tình cảm (✓ Đúng). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "N_MEDIA"}, {"zh": "逛街那麼無聊，與其上街買東西，不如上網買。", "blanked": "逛街那麼無聊，______上街買東西，不如上網買。", "ans": "與其", "opts": ["就是", "即使", "與其"], "py": "Guàngjiē nàme wúliáo, yǔqí shàngjiē mǎi dōngxi, bùrú shàngwǎng mǎi.", "vi": "Đi dạo phố chán thế, thay vì ra đường mua đồ, chi bằng lên mạng mua.", "explain": "Đáp án đúng là <b>與其</b> (yǔqí — <i>thà... (phương án A)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就是 [jiùshì]: ngay cả / chính là (✗ Sai) | (B) 即使 [jíshǐ]: cho dù (✗ Sai) | (C) 與其 [yǔqí]: thà... (phương án A) (✓ Đúng). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "CONJ"}, {"zh": "百貨公司的東西那麼貴，與其去那裡買，不如去夜市買。", "blanked": "______的東西那麼貴，與其去那裡買，不如去夜市買。", "ans": "百貨公司", "opts": ["明星高中", "辦公室", "百貨公司"], "py": "Bǎihuò gōngsī de dōngxi nàme guì, yǔqí qù nàlǐ mǎi, bùrú qù yèshì mǎi.", "vi": "Đồ ở trung tâm thương mại đắt thế, thay vì đến đó mua, chi bằng ra chợ đêm mua.", "explain": "Đáp án đúng là <b>百貨公司</b> (bǎihuò gōngsī — <i>trung tâm thương mại</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 明星高中 [míngxīng gāozhōng]: trường THPT danh tiếng (✗ Sai) | (B) 辦公室 [bàngōngshì]: văn phòng (✗ Sai) | (C) 百貨公司 [bǎihuò gōngsī]: trung tâm thương mại (✓ Đúng). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "N_PLACE"}, {"zh": "有人認為養孩子太貴太麻煩，與其養孩子，不如養隻寵物。", "blanked": "有人認為養孩子太貴太麻煩，______養孩子，不如養隻寵物。", "ans": "與其", "opts": ["與其", "別說", "不如"], "py": "Yǒurén rènwéi yǎng háizi tài guì tài máfan, yǔqí yǎng háizi, bùrú yǎng zhī chǒngwù.", "vi": "Có người cho rằng nuôi con quá tốn kém và phiền phức, thà nuôi con chi bằng nuôi một con thú cưng.", "explain": "Đáp án đúng là <b>與其</b> (yǔqí — <i>thà... (phương án A)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 與其 [yǔqí]: thà... (phương án A) (✓ Đúng) | (B) 別說 [bié shuō]: đừng nói đến (✗ Sai) | (C) 不如 [bùrú]: chi bằng... (phương án B) (✗ Sai). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "CONJ"}, {"zh": "球賽現場人那麼多，與其去現場看，不如在家上網看。", "blanked": "球賽現場人那麼多，與其去現場看，______在家上網看。", "ans": "不如", "opts": ["才", "就是", "不如"], "py": "Qiúsài xiànchǎng rén nàme duō, yǔqí qù xiànchǎng kàn, bùrú zài jiā shàngwǎng kàn.", "vi": "Tại sân đấu đông người thế, thay vì đến sân xem, chi bằng ở nhà xem qua mạng.", "explain": "Đáp án đúng là <b>不如</b> theo chủ điểm ngữ pháp <i>I. 與其 A⋯⋯不如 B⋯⋯</i> (Thà A... còn hơn B... / Thay vì A... chi bằng B...).", "cat": "GRAMMAR"}, {"zh": "與其回到冷清的家，不如留在辦公室陪同事吃飯。", "blanked": "與其回到______的家，不如留在辦公室陪同事吃飯。", "ans": "冷清", "opts": ["冷清", "溫暖", "厲害"], "py": "Yǔqí huídào lěngqīng de jiā, bùrú liú zài bàngōngshì péi tóngshì chīfàn.", "vi": "Thay vì trở về ngôi nhà vắng vẻ, chi bằng ở lại văn phòng ăn cơm cùng đồng nghiệp.", "explain": "Đáp án đúng là <b>冷清</b> (lěngqīng — <i>vắng vẻ, hiu quạnh</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 冷清 [lěngqīng]: vắng vẻ, hiu quạnh (✓ Đúng) | (B) 溫暖 [wēnnuǎn]: ấm áp (✗ Sai) | (C) 厲害 [lìhài]: lợi hại, giỏi (✗ Sai). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "VS_ADJ"}, {"zh": "漫畫書不便宜，與其花錢買，不如去圖書館借。", "blanked": "漫畫書不便宜，與其花錢買，不如去______借。", "ans": "圖書館", "opts": ["明星高中", "圖書館", "聊天室"], "py": "Mànhuàshū bù piányi, yǔqí huāqián mǎi, bùrú qù túshūguǎn jiè.", "vi": "Truyện tranh không rẻ đâu, thay vì tốn tiền mua, chi bằng ra thư viện mượn.", "explain": "Đáp án đúng là <b>圖書館</b> (túshūguǎn — <i>thư viện</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 明星高中 [míngxīng gāozhōng]: trường THPT danh tiếng (✗ Sai) | (B) 圖書館 [túshūguǎn]: thư viện (✓ Đúng) | (C) 聊天室 [liáotiānshì]: phòng chat (✗ Sai). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "N_PLACE"}, {"zh": "紅色比較適合你，與其買白色的，不如買紅色的。", "blanked": "紅色比較適合你，______買白色的，不如買紅色的。", "ans": "與其", "opts": ["但是", "與其", "不如"], "py": "Hóngsè bǐjiào shìhé nǐ, yǔqí mǎi báisè de, bùrú mǎi hóngsè de.", "vi": "Màu đỏ hợp với bạn hơn, thay vì mua cái màu trắng, chi bằng mua cái màu đỏ.", "explain": "Đáp án đúng là <b>與其</b> (yǔqí — <i>thà... (phương án A)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 但是 [dànshì]: nhưng mà (✗ Sai) | (B) 與其 [yǔqí]: thà... (phương án A) (✓ Đúng) | (C) 不如 [bùrú]: chi bằng... (phương án B) (✗ Sai). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "CONJ"}, {"zh": "天氣那麼熱，與其出門逛街，不如在家吹冷氣。", "blanked": "天氣那麼熱，與其出門逛街，______在家吹冷氣。", "ans": "不如", "opts": ["可是", "所以", "不如"], "py": "Tiānqì nàme rè, yǔqí chūmén guàngjiē, bùrú zài jiā chuī lěngqì.", "vi": "Thời tiết nóng thế này, thay vì ra ngoài dạo phố, chi bằng ở nhà bật điều hòa.", "explain": "Đáp án đúng là <b>不如</b> theo chủ điểm ngữ pháp <i>I. 與其 A⋯⋯不如 B⋯⋯</i> (Thà A... còn hơn B... / Thay vì A... chi bằng B...).", "cat": "GRAMMAR"}, {"zh": "與其每天抱怨工作太累，不如早點換一份新工作。", "blanked": "______每天抱怨工作太累，不如早點換一份新工作。", "ans": "與其", "opts": ["就是", "與其", "雖然"], "py": "Yǔqí měitiān bàoyuàn gōngzuò tài lèi, bùrú zǎodiǎn huàn yí fèn xīn gōngzuò.", "vi": "Thay vì ngày nào cũng phàn nàn công việc quá mệt, chi bằng sớm đổi một công việc mới.", "explain": "Đáp án đúng là <b>與其</b> (yǔqí — <i>thà... (phương án A)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就是 [jiùshì]: ngay cả / chính là (✗ Sai) | (B) 與其 [yǔqí]: thà... (phương án A) (✓ Đúng) | (C) 雖然 [suīrán]: tuy rằng (✗ Sai). (Chủ điểm: I. 與其 A⋯⋯不如 B⋯⋯)", "cat": "CONJ"}]}, {"id": 2, "title": "II. 就 (nhấn mạnh ngoại lệ / phản bác)", "questions": [{"zh": "並不是所有的女生都不敢看恐怖片，我就很喜歡看。", "blanked": "並不是所有的女生都不敢看______，我就很喜歡看。", "ans": "恐怖片", "opts": ["限制級", "恐怖片", "漫畫書"], "py": "Bìng bú shì suǒyǒu de nǚshēng dōu bù gǎn kàn kǒngbùpiàn, wǒ jiù hěn xǐhuān kàn.", "vi": "Đâu phải tất cả con gái đều không dám xem phim kinh dị, tôi thì lại rất thích xem.", "explain": "Đáp án đúng là <b>恐怖片</b> (kǒngbùpiàn — <i>phim kinh dị</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 限制級 [xiànzhìjí]: phim giới hạn độ tuổi 18+ (✗ Sai) | (B) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✓ Đúng) | (C) 漫畫書 [mànhuàshū]: truyện tranh (✗ Sai). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "N_MEDIA"}, {"zh": "不一定每天都要加班，今天我就沒加班。", "blanked": "不一定每天都要加班，今天我______沒加班。", "ans": "就", "opts": ["不至於", "就", "簡直"], "py": "Bùyídìng měitiān dōu yào jiābān, jīntiān wǒ jiù méi jiābān.", "vi": "Chưa chắc ngày nào cũng phải tăng ca, hôm nay tôi có tăng ca đâu.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 不至於 [bùzhìyú]: không đến nỗi (✗ Sai) | (B) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng) | (C) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "ADV"}, {"zh": "誰說小林家每個人都瘦瘦的，大兒子就胖胖的。", "blanked": "誰說小林家每個人都瘦瘦的，大兒子______胖胖的。", "ans": "就", "opts": ["才", "也", "就"], "py": "Shuí shuō Xiǎolín jiā měi ge rén dōu shòushòu de, dà érzi jiù pàngpàng de.", "vi": "Ai bảo nhà Tiểu Lâm ai cũng gầy, cậu con trai cả lại mũm mĩm đấy.", "explain": "Đáp án đúng là <b>就</b> theo chủ điểm ngữ pháp <i>II. 就 (nhấn mạnh ngoại lệ / phản bác)</i> (thì lại / chính là... (ngược lại với quy tắc chung)).", "cat": "GRAMMAR"}, {"zh": "我看的漫畫書就可以讓我了解歷史，很有幫助。", "blanked": "我看的漫畫書______可以讓我了解歷史，很有幫助。", "ans": "就", "opts": ["就", "才", "不至於"], "py": "Wǒ kàn de mànhuàshū jiù kěyǐ ràng wǒ liǎojiě lìshǐ, hěn yǒu bāngzhù.", "vi": "Truyện tranh tôi đọc lại có thể giúp tôi hiểu biết lịch sử, rất hữu ích đấy.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng) | (B) 才 [cái]: mới (muộn/ít) (✗ Sai) | (C) 不至於 [bùzhìyú]: không đến nỗi (✗ Sai). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "ADV"}, {"zh": "不是所有限制級電影都是色情片，上星期看的那部就不是。", "blanked": "不是所有限制級電影都是______，上星期看的那部就不是。", "ans": "色情片", "opts": ["愛情片", "色情片", "恐怖片"], "py": "Bú shì suǒyǒu xiànzhìjí diànyǐng dōu shì sèqíngpiàn, shàng xīngqī kàn de nà bù jiù bú shì.", "vi": "Không phải mọi phim 18+ đều là phim đồi trụy, bộ xem tuần trước có phải đâu.", "explain": "Đáp án đúng là <b>色情片</b> (sèqíngpiàn — <i>phim đồi trụy</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 愛情片 [àiqíngpiàn]: phim tình cảm (✗ Sai) | (B) 色情片 [sèqíngpiàn]: phim đồi trụy (✓ Đúng) | (C) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✗ Sai). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "N_MEDIA"}, {"zh": "不是所有喜歡玩線上遊戲的人都不愛運動，我弟弟就很愛打球。", "blanked": "不是所有喜歡玩線上遊戲的人都不愛運動，我弟弟______很愛打球。", "ans": "就", "opts": ["往往", "才", "就"], "py": "Bú shì suǒyǒu xǐhuān wán xiànshàng yóuxì de rén dōu bú ài yùndòng, wǒ dìdi jiù hěn ài dǎqiú.", "vi": "Không phải ai thích chơi game online cũng lười vận động, em trai tôi lại rất thích chơi bóng.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai) | (B) 才 [cái]: mới (muộn/ít) (✗ Sai) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "ADV"}, {"zh": "吃素的人不一定都很瘦，我叔叔就一點也不瘦。", "blanked": "吃素的人不一定都很瘦，我叔叔______一點也不瘦。", "ans": "就", "opts": ["才", "都", "就"], "py": "Chīsù de rén bùyídìng dōu hěn shòu, wǒ shūshu jiù yìdiǎn yě bú shòu.", "vi": "Người ăn chay chưa chắc ai cũng gầy, chú tôi thì chẳng gầy chút nào.", "explain": "Đáp án đúng là <b>就</b> theo chủ điểm ngữ pháp <i>II. 就 (nhấn mạnh ngoại lệ / phản bác)</i> (thì lại / chính là... (ngược lại với quy tắc chung)).", "cat": "GRAMMAR"}, {"zh": "並不是每個人都用智慧型手機，我爺爺就還在用舊手機。", "blanked": "並不是每個人都用智慧型手機，我爺爺______還在用舊手機。", "ans": "就", "opts": ["甚至", "簡直", "就"], "py": "Bìng bú shì měi ge rén dōu yòng zhìhuìxíng shǒujī, wǒ yéye jiù hái zài yòng jiù shǒujī.", "vi": "Đâu phải ai cũng dùng điện thoại thông minh, ông tôi vẫn đang dùng điện thoại cũ đấy.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 甚至 [shènzhì]: thậm chí (✗ Sai) | (B) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "ADV"}, {"zh": "我們學校的老師不都很嚴，張老師就對學生非常親切。", "blanked": "我們學校的老師不都很嚴，張老師______對學生非常親切。", "ans": "就", "opts": ["太", "就", "才"], "py": "Wǒmen xuéxiào de lǎoshī bù dōu hěn yán, Zhāng lǎoshī jiù duì xuéshēng fēicháng qīnqiè.", "vi": "Giáo viên trường tôi đâu phải ai cũng nghiêm, thầy Trương lại rất thân thiện với học sinh.", "explain": "Đáp án đúng là <b>就</b> theo chủ điểm ngữ pháp <i>II. 就 (nhấn mạnh ngoại lệ / phản bác)</i> (thì lại / chính là... (ngược lại với quy tắc chung)).", "cat": "GRAMMAR"}, {"zh": "並不是所有的公司都需要常加班，我們公司就不常加班。", "blanked": "並不是所有的公司都需要常加班，我們公司______不常加班。", "ans": "就", "opts": ["就", "簡直", "甚至"], "py": "Bìng bú shì suǒyǒu de gōngsī dōu xūyào cháng jiābān, wǒmen gōngsī jiù bù cháng jiābān.", "vi": "Đâu phải công ty nào cũng cần thường xuyên tăng ca, công ty tôi có hay tăng ca đâu.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng) | (B) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai) | (C) 甚至 [shènzhì]: thậm chí (✗ Sai). (Chủ điểm: II. 就 (nhấn mạnh ngoại lệ / phản bác))", "cat": "ADV"}]}, {"id": 3, "title": "III. Tổng hợp các cách dùng của 就", "questions": [{"zh": "要是明天我有空，就跟你們一起去看恐怖片。", "blanked": "要是明天我有空，就跟你們一起去看______。", "ans": "恐怖片", "opts": ["愛情片", "線上遊戲", "恐怖片"], "py": "Yàoshì míngtiān wǒ yǒukòng, jiù gēn nǐmen yìqǐ qù kàn kǒngbùpiàn.", "vi": "Nếu ngày mai tôi rảnh thì sẽ đi xem phim kinh dị cùng các bạn.", "explain": "Đáp án đúng là <b>恐怖片</b> (kǒngbùpiàn — <i>phim kinh dị</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 愛情片 [àiqíngpiàn]: phim tình cảm (✗ Sai) | (B) 線上遊戲 [xiànshàng yóuxì]: game online (✗ Sai) | (C) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✓ Đúng). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "N_MEDIA"}, {"zh": "讀書讀累了，就玩一下線上遊戲轉換心情。", "blanked": "讀書讀累了，______玩一下線上遊戲轉換心情。", "ans": "就", "opts": ["常常", "就", "往往"], "py": "Dúshū dú lèi le, jiù wán yíxià xiànshàng yóuxì zhuǎnhuàn xīnqíng.", "vi": "Học bài mệt rồi thì chơi một chút game online để thay đổi tâm trạng.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 常常 [chángcháng]: thường xuyên (✗ Sai) | (B) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng) | (C) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "ADV"}, {"zh": "這裡很方便，附近有超市，走路五分鐘就到了。", "blanked": "這裡很方便，附近有超市，走路五分鐘______到了。", "ans": "就", "opts": ["就", "剛", "才"], "py": "Zhèlǐ hěn fāngbiàn, fùjìn yǒu chāoshì, zǒulù wǔ fēnzhōng jiù dào le.", "vi": "Ở đây rất tiện, gần đó có siêu thị, đi bộ 5 phút là tới rồi.", "explain": "Đáp án đúng là <b>就</b> theo chủ điểm ngữ pháp <i>III. Tổng hợp các cách dùng của 就</i> (7 nghĩa phổ biến của 就 trong tiếng Trung).", "cat": "GRAMMAR"}, {"zh": "明天我一下課，就去你們學校找你。", "blanked": "明天我一下課，______去你們學校找你。", "ans": "就", "opts": ["不至於", "才", "就"], "py": "Míngtiān wǒ yí xiàkè, jiù qù nǐmen xuéxiào zhǎo nǐ.", "vi": "Ngày mai vừa tan học xong là tôi sang trường bạn tìm bạn ngay.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 不至於 [bùzhìyú]: không đến nỗi (✗ Sai) | (B) 才 [cái]: mới (muộn/ít) (✗ Sai) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "ADV"}, {"zh": "快一點，我們五分鐘以後就要出門了。", "blanked": "快一點，我們五分鐘______就要出門了。", "ans": "以後", "opts": ["以後", "後", "時"], "py": "Kuài yìdiǎn, wǒmen wǔ fēnzhōng yǐhòu jiù yào chūmén le.", "vi": "Nhanh lên chút, 5 phút nữa là chúng ta sắp phải ra khỏi nhà rồi.", "explain": "Đáp án đúng là <b>以後</b> (yǐhòu — <i>sau này</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 以後 [yǐhòu]: sau này (✓ Đúng) | (B) 後 [hòu]: sau khi (trang trọng) (✗ Sai) | (C) 時 [shí]: khi, lúc (trang trọng) (✗ Sai). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "TIME_CONN"}, {"zh": "我下個星期就要搬家了，現在得趕快整理東西。", "blanked": "我下個星期______要搬家了，現在得趕快整理東西。", "ans": "就", "opts": ["往往", "就", "常常"], "py": "Wǒ xià ge xīngqī jiù yào bānjiā le, xiànzài děi gǎnkuài zhěnglǐ dōngxi.", "vi": "Tuần sau tôi sắp chuyển nhà rồi, giờ phải mau chóng thu dọn đồ đạc.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai) | (B) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng) | (C) 常常 [chángcháng]: thường xuyên (✗ Sai). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "ADV"}, {"zh": "美玲，他就是我常常跟你提起的業務經理。", "blanked": "美玲，他就是我常常跟你提起的______。", "ans": "業務經理", "opts": ["業務經理", "親戚", "同事"], "py": "Měilíng, tā jiùshì wǒ chángcháng gēn nǐ tíqǐ de yèwù jīnglǐ.", "vi": "Mỹ Linh, anh ấy chính là vị trưởng phòng kinh doanh tôi hay kể với bạn đấy.", "explain": "Đáp án đúng là <b>業務經理</b> (yèwù jīnglǐ — <i>trưởng phòng kinh doanh</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 業務經理 [yèwù jīnglǐ]: trưởng phòng kinh doanh (✓ Đúng) | (B) 親戚 [qīnqī]: họ hàng (✗ Sai) | (C) 同事 [tóngshì]: đồng nghiệp (✗ Sai). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "N_PERSON"}, {"zh": "我在台灣就住了半年，所以中文還不夠好。", "blanked": "我在台灣______住了半年，所以中文還不夠好。", "ans": "就", "opts": ["就", "往往", "常常"], "py": "Wǒ zài Táiwān jiù zhù le bàn nián, suǒyǐ Zhōngwén hái bú gòu hǎo.", "vi": "Tôi ở Đài Loan mới có nửa năm nên tiếng Trung vẫn chưa đủ tốt.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng) | (B) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai) | (C) 常常 [chángcháng]: thường xuyên (✗ Sai). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "ADV"}, {"zh": "我早餐就吃了一個麵包，所以很快就餓了。", "blanked": "我早餐______吃了一個麵包，所以很快就餓了。", "ans": "就", "opts": ["就", "才", "正"], "py": "Wǒ zǎocān jiù chī le yí ge miànbāo, suǒyǐ hěn kuài jiù è le.", "vi": "Bữa sáng tôi chỉ ăn một cái bánh mì nên rất nhanh đã đói rồi.", "explain": "Đáp án đúng là <b>就</b> theo chủ điểm ngữ pháp <i>III. Tổng hợp các cách dùng của 就</i> (7 nghĩa phổ biến của 就 trong tiếng Trung).", "cat": "GRAMMAR"}, {"zh": "準備考試不一定要到圖書館，我就常在速食店念書。", "blanked": "準備考試不一定要到圖書館，我______常在速食店念書。", "ans": "就", "opts": ["往往", "甚至", "就"], "py": "Zhǔnbèi kǎoshì bùyídìng yào dào túshūguǎn, wǒ jiù cháng zài sùshídiàn niànshū.", "vi": "Ôn thi không nhất thiết phải đến thư viện, tôi lại hay học bài ở tiệm đồ ăn nhanh.", "explain": "Đáp án đúng là <b>就</b> (jiù — <i>đã / liền / lại (sớm/ngoại lệ)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai) | (B) 甚至 [shènzhì]: thậm chí (✗ Sai) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✓ Đúng). (Chủ điểm: III. Tổng hợp các cách dùng của 就)", "cat": "ADV"}]}, {"id": 4, "title": "IV. 別說 A，就是 B 也⋯⋯", "questions": [{"zh": "別說女生，就是男生也有很多不敢看恐怖片的。", "blanked": "別說女生，就是男生也有很多不敢看______的。", "ans": "恐怖片", "opts": ["連續劇", "恐怖片", "漫畫書"], "py": "Bié shuō nǚshēng, jiùshì nánshēng yě yǒu hěnduō bù gǎn kàn kǒngbùpiàn de.", "vi": "Đừng nói con gái, ngay cả con trai cũng có nhiều người không dám xem phim kinh dị.", "explain": "Đáp án đúng là <b>恐怖片</b> (kǒngbùpiàn — <i>phim kinh dị</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 連續劇 [liánxùjù]: phim truyền hình dài tập (✗ Sai) | (B) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✓ Đúng) | (C) 漫畫書 [mànhuàshū]: truyện tranh (✗ Sai). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "N_MEDIA"}, {"zh": "他很愛乾淨，別說客廳，就是床底下也打掃得乾乾淨淨的。", "blanked": "他很愛乾淨，______客廳，就是床底下也打掃得乾乾淨淨的。", "ans": "別說", "opts": ["與其", "即使", "別說"], "py": "Tā hěn ài gānjìng, bié shuō kètīng, jiùshì chuáng dǐxià yě dǎsǎo de gāngānjìngjìng de.", "vi": "Anh ấy rất ưa sạch sẽ, đừng nói phòng khách, ngay cả gầm giường cũng quét dọn sạch bong.", "explain": "Đáp án đúng là <b>別說</b> (bié shuō — <i>đừng nói đến</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 與其 [yǔqí]: thà... (phương án A) (✗ Sai) | (B) 即使 [jíshǐ]: cho dù (✗ Sai) | (C) 別說 [bié shuō]: đừng nói đến (✓ Đúng). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "CONJ"}, {"zh": "美美那麼愛五月天，別說在台灣，就是在日本舉辦演唱會，她也一定會去看。", "blanked": "美美那麼愛五月天，別說在台灣，______在日本舉辦演唱會，她也一定會去看。", "ans": "就是", "opts": ["不如", "就是", "往往"], "py": "Měiměi nàme ài Wǔyuètiān, bié shuō zài Táiwān, jiùshì zài Rìběn jǔbàn yǎnchànghuì, tā yě yídìng huì qù kàn.", "vi": "Mỹ Mỹ thích Ngũ Nguyệt Thiên đến thế, đừng nói ở Đài Loan, ngay cả tổ chức concert ở Nhật cô ấy cũng nhất định đi xem.", "explain": "Đáp án đúng là <b>就是</b> theo chủ điểm ngữ pháp <i>IV. 別說 A，就是 B 也⋯⋯</i> (Đừng nói đến A, ngay cả B cũng...).", "cat": "GRAMMAR"}, {"zh": "他肚子不舒服，別說油膩的菜，醫生說就是白飯也不能吃。", "blanked": "他肚子不舒服，______油膩的菜，醫生說就是白飯也不能吃。", "ans": "別說", "opts": ["就是", "因此", "別說"], "py": "Tā dùzi bù shūfu, bié shuō yóunì de cài, yīshēng shuō jiùshì báifàn yě bù néng chī.", "vi": "Anh ấy đau bụng, đừng nói món dầu mỡ, bác sĩ bảo ngay cả cơm trắng cũng không được ăn.", "explain": "Đáp án đúng là <b>別說</b> (bié shuō — <i>đừng nói đến</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就是 [jiùshì]: ngay cả / chính là (✗ Sai) | (B) 因此 [yīncǐ]: vì vậy (✗ Sai) | (C) 別說 [bié shuō]: đừng nói đến (✓ Đúng). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "CONJ"}, {"zh": "我們部門工作太多，別說平常，就是週末也有很多同事來加班。", "blanked": "我們部門工作太多，別說平常，就是週末也有很多同事來______。", "ans": "加班", "opts": ["加班", "交友", "放學"], "py": "Wǒmen bùmén gōngzuò tài duō, bié shuō píngcháng, jiùshì zhōumò yě yǒu hěnduō tóngshì lái jiābān.", "vi": "Phòng chúng tôi nhiều việc quá, đừng nói ngày thường, ngay cả cuối tuần cũng có nhiều đồng nghiệp đến tăng ca.", "explain": "Đáp án đúng là <b>加班</b> (jiābān — <i>tăng ca</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 加班 [jiābān]: tăng ca (✓ Đúng) | (B) 交友 [jiāoyǒu]: kết bạn (✗ Sai) | (C) 放學 [fàngxué]: tan học (✗ Sai). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "V_ACTION"}, {"zh": "我哥非常小氣，別說請我吃東西，就是把衣服借給我穿也不願意。", "blanked": "我哥非常小氣，______請我吃東西，就是把衣服借給我穿也不願意。", "ans": "別說", "opts": ["別說", "與其", "不如"], "py": "Wǒ gē fēicháng xiǎoqì, bié shuō qǐng wǒ chī dōngxi, jiùshì bǎ yīfu jiè gěi wǒ chuān yě bú yuànyì.", "vi": "Anh trai tôi keo kiệt lắm, đừng nói mời tôi ăn, ngay cả cho tôi mượn quần áo mặc cũng không chịu.", "explain": "Đáp án đúng là <b>別說</b> (bié shuō — <i>đừng nói đến</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 別說 [bié shuō]: đừng nói đến (✓ Đúng) | (B) 與其 [yǔqí]: thà... (phương án A) (✗ Sai) | (C) 不如 [bùrú]: chi bằng... (phương án B) (✗ Sai). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "CONJ"}, {"zh": "我對運動一點興趣都沒有，別說打球，就是散步也覺得累。", "blanked": "我對運動一點______都沒有，別說打球，就是散步也覺得累。", "ans": "興趣", "opts": ["能力", "膽子", "興趣"], "py": "Wǒ duì yùndòng yìdiǎn xìngqù dōu méiyǒu, bié shuō dǎqiú, jiùshì sànbù yě juéde lèi.", "vi": "Tôi chẳng có chút hứng thú nào với thể thao, đừng nói đánh bóng, ngay cả đi dạo cũng thấy mệt.", "explain": "Đáp án đúng là <b>興趣</b> (xìngqù — <i>sở thích</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 能力 [nénglì]: năng lực (✗ Sai) | (B) 膽子 [dǎnzi]: gan, lòng can đảm (✗ Sai) | (C) 興趣 [xìngqù]: sở thích (✓ Đúng). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "N_ABSTRACT"}, {"zh": "我已經沒錢了，別說吃牛肉麵，就是買一瓶水也買不起。", "blanked": "我已經沒錢了，______吃牛肉麵，就是買一瓶水也買不起。", "ans": "別說", "opts": ["但是", "與其", "別說"], "py": "Wǒ yǐjīng méi qián le, bié shuō chī niúròumiàn, jiùshì mǎi yì píng shuǐ yě mǎi bù qǐ.", "vi": "Tôi hết tiền rồi, đừng nói ăn mì bò, ngay cả mua một chai nước cũng chẳng mua nổi.", "explain": "Đáp án đúng là <b>別說</b> (bié shuō — <i>đừng nói đến</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 但是 [dànshì]: nhưng mà (✗ Sai) | (B) 與其 [yǔqí]: thà... (phương án A) (✗ Sai) | (C) 別說 [bié shuō]: đừng nói đến (✓ Đúng). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "CONJ"}, {"zh": "這個問題太難了，別說小孩子，就是大人也不一定懂。", "blanked": "這個問題太難了，別說小孩子，______大人也不一定懂。", "ans": "就是", "opts": ["就是", "不至於", "不如"], "py": "Zhège wèntí tài nán le, bié shuō xiǎoháizi, jiùshì dàrén yě bùyídìng dǒng.", "vi": "Câu hỏi này khó quá, đừng nói trẻ con, ngay cả người lớn cũng chưa chắc hiểu.", "explain": "Đáp án đúng là <b>就是</b> theo chủ điểm ngữ pháp <i>IV. 別說 A，就是 B 也⋯⋯</i> (Đừng nói đến A, ngay cả B cũng...).", "cat": "GRAMMAR"}, {"zh": "美美膽子那麼小，別說自己去旅行，就是晚上一個人在家也不敢。", "blanked": "美美膽子那麼小，______自己去旅行，就是晚上一個人在家也不敢。", "ans": "別說", "opts": ["因此", "別說", "雖然"], "py": "Měiměi dǎnzi nàme xiǎo, bié shuō zìjǐ qù lǚxíng, jiùshì wǎnshàng yí ge rén zài jiā yě bù gǎn.", "vi": "Mỹ Mỹ nhát gan thế, đừng nói tự đi du lịch, ngay cả buổi tối ở nhà một mình cũng không dám.", "explain": "Đáp án đúng là <b>別說</b> (bié shuō — <i>đừng nói đến</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 因此 [yīncǐ]: vì vậy (✗ Sai) | (B) 別說 [bié shuō]: đừng nói đến (✓ Đúng) | (C) 雖然 [suīrán]: tuy rằng (✗ Sai). (Chủ điểm: IV. 別說 A，就是 B 也⋯⋯)", "cat": "CONJ"}]}, {"id": 5, "title": "V. 簡直", "questions": [{"zh": "不敢看恐怖片的男生簡直不是男生！膽子比我還小！", "blanked": "不敢看______的男生簡直不是男生！膽子比我還小！", "ans": "恐怖片", "opts": ["漫畫書", "恐怖片", "愛情片"], "py": "Bù gǎn kàn kǒngbùpiàn de nánshēng jiǎnzhí bú shì nánshēng! Dǎnzi bǐ wǒ hái xiǎo!", "vi": "Con trai không dám xem phim kinh dị thì chẳng khác nào không phải con trai! Gan còn bé hơn cả tôi!", "explain": "Đáp án đúng là <b>恐怖片</b> (kǒngbùpiàn — <i>phim kinh dị</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 漫畫書 [mànhuàshū]: truyện tranh (✗ Sai) | (B) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✓ Đúng) | (C) 愛情片 [àiqíngpiàn]: phim tình cảm (✗ Sai). (Chủ điểm: V. 簡直)", "cat": "N_MEDIA"}, {"zh": "昨天看的那個房子髒得要命，簡直不能住，我決定不租了。", "blanked": "昨天看的那個房子髒得要命，______不能住，我決定不租了。", "ans": "簡直", "opts": ["常常", "往往", "簡直"], "py": "Zuótiān kàn de nàge fángzi zāng de yàomìng, jiǎnzhí bù néng zhù, wǒ juédìng bù zū le.", "vi": "Căn nhà xem hôm qua bẩn kinh khủng, quả thực không thể ở được, tôi quyết định không thuê nữa.", "explain": "Đáp án đúng là <b>簡直</b> (jiǎnzhí — <i>quả thực, chẳng khác nào</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 常常 [chángcháng]: thường xuyên (✗ Sai) | (B) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai) | (C) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✓ Đúng). (Chủ điểm: V. 簡直)", "cat": "ADV"}, {"zh": "他很愛狗，簡直把狗當成自己的孩子一樣照顧。", "blanked": "他很愛狗，______把狗當成自己的孩子一樣照顧。", "ans": "簡直", "opts": ["簡直", "與其", "不至於"], "py": "Tā hěn ài gǒu, jiǎnzhí bǎ gǒu dàngchéng zìjǐ de háizi yíyàng zhàogù.", "vi": "Anh ấy rất yêu chó, cứ như coi chó là con ruột của mình mà chăm sóc vậy.", "explain": "Đáp án đúng là <b>簡直</b> theo chủ điểm ngữ pháp <i>V. 簡直</i> (quả thực, thật là, chẳng khác nào).", "cat": "GRAMMAR"}, {"zh": "在這麼大的地方，沒有車簡直就像沒有腳一樣不方便。", "blanked": "在這麼大的地方，沒有車______就像沒有腳一樣不方便。", "ans": "簡直", "opts": ["簡直", "才", "目前"], "py": "Zài zhème dà de dìfāng, méiyǒu chē jiǎnzhí jiù xiàng méiyǒu jiǎo yíyàng bù fāngbiàn.", "vi": "Ở nơi rộng lớn thế này, không có xe chẳng khác nào không có chân, bất tiện vô cùng.", "explain": "Đáp án đúng là <b>簡直</b> (jiǎnzhí — <i>quả thực, chẳng khác nào</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✓ Đúng) | (B) 才 [cái]: mới (muộn/ít) (✗ Sai) | (C) 目前 [mùqián]: hiện tại (✗ Sai). (Chủ điểm: V. 簡直)", "cat": "ADV"}, {"zh": "大明為了考試，最近每天熬夜看書，簡直快累死了。", "blanked": "大明為了考試，最近每天______看書，簡直快累死了。", "ans": "熬夜", "opts": ["熬夜", "加班", "放學"], "py": "Dàmíng wèile kǎoshì, zuìjìn měitiān áoyè kànshū, jiǎnzhí kuài lèi sǐ le.", "vi": "Đại Minh vì thi cử mà dạo này ngày nào cũng thức khuya đọc sách, quả thực mệt chết đi được.", "explain": "Đáp án đúng là <b>熬夜</b> (áoyè — <i>thức khuya</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 熬夜 [áoyè]: thức khuya (✓ Đúng) | (B) 加班 [jiābān]: tăng ca (✗ Sai) | (C) 放學 [fàngxué]: tan học (✗ Sai). (Chủ điểm: V. 簡直)", "cat": "V_ACTION"}, {"zh": "他又帥，個性又好，簡直就是我理想的男朋友！", "blanked": "他又帥，個性又好，______就是我理想的男朋友！", "ans": "簡直", "opts": ["才", "不至於", "簡直"], "py": "Tā yòu shuài, gèxìng yòu hǎo, jiǎnzhí jiùshì wǒ lǐxiǎng de nánpéngyǒu!", "vi": "Anh ấy vừa đẹp trai tính lại tốt, quả thực đúng là bạn trai lý tưởng của tôi!", "explain": "Đáp án đúng là <b>簡直</b> (jiǎnzhí — <i>quả thực, chẳng khác nào</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 才 [cái]: mới (muộn/ít) (✗ Sai) | (B) 不至於 [bùzhìyú]: không đến nỗi (✗ Sai) | (C) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✓ Đúng). (Chủ điểm: V. 簡直)", "cat": "ADV"}, {"zh": "他動作那麼慢，簡直像一隻烏龜一樣。", "blanked": "他動作那麼慢，______像一隻烏龜一樣。", "ans": "簡直", "opts": ["才", "簡直", "不至於"], "py": "Tā dòngzuò nàme màn, jiǎnzhí xiàng yì zhī wūguī yíyàng.", "vi": "Cậu ấy làm gì cũng chậm rì, chẳng khác nào một con rùa vậy.", "explain": "Đáp án đúng là <b>簡直</b> theo chủ điểm ngữ pháp <i>V. 簡直</i> (quả thực, thật là, chẳng khác nào).", "cat": "GRAMMAR"}, {"zh": "你家這麼大，而且這麼漂亮，簡直像飯店一樣。", "blanked": "你家這麼大，而且這麼漂亮，______像飯店一樣。", "ans": "簡直", "opts": ["常常", "簡直", "就"], "py": "Nǐ jiā zhème dà, érqiě zhème piàoliang, jiǎnzhí xiàng fàndiàn yíyàng.", "vi": "Nhà bạn rộng thế mà lại còn đẹp nữa, trông chẳng khác nào khách sạn vậy.", "explain": "Đáp án đúng là <b>簡直</b> (jiǎnzhí — <i>quả thực, chẳng khác nào</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 常常 [chángcháng]: thường xuyên (✗ Sai) | (B) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✓ Đúng) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai). (Chủ điểm: V. 簡直)", "cat": "ADV"}, {"zh": "這個鳳梨這麼酸，我簡直吃不下去了。", "blanked": "這個鳳梨這麼酸，我______吃不下去了。", "ans": "簡直", "opts": ["不至於", "簡直", "與其"], "py": "Zhège fènglí zhème suān, wǒ jiǎnzhí chī bú xiàqù le.", "vi": "Quả dứa này chua thế, tôi quả thực không nuốt nổi nữa rồi.", "explain": "Đáp án đúng là <b>簡直</b> theo chủ điểm ngữ pháp <i>V. 簡直</i> (quả thực, thật là, chẳng khác nào).", "cat": "GRAMMAR"}, {"zh": "今天風雨這麼大，簡直就像颱風來了一樣。", "blanked": "今天風雨這麼大，______就像颱風來了一樣。", "ans": "簡直", "opts": ["常常", "簡直", "甚至"], "py": "Jīntiān fēngyǔ zhème dà, jiǎnzhí jiù xiàng táifēng lái le yíyàng.", "vi": "Hôm nay mưa gió to thế, chẳng khác nào bão đang đổ bộ vậy.", "explain": "Đáp án đúng là <b>簡直</b> (jiǎnzhí — <i>quả thực, chẳng khác nào</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 常常 [chángcháng]: thường xuyên (✗ Sai) | (B) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✓ Đúng) | (C) 甚至 [shènzhì]: thậm chí (✗ Sai). (Chủ điểm: V. 簡直)", "cat": "ADV"}]}, {"id": 6, "title": "VI. 不至於", "questions": [{"zh": "媽媽的工作不至於那麼忙，但也常需要加班。", "blanked": "媽媽的工作不至於那麼忙，但也常需要______。", "ans": "加班", "opts": ["熬夜", "加班", "上癮"], "py": "Māma de gōngzuò bùzhìyú nàme máng, dàn yě cháng xūyào jiābān.", "vi": "Công việc của mẹ không đến nỗi bận rộn như thế, nhưng cũng thường phải tăng ca.", "explain": "Đáp án đúng là <b>加班</b> (jiābān — <i>tăng ca</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 熬夜 [áoyè]: thức khuya (✗ Sai) | (B) 加班 [jiābān]: tăng ca (✓ Đúng) | (C) 上癮 [shàngyǐn]: nghiện, ghiền (✗ Sai). (Chủ điểm: VI. 不至於)", "cat": "V_ACTION"}, {"zh": "路上車子雖然很多，但還不至於塞車。", "blanked": "路上車子雖然很多，但還______塞車。", "ans": "不至於", "opts": ["甚至", "目前", "不至於"], "py": "Lùshàng chēzi suīrán hěn duō, dàn hái bùzhìyú sāichē.", "vi": "Trên đường xe cộ tuy rất đông, nhưng vẫn chưa đến mức tắc đường.", "explain": "Đáp án đúng là <b>不至於</b> (bùzhìyú — <i>không đến nỗi</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 甚至 [shènzhì]: thậm chí (✗ Sai) | (B) 目前 [mùqián]: hiện tại (✗ Sai) | (C) 不至於 [bùzhìyú]: không đến nỗi (✓ Đúng). (Chủ điểm: VI. 不至於)", "cat": "ADV"}, {"zh": "他條件那麼好，不至於找不到工作吧？", "blanked": "他條件那麼好，______找不到工作吧？", "ans": "不至於", "opts": ["不至於", "簡直", "往往"], "py": "Tā tiáojiàn nàme hǎo, bùzhìyú zhǎo bú dào gōngzuò ba?", "vi": "Điều kiện của anh ấy tốt thế, không đến nỗi không tìm được việc chứ?", "explain": "Đáp án đúng là <b>不至於</b> theo chủ điểm ngữ pháp <i>VI. 不至於</i> (không đến nỗi, không đến mức...).", "cat": "GRAMMAR"}, {"zh": "他個性是不太好，可是不至於害別人。", "blanked": "他個性是不太好，可是______害別人。", "ans": "不至於", "opts": ["簡直", "就", "不至於"], "py": "Tā gèxìng shì bú tài hǎo, kěshì bùzhìyú hài biérén.", "vi": "Tính cách cậu ta đúng là không tốt lắm, nhưng không đến mức làm hại người khác đâu.", "explain": "Đáp án đúng là <b>不至於</b> (bùzhìyú — <i>không đến nỗi</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai) | (B) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai) | (C) 不至於 [bùzhìyú]: không đến nỗi (✓ Đúng). (Chủ điểm: VI. 不至於)", "cat": "ADV"}, {"zh": "雖然我不太喜歡做飯，但還不至於每天都在外面吃。", "blanked": "雖然我不太喜歡做飯，但還______每天都在外面吃。", "ans": "不至於", "opts": ["不至於", "簡直", "往往"], "py": "Suīrán wǒ bú tài xǐhuān zuòfàn, dàn hái bùzhìyú měitiān dōu zài wàimiàn chī.", "vi": "Tuy tôi không thích nấu ăn lắm, nhưng chưa đến nỗi ngày nào cũng ăn ngoài.", "explain": "Đáp án đúng là <b>不至於</b> theo chủ điểm ngữ pháp <i>VI. 不至於</i> (không đến nỗi, không đến mức...).", "cat": "GRAMMAR"}, {"zh": "我們兩個的意見有一點不同，但我還不至於生他的氣。", "blanked": "我們兩個的意見有一點不同，但我還______生他的氣。", "ans": "不至於", "opts": ["簡直", "不至於", "就"], "py": "Wǒmen liǎng ge de yìjiàn yǒu yìdiǎn bùtóng, dàn wǒ hái bùzhìyú shēng tā de qì.", "vi": "Ý kiến của hai đứa có hơi khác nhau một chút, nhưng tôi chưa đến mức giận anh ấy.", "explain": "Đáp án đúng là <b>不至於</b> (bùzhìyú — <i>không đến nỗi</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai) | (B) 不至於 [bùzhìyú]: không đến nỗi (✓ Đúng) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai). (Chủ điểm: VI. 不至於)", "cat": "ADV"}, {"zh": "小華膽子雖然小，但還不至於晚上不敢一個人在家吧！", "blanked": "小華______雖然小，但還不至於晚上不敢一個人在家吧！", "ans": "膽子", "opts": ["膽子", "心理", "陷阱"], "py": "Xiǎohuá dǎnzi suīrán xiǎo, dàn hái bùzhìyú wǎnshàng bù gǎn yí ge rén zài jiā ba!", "vi": "Tiểu Hoa tuy nhát gan, nhưng chắc không đến nỗi buổi tối không dám ở nhà một mình đâu!", "explain": "Đáp án đúng là <b>膽子</b> (dǎnzi — <i>gan, lòng can đảm</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 膽子 [dǎnzi]: gan, lòng can đảm (✓ Đúng) | (B) 心理 [xīnlǐ]: tâm lý (✗ Sai) | (C) 陷阱 [xiànjǐng]: cạm bẫy (✗ Sai). (Chủ điểm: VI. 不至於)", "cat": "N_ABSTRACT"}, {"zh": "我是沒什麼錢，可是不至於連一頓飯都吃不起。", "blanked": "我是沒什麼錢，可是______連一頓飯都吃不起。", "ans": "不至於", "opts": ["不至於", "才", "目前"], "py": "Wǒ shì méi shénme qián, kěshì bùzhìyú lián yí dùn fàn dōu chī bù qǐ.", "vi": "Tôi đúng là không có nhiều tiền, nhưng không đến nỗi đến một bữa cơm cũng không ăn nổi.", "explain": "Đáp án đúng là <b>不至於</b> (bùzhìyú — <i>không đến nỗi</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 不至於 [bùzhìyú]: không đến nỗi (✓ Đúng) | (B) 才 [cái]: mới (muộn/ít) (✗ Sai) | (C) 目前 [mùqián]: hiện tại (✗ Sai). (Chủ điểm: VI. 不至於)", "cat": "ADV"}, {"zh": "她最近身體沒有以前好了，但還不至於不能工作。", "blanked": "她最近身體沒有______好了，但還不至於不能工作。", "ans": "以前", "opts": ["時", "以前", "後"], "py": "Tā zuìjìn shēntǐ méiyǒu yǐqián hǎo le, dàn hái bùzhìyú bù néng gōngzuò.", "vi": "Dạo này sức khỏe cô ấy không tốt bằng trước, nhưng chưa đến mức không làm việc được.", "explain": "Đáp án đúng là <b>以前</b> (yǐqián — <i>trước đây</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 時 [shí]: khi, lúc (trang trọng) (✗ Sai) | (B) 以前 [yǐqián]: trước đây (✓ Đúng) | (C) 後 [hòu]: sau khi (trang trọng) (✗ Sai). (Chủ điểm: VI. 不至於)", "cat": "TIME_CONN"}, {"zh": "雖然我現在工作很辛苦，不過還不至於放棄我的理想。", "blanked": "雖然我現在工作很辛苦，不過還______放棄我的理想。", "ans": "不至於", "opts": ["就", "目前", "不至於"], "py": "Suīrán wǒ xiànzài gōngzuò hěn xīnkǔ, búguò hái bùzhìyú fàngqì wǒ de lǐxiǎng.", "vi": "Tuy hiện tại công việc rất vất vả, nhưng vẫn chưa đến nỗi phải từ bỏ lý tưởng của mình.", "explain": "Đáp án đúng là <b>不至於</b> (bùzhìyú — <i>không đến nỗi</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai) | (B) 目前 [mùqián]: hiện tại (✗ Sai) | (C) 不至於 [bùzhìyú]: không đến nỗi (✓ Đúng). (Chủ điểm: VI. 不至於)", "cat": "ADV"}]}, {"id": 7, "title": "VII. 往往 (và phân biệt với 常常)", "questions": [{"zh": "在她心情不好時，網友們往往會給她加油打氣。", "blanked": "在她心情不好時，網友們往往會給她加油______。", "ans": "打氣", "opts": ["轉換", "打氣", "就讀"], "py": "Zài tā xīnqíng bù hǎo shí, wǎngyǒumen wǎngwǎng huì gěi tā jiāyóu dǎqì.", "vi": "Khi tâm trạng cô ấy không tốt, các bạn mạng thường sẽ cổ vũ động viên cô ấy.", "explain": "Đáp án đúng là <b>打氣</b> (dǎqì — <i>cổ vũ</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 轉換 [zhuǎnhuàn]: chuyển đổi (✗ Sai) | (B) 打氣 [dǎqì]: cổ vũ (✓ Đúng) | (C) 就讀 [jiùdú]: theo học (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "V_MENTAL"}, {"zh": "我緊張的時候，往往會說不出話來。", "blanked": "我緊張的時候，______會說不出話來。", "ans": "往往", "opts": ["往往", "常常", "就"], "py": "Wǒ jǐnzhāng de shíhòu, wǎngwǎng huì shuō bù chū huà lái.", "vi": "Lúc tôi căng thẳng, thường hay không nói nên lời.", "explain": "Đáp án đúng là <b>往往</b> (wǎngwǎng — <i>thường thường (theo quy luật)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✓ Đúng) | (B) 常常 [chángcháng]: thường xuyên (✗ Sai) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "ADV"}, {"zh": "跟能力比自己好的人一起工作，往往會有壓力。", "blanked": "跟能力比自己好的人一起工作，往往會有______。", "ans": "壓力", "opts": ["心理", "壓力", "部門"], "py": "Gēn nénglì bǐ zìjǐ hǎo de rén yìqǐ gōngzuò, wǎngwǎng huì yǒu yālì.", "vi": "Làm việc cùng người có năng lực giỏi hơn mình thường sẽ có áp lực.", "explain": "Đáp án đúng là <b>壓力</b> (yālì — <i>áp lực</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 心理 [xīnlǐ]: tâm lý (✗ Sai) | (B) 壓力 [yālì]: áp lực (✓ Đúng) | (C) 部門 [bùmén]: bộ phận, phòng ban (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "N_ABSTRACT"}, {"zh": "對別人說出「對不起」往往是最難的一件事。", "blanked": "對別人說出「對不起」______是最難的一件事。", "ans": "往往", "opts": ["就", "往往", "甚至"], "py": "Duì biérén shuōchū 'duìbuqǐ' wǎngwǎng shì zuì nán de yí jiàn shì.", "vi": "Nói lời 'xin lỗi' với người khác thường là việc khó khăn nhất.", "explain": "Đáp án đúng là <b>往往</b> (wǎngwǎng — <i>thường thường (theo quy luật)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai) | (B) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✓ Đúng) | (C) 甚至 [shènzhì]: thậm chí (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "ADV"}, {"zh": "每年的新年，我父母往往會帶我們回老家跟親戚拜年。", "blanked": "每年的新年，我父母往往會帶我們回老家跟______拜年。", "ans": "親戚", "opts": ["親戚", "網友", "陌生人"], "py": "Měinián de xīnnián, wǒ fùmǔ wǎngwǎng huì dài wǒmen huí lǎojiā gēn qīnqī bàinián.", "vi": "Mỗi dịp năm mới, bố mẹ tôi thường đưa chúng tôi về quê chúc Tết họ hàng.", "explain": "Đáp án đúng là <b>親戚</b> (qīnqī — <i>họ hàng</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 親戚 [qīnqī]: họ hàng (✓ Đúng) | (B) 網友 [wǎngyǒu]: bạn mạng (✗ Sai) | (C) 陌生人 [mòshēngrén]: người lạ (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "N_PERSON"}, {"zh": "快樂的時候如果不小心一點，往往就會有倒楣的事發生。", "blanked": "快樂的時候如果不小心一點，______就會有倒楣的事發生。", "ans": "往往", "opts": ["不至於", "往往", "簡直"], "py": "Kuàilè de shíhòu rúguǒ bù xiǎoxīn yìdiǎn, wǎngwǎng jiù huì yǒu dǎoméi de shì fāshēng.", "vi": "Lúc vui vẻ nếu không cẩn thận một chút, thường sẽ có chuyện xui xẻo xảy ra.", "explain": "Đáp án đúng là <b>往往</b> (wǎngwǎng — <i>thường thường (theo quy luật)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 不至於 [bùzhìyú]: không đến nỗi (✗ Sai) | (B) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✓ Đúng) | (C) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "ADV"}, {"zh": "我看恐怖片以後，往往會害怕得睡不著覺。", "blanked": "我看恐怖片______，往往會害怕得睡不著覺。", "ans": "以後", "opts": ["以後", "時", "後"], "py": "Wǒ kàn kǒngbùpiàn yǐhòu, wǎngwǎng huì hàipà de shuì bù zháo jiào.", "vi": "Sau khi xem phim kinh dị, tôi thường sợ đến mức không ngủ được.", "explain": "Đáp án đúng là <b>以後</b> (yǐhòu — <i>sau này</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 以後 [yǐhòu]: sau này (✓ Đúng) | (B) 時 [shí]: khi, lúc (trang trọng) (✗ Sai) | (C) 後 [hòu]: sau khi (trang trọng) (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "TIME_CONN"}, {"zh": "年紀大了以後，往往有記性變差的情形。", "blanked": "年紀大了以後，______有記性變差的情形。", "ans": "往往", "opts": ["才", "簡直", "往往"], "py": "Niánjì dà le yǐhòu, wǎngwǎng yǒu jìxìng biàn chà de qíngxíng.", "vi": "Sau khi có tuổi rồi, thường hay có tình trạng trí nhớ kém đi.", "explain": "Đáp án đúng là <b>往往</b> (wǎngwǎng — <i>thường thường (theo quy luật)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 才 [cái]: mới (muộn/ít) (✗ Sai) | (B) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai) | (C) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✓ Đúng). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "ADV"}, {"zh": "父母早出晚歸，往往會讓孩子覺得很寂寞。", "blanked": "父母早出晚歸，往往會讓孩子覺得很______。", "ans": "寂寞", "opts": ["危險", "溫暖", "寂寞"], "py": "Fùmǔ zǎochū wǎnguī, wǎngwǎng huì ràng háizi juéde hěn jímò.", "vi": "Bố mẹ đi sớm về muộn thường sẽ khiến con cái cảm thấy rất cô đơn.", "explain": "Đáp án đúng là <b>寂寞</b> (jímò — <i>cô đơn</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 危險 [wēixiǎn]: nguy hiểm (✗ Sai) | (B) 溫暖 [wēnnuǎn]: ấm áp (✗ Sai) | (C) 寂寞 [jímò]: cô đơn (✓ Đúng). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "VS_ADJ"}, {"zh": "大城市往往有房價太高、交通太擠的問題。", "blanked": "大城市______有房價太高、交通太擠的問題。", "ans": "往往", "opts": ["才", "往往", "簡直"], "py": "Dà chéngshì wǎngwǎng yǒu fángjià tài gāo, jiāotōng tài jǐ de wèntí.", "vi": "Các thành phố lớn thường hay có vấn đề giá nhà quá cao và giao thông quá đông đúc.", "explain": "Đáp án đúng là <b>往往</b> (wǎngwǎng — <i>thường thường (theo quy luật)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 才 [cái]: mới (muộn/ít) (✗ Sai) | (B) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✓ Đúng) | (C) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai). (Chủ điểm: VII. 往往 (và phân biệt với 常常))", "cat": "ADV"}]}, {"id": 8, "title": "VIII. V 著玩", "questions": [{"zh": "有的事說著玩就好，不要太認真。", "blanked": "有的事______就好，不要太認真。", "ans": "說著玩", "opts": ["說著玩", "認真說", "說完"], "py": "Yǒude shì shuōzhe wán jiù hǎo, búyào tài rènzhēn.", "vi": "Có những chuyện nói đùa cho vui thôi, đừng quá nghiêm túc.", "explain": "Đáp án đúng là <b>說著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}, {"zh": "我上線聊天只是聊著玩的，不會約網友出來玩的。", "blanked": "我上線聊天只是聊著玩的，不會約______出來玩的。", "ans": "網友", "opts": ["網友", "老闆", "親戚"], "py": "Wǒ shàngxiàn liáotiān zhǐshì liáozhe wán de, bú huì yuē wǎngyǒu chūlái wán de.", "vi": "Tôi lên mạng trò chuyện chỉ là tán gẫu cho vui thôi, không hẹn bạn mạng ra ngoài chơi đâu.", "explain": "Đáp án đúng là <b>網友</b> (wǎngyǒu — <i>bạn mạng</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 網友 [wǎngyǒu]: bạn mạng (✓ Đúng) | (B) 老闆 [lǎobǎn]: ông chủ, sếp (✗ Sai) | (C) 親戚 [qīnqī]: họ hàng (✗ Sai). (Chủ điểm: VIII. V 著玩)", "cat": "N_PERSON"}, {"zh": "叔叔說他這次出來選舉是認真的，不是選著玩的。", "blanked": "叔叔說他這次出來選舉是認真的，不是______的。", "ans": "選著玩", "opts": ["選著玩", "選好了", "選上"], "py": "Shūshu shuō tā zhè cì chūlái xuǎnjǔ shì rènzhēn de, bú shì xuǎnzhe wán de.", "vi": "Chú bảo lần này chú ra tranh cử là nghiêm túc, không phải tranh cử cho vui đâu.", "explain": "Đáp án đúng là <b>選著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}, {"zh": "我也不是對歷史特別有興趣，就看著玩的。", "blanked": "我也不是對歷史特別有______，就看著玩的。", "ans": "興趣", "opts": ["感情", "興趣", "壓力"], "py": "Wǒ yě bú shì duì lìshǐ tèbié yǒu xìngqù, jiù kànzhe wán de.", "vi": "Tôi cũng không hẳn quá hứng thú với lịch sử, chỉ đọc cho vui thôi.", "explain": "Đáp án đúng là <b>興趣</b> (xìngqù — <i>sở thích</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 感情 [gǎnqíng]: tình cảm (✗ Sai) | (B) 興趣 [xìngqù]: sở thích (✓ Đúng) | (C) 壓力 [yālì]: áp lực (✗ Sai). (Chủ điểm: VIII. V 著玩)", "cat": "N_ABSTRACT"}, {"zh": "我書法只是寫著玩的，沒辦法參加比賽啦。", "blanked": "我書法只是______的，沒辦法參加比賽啦。", "ans": "寫著玩", "opts": ["寫著玩", "寫完", "寫錯"], "py": "Wǒ shūfǎ zhǐshì xiězhe wán de, méi bànfǎ cānjiā bǐsài la.", "vi": "Thư pháp tôi chỉ viết cho vui thôi, không thể đi thi đấu được đâu.", "explain": "Đáp án đúng là <b>寫著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}, {"zh": "我學太極拳只是學著玩的，並不想當太極拳老師。", "blanked": "我學太極拳只是______的，並不想當太極拳老師。", "ans": "學著玩", "opts": ["學著玩", "學完", "學會"], "py": "Wǒ xué tàijíquán zhǐshì xuézhe wán de, bìng bù xiǎng dāng tàijíquán lǎoshī.", "vi": "Tôi học Thái Cực Quyền chỉ là học cho vui thôi, chẳng muốn làm thầy dạy đâu.", "explain": "Đáp án đúng là <b>學著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}, {"zh": "我每天去百貨公司只是逛著玩的，沒有那麼多東西要買。", "blanked": "我每天去______只是逛著玩的，沒有那麼多東西要買。", "ans": "百貨公司", "opts": ["電影院", "百貨公司", "辦公室"], "py": "Wǒ měitiān qù bǎihuò gōngsī zhǐshì guàngzhe wán de, méiyǒu nàme duō dōngxi yào mǎi.", "vi": "Ngày nào tôi cũng đi trung tâm thương mại chỉ là dạo chơi cho vui thôi, không có nhiều đồ cần mua thế đâu.", "explain": "Đáp án đúng là <b>百貨公司</b> (bǎihuò gōngsī — <i>trung tâm thương mại</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 電影院 [diànyǐngyuàn]: rạp chiếu phim (✗ Sai) | (B) 百貨公司 [bǎihuò gōngsī]: trung tâm thương mại (✓ Đúng) | (C) 辦公室 [bàngōngshì]: văn phòng (✗ Sai). (Chủ điểm: VIII. V 著玩)", "cat": "N_PLACE"}, {"zh": "我做蛋糕只是做著玩的，並不是想開蛋糕店。", "blanked": "我做蛋糕只是______的，並不是想開蛋糕店。", "ans": "做著玩", "opts": ["做好", "賣著玩", "做著玩"], "py": "Wǒ zuò dàngāo zhǐshì zuòzhe wán de, bìng bú shì xiǎng kāi dàngāodiàn.", "vi": "Tôi làm bánh ngọt chỉ là làm cho vui thôi, không phải muốn mở tiệm bánh đâu.", "explain": "Đáp án đúng là <b>做著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}, {"zh": "我家種的辣椒只是種著玩的，家人並不常吃辣。", "blanked": "我家種的辣椒只是______的，家人並不常吃辣。", "ans": "種著玩", "opts": ["種著玩", "吃著玩", "種完"], "py": "Wǒ jiā zhòng de làjiāo zhǐshì zhòngzhe wán de, jiārén bìng bù cháng chī là.", "vi": "Ớt nhà tôi trồng chỉ là trồng cho vui thôi, người nhà không hay ăn cay đâu.", "explain": "Đáp án đúng là <b>種著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}, {"zh": "王先生參加日文考試只是考著玩的，並不是想移民到日本。", "blanked": "王先生參加日文考試只是______的，並不是想移民到日本。", "ans": "考著玩", "opts": ["考完", "考上", "考著玩"], "py": "Wáng xiānsheng cānjiā Rìwén kǎoshì zhǐshì kǎozhe wán de, bìng bú shì xiǎng yímín dào Rìběn.", "vi": "Ông Vương thi tiếng Nhật chỉ là thi cho vui thôi, không phải muốn di dân sang Nhật đâu.", "explain": "Đáp án đúng là <b>考著玩</b> theo chủ điểm ngữ pháp <i>VIII. V 著玩</i> (làm gì đó cho vui (không nghiêm túc)).", "cat": "GRAMMAR"}]}, {"id": 9, "title": "IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1)", "questions": [{"zh": "在網路世界裡，即使做錯了，也不會有人責備你。", "blanked": "在______裡，即使做錯了，也不會有人責備你。", "ans": "網路世界", "opts": ["辦公室", "網路世界", "電影院"], "py": "Zài wǎnglù shìjiè lǐ, jíshǐ zuò cuò le, yě bú huì yǒurén zébèi nǐ.", "vi": "Trong thế giới mạng, cho dù có làm sai thì cũng chẳng có ai trách mắng bạn.", "explain": "Đáp án đúng là <b>網路世界</b> (wǎnglù shìjiè — <i>thế giới mạng</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 辦公室 [bàngōngshì]: văn phòng (✗ Sai) | (B) 網路世界 [wǎnglù shìjiè]: thế giới mạng (✓ Đúng) | (C) 電影院 [diànyǐngyuàn]: rạp chiếu phim (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "N_PLACE"}, {"zh": "即使工作很忙，媽媽每天晚上也還是會打電話關心我。", "blanked": "______工作很忙，媽媽每天晚上也還是會打電話關心我。", "ans": "即使", "opts": ["與其", "就是", "即使"], "py": "Jíshǐ gōngzuò hěn máng, māma měitiān wǎnshàng yě háishì huì dǎ diànhuà guānxīn wǒ.", "vi": "Cho dù công việc rất bận, tối nào mẹ cũng vẫn gọi điện hỏi thăm tôi.", "explain": "Đáp án đúng là <b>即使</b> (jíshǐ — <i>cho dù</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 與其 [yǔqí]: thà... (phương án A) (✗ Sai) | (B) 就是 [jiùshì]: ngay cả / chính là (✗ Sai) | (C) 即使 [jíshǐ]: cho dù (✓ Đúng). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "CONJ"}, {"zh": "這部恐怖片即使看過兩次了，我還是覺得很刺激。", "blanked": "這部______即使看過兩次了，我還是覺得很刺激。", "ans": "恐怖片", "opts": ["恐怖片", "漫畫書", "連續劇"], "py": "Zhè bù kǒngbùpiàn jíshǐ kànguò liǎng cì le, wǒ háishì juéde hěn cìjī.", "vi": "Bộ phim kinh dị này cho dù đã xem hai lần rồi, tôi vẫn thấy rất kích thích.", "explain": "Đáp án đúng là <b>恐怖片</b> (kǒngbùpiàn — <i>phim kinh dị</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 恐怖片 [kǒngbùpiàn]: phim kinh dị (✓ Đúng) | (B) 漫畫書 [mànhuàshū]: truyện tranh (✗ Sai) | (C) 連續劇 [liánxùjù]: phim truyền hình dài tập (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "N_MEDIA"}, {"zh": "即使外面下著大雨，他也要騎車去公司加班。", "blanked": "______外面下著大雨，他也要騎車去公司加班。", "ans": "即使", "opts": ["但是", "即使", "雖然"], "py": "Jíshǐ wàimiàn xiàzhe dàyǔ, tā yě yào qíchē qù gōngsī jiābān.", "vi": "Cho dù bên ngoài trời đang mưa to, anh ấy vẫn phải đi xe đến công ty tăng ca.", "explain": "Đáp án đúng là <b>即使</b> (jíshǐ — <i>cho dù</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 但是 [dànshì]: nhưng mà (✗ Sai) | (B) 即使 [jíshǐ]: cho dù (✓ Đúng) | (C) 雖然 [suīrán]: tuy rằng (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "CONJ"}, {"zh": "即使在網路上聊得很開心，也不要輕易相信陌生人。", "blanked": "即使在網路上聊得很開心，也不要輕易相信______。", "ans": "陌生人", "opts": ["陌生人", "上班族", "同事"], "py": "Jíshǐ zài wǎnglù shàng liáo de hěn kāixīn, yě búyào qīngyì xiāngxìn mòshēngrén.", "vi": "Cho dù trên mạng nói chuyện rất vui vẻ, cũng đừng dễ dàng tin tưởng người lạ.", "explain": "Đáp án đúng là <b>陌生人</b> (mòshēngrén — <i>người lạ</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 陌生人 [mòshēngrén]: người lạ (✓ Đúng) | (B) 上班族 [shàngbānzú]: dân văn phòng (✗ Sai) | (C) 同事 [tóngshì]: đồng nghiệp (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "N_PERSON"}, {"zh": "小玲即使回到冷清的家，有網友陪伴也不覺得寂寞。", "blanked": "小玲______回到冷清的家，有網友陪伴也不覺得寂寞。", "ans": "即使", "opts": ["別說", "即使", "因此"], "py": "Xiǎolíng jíshǐ huídào lěngqīng de jiā, yǒu wǎngyǒu péibàn yě bù juéde jímò.", "vi": "Tiểu Linh cho dù trở về ngôi nhà vắng vẻ, có bạn mạng bầu bạn cũng không thấy cô đơn.", "explain": "Đáp án đúng là <b>即使</b> (jíshǐ — <i>cho dù</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 別說 [bié shuō]: đừng nói đến (✗ Sai) | (B) 即使 [jíshǐ]: cho dù (✓ Đúng) | (C) 因此 [yīncǐ]: vì vậy (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "CONJ"}, {"zh": "這家餐廳即使價格比較貴，週末也總是客滿。", "blanked": "這家餐廳______價格比較貴，週末也總是客滿。", "ans": "即使", "opts": ["簡直", "即使", "與其"], "py": "Zhè jiā cāntīng jíshǐ jiàgé bǐjiào guì, zhōumò yě zǒngshì kèmǎn.", "vi": "Nhà hàng này cho dù giá hơi đắt, cuối tuần vẫn luôn kín bàn.", "explain": "Đáp án đúng là <b>即使</b> theo chủ điểm ngữ pháp <i>IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1)</i> (cho dù... cũng... / ngay cả khi... cũng...).", "cat": "GRAMMAR"}, {"zh": "即使失敗了很多次，只要懂得保護自己就能再站起來。", "blanked": "______失敗了很多次，只要懂得保護自己就能再站起來。", "ans": "即使", "opts": ["但是", "就是", "即使"], "py": "Jíshǐ shībài le hěnduō cì, zhǐyào dǒngde bǎohù zìjǐ jiù néng zài zhàn qǐlái.", "vi": "Cho dù thất bại nhiều lần, chỉ cần biết cách tự bảo vệ mình là có thể đứng dậy lại.", "explain": "Đáp án đúng là <b>即使</b> (jíshǐ — <i>cho dù</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 但是 [dànshì]: nhưng mà (✗ Sai) | (B) 就是 [jiùshì]: ngay cả / chính là (✗ Sai) | (C) 即使 [jíshǐ]: cho dù (✓ Đúng). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "CONJ"}, {"zh": "即使沒有見過面，好網友也會在你需要時給你打氣。", "blanked": "即使沒有見過面，好______也會在你需要時給你打氣。", "ans": "網友", "opts": ["網友", "高中生", "同事"], "py": "Jíshǐ méiyǒu jiànguò miàn, hǎo wǎngyǒu yě huì zài nǐ xūyào shí gěi nǐ dǎqì.", "vi": "Cho dù chưa từng gặp mặt, bạn mạng tốt cũng sẽ cổ vũ bạn khi bạn cần.", "explain": "Đáp án đúng là <b>網友</b> (wǎngyǒu — <i>bạn mạng</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 網友 [wǎngyǒu]: bạn mạng (✓ Đúng) | (B) 高中生 [gāozhōngshēng]: học sinh cấp ba (✗ Sai) | (C) 同事 [tóngshì]: đồng nghiệp (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "N_PERSON"}, {"zh": "即使學校裡的競爭很大，我們也不能掉進網路陷阱裡。", "blanked": "______學校裡的競爭很大，我們也不能掉進網路陷阱裡。", "ans": "即使", "opts": ["即使", "不如", "與其"], "py": "Jíshǐ xuéxiào lǐ de jìngzhēng hěn dà, wǒmen yě bù néng diàojìn wǎnglù xiànjǐng lǐ.", "vi": "Cho dù sự cạnh tranh ở trường rất lớn, chúng ta cũng không thể sa vào cạm bẫy mạng.", "explain": "Đáp án đúng là <b>即使</b> (jíshǐ — <i>cho dù</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 即使 [jíshǐ]: cho dù (✓ Đúng) | (B) 不如 [bùrú]: chi bằng... (phương án B) (✗ Sai) | (C) 與其 [yǔqí]: thà... (phương án A) (✗ Sai). (Chủ điểm: IX. 即使⋯⋯也⋯⋯ (Mở rộng trọng tâm Bài 1))", "cat": "CONJ"}]}, {"id": 10, "title": "X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh)", "questions": [{"zh": "不晚啊，現在才八點半而已，還早得很呢。", "blanked": "不晚啊，現在______八點半而已，還早得很呢。", "ans": "才", "opts": ["都", "才", "就"], "py": "Bù wǎn a, xiànzài cái bā diǎn bàn éryǐ, hái zǎo de hěn ne.", "vi": "Không muộn đâu, giờ mới tám rưỡi thôi mà, còn sớm chán.", "explain": "Đáp án đúng là <b>才</b> theo chủ điểm ngữ pháp <i>X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh)</i> (mới... (chậm/muộn/ít) đối lập với đã... (sớm/nhanh)).", "cat": "GRAMMAR"}, {"zh": "平常我都九點多才下班，有時候甚至工作到十點多。", "blanked": "平常我都九點多______下班，有時候甚至工作到十點多。", "ans": "才", "opts": ["就", "目前", "才"], "py": "Píngcháng wǒ dōu jiǔ diǎn duō cái xiàbān, yǒushíhòu shènzhì gōngzuò dào shí diǎn duō.", "vi": "Bình thường hơn 9 giờ tôi mới tan làm, có lúc thậm chí làm đến hơn 10 giờ.", "explain": "Đáp án đúng là <b>才</b> (cái — <i>mới (muộn/ít)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai) | (B) 目前 [mùqián]: hiện tại (✗ Sai) | (C) 才 [cái]: mới (muộn/ít) (✓ Đúng). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "ADV"}, {"zh": "你才三十二歲就已經是業務經理了，工作能力一定很強。", "blanked": "你才三十二歲就已經是業務經理了，工作______一定很強。", "ans": "能力", "opts": ["能力", "心理", "興趣"], "py": "Nǐ cái sānshí'èr suì jiù yǐjīng shì yèwù jīnglǐ le, gōngzuò nénglì yídìng hěn qiáng.", "vi": "Bạn mới 32 tuổi mà đã là trưởng phòng kinh doanh rồi, năng lực chắc chắn rất mạnh.", "explain": "Đáp án đúng là <b>能力</b> (nénglì — <i>năng lực</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 能力 [nénglì]: năng lực (✓ Đúng) | (B) 心理 [xīnlǐ]: tâm lý (✗ Sai) | (C) 興趣 [xìngqù]: sở thích (✗ Sai). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "N_ABSTRACT"}, {"zh": "我大學畢業才兩年，經驗還不夠，所以常得加班。", "blanked": "我大學畢業______兩年，經驗還不夠，所以常得加班。", "ans": "才", "opts": ["簡直", "才", "甚至"], "py": "Wǒ dàxué bìyè cái liǎng nián, jīngyàn hái bú gòu, suǒyǐ cháng děi jiābān.", "vi": "Tôi mới tốt nghiệp đại học có hai năm, kinh nghiệm chưa đủ nên thường phải tăng ca.", "explain": "Đáp án đúng là <b>才</b> (cái — <i>mới (muộn/ít)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 簡直 [jiǎnzhí]: quả thực, chẳng khác nào (✗ Sai) | (B) 才 [cái]: mới (muộn/ít) (✓ Đúng) | (C) 甚至 [shènzhì]: thậm chí (✗ Sai). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "ADV"}, {"zh": "聽說今天有特別活動，所以我早上六點就起床了。", "blanked": "聽說今天有特別活動，所以我早上六點______起床了。", "ans": "就", "opts": ["再", "就", "才"], "py": "Tīngshuō jīntiān yǒu tèbié huódòng, suǒyǐ wǒ zǎoshàng liù diǎn jiù qǐchuáng le.", "vi": "Nghe nói hôm nay có hoạt động đặc biệt nên 6 giờ sáng tôi đã dậy rồi.", "explain": "Đáp án đúng là <b>就</b> theo chủ điểm ngữ pháp <i>X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh)</i> (mới... (chậm/muộn/ít) đối lập với đã... (sớm/nhanh)).", "cat": "GRAMMAR"}, {"zh": "昨天的電影八點開始，他八點半才到電影院。", "blanked": "昨天的電影八點開始，他八點半______到電影院。", "ans": "才", "opts": ["甚至", "才", "就"], "py": "Zuótiān de diànyǐng bā diǎn kāishǐ, tā bā diǎn bàn cái dào diànyǐngyuàn.", "vi": "Phim hôm qua 8 giờ bắt đầu, 8 rưỡi anh ấy mới đến rạp.", "explain": "Đáp án đúng là <b>才</b> (cái — <i>mới (muộn/ít)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 甚至 [shènzhì]: thậm chí (✗ Sai) | (B) 才 [cái]: mới (muộn/ít) (✓ Đúng) | (C) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "ADV"}, {"zh": "爸爸每天早出晚歸，常常晚上十一點才回到家。", "blanked": "爸爸每天______，常常晚上十一點才回到家。", "ans": "早出晚歸", "opts": ["早出晚歸", "大膽", "小氣"], "py": "Bàba měitiān zǎochū wǎnguī, chángcháng wǎnshàng shíyī diǎn cái huídào jiā.", "vi": "Bố ngày nào cũng đi sớm về muộn, thường 11 giờ tối mới về đến nhà.", "explain": "Đáp án đúng là <b>早出晚歸</b> (zǎochū wǎnguī — <i>đi sớm về muộn</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 早出晚歸 [zǎochū wǎnguī]: đi sớm về muộn (✓ Đúng) | (B) 大膽 [dàdǎn]: mạnh dạn (✗ Sai) | (C) 小氣 [xiǎoqì]: keo kiệt (✗ Sai). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "VS_ADJ"}, {"zh": "這部恐怖片才開始五分鐘，妹妹就被嚇哭了。", "blanked": "這部恐怖片______開始五分鐘，妹妹就被嚇哭了。", "ans": "才", "opts": ["常常", "就", "才"], "py": "Zhè bù kǒngbùpiàn cái kāishǐ wǔ fēnzhōng, mèimei jiù bèi xià kū le.", "vi": "Bộ phim kinh dị này mới bắt đầu 5 phút mà em gái đã bị dọa khóc rồi.", "explain": "Đáp án đúng là <b>才</b> (cái — <i>mới (muộn/ít)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 常常 [chángcháng]: thường xuyên (✗ Sai) | (B) 就 [jiù]: đã / liền / lại (sớm/ngoại lệ) (✗ Sai) | (C) 才 [cái]: mới (muộn/ít) (✓ Đúng). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "ADV"}, {"zh": "這家明星高中很難考，他每天讀書讀到半夜才睡覺。", "blanked": "這家______很難考，他每天讀書讀到半夜才睡覺。", "ans": "明星高中", "opts": ["辦公室", "室內設計", "明星高中"], "py": "Zhè jiā míngxīng gāozhōng hěn nán kǎo, tā měitiān dúshū dú dào bànyè cái shuìjiào.", "vi": "Trường cấp ba danh tiếng này rất khó thi, ngày nào cậu ấy cũng học đến nửa đêm mới ngủ.", "explain": "Đáp án đúng là <b>明星高中</b> (míngxīng gāozhōng — <i>trường THPT danh tiếng</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 辦公室 [bàngōngshì]: văn phòng (✗ Sai) | (B) 室內設計 [shìnèi shèjì]: thiết kế nội thất (✗ Sai) | (C) 明星高中 [míngxīng gāozhōng]: trường THPT danh tiếng (✓ Đúng). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "N_PLACE"}, {"zh": "懂得保護自己，才不會掉進危險的網路陷阱裡。", "blanked": "懂得保護自己，______不會掉進危險的網路陷阱裡。", "ans": "才", "opts": ["才", "目前", "往往"], "py": "Dǒngde bǎohù zìjǐ, cái bú huì diàojìn wēixiǎn de wǎnglù xiànjǐng lǐ.", "vi": "Biết cách tự bảo vệ mình thì mới không rơi vào cái bẫy mạng nguy hiểm.", "explain": "Đáp án đúng là <b>才</b> (cái — <i>mới (muộn/ít)</i>) vì phù hợp nhất với ngữ cảnh và cấu trúc câu. Phân tích các lựa chọn: (A) 才 [cái]: mới (muộn/ít) (✓ Đúng) | (B) 目前 [mùqián]: hiện tại (✗ Sai) | (C) 往往 [wǎngwǎng]: thường thường (theo quy luật) (✗ Sai). (Chủ điểm: X. 才 vs. 就 (nhấn mạnh thời gian muộn / ít vs. sớm / nhanh))", "cat": "ADV"}]}];
+        const mimiPraises = ["Ting ting! Xuất sắc quá em ơi, chị Mimi thả tim rần rần cho em nè! 💖", "Chuẩn không cần chỉnh! Em làm bài B2 mượt mà như người Đài Loan bản xứ luôn đó!", "Chị Mimi vỗ tay rào rào! Ngữ pháp Quyển 4 Bài 1 trình độ B2 này không làm khó được em rồi!", "Quá đỉnh! Một trái tim lấp lánh dành tặng cho sự thông minh của em! ✨", "Tuyệt vời ông mặt trời! Em nắm chắc cấu trúc '與其...不如 / 別說...就是...也 / 簡直 / 不至於 / 往往 / V著玩' rồi đấy!", "Chị Mimi tự hào về em quá! Tiếp tục giữ vững phong độ B2 đỉnh cao này nhé!", "Đúng 100%! Não bộ ngôn ngữ của em đang hoạt động siêu tốc độ luôn!", "Giỏi quá đi mất! Chị Mimi gửi ngàn nụ hôn gió và tim hồng cho em nè! 💕", "Không sai một chữ nào! Em học tập trung và tiến bộ lên B2 nhanh thật sự!", "BINGO! Câu trả lời hoàn hảo đến từng chi tiết luôn em ơi!"];
+        const mimiEncouragements = ["Tè tè! Suýt chút nữa là đúng rồi em ơi, chị Mimi ở đây cổ vũ em thử lại nè!", "Không sao đâu em! Sai một chút giúp mình nhớ lâu hơn, cùng chị Mimi thử lại nhé!", "Cố lên em ơi! Chỉ lệch một xíu thôi, em kiểm tra lại vị trí '與其...不如 / 別說...就是 / 簡直 / 不至於 / 往往' nha!", "Chị Mimi vỗ vai động viên em nè! Bình tĩnh nhìn lại nghĩa tiếng Việt rồi làm lại nhé!", "Đừng nản lòng nhé! Lên trình độ B2 câu dài và sâu hơn một chút, thử lại lần nữa nào!", "Suýt đúng rồi đó! Em xem lại ngữ cảnh và cấu trúc câu nhé, chị Mimi tin em!", "Tè tè nhẹ một cái thôi! Em bấm xem gợi ý cấu trúc của chị Mimi rồi thử lại nha!", "Không hề gì! Mỗi lần sửa sai là một lần em hiểu sâu ngữ pháp B2 hơn đó!"];
+
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        function playTingTingSound() {
+            const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+            [987.77, 1318.51].forEach((freq, idx) => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+                gain.gain.exponentialRampToValueAtTime(0.25, now + idx * 0.14 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.45);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + idx * 0.14); osc.stop(now + idx * 0.14 + 0.46);
+            });
+        }
+        function playTeTeSound() {
+            const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+            [174.61, 146.83].forEach((freq, idx) => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now + idx * 0.2);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.2);
+                gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.2 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.2 + 0.19);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + idx * 0.2); osc.stop(now + idx * 0.2 + 0.2);
+            });
+        }
+        function playVictoryMusic() {
+            const ctx = getAudioCtx(); if (!ctx) return; const now = ctx.currentTime;
+            [{ f: 523.25, t: 0.00, d: 0.16 }, { f: 659.25, t: 0.16, d: 0.16 }, { f: 783.99, t: 0.32, d: 0.16 }, { f: 1046.50, t: 0.48, d: 0.34 }, { f: 783.99, t: 0.84, d: 0.16 }, { f: 1046.50, t: 1.02, d: 0.55 }].forEach(note => {
+                const osc = ctx.createOscillator(), gain = ctx.createGain();
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(note.f, now + note.t);
+                gain.gain.setValueAtTime(0.001, now + note.t);
+                gain.gain.linearRampToValueAtTime(0.28, now + note.t + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + note.t + note.d);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + note.t); osc.stop(now + note.t + note.d + 0.02);
+            });
+        }
+        function spawnFloatingHearts(count = 16) {
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '🎉', '✨'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div'); heart.className = 'floating-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = (10 + Math.random() * 80) + 'vw'; heart.style.top = (55 + Math.random() * 25) + 'vh';
+                heart.style.fontSize = (22 + Math.random() * 20) + 'px'; heart.style.animationDelay = (Math.random() * 0.4) + 's';
+                document.body.appendChild(heart); setTimeout(() => heart.remove(), 2300);
+            }
+        }
+
+        let totalHearts = 0;
+        function addHearts(n = 1) { totalHearts += n; document.getElementById('global-hearts').textContent = totalHearts; }
+        function escapeAttr(str) { return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+        let synth = window.speechSynthesis, voices = [];
+        function populateVoiceList() {
+            if (!synth) return; voices = synth.getVoices();
+            const voiceSelect = document.getElementById('tts-voice');
+            voiceSelect.innerHTML = '<option value="">Tự động chọn zh-TW (Đài Loan)</option>';
+            const zhVoices = voices.filter(v => v.lang.startsWith('zh'));
+            zhVoices.sort((a, b) => {
+                const aTW = a.lang.includes('TW') || a.name.includes('Taiwan') || a.name.includes('Meijia') || a.name.includes('HsiaoChen');
+                const bTW = b.lang.includes('TW') || b.name.includes('Taiwan') || b.name.includes('Meijia') || b.name.includes('HsiaoChen');
+                return (aTW ? -1 : 1) - (bTW ? -1 : 1);
+            });
+            zhVoices.forEach(voice => {
+                const option = document.createElement('option');
+                option.value = voice.name; option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.lang.includes('TW') || voice.name.includes('Taiwan') || voice.name.includes('Meijia')) option.selected = true;
+                voiceSelect.appendChild(option);
+            });
+        }
+        if (synth) { populateVoiceList(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = populateVoiceList; }
+
+        function speakText(text, customRate = null, onEndCallback = null) {
+            if (!synth) { if (onEndCallback) setTimeout(onEndCallback, 400); return; }
+            synth.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = customRate || parseFloat(document.getElementById('tts-rate').value) || 0.9;
+            const selectedVoiceName = document.getElementById('tts-voice').value;
+            if (selectedVoiceName) { const v = voices.find(item => item.name === selectedVoiceName); if (v) utterance.voice = v; }
+            else {
+                const tw = voices.find(v => (v.lang === 'zh-TW' || v.name.includes('Taiwan') || v.name.includes('Meijia') || v.name.includes('HsiaoChen')) && v.lang.startsWith('zh'));
+                const anyZh = voices.find(v => v.lang.startsWith('zh'));
+                if (tw) utterance.voice = tw; else if (anyZh) utterance.voice = anyZh;
+            }
+            let finished = false;
+            const done = () => { if (!finished) { finished = true; if (onEndCallback) onEndCallback(); } };
+            utterance.onend = done; utterance.onerror = done; synth.speak(utterance);
+            setTimeout(done, Math.max(1800, text.length * 450));
+        }
+
+        function speakWordThreeTimes(wordObj, onComplete) {
+            const banner = document.getElementById('g1-reading-banner');
+            document.getElementById('g1-read-zh').textContent = wordObj.zh;
+            document.getElementById('g1-read-py').textContent = wordObj.py;
+            document.getElementById('g1-read-vi').textContent = `— ${wordObj.vi}`;
+            banner.classList.remove('hidden');
+            let count = 1;
+            function readOnce() {
+                if (count > 3) { banner.classList.add('hidden'); if (onComplete) onComplete(); return; }
+                document.getElementById('g1-read-count').textContent = `Lần ${count} / 3`;
+                speakText(wordObj.zh, null, () => { count++; setTimeout(readOnce, 220); });
+            }
+            readOnce();
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+            return copy;
+        }
+
+        // GAME 1
+        let g1Stage = 1, g1Words = [], g1SelectedZh = null, g1SelectedVi = null, g1MatchedIds = new Set(), g1Busy = false;
+        function setGame1Stage(stage) {
+            g1Stage = stage;
+            [1, 2, 3].forEach(s => {
+                document.getElementById(`g1-stage-${s}`).className = s === stage
+                    ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm transition"
+                    : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-sky-50 transition";
+            });
+            resetGame1();
+        }
+        function resetGame1() {
+            if (synth) synth.cancel();
+            g1Busy = false; g1SelectedZh = null; g1SelectedVi = null; g1MatchedIds = new Set();
+            g1Words = g1Stage === 1 ? vocabPart1 : (g1Stage === 2 ? vocabPart2 : [...vocabPart1, ...vocabPart2]);
+            document.getElementById('g1-reading-banner').classList.add('hidden');
+            document.getElementById('g1-celebration').classList.add('hidden');
+            document.getElementById('g1-board').classList.remove('hidden');
+            updateG1Progress(); renderG1Board();
+        }
+        function updateG1Progress() { document.getElementById('g1-progress-badge').textContent = `Đã ghép: ${g1MatchedIds.size} / ${g1Words.length} từ`; }
+        function renderG1Board() {
+            document.getElementById('g1-zh-list').innerHTML = shuffleArray(g1Words).map(w => `<button type="button" id="g1-zh-${w.id}" onclick="selectG1Zh('${w.id}')" class="match-card p-3 bg-white border-2 border-slate-200 hover:border-sky-400 rounded-xl font-zh text-lg sm:text-xl font-bold text-slate-800 shadow-2xs text-center">${w.zh}</button>`).join('');
+            document.getElementById('g1-vi-list').innerHTML = shuffleArray(g1Words).map(w => `<button type="button" id="g1-vi-${w.id}" onclick="selectG1Vi('${w.id}')" class="match-card p-3 bg-white border-2 border-slate-200 hover:border-emerald-400 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 shadow-2xs text-left leading-snug">${w.vi}</button>`).join('');
+        }
+        function selectG1Zh(id) {
+            if (g1Busy || g1MatchedIds.has(id)) return;
+            if (g1SelectedZh) { const p = document.getElementById(`g1-zh-${g1SelectedZh}`); if (p) p.classList.remove('border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200'); }
+            g1SelectedZh = id;
+            const el = document.getElementById(`g1-zh-${id}`); if (el) el.classList.add('border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200');
+            const w = g1Words.find(item => item.id === id); if (w) speakText(w.zh);
+            checkG1Pair();
+        }
+        function selectG1Vi(id) {
+            if (g1Busy || g1MatchedIds.has(id)) return;
+            if (g1SelectedVi) { const p = document.getElementById(`g1-vi-${g1SelectedVi}`); if (p) p.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200'); }
+            g1SelectedVi = id;
+            const el = document.getElementById(`g1-vi-${id}`); if (el) el.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+            checkG1Pair();
+        }
+        function checkG1Pair() {
+            if (!g1SelectedZh || !g1SelectedVi) return;
+            const zhId = g1SelectedZh, viId = g1SelectedVi;
+            const zhEl = document.getElementById(`g1-zh-${zhId}`), viEl = document.getElementById(`g1-vi-${viId}`);
+            if (zhId === viId) {
+                g1Busy = true; g1MatchedIds.add(zhId); updateG1Progress(); addHearts(1); playTingTingSound();
+                zhEl.classList.remove('border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200');
+                viEl.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+                zhEl.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'ring-2', 'ring-emerald-300');
+                viEl.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900', 'ring-2', 'ring-emerald-300');
+                const wordObj = g1Words.find(w => w.id === zhId);
+                speakWordThreeTimes(wordObj, () => {
+                    zhEl.classList.add('card-vanish'); viEl.classList.add('card-vanish');
+                    setTimeout(() => {
+                        zhEl.style.visibility = 'hidden'; viEl.style.visibility = 'hidden';
+                        g1SelectedZh = null; g1SelectedVi = null; g1Busy = false;
+                        if (g1MatchedIds.size === g1Words.length) {
+                            playVictoryMusic(); spawnFloatingHearts(22); addHearts(5);
+                            document.getElementById('g1-board').classList.add('hidden');
+                            document.getElementById('g1-celebration').classList.remove('hidden');
+                            const stageNames = { 1: "Từ vựng Phần 1 (26 từ)", 2: "Từ vựng Phần 2 (44 từ)", 3: "Tổng hợp cả Bài 1 Quyển 4 (70 từ)" };
+                            document.getElementById('g1-mimi-msg').textContent = `Chị Mimi khen ngợi: Em đã ghép và đọc thuộc toàn bộ ${stageNames[g1Stage]}! ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}`;
+                            const nb = document.getElementById('g1-next-stage-btn');
+                            if (g1Stage < 3) { nb.classList.remove('hidden'); nb.textContent = g1Stage === 1 ? "Sang Phần 2: Từ vựng 2 (44 từ) →" : "Sang Phần 3: Tổng hợp 70 từ →"; }
+                            else nb.classList.add('hidden');
+                        }
+                    }, 650);
+                });
+            } else {
+                g1Busy = true; playTeTeSound();
+                zhEl.classList.add('card-shake', 'border-rose-500', 'bg-rose-50'); viEl.classList.add('card-shake', 'border-rose-500', 'bg-rose-50');
+                setTimeout(() => {
+                    zhEl.classList.remove('card-shake', 'border-rose-500', 'bg-rose-50', 'border-sky-600', 'bg-sky-50', 'ring-2', 'ring-sky-200');
+                    viEl.classList.remove('card-shake', 'border-rose-500', 'bg-rose-50', 'border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-200');
+                    g1SelectedZh = null; g1SelectedVi = null; g1Busy = false;
+                }, 500);
+            }
+        }
+        function nextGame1Stage() { if (g1Stage < 3) setGame1Stage(g1Stage + 1); }
+
+        // GAMES 2, 3, 4
+        const listeningState = {
+            2: { stage: 1, queue: [], index: 0, answered: false, activeColor: "bg-indigo-600 text-white", hoverColor: "hover:bg-indigo-50", borderHover: "hover:border-indigo-400 hover:bg-indigo-50/40" },
+            3: { stage: 1, queue: [], index: 0, answered: false, activeColor: "bg-amber-600 text-white", hoverColor: "hover:bg-amber-50", borderHover: "hover:border-amber-400 hover:bg-amber-50/40" },
+            4: { stage: 1, queue: [], index: 0, answered: false, activeColor: "bg-emerald-600 text-white", hoverColor: "hover:bg-emerald-50", borderHover: "hover:border-emerald-400 hover:bg-emerald-50/40" }
+        };
+        function setListeningStage(gameId, stage) {
+            const st = listeningState[gameId]; st.stage = stage;
+            [1, 2, 3].forEach(s => {
+                document.getElementById(`g${gameId}-stage-${s}`).className = s === stage
+                    ? `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${st.activeColor} shadow-sm transition`
+                    : `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 ${st.hoverColor} transition`;
+            });
+            resetListeningQuiz(gameId);
+        }
+        function resetListeningQuiz(gameId) {
+            const st = listeningState[gameId];
+            const base = st.stage === 1 ? vocabPart1 : (st.stage === 2 ? vocabPart2 : [...vocabPart1, ...vocabPart2]);
+            st.queue = shuffleArray(base); st.index = 0;
+            document.getElementById(`g${gameId}-celebration`).classList.add('hidden');
+            document.getElementById(`g${gameId}-quiz-area`).classList.remove('hidden');
+            loadListeningQuestion(gameId);
+        }
+        function loadListeningQuestion(gameId) {
+            const st = listeningState[gameId];
+            if (st.index >= st.queue.length) {
+                playVictoryMusic(); spawnFloatingHearts(22); addHearts(5);
+                document.getElementById(`g${gameId}-quiz-area`).classList.add('hidden');
+                document.getElementById(`g${gameId}-celebration`).classList.remove('hidden');
+                const stageNames = { 1: "Từ vựng Phần 1 (26 từ)", 2: "Từ vựng Phần 2 (44 từ)", 3: "Tổng hợp cả Bài 1 Quyển 4 (70 từ)" };
+                const skillNames = { 2: "phiên âm Pinyin", 3: "mặt Chữ Hán", 4: "nghĩa tiếng Việt" };
+                document.getElementById(`g${gameId}-mimi-msg`).textContent = `Chị Mimi khen ngợi: Em đã nghe và chọn chuẩn xác ${skillNames[gameId]} của toàn bộ ${stageNames[st.stage]}! ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}`;
+                const nb = document.getElementById(`g${gameId}-next-stage-btn`);
+                if (st.stage < 3) { nb.classList.remove('hidden'); nb.textContent = st.stage === 1 ? "Sang Phần 2: Từ vựng 2 (44 từ) →" : "Sang Phần 3: Tổng hợp 70 từ →"; }
+                else nb.classList.add('hidden');
+                return;
+            }
+            st.answered = false;
+            const currentWord = st.queue[st.index];
+            document.getElementById(`g${gameId}-progress-badge`).textContent = `Câu ${st.index + 1} / ${st.queue.length}`;
+            const hb = document.getElementById(`g${gameId}-hint-box`); hb.classList.add('hidden');
+            if (gameId === 2) hb.textContent = `Nghĩa tiếng Việt: ${currentWord.vi}`;
+            else if (gameId === 3) hb.textContent = `Pinyin: ${currentWord.py} — Nghĩa: ${currentWord.vi}`;
+            else hb.textContent = `Chữ Hán: ${currentWord.zh} (${currentWord.py})`;
+            document.getElementById(`g${gameId}-feedback`).classList.add('hidden');
+            const allWords = [...vocabPart1, ...vocabPart2];
+            const dist = shuffleArray(allWords.filter(w => gameId === 2 ? w.py !== currentWord.py : (gameId === 3 ? w.zh !== currentWord.zh : w.vi !== currentWord.vi))).slice(0, 3);
+            const opts = shuffleArray([currentWord, ...dist]);
+            document.getElementById(`g${gameId}-options-grid`).innerHTML = opts.map((opt, idx) => {
+                let label = opt.py, fontCls = "font-mono text-base sm:text-lg font-bold";
+                if (gameId === 3) { label = opt.zh; fontCls = "font-zh text-2xl sm:text-3xl font-extrabold"; }
+                else if (gameId === 4) { label = opt.vi; fontCls = "font-sans text-sm sm:text-base font-bold"; }
+                return `<button type="button" id="g${gameId}-opt-${idx}" onclick="selectListeningOption(${gameId}, ${idx}, '${opt.id}')" class="p-4 bg-white border-2 border-slate-200 ${st.borderHover} rounded-2xl ${fontCls} text-slate-800 shadow-2xs transition transform active:scale-95">${label}</button>`;
+            }).join('');
+            if (!document.getElementById(`game-panel-${gameId}`).classList.contains('hidden')) setTimeout(() => playListeningAudio(gameId), 250);
+        }
+        function playListeningAudio(gameId) { const cur = listeningState[gameId].queue[listeningState[gameId].index]; if (cur) speakText(cur.zh); }
+        function toggleListeningHint(gameId) { document.getElementById(`g${gameId}-hint-box`).classList.toggle('hidden'); }
+        function selectListeningOption(gameId, btnIdx, selectedId) {
+            const st = listeningState[gameId]; if (st.answered) return;
+            const currentWord = st.queue[st.index], btn = document.getElementById(`g${gameId}-opt-${btnIdx}`), fb = document.getElementById(`g${gameId}-feedback`);
+            fb.classList.remove('hidden', 'mimi-pop'); void fb.offsetWidth; fb.classList.add('mimi-pop');
+            if (selectedId === currentWord.id) {
+                st.answered = true; playTingTingSound(); spawnFloatingHearts(10); addHearts(1);
+                let fontCls = gameId === 3 ? "font-zh text-2xl sm:text-3xl font-extrabold" : (gameId === 4 ? "font-sans text-sm sm:text-base font-extrabold" : "font-mono text-base sm:text-lg font-extrabold");
+                btn.className = `p-4 bg-emerald-100 border-2 border-emerald-500 rounded-2xl ${fontCls} text-emerald-900 shadow-sm`;
+                fb.className = "mimi-pop max-w-2xl mx-auto rounded-2xl p-4 border-2 border-emerald-300 bg-emerald-50 text-left flex items-center justify-between gap-3";
+                fb.innerHTML = `<div><div class="font-extrabold text-emerald-800 text-sm">💖 Chính xác! Chị Mimi thả tim cho em nè!</div><div class="mt-1 flex flex-wrap items-baseline gap-2.5"><span class="font-zh text-2xl font-bold text-slate-900">${currentWord.zh}</span><span class="font-mono text-base font-bold text-indigo-700">${currentWord.py}</span><span class="text-sm text-slate-600">— ${currentWord.vi}</span></div></div><button onclick="nextListeningQuestion(${gameId})" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow shrink-0 transition">Câu tiếp theo →</button>`;
+            } else {
+                playTeTeSound(); btn.classList.add('card-shake', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+                fb.className = "mimi-pop max-w-2xl mx-auto rounded-2xl p-3.5 border-2 border-rose-300 bg-rose-50 text-left";
+                fb.innerHTML = `<div class="font-bold text-rose-800 text-xs sm:text-sm">👧🏻 Chị Mimi động viên: ${mimiEncouragements[Math.floor(Math.random() * mimiEncouragements.length)]}</div>`;
+                setTimeout(() => btn.classList.remove('card-shake'), 400);
+            }
+        }
+        function nextListeningQuestion(gameId) { listeningState[gameId].index++; loadListeningQuestion(gameId); }
+        function nextListeningStage(gameId) { if (listeningState[gameId].stage < 3) setListeningStage(gameId, listeningState[gameId].stage + 1); }
+
+        // GAME 5: 100 CÂU ĐỤC LỖ NGỮ PHÁP & TỪ VỰNG CÓ GIẢI THÍCH CHI TIẾT
+        let g5TopicIdx = 0, g5QuestionIdx = 0, g5CompletedSet = new Set(), g5Answered = false;
+        function renderG5TopicTabs() {
+            document.getElementById('g5-topic-tabs').innerHTML = g5Topics.map((g, idx) => {
+                const isActive = idx === g5TopicIdx;
+                let solved = 0; for (let q = 0; q < g.questions.length; q++) if (g5CompletedSet.has(`${idx}-${q}`)) solved++;
+                return `<button onclick="selectG5Topic(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition border ${isActive ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-rose-50 hover:border-rose-300'}">Điểm ${g.id} (${solved}/10)</button>`;
+            }).join('');
+        }
+        function renderG5QuestionGrid() {
+            const totalQ = g5Topics[g5TopicIdx].questions.length;
+            let solved = 0; for (let q = 0; q < totalQ; q++) if (g5CompletedSet.has(`${g5TopicIdx}-${q}`)) solved++;
+            document.getElementById('g5-topic-progress').textContent = `Chủ đề ${g5TopicIdx + 1}: ${solved}/${totalQ} câu`;
+            document.getElementById('g5-overall-badge').textContent = `Hoàn thành: ${g5CompletedSet.size} / 100 câu`;
+            document.getElementById('g5-q-grid').innerHTML = Array.from({ length: totalQ }, (_, qIdx) => {
+                const isCur = qIdx === g5QuestionIdx, isSol = g5CompletedSet.has(`${g5TopicIdx}-${qIdx}`);
+                let cls = 'bg-white text-slate-700 border-slate-300 hover:bg-rose-50';
+                if (isCur) cls = 'bg-rose-600 text-white border-rose-700 shadow-sm ring-2 ring-rose-200';
+                else if (isSol) cls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                return `<button onclick="selectG5Question(${qIdx})" class="w-8 h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ${cls}">${isSol && !isCur ? '✓' : qIdx + 1}</button>`;
+            }).join('');
+        }
+        function selectG5Topic(idx) { g5TopicIdx = idx; g5QuestionIdx = 0; loadGame5Question(); }
+        function selectG5Question(qIdx) { g5QuestionIdx = qIdx; loadGame5Question(); }
+        function prevG5Question() { if (g5QuestionIdx > 0) g5QuestionIdx--; else if (g5TopicIdx > 0) { g5TopicIdx--; g5QuestionIdx = 9; } loadGame5Question(); }
+        function nextG5Question() { if (g5QuestionIdx < 9) g5QuestionIdx++; else if (g5TopicIdx < 9) { g5TopicIdx++; g5QuestionIdx = 0; } loadGame5Question(); }
+        function loadGame5Question() {
+            g5Answered = false;
+            const topic = g5Topics[g5TopicIdx], q = topic.questions[g5QuestionIdx];
+            document.getElementById('g5-q-badge').textContent = `Câu ${g5QuestionIdx + 1} / 10`;
+            document.getElementById('g5-topic-title').textContent = topic.title;
+            document.getElementById('g5-sentence').textContent = q.blanked;
+            const hv = document.getElementById('g5-hint-vi');
+            hv.classList.add('hidden');
+            hv.textContent = `🇻🇳 Nghĩa tiếng Việt: ${q.vi}`;
+            document.getElementById('g5-feedback').classList.add('hidden');
+            const labels = ['A', 'B', 'C'];
+            document.getElementById('g5-options-grid').innerHTML = q.opts.map((opt, oi) => `
+                <button type="button" id="g5-opt-${oi}" onclick="selectG5Option(${oi}, '${escapeAttr(opt)}')"
+                    class="p-4 bg-white border-2 border-slate-200 hover:border-rose-400 hover:bg-rose-50/40 rounded-2xl font-zh text-xl font-bold text-slate-800 shadow-2xs transition transform active:scale-95 text-left flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-sans text-sm font-extrabold flex items-center justify-center shrink-0">${labels[oi]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+            renderG5TopicTabs(); renderG5QuestionGrid();
+        }
+        function toggleG5HintVi() { document.getElementById('g5-hint-vi').classList.toggle('hidden'); }
+        function playCurrentG5Audio(r = null) {
+            const q = g5Topics[g5TopicIdx].questions[g5QuestionIdx];
+            if (q) speakText(q.zh, r);
+        }
+        function selectG5Option(optIdx, chosen) {
+            if (g5Answered) return;
+            const topic = g5Topics[g5TopicIdx], q = topic.questions[g5QuestionIdx];
+            const btn = document.getElementById(`g5-opt-${optIdx}`), fb = document.getElementById('g5-feedback');
+            fb.classList.remove('hidden', 'mimi-pop'); void fb.offsetWidth; fb.classList.add('mimi-pop');
+            if (chosen === q.ans) {
+                g5Answered = true; playTingTingSound(); spawnFloatingHearts(12); speakText(q.zh);
+                btn.className = "p-4 bg-emerald-100 border-2 border-emerald-500 rounded-2xl font-zh text-xl font-extrabold text-emerald-900 shadow-sm text-left flex items-center gap-3";
+                const key = `${g5TopicIdx}-${g5QuestionIdx}`;
+                if (!g5CompletedSet.has(key)) { g5CompletedSet.add(key); addHearts(2); renderG5TopicTabs(); renderG5QuestionGrid(); }
+                let solved = 0; for (let i = 0; i < 10; i++) if (g5CompletedSet.has(`${g5TopicIdx}-${i}`)) solved++;
+                if (g5CompletedSet.size === 100 || solved === 10) {
+                    setTimeout(() => {
+                        playVictoryMusic(); spawnFloatingHearts(25);
+                        document.getElementById('g5-celebration').classList.remove('hidden');
+                        document.getElementById('g5-celeb-title').textContent = g5CompletedSet.size === 100 ? "🏆 SIÊU ĐỈNH! EM ĐÃ HOÀN THÀNH TRỌN VẸN 100/100 CÂU ĐỤC LỖ Q4 BÀI 1!" : `🎉 CHÚC MỪNG EM HOÀN THÀNH 10/10 CÂU CHỦ ĐỀ ${topic.id}!`;
+                        document.getElementById('g5-mimi-msg').textContent = `Chị Mimi khen ngợi: ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}`;
+                    }, 450);
+                }
+                fb.className = "mimi-pop rounded-2xl p-4 sm:p-5 border-2 border-emerald-300 bg-emerald-50 space-y-2.5";
+                fb.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2"><div class="font-extrabold text-emerald-800 text-sm sm:text-base">💖 Chuẩn xác 100%! ${mimiPraises[Math.floor(Math.random() * mimiPraises.length)]}</div><button onclick="nextG5Question()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition">Câu tiếp theo →</button></div><div class="bg-white p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><div class="font-zh text-xl font-bold text-slate-900">${q.zh}</div><div class="font-mono text-sm font-semibold text-sky-700">${q.py}</div><div class="text-sm text-slate-600">👉 ${q.vi}</div><div class="text-xs sm:text-sm text-emerald-900 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">📖 <strong>Giải thích chi tiết:</strong> ${q.explain}</div></div>`;
+            } else {
+                playTeTeSound();
+                btn.classList.add('card-shake', 'border-rose-500', 'bg-rose-50', 'text-rose-800');
+                fb.className = "mimi-pop rounded-2xl p-4 border-2 border-rose-300 bg-rose-50 space-y-2";
+                fb.innerHTML = `<div class="font-extrabold text-rose-800 text-sm">💪 Chị Mimi động viên: ${mimiEncouragements[Math.floor(Math.random() * mimiEncouragements.length)]}</div><div class="text-xs sm:text-sm text-rose-900 bg-white/80 p-2.5 rounded-lg border border-rose-200">💡 <strong>Giải thích chi tiết:</strong> ${q.explain}</div>`;
+                setTimeout(() => btn.classList.remove('card-shake'), 400);
+            }
+        }
+
+        function switchGameTab(tabIdx) {
+            if (synth) synth.cancel();
+            [1, 2, 3, 4, 5].forEach(i => {
+                document.getElementById(`game-panel-${i}`).classList.toggle('hidden', i !== tabIdx);
+                document.getElementById(`game-tab-${i}`).className = i === tabIdx
+                    ? "px-3 py-1.5 rounded-xl transition-all bg-sky-600 text-white shadow-sm"
+                    : "px-3 py-1.5 rounded-xl transition-all text-slate-600 hover:bg-slate-100";
+            });
+            if (tabIdx === 2 || tabIdx === 3 || tabIdx === 4) playListeningAudio(tabIdx);
+        }
+        function setZoom(value) {
+            const zoomVal = Math.min(Math.max(parseInt(value) || 100, 80), 200);
+            document.documentElement.style.fontSize = (16 * zoomVal / 100) + 'px';
+            document.getElementById('zoom-slider').value = zoomVal; document.getElementById('zoom-val').textContent = zoomVal + '%';
+        }
+        function adjustZoom(delta) { setZoom((parseInt(document.getElementById('zoom-slider').value) || 100) + delta); }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            resetGame1();
+            resetListeningQuiz(2);
+            resetListeningQuiz(3);
+            resetListeningQuiz(4);
+            loadGame5Question();
+        });
+    </script>
+</body>
+</html>
